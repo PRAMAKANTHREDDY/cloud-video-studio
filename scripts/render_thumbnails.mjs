@@ -5,8 +5,12 @@
  */
 
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { chromium } from "playwright";
+
+const require = createRequire(import.meta.url);
+const mapPlaywrightPath = path.resolve("engines/map/node_modules/playwright");
+const { chromium } = require(fs.existsSync(mapPlaywrightPath) ? mapPlaywrightPath : "playwright");
 
 function escapeHtml(value) {
   return String(value ?? "")
