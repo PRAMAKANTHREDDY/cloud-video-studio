@@ -1,0 +1,96 @@
+export type EngineType = "remotion" | "manim" | "map" | "ffmpeg";
+
+export type RemotionSceneType =
+  | "hook_title"
+  | "editorial_headline"
+  | "metric_counter"
+  | "parallax_showcase"
+  | "quote_card"
+  | "split_compare";
+
+export type TransitionType =
+  | "cut"
+  | "fade"
+  | "fadeblack"
+  | "wipeleft"
+  | "wiperight"
+  | "slideleft"
+  | "smoothleft"
+  | "zoomin"
+  | "dissolve";
+
+export interface StoryboardTheme {
+  background?: string;
+  surface?: string;
+  accent?: string;
+  accentSecondary?: string;
+  textPrimary?: string;
+  textMuted?: string;
+  fontFamily?: string;
+  filmGrain?: boolean;
+}
+
+export interface StoryboardMeta {
+  title: string;
+  width: number;
+  height: number;
+  fps: number;
+  voiceover?: string;
+  bgMusic?: string;
+  bgMusicVolume?: number;
+  transitionSfx?: string;
+  transitionSfxVolume?: number;
+  theme?: StoryboardTheme;
+}
+
+export interface SceneItem {
+  id: string;
+  engine: EngineType;
+  type?: string;
+  sceneClass?: string;
+  durationSec: number;
+  anchorText?: string;
+  input?: string;
+  startTime?: number;
+  sfx?: string;
+  sfxVolume?: number;
+  transition?: TransitionType;
+  transitionDurationSec?: number;
+  props?: Record<string, unknown>;
+}
+
+export interface ClipInputProps extends Record<string, unknown> {
+  meta: StoryboardMeta;
+  scene: SceneItem;
+}
+
+export const DEFAULT_CLIP_PROPS: ClipInputProps = {
+  meta: {
+    title: "Cloud Video Studio Preview",
+    width: 1920,
+    height: 1080,
+    fps: 30,
+    theme: {
+      background: "#0B0E14",
+      surface: "#151B26",
+      accent: "#FACC15",
+      accentSecondary: "#38BDF8",
+      textPrimary: "#F8FAFC",
+      textMuted: "#94A3B8",
+      fontFamily: "'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
+      filmGrain: true,
+    },
+  },
+  scene: {
+    id: "preview_hook",
+    engine: "remotion",
+    type: "hook_title",
+    durationSec: 4,
+    props: {
+      eyebrow: "CLOUD VIDEO STUDIO",
+      title: "Parallel Cloud Rendering",
+      subtitle: "Zero load on your 8 GB laptop",
+      highlightWord: "Parallel",
+    },
+  },
+};

@@ -1,0 +1,77 @@
+# AGENTS.md — Cloud Video Studio Operating Rules
+
+This repository renders multi-engine videos **100% in GitHub Actions** using **clip-level matrix parallelism** (`plan-clips` → parallel `render-clip` / `render-manim` → `stitch-video`). It is specifically designed for an **8 GB non-GPU laptop** where local rendering is strictly forbidden.
+
+---
+
+## 1. Golden Rules (Zero Heavy Load on Local Laptop)
+
+1. **NEVER run full video renders locally.**
+   - Do **not** run `npx remotion render`, `manim render`, `node engines/map/render_map.mjs`, or full `stitch_final.py` builds on the local laptop.
+   - Do **not** install heavy Python rendering dependencies (`manim`, `pycairo`, `faster-whisper`, `torch`) or headless Chromium locally unless explicitly instructed.
+2. **ALWAYS run lightweight local checks before committing or pushing:**
+   ```bash
+   node scripts/validate_storyboard.mjs
+   cd engines/remotion && npx tsc --noEmit
+   ```
+   (If Python files were edited, also check syntax: `python -m py_compile engines/ffmpeg/render_single_clip.py engines/ffmpeg/stitch_final.py engines/manim/scenes.py scripts/generate_voice_and_captions.py`.)
+3. **Keep `storyboard.json` as the single source of truth.**
+   - Every scene must specify `id`, `engine` (`remotion` | `manim` | `map` | `ffmpeg`), and `durationSec` (or `anchorText` when using WhisperX voice-first auto-timing in CI).
+   - Never hardcode dimensions or FPS inside scene components; always read from `meta.width`, `meta.height`, and `meta.fps`.
+4. **Always parse matrix indices in base 10.**
+   - Matrix `index` strings are zero-padded (`"000"`, `"008"`, `"010"`). Never interpolate them unquoted into JS array indexing (which treats `"010"` as octal `8`). Always use `parseInt(index, 10)` or `rawIndex`.
+
+---
+
+## 2. Parallel Matrix Architecture (`.github/workflows/parallel-render.yml`)
+
+1. **`plan-clips`**:
+   - Validates `storyboard.json`.
+   - Optionally generates CI voiceover (Edge-TTS) and runs `faster-whisper` word-level alignment to auto-sync scene timings and emit animated `.ass` karaoke captions (`out/captions.ass`).
+   - Runs `scripts/plan_matrix.mjs` to emit:
+     - `matrix`: Heavy parallel jobs (`remotion`, `map`, and a batched `ffmpeg-batch` job so lightweight trims/Ken Burns clips don't waste runner boot time).
+     - `manim_matrix`: Separate matrix jobs that run directly inside the pre-built `manimcommunity/manim:stable` container (~15s startup instead of 2+ minutes of `apt-get` + `pip`).
+     - A SHA256 `cacheKey` per clip (hashing scene JSON + referenced asset + engine code) so untouched scenes restore from `actions/cache@v4` in ~2 seconds!
+2. **`render-clip` & `render-manim`**:
+   - Both run with `strategy.fail-fast: false` so one flaky scene never cancels the remaining parallel clips.
+   - On cache miss, writes `out/current_clip.json` (`{ meta, scene }`), renders `out/clips/<index>_<id>.mp4`, saves it to cache, and uploads artifact `clip-<index>-<id>`.
+   - Remotion uses `--props="../../out/current_clip.json"` (file path, never inline escaped JSON).
+3. **`stitch-video`**:
+   - Downloads all `clip-*` artifacts into `out/downloaded_clips`.
+   - Sorts clips strictly by leading `<index>_` numeric prefix (`000_`, `001_`, ...).
+   - Normalizes every clip to exact `meta.width`×`meta.height` at `meta.fps` (`yuv420p`, `setsar=1`).
+   - Chains per-scene `xfade` transitions (or clean cuts), mixes `meta.voiceover`, optional `meta.bgMusic` with **sidechain auto-ducking** (`sidechaincompress`), per-scene `sfx` + transition whoosh SFX at exact transition-adjusted timestamps, masters audio to `-14 LUFS` (`loudnorm`), burns optional `.ass` captions, and writes:
+     - `out/final_video.mp4`
+     - `out/contact_sheet.jpg` (1 labeled frame per scene + audio waveform for 5-second visual QA on the laptop)
+4. **`render-thumbnails`** (optional parallel job):
+   - Renders 2 high-CTR thumbnail PNGs via Playwright from `meta.thumbnail` without touching the laptop.
+
+---
+
+## 3. Scaling Across Multiple Repos or Accounts (Multi-Repo Fan-Out)
+
+- **Single Public Repo Tip:** Public GitHub repositories receive **unlimited free GitHub Actions minutes** (capped at 20 concurrent runners). Keep templates/workflows public and fetch private media via signed URLs (e.g., Cloudflare R2 free tier) before splitting accounts.
+- **Multi-Repo / Multi-Account Fan-Out:** If you exceed the 20-concurrent-runner ceiling or private-repo monthly quota, keep your **Main Stitcher Repo** on your primary account and dispatch scene batches to worker repos (complying with GitHub's Terms of Service):
+  ```bash
+  # 1. Trigger a worker repo workflow
+  gh workflow run parallel-render.yml \
+    --repo <worker-owner>/<worker-repo> \
+    -f clip_slice="0-9" \
+    -f storyboard_ref="main"
+
+  # 2. Download finished clip artifacts from the completed worker run into out/downloaded_clips
+  gh run download <RUN_ID> \
+    --repo <worker-owner>/<worker-repo> \
+    --pattern "clip-*" \
+    --dir out/downloaded_clips
+  ```
+  Store a fine-grained PAT (`actions:read` + `actions:write` on the worker repo) as `WORKER_GH_TOKEN` in the Main Stitcher Repo secrets.
+
+---
+
+## 4. Adding New Scenes or Templates
+
+- **Remotion templates:** Add a React component in `engines/remotion/src/templates/`, register its `type` in `engines/remotion/src/SceneRouter.tsx` and `engines/remotion/src/types.ts`, and add it to `scripts/validate_storyboard.mjs`.
+- **Manim scenes:** Add a `Scene` subclass in `engines/manim/scenes.py` reading `json.loads(os.environ.get("SCENE_PROPS", "{}"))`.
+- **Map scenes:** Use `"engine": "map"` with `props.from`, `props.to`, `props.markers`, `props.route`, `props.pitch`, and `props.style` (`dark` | `positron` | `voyager`).
+- **FFmpeg scenes:** Use `"engine": "ffmpeg"` with `type: "photo_pan"` | `"raw_clip"` | `"color_card"`.

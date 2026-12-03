@@ -1,0 +1,141 @@
+{
+  "$schema": "./storyboard.schema.json",
+  "meta": {
+    "title": "How Parallel Cloud Rendering Cuts Video Builds by 10x",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "voiceover": "",
+    "bgMusic": "",
+    "bgMusicVolume": 0.18,
+    "transitionSfx": "",
+    "transitionSfxVolume": 0.45,
+    "tts": {
+      "enabled": true,
+      "voice": "en-US-AndrewNeural",
+      "rate": "+4%",
+      "whisperModel": "base",
+      "script": "Rendering an entire documentary on an eight gigabyte laptop used to freeze your machine for hours. Instead of rendering one clip at a time, clip-level matrix parallelism spins up separate cloud runners simultaneously. Every motion graphic, animated 3D map, and Manim data chart renders at the exact same moment. Unchanged clips restore from cache in two seconds, and FFmpeg stitches transitions, mastered audio, and word-level captions automatically."
+    },
+    "thumbnail": {
+      "badge": "ZERO LAPTOP LOAD",
+      "headline": "10X FASTER CLOUD VIDEO",
+      "stat": "FREE GITHUB ACTIONS MATRIX"
+    },
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#FACC15",
+      "accentSecondary": "#38BDF8",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#94A3B8",
+      "fontFamily": "'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
+      "filmGrain": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook_intro",
+      "engine": "remotion",
+      "type": "hook_title",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "props": {
+        "eyebrow": "CLOUD VIDEO STUDIO",
+        "title": "Render 12 Scenes in 60 Seconds",
+        "subtitle": "Zero local rendering load on an 8 GB non-GPU laptop.",
+        "highlightWord": "60 Seconds"
+      }
+    },
+    {
+      "id": "headline_shift",
+      "engine": "remotion",
+      "type": "editorial_headline",
+      "durationSec": 4.5,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.35,
+      "props": {
+        "publication": "CREATOR INFRASTRUCTURE BRIEF",
+        "date": "2026 EDITION",
+        "headline": "Clip-Level Parallel Matrix Cuts Render Wall-Clock Time by 90%",
+        "highlightedText": "Cuts Render Wall-Clock Time by 90%",
+        "bodySnippet": "Each scene runs on its own isolated cloud runner with SHA256 caching so edits never re-render unchanged scenes."
+      }
+    },
+    {
+      "id": "architecture_flow",
+      "engine": "manim",
+      "sceneClass": "NetworkFlowScene",
+      "durationSec": 5.0,
+      "transition": "fadeblack",
+      "transitionDurationSec": 0.35,
+      "props": {
+        "title": "Parallel Cloud Architecture",
+        "nodes": [
+          "storyboard.json",
+          "Plan + SHA256 Cache",
+          "Parallel Matrix",
+          "Mastered MP4"
+        ]
+      }
+    },
+    {
+      "id": "map_flyover",
+      "engine": "map",
+      "type": "flyover",
+      "durationSec": 5.0,
+      "transition": "fade",
+      "transitionDurationSec": 0.4,
+      "props": {
+        "style": "dark",
+        "title": "Free 3D Map Flyover Engine",
+        "subtitle": "MapLibre GL + Playwright • Zero API Keys",
+        "from": [78.4867, 17.385, 5.2],
+        "to": [85.1376, 25.5941, 6.4],
+        "fromPitch": 28,
+        "toPitch": 50,
+        "fromBearing": -10,
+        "toBearing": 15,
+        "route": [
+          [78.4867, 17.385],
+          [80.9462, 21.1458],
+          [85.1376, 25.5941]
+        ],
+        "markers": [
+          { "lng": 78.4867, "lat": 17.385, "label": "Hyderabad" },
+          { "lng": 85.1376, "lat": 25.5941, "label": "Pataliputra (Patna)" }
+        ]
+      }
+    },
+    {
+      "id": "speed_comparison",
+      "engine": "remotion",
+      "type": "split_compare",
+      "durationSec": 4.5,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.35,
+      "props": {
+        "heading": "WALL-CLOCK BUILD TIME",
+        "leftLabel": "SEQUENTIAL",
+        "leftValue": "8 min",
+        "leftDetail": "1 runner rendering 12 clips back-to-back",
+        "rightLabel": "CLIP MATRIX",
+        "rightValue": "48 sec",
+        "rightDetail": "Parallel cloud runners + SHA256 clip cache"
+      }
+    },
+    {
+      "id": "closing_card",
+      "engine": "ffmpeg",
+      "type": "color_card",
+      "durationSec": 3.5,
+      "transition": "dissolve",
+      "transitionDurationSec": 0.4,
+      "props": {
+        "color": "#0B0E14",
+        "title": "Push storyboard.json -> Download MP4",
+        "subtitle": "Includes QA contact sheet & 2 A/B thumbnails"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Optional pre-baked render image for ultra-fast (~15s) Remotion, MapLibre & FFmpeg jobs.
+# Build once via GitHub Actions: "Build Render Docker Image".
+FROM mcr.microsoft.com/playwright:v1.50.1-noble
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    python3 \
+    python3-pip \
+    fonts-noto-core \
+    fonts-noto-extra \
+    ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/studio
+COPY engines/remotion/package.json /opt/studio/engines/remotion/package.json
+COPY engines/map/package.json /opt/studio/engines/map/package.json
+
+RUN cd /opt/studio/engines/remotion && npm install --no-audit --no-fund && npx remotion browser ensure \
+ && cd /opt/studio/engines/map && npm install --no-audit --no-fund

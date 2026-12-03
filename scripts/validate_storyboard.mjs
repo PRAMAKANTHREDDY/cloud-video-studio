@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency storyboard validator designed to run in <50ms on an 8 GB laptop.
+ * Usage: node scripts/validate_storyboard.mjs [path/to/storyboard.json]
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+
+const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
+const VALID_REMOTION_TYPES = new Set([
+  "hook_title",
+  "editorial_headline",
+  "metric_counter",
+  "parallax_showcase",
+  "quote_card",
+  "split_compare",
+]);
+const VALID_MANIM_CLASSES = new Set([
+  "DataBarChartScene",
+  "NetworkFlowScene",
+  "TimelineRevealScene",
+  "KeyTakeawayScene",
+]);
+const VALID_FFMPEG_TYPES = new Set(["raw_clip", "photo_pan", "color_card"]);
+const VALID_TRANSITIONS = new Set([
+  "cut",
+  "fade",
+  "fadeblack",
+  "wipeleft",
+  "wiperight",
+  "slideleft",
+  "smoothleft",
+  "zoomin",
+  "dissolve",
+]);
+
+function main() {
+  const target = process.argv[2] || "storyboard.json";
+  const absPath = path.resolve(target);
+
+  if (!fs.existsSync(absPath)) {
+    console.error(`ERROR: Storyboard file not found: ${absPath}`);
+    process.exit(1);
+  }
+
+  let sb;
+  try {
+    sb = JSON.parse(fs.readFileSync(absPath, "utf8"));
+  } catch (err) {
+    console.error(`ERROR: Invalid JSON in ${target}: ${err.message}`);
+    process.exit(1);
+  }
+
+  const errors = [];
+  const warnings = [];
+
+  if (!sb.meta || typeof sb.meta !== "object") {
+    errors.push("Missing top-level `meta` object.");
+  } else {
+    const { title, width, height, fps, voiceover, bgMusic } = sb.meta;
+    if (!title || typeof title !== "string") errors.push("`meta.title` must be a non-empty string.");
+    if (!Number.isInteger(width) || width < 320) errors.push("`meta.width` must be an integer >= 320.");
+    if (!Number.isInteger(height) || height < 320) errors.push("`meta.height` must be an integer >= 320.");
+    if (!Number.isInteger(fps) || fps < 12 || fps > 60) errors.push("`meta.fps` must be an integer between 12 and 60.");
+    if (voiceover && !fs.existsSync(voiceover)) {
+      warnings.push(`meta.voiceover '${voiceover}' does not exist locally (CI TTS will be used if enabled).`);
+    }
+    if (bgMusic && !fs.existsSync(bgMusic)) {
+      warnings.push(`meta.bgMusic '${bgMusic}' does not exist locally.`);
+    }
+  }
+
+  if (!Array.isArray(sb.scenes) || sb.scenes.length === 0) {
+    errors.push("`scenes` must be a non-empty array.");
+  } else {
+    if (sb.scenes.length > 256) {
+      errors.push(`GitHub Actions matrix supports up to 256 jobs; found ${sb.scenes.length} scenes.`);
+    }
+
+    const seenIds = new Set();
+    let totalDuration = 0;
+
+    sb.scenes.forEach((s, idx) => {
+      const prefix = `scenes[${idx}] (${s?.id ?? "unnamed"})`;
+      if (!s || typeof s !== "object") {
+        errors.push(`${prefix}: scene must be an object.`);
+        return;
+      }
+      if (!s.id || !/^[a-zA-Z0-9_-]+$/.test(s.id)) {
+        errors.push(`${prefix}: \`id\` must match /^[a-zA-Z0-9_-]+$/.`);
+      } else if (seenIds.has(s.id)) {
+        errors.push(`${prefix}: duplicate scene id '${s.id}'.`);
+      } else {
+        seenIds.add(s.id);
+      }
+
+      if (!VALID_ENGINES.has(s.engine)) {
+        errors.push(`${prefix}: invalid engine '${s.engine}'. Expected one of ${[...VALID_ENGINES].join(", ")}.`);
+      }
+
+      if (typeof s.durationSec !== "number" || !Number.isFinite(s.durationSec) || s.durationSec <= 0) {
+        errors.push(`${prefix}: \`durationSec\` must be a positive number.`);
+      } else {
+        totalDuration += s.durationSec;
+      }
+
+      if (s.transition && !VALID_TRANSITIONS.has(s.transition)) {
+        errors.push(`${prefix}: invalid transition '${s.transition}'.`);
+      }
+
+      if (s.engine === "remotion") {
+        if (!s.type || !VALID_REMOTION_TYPES.has(s.type)) {
+          errors.push(
+            `${prefix}: Remotion scene requires valid \`type\` (${[...VALID_REMOTION_TYPES].join(", ")}).`,
+          );
+        }
+      } else if (s.engine === "manim") {
+        if (!s.sceneClass || !VALID_MANIM_CLASSES.has(s.sceneClass)) {
+          errors.push(
+            `${prefix}: Manim scene requires valid \`sceneClass\` (${[...VALID_MANIM_CLASSES].join(", ")}).`,
+          );
+        }
+      } else if (s.engine === "ffmpeg") {
+        const fType = s.type || "photo_pan";
+        if (!VALID_FFMPEG_TYPES.has(fType)) {
+          errors.push(`${prefix}: FFmpeg scene requires valid \`type\` (${[...VALID_FFMPEG_TYPES].join(", ")}).`);
+        }
+        if (fType === "raw_clip" && (!s.input || !fs.existsSync(s.input))) {
+          warnings.push(`${prefix}: raw_clip input '${s.input || ""}' does not exist locally.`);
+        }
+      } else if (s.engine === "map") {
+        const props = s.props || {};
+        if (!Array.isArray(props.from) || props.from.length < 2) {
+          errors.push(`${prefix}: map scene requires \`props.from: [lng, lat, zoom]\`.`);
+        }
+      }
+
+      if (s.sfx && !fs.existsSync(s.sfx)) {
+        warnings.push(`${prefix}: sfx file '${s.sfx}' does not exist locally.`);
+      }
+    });
+
+    if (errors.length === 0) {
+      const counts = sb.scenes.reduce((acc, s) => {
+        acc[s.engine] = (acc[s.engine] || 0) + 1;
+        return acc;
+      }, {});
+      console.log(
+        `OK: ${target} is valid (${sb.scenes.length} scenes, ~${totalDuration.toFixed(1)}s raw duration, engines: ${JSON.stringify(counts)}).`,
+      );
+    }
+  }
+
+  for (const w of warnings) console.warn(`WARN: ${w}`);
+  if (errors.length > 0) {
+    for (const e of errors) console.error(`ERROR: ${e}`);
+    process.exit(1);
+  }
+}
+
+main();

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+engines/remotion/node_modules/
+engines/map/node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Render outputs & temporary caches (never commit rendered videos)
+out/
+dist/
+media/
+*.mp4
+*.mkv
+*.mov
+*.wav
+!assets/**
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
