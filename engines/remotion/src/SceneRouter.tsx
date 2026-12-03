@@ -18,9 +18,12 @@ import { VoxConcentricHierarchy } from "./templates/VoxConcentricHierarchy";
 import { VoxDataChartReveal } from "./templates/VoxDataChartReveal";
 import { VoxDetectiveBoard } from "./templates/VoxDetectiveBoard";
 import { VoxFastCutFlash } from "./templates/VoxFastCutFlash";
+import { VoxGeoOctagonMap } from "./templates/VoxGeoOctagonMap";
 import { VoxGridPortraitReveal } from "./templates/VoxGridPortraitReveal";
 import { VoxLungAutopsy } from "./templates/VoxLungAutopsy";
+import { VoxOrgTree } from "./templates/VoxOrgTree";
 import { VoxPaperCollage } from "./templates/VoxPaperCollage";
+import { VoxParchmentExplainer } from "./templates/VoxParchmentExplainer";
 import { VoxPopulationGrid } from "./templates/VoxPopulationGrid";
 import { VoxRedCircleNewspaper } from "./templates/VoxRedCircleNewspaper";
 import { VoxStickerCollageStack } from "./templates/VoxStickerCollageStack";
@@ -128,6 +131,15 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "iman_3d_stage":
       content = <Iman3DPerspectiveStage props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_org_tree":
+      content = <VoxOrgTree props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_geo_battle_map":
+      content = <VoxGeoOctagonMap props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_parchment_explainer":
+      content = <VoxParchmentExplainer props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

@@ -24,7 +24,10 @@ export type RemotionSceneType =
   | "iman_orbit_pills"
   | "iman_icon_vs_grid"
   | "iman_glass_network"
-  | "iman_3d_stage";
+  | "iman_3d_stage"
+  | "vox_org_tree"
+  | "vox_geo_battle_map"
+  | "vox_parchment_explainer";
 
 export type TransitionType =
   | "cut"

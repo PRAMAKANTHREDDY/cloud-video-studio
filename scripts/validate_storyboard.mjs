@@ -33,6 +33,9 @@ const VALID_REMOTION_TYPES = new Set([
   "iman_icon_vs_grid",
   "iman_glass_network",
   "iman_3d_stage",
+  "vox_org_tree",
+  "vox_geo_battle_map",
+  "vox_parchment_explainer",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",
