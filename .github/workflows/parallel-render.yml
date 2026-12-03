@@ -28,6 +28,8 @@ on:
       - "storyboard.json"
       - "assets/**"
       - "engines/**"
+      - "scripts/**"
+      - ".github/workflows/parallel-render.yml"
 
 concurrency:
   group: render-${{ github.ref }}
@@ -83,7 +85,7 @@ jobs:
             --out-storyboard out/storyboard.resolved.json \
             --out-voiceover out/voiceover.mp3 \
             --out-captions out/captions.ass \
-            --generate-captions "${{ inputs.generate_captions != false }}"
+            --generate-captions "${{ github.event_name != 'workflow_dispatch' || inputs.generate_captions != false }}"
 
       - if: steps.voice_check.outputs.needed != 'true'
         name: Copy storyboard as resolved plan
@@ -193,6 +195,7 @@ jobs:
       - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'map'
         name: Render 3D MapLibre flyover clip
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           cd engines/map
           npm install --no-audit --no-fund
           npx playwright install chromium
@@ -205,6 +208,7 @@ jobs:
       - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'ffmpeg-batch'
         name: Render batched FFmpeg clips
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           python3 engines/ffmpeg/render_single_clip.py \
             --storyboard out/storyboard.aspect.json \
             --indices "${{ matrix.indices }}" \
@@ -224,6 +228,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: manimcommunity/manim:stable
+      options: --user root
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.plan-clips.outputs.manim_matrix) }}
@@ -277,7 +282,7 @@ jobs:
   # ---------------------------------------------------------------------------
   render-thumbnails:
     needs: plan-clips
-    if: inputs.render_thumbnails != false
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.render_thumbnails != false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -326,9 +331,9 @@ jobs:
           path: out/downloaded_clips
           merge-multiple: true
 
-      - name: Install Noto fonts for subtitle burn-in & stitch final mastered video
+      - name: Install FFmpeg & Noto fonts for subtitle burn-in & stitch final mastered video
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra >/dev/null
           python3 -c '
           import json
           sb = json.load(open("out/storyboard.resolved.json"))
