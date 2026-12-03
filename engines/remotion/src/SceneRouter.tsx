@@ -3,18 +3,25 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
 import { EditorialHeadline } from "./templates/EditorialHeadline";
 import { HookTitle } from "./templates/HookTitle";
+import { Iman3DPerspectiveStage } from "./templates/Iman3DPerspectiveStage";
+import { ImanGlassNetwork } from "./templates/ImanGlassNetwork";
+import { ImanIconVsGrid } from "./templates/ImanIconVsGrid";
+import { ImanOrbitPills } from "./templates/ImanOrbitPills";
 import { MetricCounter } from "./templates/MetricCounter";
 import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
 import { SplitCompare } from "./templates/SplitCompare";
 import { SpotlightEvidence } from "./templates/SpotlightEvidence";
 import { VoxColorBandDiorama } from "./templates/VoxColorBandDiorama";
+import { VoxComparisonMatrix } from "./templates/VoxComparisonMatrix";
+import { VoxConcentricHierarchy } from "./templates/VoxConcentricHierarchy";
 import { VoxDataChartReveal } from "./templates/VoxDataChartReveal";
 import { VoxDetectiveBoard } from "./templates/VoxDetectiveBoard";
 import { VoxFastCutFlash } from "./templates/VoxFastCutFlash";
 import { VoxGridPortraitReveal } from "./templates/VoxGridPortraitReveal";
 import { VoxLungAutopsy } from "./templates/VoxLungAutopsy";
 import { VoxPaperCollage } from "./templates/VoxPaperCollage";
+import { VoxPopulationGrid } from "./templates/VoxPopulationGrid";
 import { VoxRedCircleNewspaper } from "./templates/VoxRedCircleNewspaper";
 import { VoxStickerCollageStack } from "./templates/VoxStickerCollageStack";
 import { VoxTimelineScroll } from "./templates/VoxTimelineScroll";
@@ -100,6 +107,27 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "vox_timeline_scroll":
       content = <VoxTimelineScroll props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_population_grid":
+      content = <VoxPopulationGrid props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_concentric_hierarchy":
+      content = <VoxConcentricHierarchy props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_comparison_matrix":
+      content = <VoxComparisonMatrix props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "iman_orbit_pills":
+      content = <ImanOrbitPills props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "iman_icon_vs_grid":
+      content = <ImanIconVsGrid props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "iman_glass_network":
+      content = <ImanGlassNetwork props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "iman_3d_stage":
+      content = <Iman3DPerspectiveStage props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

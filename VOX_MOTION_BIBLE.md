@@ -42,11 +42,35 @@ Visual references are archived in `docs/style_references/`.
 | **Numbers, Trends, Financial Motive, Retention/Growth** | `vox_data_chart` | `ref_04` | Textured graph paper + animated red→green SVG area curve + dashed Bezier arrow + 2 floating matte-dark stat callout cards + animated hand-drawn red ink circle |
 | **Rich Symbolic Collage / Climax / Place Montage** | `vox_sticker_collage` | `ref_06`, `ref_07`, `ref_08`, `ref_10` | Bold color-blocked backdrop (crimson/teal/split blue) + rising textured sunburst/moon disc + 3–4 white-bordered sticker cutouts animating in 8fps 2.5D parallax waves |
 | **Chronological History / Multi-Year Case Progression** | `vox_timeline_scroll` | `ref_05`, `ref_09` | Smooth scrolling ink timeline track across warm paper connecting 3–5 dated milestones with popping white-bordered polaroids and bold year markers |
+| **Demographics / "1 in 100" / Population Share** | `vox_population_grid` | `ref_16` | Warm paper + 100 animated minimalist human icons popping in waves with a highlighted subset count + legend (20×5 in 16:9, 10×10 in 9:16) |
+| **Power Structure / Ownership / Political Hierarchy** | `vox_concentric_hierarchy` | `ref_17` | Concentric people rings zooming into the central leader node → navy leader-line → circular portrait + authority pills |
+| **Multi-Factor Side-by-Side Institutional Comparison** | `vox_comparison_matrix` | `ref_19` | Hand-drawn crimson-ruled 3×2 comparison matrix on warm paper with navy pill headers and highlighted verdict cells |
+| **Psychology / Dopamine / Mindset / Character Traits** | `iman_orbit_pills` | `ref_20`, `ref_21` | Dark glow void + rotating dashed orbit circle around subject cutout + glowing purple/green neon callout pills |
+| **Tools / Myth vs Reality / Old vs New Choices** | `iman_icon_vs_grid` | `ref_13` | Rim-lit dark backdrop + floating white rounded tiles stamped with glowing red `✕` vs green `✓` badges |
+| **Systems / AI Workflows / Global Networks** | `iman_glass_network` | `ref_14` | Floating frosted-glass UI node cards + glowing horizontal laser beam + spinning interlocking vector gears |
+| **3 Core Pillars / Volume-vs-Quality Comparison** | `iman_3d_stage` | `ref_22`, `ref_23` | `mode: "pillars"` (3D receding crimson grid + glowing floor spotlight rings + glass cards) OR `mode: "stack_compare"` (3D floating page towers, e.g. *"15 pages of gold vs 300 pages of fluff"*) |
 | **Medical / Scientific Mechanism (e.g., Lung Soot)** | `vox_lung_autopsy` | Custom SVG | Full-screen animated anatomical SVG cross-section with particle flow → whip-reveal forensic laser scan + impact stamp with micro-shake |
 | **Investigation Web / Connections** | `vox_detective_board` | Detective Board | Dark corkboard + sequentially pinned polaroid cutouts connected by self-drawing crimson yarn strings |
 | **Macro Evidence Spotlight** | `spotlight_evidence` | Forensic Lens | Darkened evidence photo + sweeping radial spotlight + pulsing crosshair reticle + verdict stamp |
 | **Torn-Paper Photo Cutout** | `vox_collage` | Paper Cutout | Masking-taped ripped-edge photo cutout + optional 2nd layered cutout + hand-drawn crimson SVG arrow |
 | **Snappy 2–3s B-Roll Flash Beat** | `vox_fast_flash` | Fast Beat | 3-frame shutter flash + camera punch-in/pan + clean Telugu kicker stamp (with generous ascender spacing) |
+
+---
+
+## 2.5 Smart Style Selection Rules (CRITICAL — ZERO Forceful Injection!)
+
+Having **24 templates** does **NOT** mean cramming every style into one video! Always choose templates **only when the narration beat genuinely calls for them**, keeping a cohesive visual tone per episode:
+
+1. **Match Style Family to Episode Genre:**
+   - **True-Crime / History / Geopolitics / Investigative Documentaries:** Lead with the **Vox / Johnny Harris Editorial Family** (`vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, `vox_sticker_collage`, `vox_timeline_scroll`, `vox_population_grid`, `vox_concentric_hierarchy`, `vox_comparison_matrix`, `vox_detective_board`, `spotlight_evidence`, `map`). Do **NOT** randomly inject neon-purple `iman_orbit_pills` unless a specific beat explicitly explains a psychological trap or modern mind-trick!
+   - **Psychology / Business / Finance / AI / Creator Growth / Self-Improvement:** Lead with the **Iman Gadzhi / Modern Dark-Glow Family** (`iman_orbit_pills`, `iman_icon_vs_grid`, `iman_glass_network`, `iman_3d_stage`, `vox_data_chart`) mixed cleanly with selective `vox_color_band` or `vox_comparison_matrix` beats for data clarity.
+   - **Hybrid Explainers (e.g. Stock Market Crashes, Tech Empires, Economic History):** Pair Vox paper infographics (`vox_data_chart`, `vox_population_grid`, `vox_comparison_matrix`, `vox_red_circle_news`) with selective modern dark-glow beats (`iman_glass_network`, `iman_3d_stage`) ONLY at clear Act transitions!
+2. **Never Force a Chart, Grid, or Map Without Real Substance:**
+   - Only use `vox_population_grid` when the script cites a real ratio/percentage or scale.
+   - Only use `vox_concentric_hierarchy` when explaining power/control layers.
+   - Only use `vox_comparison_matrix` or `iman_icon_vs_grid` when contrasting two concrete sides.
+   - Only use `map` when geography or a route actually matters to the story.
+   - When a beat is pure atmosphere or storytelling tension, let a strong `vox_fast_flash`, `vox_collage`, or `ffmpeg` `photo_pan` breathe cleanly!
 
 ---
 

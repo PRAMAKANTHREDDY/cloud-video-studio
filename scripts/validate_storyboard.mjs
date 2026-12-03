@@ -26,6 +26,13 @@ const VALID_REMOTION_TYPES = new Set([
   "vox_red_circle_news",
   "vox_sticker_collage",
   "vox_timeline_scroll",
+  "vox_population_grid",
+  "vox_concentric_hierarchy",
+  "vox_comparison_matrix",
+  "iman_orbit_pills",
+  "iman_icon_vs_grid",
+  "iman_glass_network",
+  "iman_3d_stage",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",
