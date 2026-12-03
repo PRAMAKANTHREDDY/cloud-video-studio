@@ -15,12 +15,14 @@ const VALID_REMOTION_TYPES = new Set([
   "parallax_showcase",
   "quote_card",
   "split_compare",
+  "spotlight_evidence",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",
   "NetworkFlowScene",
   "TimelineRevealScene",
   "KeyTakeawayScene",
+  "ForensicLungSootScene",
 ]);
 const VALID_FFMPEG_TYPES = new Set(["raw_clip", "photo_pan", "color_card"]);
 const VALID_TRANSITIONS = new Set([

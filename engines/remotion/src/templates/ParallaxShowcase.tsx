@@ -22,10 +22,11 @@ export const ParallaxShowcase: React.FC<Props> = ({ props, theme, isVertical }) 
   const panX = interpolate(frame, [0, durationInFrames], [-18, 18]);
   const fgEnter = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 16, stiffness: 100 } });
 
+  const normalizedImg = image.replace(/^assets\//, "").replace(/^\/+/, "");
   const resolvedSrc = image
     ? image.startsWith("http://") || image.startsWith("https://")
       ? image
-      : staticFile(image.replace(/^\/+/, ""))
+      : staticFile(normalizedImg)
     : "";
 
   return (

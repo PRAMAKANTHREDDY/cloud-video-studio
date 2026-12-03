@@ -6,10 +6,11 @@ on:
       aspect:
         description: "Output aspect ratio(s)"
         type: choice
-        default: landscape
+        default: auto
         options:
-          - landscape
+          - auto
           - vertical
+          - landscape
           - both
       generate_captions:
         description: "Auto-generate word-level karaoke .ass captions (when voiceover or TTS is configured)"
@@ -104,7 +105,7 @@ jobs:
         run: |
           node scripts/plan_matrix.mjs \
             --storyboard out/storyboard.resolved.json \
-            --aspect "${{ inputs.aspect || 'landscape' }}" \
+            --aspect "${{ inputs.aspect || 'auto' }}" \
             --clip-slice "${{ inputs.clip_slice || '' }}"
 
       - uses: actions/upload-artifact@v4
@@ -343,11 +344,17 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra >/dev/null
           python3 -c '
-          import json
+          import json, os, subprocess
           sb = json.load(open("out/storyboard.resolved.json"))
-          sb["meta"]["width"] = ${{ matrix.width }}
-          sb["meta"]["height"] = ${{ matrix.height }}
-          json.dump(sb, open("out/storyboard.stitch.json", "w"), indent=2)
+          meta = sb["meta"]
+          meta["width"] = ${{ matrix.width }}
+          meta["height"] = ${{ matrix.height }}
+          if meta.get("autoDarkBgm") and not (meta.get("bgMusic") and os.path.exists(meta["bgMusic"])):
+              subprocess.run(["python3", "scripts/generate_free_sfx.py", "--bgm-out", "out/auto_bgm.wav", "--whoosh-out", "out/auto_whoosh.wav"], check=True)
+              meta["bgMusic"] = "out/auto_bgm.wav"
+              if not (meta.get("transitionSfx") and os.path.exists(meta["transitionSfx"])):
+                  meta["transitionSfx"] = "out/auto_whoosh.wav"
+          json.dump(sb, open("out/storyboard.stitch.json", "w"), indent=2, ensure_ascii=False)
           '
           python3 engines/ffmpeg/stitch_final.py \
             --storyboard out/storyboard.stitch.json \

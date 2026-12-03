@@ -1,11 +1,11 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "క్లౌడ్ వీడియో స్టూడియో — పారలల్ రెండరింగ్",
+    "title": "1984 కాలిన కారు & మట్టి పాదం — సుకుమార కురుప్ అసలు ఫోరెన్సిక్ మిస్టరీ",
     "language": "te",
     "captionFont": "Noto Sans Telugu",
-    "width": 1920,
-    "height": 1080,
+    "width": 1080,
+    "height": 1920,
     "fps": 30,
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
@@ -13,8 +13,9 @@
     "voiceMaxSilenceSec": 0.4,
     "bgMusic": "",
     "bgMusicDb": -23.0,
+    "autoDarkBgm": true,
     "transitionSfx": "",
-    "transitionSfxVolume": 0.45,
+    "transitionSfxVolume": 0.38,
     "tts": {
       "enabled": true,
       "provider": "gemini",
@@ -23,20 +24,21 @@
       "temperature": 1.1,
       "style": "Speak casually, warmly, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube creator telling a jaw-dropping real-life story to a friend — expressive human pitch variation, conversational rhythm, genuine curiosity and shock on plot twists, ZERO stiff news-anchor or robotic narrator tone:",
       "fallbackEdgeVoice": "te-IN-MohanNeural",
-      "rate": "+2%",
+      "rate": "+4%",
       "whisperModel": "small",
-      "script": "నిజానికి, ఎనిమిది జీబీ ల్యాప్‌టాప్ మీద ఒక పూర్తి డాక్యుమెంటరీ వీడియో రెండర్ చేయాలంటే సిస్టం మొత్తం హ్యాంగ్ అవుతది! కానీ, అక్కడే ఒక ట్విస్ట్... ఒక్కో సీన్ వరుసగా రెండర్ చేసే బదులు, గిట్‌హబ్ యాక్షన్స్ లో పారలల్ మ్యాట్రిక్స్ వాడితే ఏం జరుగుతదో చూడండ్రి. మోషన్ గ్రాఫిక్స్, త్రీడీ మ్యాప్స్, ఇంకా మానిమ్ చార్ట్స్ అన్నీ ఒకేసారి వేర్వేరు క్లౌడ్ సర్వర్లలో నడుస్తయి. మార్చని సీన్లు క్యాష్ నుండి రెండు సెకన్లలో వచ్చేస్తయి, చివరికి ఎఫ్‌ఎఫ్‌ఎంపెగ్ మొత్తం కలిపి పక్కా ఆడియో ఇంకా తెలుగు క్యాప్షన్స్ తో ఫైనల్ వీడియో రెడీ చేస్తది!"
+      "script": "పందొమ్మిది వందల ఎనభై నాలుగు, అర్ధరాత్రి... కేరళ రోడ్డు మీద ఒక అంబాసిడర్ కారు భగ్గున కాలిపోతున్నది! లోపల ఒక శవం... అందరూ అది సుకుమార కురుప్ శవమే అనుకుండ్రు. దుల్కర్ సల్మాన్ కురుప్ సినిమా మీరు చూసే ఉంటరు, కానీ సినిమాలో పూర్తిగా చూపించని అసలు ఫోరెన్సిక్ క్లూ ఇక్కడే ఉన్నది! పోస్ట్‌మార్టం చేసిన డాక్టర్ ఒక్క క్షణం షాక్ అయిండు... మంటల్లో బతికున్న మనిషి కాలితే, గాలి గొట్టం లోపల నల్లటి పొగ మసి ఉండాలె. కానీ ఆ శవం ఊపిరితిత్తుల్లో ఒక్క కణం కూడా మసి లేదు! అంటే... కారు తగలబెట్టక ముందే ఆయన్ని చంపేసిండ్రు! కానీ, ఇక్కడే రెండో ట్విస్ట్... శవం మొత్తం కాలిపోయింది, ఎవరో గుర్తుపట్టడం అసాధ్యం. అప్పుడు పోలీసులకు కాలిన కారు దగ్గర ఒక పాత చెప్పు దొరికింది. ఫోరెన్సిక్ నిపుణులు మట్టితో ఆ పాదాన్ని మళ్లీ తయారు చేసి, ఆ చెప్పులో పెట్టి చూస్తే... కరెక్ట్ గా ఫిట్ అయింది! అది సుకుమార కురుప్ కాదు, అదృశ్యమైన చాకో శవం! ఇన్సూరెన్స్ డబ్బుల కోసం ఇంత ప్లాన్ వేసిన సుకుమార కురుప్... నలభై రెండు ఏళ్లు దాటినా ఇప్పటికీ దొరకలేదు! ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు... ఇంకా బతికే ఉన్నాడా? మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!"
     },
     "thumbnail": {
-      "badge": "తెలుగు క్రియేటర్ టెక్",
-      "headline": "ల్యాప్‌టాప్ లోడ్ జీరో!",
-      "stat": "పది రెట్లు ఫాస్ట్ క్లౌడ్ రెండరింగ్"
+      "badge": "1984 నిజమైన ఫోరెన్సిక్ క్లూ",
+      "headline": "కురుప్ సినిమాలో చూపించని నిజం!",
+      "stat": "మట్టి పాదం + 0% మసి • 42 ఏళ్లుగా పరారీలో",
+      "image": "assets/images/kurup_burning_ambassador.jpg"
     },
     "theme": {
-      "background": "#0B0E14",
-      "surface": "#151B26",
+      "background": "#07090F",
+      "surface": "#141824",
       "accent": "#FACC15",
-      "accentSecondary": "#38BDF8",
+      "accentSecondary": "#EF4444",
       "textPrimary": "#F8FAFC",
       "textMuted": "#94A3B8",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
@@ -45,107 +47,131 @@
   },
   "scenes": [
     {
-      "id": "hook_intro",
-      "engine": "remotion",
-      "type": "hook_title",
-      "durationSec": 4.5,
+      "id": "burning_ambassador_hook",
+      "engine": "ffmpeg",
+      "type": "photo_pan",
+      "input": "assets/images/kurup_burning_ambassador.jpg",
+      "durationSec": 5.5,
       "transition": "cut",
       "props": {
-        "eyebrow": "క్లౌడ్ వీడియో స్టూడియో",
-        "title": "60 సెకన్లలో ఫుల్ వీడియో రెండర్!",
-        "subtitle": "8 GB ల్యాప్‌టాప్ మీద జీరో లోడ్ — 100% ఫ్రీ క్లౌడ్ మ్యాట్రిక్స్",
-        "highlightWord": "60 సెకన్లలో"
+        "motion": "zoom_in",
+        "zoomAmount": 0.2,
+        "vignette": true,
+        "filmGrain": true
       }
     },
     {
-      "id": "headline_shift",
-      "engine": "remotion",
-      "type": "editorial_headline",
-      "durationSec": 4.5,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.35,
-      "props": {
-        "publication": "తెలుగు క్రియేటర్ బ్రీఫ్",
-        "date": "2026 ఎడిషన్",
-        "headline": "పారలల్ క్లిప్ మ్యాట్రిక్స్ తో వీడియో రెండర్ టైమ్ 90% తగ్గింది!",
-        "highlightedText": "వీడియో రెండర్ టైమ్ 90% తగ్గింది!",
-        "bodySnippet": "ప్రతి సీన్ వేర్వేరు క్లౌడ్ రన్నర్ లో ఒకేసారి రెండర్ అవుతది — మారని సీన్లు క్యాష్ నుండి 2 సెకన్లలో వస్తయి."
-      }
-    },
-    {
-      "id": "architecture_flow",
-      "engine": "manim",
-      "sceneClass": "NetworkFlowScene",
-      "durationSec": 5.0,
+      "id": "dawn_crime_scene",
+      "engine": "ffmpeg",
+      "type": "photo_pan",
+      "input": "assets/images/kurup_crime_scene_fields.jpg",
+      "durationSec": 6.0,
       "transition": "fadeblack",
       "transitionDurationSec": 0.35,
       "props": {
-        "title": "పారలల్ క్లౌడ్ పైప్‌లైన్",
-        "font": "Noto Sans Telugu",
-        "nodes": [
-          "స్టోరీబోర్డ్",
-          "క్యాష్ ప్లాన్",
-          "పారలల్ రన్నర్స్",
-          "ఫైనల్ వీడియో"
-        ]
+        "motion": "pan_right",
+        "zoomAmount": 0.16,
+        "vignette": true,
+        "filmGrain": true
       }
     },
     {
-      "id": "map_flyover",
+      "id": "kerala_1984_map",
       "engine": "map",
       "type": "flyover",
-      "durationSec": 5.0,
+      "durationSec": 5.5,
       "transition": "fade",
-      "transitionDurationSec": 0.4,
+      "transitionDurationSec": 0.35,
       "props": {
         "style": "dark",
-        "title": "3D మ్యాప్ ఫ్లైఓవర్ ఇంజిన్",
-        "subtitle": "హైదరాబాద్ నుండి పాటలీపుత్ర — 100% ఫ్రీ మ్యాప్స్",
-        "from": [78.4867, 17.385, 5.2],
-        "to": [85.1376, 25.5941, 6.4],
-        "fromPitch": 28,
-        "toPitch": 50,
-        "fromBearing": -10,
-        "toBearing": 15,
+        "accent": "#EF4444",
+        "title": "కేరళ • జనవరి 1984",
+        "subtitle": "ఆలప్పుళ నుండి మావేలిక్కర హైవే",
+        "from": [76.3388, 9.4981, 8.2],
+        "to": [76.535, 9.2535, 10.6],
+        "fromPitch": 30,
+        "toPitch": 52,
+        "fromBearing": -12,
+        "toBearing": 18,
         "route": [
-          [78.4867, 17.385],
-          [80.9462, 21.1458],
-          [85.1376, 25.5941]
+          [76.3388, 9.4981],
+          [76.44, 9.37],
+          [76.535, 9.2535]
         ],
         "markers": [
-          { "lng": 78.4867, "lat": 17.385, "label": "హైదరాబాద్" },
-          { "lng": 85.1376, "lat": 25.5941, "label": "పాటలీపుత్ర (పట్నా)" }
+          { "lng": 76.3388, "lat": 9.4981, "label": "ఆలప్పుళ" },
+          { "lng": 76.535, "lat": 9.2535, "label": "మావేలిక్కర • కాలిన కారు" }
         ]
       }
     },
     {
-      "id": "speed_comparison",
+      "id": "lung_soot_forensic",
+      "engine": "manim",
+      "sceneClass": "ForensicLungSootScene",
+      "durationSec": 11.5,
+      "transition": "fadeblack",
+      "transitionDurationSec": 0.35,
+      "props": {
+        "font": "Noto Sans Telugu",
+        "background": "#07090F",
+        "accent": "#FACC15",
+        "danger": "#EF4444",
+        "secondary": "#38BDF8",
+        "title": "ఫోరెన్సిక్ క్లూ #1 — ఊపిరితిత్తుల టెస్ట్",
+        "aliveLabel": "మంటల్లో బతికి ఉంటే",
+        "aliveResult": "గాలి గొట్టంలో నల్లటి మసి (SOOT = YES)",
+        "autopsyLabel": "1984 పోస్ట్‌మార్టం రిపోర్ట్",
+        "autopsyResult": "0% మసి — ముందే హత్య చేసిండ్రు!"
+      }
+    },
+    {
+      "id": "clay_foot_spotlight",
       "engine": "remotion",
-      "type": "split_compare",
-      "durationSec": 4.5,
+      "type": "spotlight_evidence",
+      "durationSec": 12.0,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.35,
+      "props": {
+        "image": "assets/images/kurup_forensic_clay_foot.jpg",
+        "badge": "ఫోరెన్సిక్ క్లూ #2",
+        "title": "మట్టి పాదం — పాత చెప్పు మ్యాచ్",
+        "matchLabel": "100% ఫిట్ — చాకో చెప్పు!",
+        "subtitle": "శవం కురుప్ ది కాదు... అదృశ్యమైన చాకో ది!",
+        "focusX": 50,
+        "focusY": 52,
+        "accent": "#EF4444",
+        "highlight": "#FACC15"
+      }
+    },
+    {
+      "id": "newspaper_fugitive",
+      "engine": "remotion",
+      "type": "editorial_headline",
+      "durationSec": 7.0,
       "transition": "wipeleft",
       "transitionDurationSec": 0.35,
       "props": {
-        "heading": "రెండర్ టైమ్ పోలిక",
-        "leftLabel": "పాత పద్ధతి",
-        "leftValue": "8 నిమిషాలు",
-        "leftDetail": "ఒక్కో సీన్ వరుసగా ఒకే సర్వర్ లో రెండర్",
-        "rightLabel": "క్లిప్ మ్యాట్రిక్స్",
-        "rightValue": "48 సెకన్లు",
-        "rightDetail": "పారలల్ క్లౌడ్ రన్నర్స్ + ఆటో క్యాష్"
+        "publication": "కేరళ క్రైమ్ ఆర్కైవ్స్",
+        "date": "జనవరి 1984 — ఇప్పటివరకు",
+        "headline": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్ — ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు!",
+        "highlightedText": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్",
+        "bodySnippet": "ఇన్సూరెన్స్ డబ్బుల కోసం చాకో ను హత్య చేసి కారు తగలబెట్టిన కేసులో ప్రధాన నిందితుడి ఆచూకీ నేటికీ మిస్టరీనే.",
+        "highlightColor": "#FDE047"
       }
     },
     {
-      "id": "closing_card",
-      "engine": "ffmpeg",
-      "type": "color_card",
-      "durationSec": 3.5,
+      "id": "unsolved_ending",
+      "engine": "remotion",
+      "type": "parallax_showcase",
+      "durationSec": 7.5,
       "transition": "dissolve",
       "transitionDurationSec": 0.4,
       "props": {
-        "color": "#0B0E14",
-        "title": "పుష్ చేయండి — ఫైనల్ వీడియో రెడీ!",
-        "subtitle": "తెలుగు క్యాప్షన్స్ • మాస్టర్డ్ ఆడియో • థంబ్‌నెయిల్స్"
+        "image": "assets/images/kurup_fugitive_shadow.jpg",
+        "badge": "42+ ఏళ్లుగా మిస్టరీ",
+        "title": "సుకుమార కురుప్ ఇంకా బతికే ఉన్నాడా?",
+        "caption": "మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!",
+        "accent": "#EF4444"
       }
     }
   ]

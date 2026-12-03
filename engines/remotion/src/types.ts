@@ -6,7 +6,8 @@ export type RemotionSceneType =
   | "metric_counter"
   | "parallax_showcase"
   | "quote_card"
-  | "split_compare";
+  | "split_compare"
+  | "spotlight_evidence";
 
 export type TransitionType =
   | "cut"

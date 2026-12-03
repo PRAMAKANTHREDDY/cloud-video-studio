@@ -54,7 +54,7 @@ function hashFileOrDir(targetPath) {
 }
 
 function resolveAspects(requested, meta) {
-  const req = String(requested || "landscape").toLowerCase();
+  const req = String(requested || "auto").toLowerCase();
   const baseW = Number(meta.width || 1920);
   const baseH = Number(meta.height || 1080);
 
@@ -67,7 +67,17 @@ function resolveAspects(requested, meta) {
   if (req === "vertical") {
     return [{ aspect: "vertical", width: 1080, height: 1920 }];
   }
-  return [{ aspect: "landscape", width: baseW, height: baseH }];
+  if (req === "landscape") {
+    return [{ aspect: "landscape", width: 1920, height: 1080 }];
+  }
+  // "auto": follow storyboard.json native dimensions
+  return [
+    {
+      aspect: baseH > baseW ? "vertical" : "landscape",
+      width: baseW,
+      height: baseH,
+    },
+  ];
 }
 
 function parseSlice(sliceStr, total) {

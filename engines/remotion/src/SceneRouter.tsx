@@ -7,6 +7,7 @@ import { MetricCounter } from "./templates/MetricCounter";
 import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
 import { SplitCompare } from "./templates/SplitCompare";
+import { SpotlightEvidence } from "./templates/SpotlightEvidence";
 
 const FilmGrainOverlay: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   if (!enabled) return null;
@@ -56,6 +57,9 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "split_compare":
       content = <SplitCompare props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "spotlight_evidence":
+      content = <SpotlightEvidence props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (
