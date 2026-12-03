@@ -11,7 +11,13 @@ export type RemotionSceneType =
   | "vox_collage"
   | "vox_lung_autopsy"
   | "vox_detective_board"
-  | "vox_fast_flash";
+  | "vox_fast_flash"
+  | "vox_color_band"
+  | "vox_grid_portrait"
+  | "vox_data_chart"
+  | "vox_red_circle_news"
+  | "vox_sticker_collage"
+  | "vox_timeline_scroll";
 
 export type TransitionType =
   | "cut"

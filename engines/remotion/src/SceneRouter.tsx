@@ -8,10 +8,16 @@ import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
 import { SplitCompare } from "./templates/SplitCompare";
 import { SpotlightEvidence } from "./templates/SpotlightEvidence";
+import { VoxColorBandDiorama } from "./templates/VoxColorBandDiorama";
+import { VoxDataChartReveal } from "./templates/VoxDataChartReveal";
 import { VoxDetectiveBoard } from "./templates/VoxDetectiveBoard";
 import { VoxFastCutFlash } from "./templates/VoxFastCutFlash";
+import { VoxGridPortraitReveal } from "./templates/VoxGridPortraitReveal";
 import { VoxLungAutopsy } from "./templates/VoxLungAutopsy";
 import { VoxPaperCollage } from "./templates/VoxPaperCollage";
+import { VoxRedCircleNewspaper } from "./templates/VoxRedCircleNewspaper";
+import { VoxStickerCollageStack } from "./templates/VoxStickerCollageStack";
+import { VoxTimelineScroll } from "./templates/VoxTimelineScroll";
 
 const FilmGrainOverlay: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   if (!enabled) return null;
@@ -76,6 +82,24 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "vox_fast_flash":
       content = <VoxFastCutFlash props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_color_band":
+      content = <VoxColorBandDiorama props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_grid_portrait":
+      content = <VoxGridPortraitReveal props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_data_chart":
+      content = <VoxDataChartReveal props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_red_circle_news":
+      content = <VoxRedCircleNewspaper props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_sticker_collage":
+      content = <VoxStickerCollageStack props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_timeline_scroll":
+      content = <VoxTimelineScroll props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

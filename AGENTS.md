@@ -82,12 +82,15 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
    - Temperature: **`1.1`** for single-chunk videos, **`0.85`** for multi-part (10+ min) videos so Parts 1–3 keep uniform vocal pitch.
    - Chunk size: **~450–550 Telugu words (~3,500 chars)** per part at natural Act breaks.
    - Style prompt: always describe a warm, sharp 28-year-old Telangana / Hyderabadi YouTube creator talking to a friend—never ask for a `"narrator"`, `"documentary voiceover"`, `"news anchor"`, or `"dramatic pauses"`.
-4. **Voice Post-Processing Rules (Zero Pitch-Shifting):**
-   - Only trim dead-air silences `>0.4s` gently and RMS-match parts to `-16 dB`.
-   - **NEVER** apply `rubberband`, `asetrate`, or any pitch-shifting filter to voiceover audio.
-   - Mix BGM at **`-23 dB`** under voice and master final output to **`-14.0 LUFS` (`-1.0 dBTP`)**.
-5. **Typography & Captions:**
-   - Always keep `Noto Sans Telugu` first in font stacks and `meta.language: "te"` so `faster-whisper` transcribes Telugu accurately and renders clean Telugu glyphs across Remotion, Manim, FFmpeg `.ass` captions, and thumbnails.
+4. **Voice Post-Processing Rules (Zero Pitch-Shifting, Zero Artificial Speedup, Zero Robot Fallback):**
+   - Only trim dead-air silences `>0.4s` gently (or set `voiceTrimSilence: false` on single-take voiceovers with explicit `startSec` sync) and RMS-match parts to `-16 dB`.
+   - **NEVER** apply `rubberband`, `asetrate`, or `atempo` speedup to voiceover audio. To make voiceover brisker for Shorts, direct brisk energetic pacing in the Google AI Studio Style Instructions at generation time.
+   - **NEVER** silently fall back to robotic Edge-TTS when `meta.tts.provider === "gemini"`.
+5. **Typography, Mixed-Media Vox Design & Captions (Read `VOX_MOTION_BIBLE.md`!):**
+   - Before authoring or editing any `storyboard.json` or Remotion template (for both **9:16 Shorts** and **16:9 Long-Form videos**), follow **`VOX_MOTION_BIBLE.md`** and `docs/style_references/`.
+   - **NEVER enable Whisper auto-captions on Telugu** (`meta.burnCaptions: false` by default)—Whisper hallucinates Devanagari Hindi on Telugu speech. Use crisp, hand-written Telugu editorial overlays instead.
+   - Always keep `Noto Sans Telugu` first in font stacks with generous vertical ascender spacing (`gap >= 32px`, `lineHeight >= 1.24`) so badges and Telugu vowels never collide.
+   - Use `meta.cutouts` (`scripts/prepare_cutouts.py` via free `rembg` in CI) to generate transparent PNG subject cutouts for `vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, and `vox_sticker_collage`.
 
 ---
 

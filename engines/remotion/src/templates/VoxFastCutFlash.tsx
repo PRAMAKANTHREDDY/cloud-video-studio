@@ -86,7 +86,7 @@ export const VoxFastCutFlash: React.FC<Props> = ({ props, theme, isVertical }) =
           flexDirection: "column",
           alignItems: isVertical ? "center" : "flex-start",
           textAlign: isVertical ? "center" : "left",
-          gap: 18,
+          gap: isVertical ? 34 : 26,
           opacity: punch,
           transform: `translateY(${interpolate(punch, [0, 1], [-30, 0])}px)`,
         }}
@@ -96,8 +96,9 @@ export const VoxFastCutFlash: React.FC<Props> = ({ props, theme, isVertical }) =
             style={{
               backgroundColor: danger,
               color: "#FFFFFF",
-              padding: "10px 24px",
+              padding: "12px 28px",
               fontSize: isVertical ? 28 : 24,
+              lineHeight: 1.25,
               fontWeight: 900,
               letterSpacing: "0.08em",
               boxShadow: `6px 6px 0px ${accent}`,
@@ -110,10 +111,12 @@ export const VoxFastCutFlash: React.FC<Props> = ({ props, theme, isVertical }) =
         {bigStat ? (
           <div
             style={{
-              fontSize: isVertical ? 112 : 96,
+              fontSize: isVertical ? 104 : 92,
               fontWeight: 900,
               color: accent,
-              lineHeight: 1.0,
+              lineHeight: 1.24,
+              paddingTop: 10,
+              paddingBottom: 6,
               textShadow: "0 12px 40px rgba(0,0,0,0.95)",
             }}
           >
@@ -125,8 +128,8 @@ export const VoxFastCutFlash: React.FC<Props> = ({ props, theme, isVertical }) =
           <h2
             style={{
               margin: 0,
-              fontSize: isVertical ? 58 : 52,
-              lineHeight: 1.15,
+              fontSize: isVertical ? 56 : 50,
+              lineHeight: 1.26,
               fontWeight: 900,
               color: "#FFFFFF",
               textShadow: "0 8px 34px rgba(0,0,0,0.95)",

@@ -13,9 +13,9 @@ on:
           - landscape
           - both
       generate_captions:
-        description: "Auto-generate word-level karaoke .ass captions (when voiceover or TTS is configured)"
+        description: "Auto-generate Whisper .ass captions (disabled by default for Telugu to prevent hallucinations)"
         type: boolean
-        default: true
+        default: false
       render_thumbnails:
         description: "Render 2 high-CTR thumbnail variants in parallel"
         type: boolean
@@ -58,7 +58,7 @@ jobs:
       - name: Validate storyboard.json
         run: node scripts/validate_storyboard.mjs
 
-      - name: Check if voiceover, manual WAV parts, or TTS captioning is needed
+      - name: Check voiceover, captions, and rembg cutout needs
         id: voice_check
         run: |
           node -e '
@@ -71,28 +71,48 @@ jobs:
             const hasPartsList = Array.isArray(meta.voiceParts) && meta.voiceParts.some((p) => fs.existsSync(p));
             const hasTts = Boolean(meta.tts && meta.tts.enabled && meta.tts.script);
             const needed = hasVoiceFile || hasPartsDir || hasPartsList || hasTts;
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, `needed=${needed}\n`);
+            const hasCutouts = Array.isArray(meta.cutouts) && meta.cutouts.length > 0;
+            const needWhisper = Boolean(meta.burnCaptions === true) || (sb.scenes || []).slice(1).some((s) => s.anchorText && typeof s.startSec !== "number");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `needed=${needed}\nhas_cutouts=${hasCutouts}\nneed_whisper=${needWhisper}\n`);
           '
 
-      - if: steps.voice_check.outputs.needed == 'true'
+      - if: steps.voice_check.outputs.needed == 'true' || steps.voice_check.outputs.has_cutouts == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
+      - if: steps.voice_check.outputs.has_cutouts == 'true'
+        name: Cache rembg transparent subject cutouts
+        id: cutouts_cache
+        uses: actions/cache@v4
+        with:
+          path: assets/cutouts
+          key: cutouts-v1-${{ hashFiles('storyboard.json', 'assets/images/**', 'scripts/prepare_cutouts.py') }}
+
+      - if: steps.voice_check.outputs.has_cutouts == 'true' && steps.cutouts_cache.outputs.cache-hit != 'true'
+        name: Generate transparent PNG / white-sticker cutouts via rembg
+        run: |
+          pip install --quiet "rembg[cpu]" pillow onnxruntime
+          python3 scripts/prepare_cutouts.py --storyboard storyboard.json
+
       - if: steps.voice_check.outputs.needed == 'true'
-        name: Generate/post-process Telangana Telugu voiceover & word-level captions
+        name: Process Telangana Telugu voiceover (Step 5 RMS match, zero pitch-shift)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install --quiet google-genai edge-tts faster-whisper pysubs2
+          if [ "${{ steps.voice_check.outputs.need_whisper }}" = "true" ]; then
+            pip install --quiet google-genai edge-tts faster-whisper pysubs2
+          else
+            pip install --quiet google-genai edge-tts
+          fi
           python3 scripts/generate_voice_and_captions.py \
             --storyboard storyboard.json \
             --out-storyboard out/storyboard.resolved.json \
             --out-voiceover out/voiceover.wav \
             --out-captions out/captions.ass \
-            --generate-captions "${{ github.event_name != 'workflow_dispatch' || inputs.generate_captions != false }}"
+            --generate-captions "${{ inputs.generate_captions == true }}"
 
       - if: steps.voice_check.outputs.needed != 'true'
         name: Copy storyboard as resolved plan
@@ -117,6 +137,13 @@ jobs:
             out/captions.ass
           if-no-files-found: ignore
 
+      - if: steps.voice_check.outputs.has_cutouts == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-cutouts
+          path: assets/cutouts/*.png
+          if-no-files-found: ignore
+
   # ---------------------------------------------------------------------------
   # 2A. Parallel Remotion, MapLibre 3D Map, and Batched FFmpeg Clips
   #     Tip: After running "Build Render Docker Image" once, you can uncomment
@@ -137,6 +164,13 @@ jobs:
         with:
           name: resolved-plan
           path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
 
       - name: Restore cached clip (skips render if scene & assets unchanged)
         id: clip_cache
@@ -184,7 +218,9 @@ jobs:
           npm install --no-audit --no-fund
           npx remotion render SceneRouter "../../out/clips/${{ matrix.index }}_${{ matrix.id }}.mp4" \
             --props="../../out/current_clip.json" \
-            --concurrency=100%
+            --concurrency=2 \
+            --image-format=jpeg \
+            --jpeg-quality=85
 
       # --- MapLibre 3D Map branch ---
       - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'map'
@@ -246,6 +282,13 @@ jobs:
         with:
           name: resolved-plan
           path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
 
       - name: Restore cached Manim clip
         id: clip_cache
@@ -333,6 +376,13 @@ jobs:
         with:
           name: resolved-plan
           path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
 
       - uses: actions/download-artifact@v4
         with:

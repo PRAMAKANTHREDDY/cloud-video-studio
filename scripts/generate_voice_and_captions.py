@@ -538,13 +538,35 @@ def resolve_voice_parts(meta: dict[str, Any]) -> list[Path]:
     return parts
 
 
+def probe_audio_duration(audio_path: Path) -> float:
+    proc = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(audio_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    try:
+        return max(0.5, float(proc.stdout.strip()))
+    except ValueError:
+        return 0.0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate/process Telangana Telugu voiceover & captions")
     parser.add_argument("--storyboard", default="storyboard.json")
     parser.add_argument("--out-storyboard", default="out/storyboard.resolved.json")
     parser.add_argument("--out-voiceover", default="out/voiceover.wav")
     parser.add_argument("--out-captions", default="out/captions.ass")
-    parser.add_argument("--generate-captions", default="true")
+    parser.add_argument("--generate-captions", default="false")
     args = parser.parse_args()
 
     sb = json.loads(Path(args.storyboard).read_text(encoding="utf-8"))
@@ -597,26 +619,46 @@ def main() -> int:
             voice_path = postprocess_and_join_parts([raw_mp3], out_voice, target_rms, max_silence)
             meta["voiceover"] = voice_path.as_posix()
 
-    want_captions = str(args.generate_captions).lower() in ("1", "true", "yes")
-    if want_captions and voice_path and voice_path.exists():
-        whisper_model = str(tts_cfg.get("whisperModel", "small" if language == "te" else "base"))
-        caption_font = str(meta.get("captionFont", "Noto Sans Telugu" if language == "te" else "Noto Sans"))
-        print(f"Extracting word timestamps (faster-whisper model={whisper_model}, lang={language}) ...")
-        words, total_dur = extract_words(voice_path, language=language, model_size=whisper_model)
-        if words:
-            write_karaoke_ass(
-                words=words,
-                out_ass=Path(args.out_captions),
-                width=int(meta.get("width", 1920)),
-                height=int(meta.get("height", 1080)),
-                font_name=caption_font,
-            )
-            sb = sync_anchor_timings(sb, words, total_dur)
-            print(f"Wrote {len(words)} timed words ({caption_font}) to {args.out_captions}")
+    cli_want_captions = str(args.generate_captions).lower() in ("1", "true", "yes")
+    meta_burn_captions = meta.get("burnCaptions")
+    # Default OFF for Telugu to avoid Whisper Devanagari/Hindi hallucinations unless explicitly enabled
+    want_captions = (
+        bool(meta_burn_captions)
+        if meta_burn_captions is not None
+        else (cli_want_captions and language != "te")
+    )
+
+    scenes = sb.get("scenes") or []
+    needs_whisper_anchors = any(
+        s.get("anchorText") and not isinstance(s.get("startSec"), (int, float))
+        for s in scenes[1:]
+    )
+
+    if voice_path and voice_path.exists():
+        total_dur = probe_audio_duration(voice_path)
+        words: list[dict[str, Any]] = []
+        if want_captions or needs_whisper_anchors:
+            whisper_model = str(tts_cfg.get("whisperModel", "small" if language == "te" else "base"))
+            print(f"Extracting word timestamps (faster-whisper model={whisper_model}, lang={language}) ...")
+            words, w_dur = extract_words(voice_path, language=language, model_size=whisper_model)
+            if w_dur > 0:
+                total_dur = w_dur
+            if want_captions and words:
+                caption_font = str(meta.get("captionFont", "Noto Sans Telugu" if language == "te" else "Noto Sans"))
+                write_karaoke_ass(
+                    words=words,
+                    out_ass=Path(args.out_captions),
+                    width=int(meta.get("width", 1920)),
+                    height=int(meta.get("height", 1080)),
+                    font_name=caption_font,
+                )
+                print(f"Wrote {len(words)} timed words ({caption_font}) to {args.out_captions}")
         else:
-            print("No speech words detected; skipping captions.")
+            print(f"Captions disabled (burnCaptions=false) and exact startSec sync active; audio={total_dur:.2f}s.")
+
+        sb = sync_anchor_timings(sb, words, total_dur)
     else:
-        print("Skipping captions (no voiceover available or captions disabled).")
+        print("Skipping captions and audio sync (no voiceover available).")
 
     out_sb.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     return 0

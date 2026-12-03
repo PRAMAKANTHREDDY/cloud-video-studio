@@ -20,6 +20,12 @@ const VALID_REMOTION_TYPES = new Set([
   "vox_lung_autopsy",
   "vox_detective_board",
   "vox_fast_flash",
+  "vox_color_band",
+  "vox_grid_portrait",
+  "vox_data_chart",
+  "vox_red_circle_news",
+  "vox_sticker_collage",
+  "vox_timeline_scroll",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",

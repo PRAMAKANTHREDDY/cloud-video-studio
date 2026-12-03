@@ -115,6 +115,7 @@ function main() {
       if (!s) continue;
 
       const paddedIndex = String(idx).padStart(3, "0");
+      const cutoutHash = hashFileOrDir("assets/cutouts");
       const assetHash = hashFileOrDir(s.input || s.props?.image || "");
       const keyPayload = JSON.stringify({
         aspect: asp.aspect,
@@ -124,6 +125,7 @@ function main() {
         theme: meta.theme || {},
         engineHash: engineHashes[s.engine] || "v1",
         assetHash,
+        cutoutHash,
         scene: s,
       });
       const cacheKey = crypto.createHash("sha256").update(keyPayload).digest("hex").slice(0, 16);

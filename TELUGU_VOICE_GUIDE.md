@@ -26,11 +26,17 @@ This guide documents the exact 5-step workflow baked into **Cloud Video Studio**
 
 ## Step 2: Exact "Anti-Robot" Style Instructions
 
+**For Long-Form Documentaries (8–15 min):**
 ```text
 Speak casually, warmly, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube creator telling a jaw-dropping real-life story to a friend — expressive human pitch variation, conversational rhythm, genuine curiosity and shock on plot twists, ZERO stiff news-anchor or robotic narrator tone:
 ```
 
-**Critical Rule:** Never use `"narrator"`, `"documentary voiceover"`, `"news anchor"`, or `"dramatic pauses"` as positive style directions—they trigger stiff news-reader cadence.
+**For Fast-Paced YouTube Shorts (brisk natural delivery WITHOUT artificial `atempo` speedup):**
+```text
+Speak briskly, energetically, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube Shorts creator telling a shocking true-crime mystery to a friend — crisp fast-paced conversational rhythm, tight transitions between sentences, expressive human pitch variation, genuine shock on plot twists, ZERO slow dragging pauses and ZERO stiff news-anchor or robotic narrator tone:
+```
+
+**Critical Rule:** Never use `"narrator"`, `"documentary voiceover"`, `"news anchor"`, or `"dramatic pauses"` as positive style directions—they trigger stiff news-reader cadence. Never speed up recorded audio with FFmpeg `atempo` in post!
 
 ---
 

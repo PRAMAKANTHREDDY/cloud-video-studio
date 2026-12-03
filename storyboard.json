@@ -1,8 +1,9 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "1984 కాలిన కారు & మట్టి పాదం — సుకుమార కురుప్ (Vox Style Short)",
+    "title": "1984 కాలిన కారు & మట్టి పాదం — సుకుమార కురుప్ (Mixed-Media Vox v3)",
     "language": "te",
+    "burnCaptions": false,
     "captionFont": "Noto Sans Telugu",
     "width": 1080,
     "height": 1920,
@@ -17,13 +18,45 @@
     "autoDarkBgm": true,
     "transitionSfx": "",
     "transitionSfxVolume": 0.34,
+    "cutouts": [
+      {
+        "src": "assets/images/kurup_midnight_highway.jpg",
+        "out": "assets/cutouts/ambassador_bw.png",
+        "grayscale": true,
+        "stickerBorder": 0
+      },
+      {
+        "src": "assets/images/kurup_charred_slipper.jpg",
+        "out": "assets/cutouts/slipper_sticker.png",
+        "grayscale": true,
+        "stickerBorder": 14
+      },
+      {
+        "src": "assets/images/kurup_forensic_clay_foot.jpg",
+        "out": "assets/cutouts/clay_foot_sticker.png",
+        "grayscale": true,
+        "stickerBorder": 14
+      },
+      {
+        "src": "assets/images/kurup_fugitive_shadow.jpg",
+        "out": "assets/cutouts/fugitive_bw.png",
+        "grayscale": true,
+        "stickerBorder": 0
+      },
+      {
+        "src": "assets/images/kurup_chacko_film_reel.jpg",
+        "out": "assets/cutouts/chacko_reel_sticker.png",
+        "grayscale": true,
+        "stickerBorder": 14
+      }
+    ],
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.15,
-      "style": "Speak casually, warmly, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube creator telling a jaw-dropping real-life story to a friend — expressive human pitch variation, conversational rhythm, genuine curiosity and shock on plot twists, ZERO stiff news-anchor or robotic narrator tone:",
+      "style": "Speak briskly, energetically, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube Shorts creator telling a shocking true-crime mystery to a friend — crisp fast-paced conversational rhythm, tight transitions between sentences, expressive human pitch variation, genuine shock on plot twists, ZERO slow dragging pauses and ZERO stiff news-anchor or robotic narrator tone:",
       "whisperModel": "small",
       "script": "కాలిపోయిన కారులో ఒక శవం... కానీ ఆ శవం ఎవరిదో కనిపెట్టింది ఒక పాత చెప్పు, ఇంకా మట్టితో చేసిన పాదం! దుల్కర్ సల్మాన్ కురుప్ సినిమా చూసిండ్రు కదా? కానీ సినిమాలో పూర్తిగా చూపించని అసలు ఫోరెన్సిక్ ట్విస్ట్ వింటే మైండ్ బ్లాక్ అవుతది! పందొమ్మిది వందల ఎనభై నాలుగు, జనవరి ఇరవై రెండు, అర్ధరాత్రి... కేరళలోని మావేలిక్కర రోడ్డు మీద ఒక తెల్ల అంబాసిడర్ కారు భగ్గున కాలిపోతున్నది! లోపల పూర్తిగా కాలిపోయిన ఒక శవం... అందరూ అది గల్ఫ్ లో పనిచేసే సుకుమార కురుప్ శవమే అనుకుండ్రు, ఎందుకంటే ఆయన పేరు మీద ఎనిమిది లక్షల రూపాయల ఇన్సూరెన్స్ ఉన్నది! కానీ, ఇక్కడే అసలు ట్విస్ట్... పోస్ట్‌మార్టం చేసిన డాక్టర్ ఒక్క క్షణం షాక్ అయిండు! మంటల్లో బతికున్న మనిషి కాలితే, గాలి గొట్టం లోపల నల్లటి పొగ మసి ఉండాలె. కానీ ఆ శవం ఊపిరితిత్తుల్లో ఒక్క కణం కూడా మసి లేదు! అంటే... కారు తగలబెట్టక ముందే ఆయన్ని చంపేసిండ్రు! సరే, మరి ఆ శవం ఎవరిది? ముఖం, వేలిముద్రలు ఏవీ మిగల్లేదు. అప్పుడు పోలీసులకు కాలిన కారు దగ్గర ఒక పాత రబ్బరు చెప్పు దొరికింది. ఫోరెన్సిక్ నిపుణులు కాలిపోయిన పాదాన్ని మట్టితో మళ్లీ తయారు చేసి, అదే రోజు అదృశ్యమైన చాకో చెప్పులో పెట్టి చూస్తే... కరెక్ట్ గా ఫిట్ అయింది! అది సుకుమార కురుప్ కాదు, అచ్చం తనలాగే ఉండే ఫిల్మ్ రిప్రజెంటేటివ్ చాకో! ఇన్సూరెన్స్ డబ్బుల కోసం ఒక అమాయకుడిని చంపి, తన చావు తానే ప్లాన్ చేసిన సుకుమార కురుప్... నలభై రెండు ఏళ్లు దాటినా ఇప్పటికీ దొరకలేదు! ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు... ఇంకా బతికే ఉన్నాడా, లేక విదేశాల్లో వేరే పేరుతో బతుకుతున్నాడా? మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!"
     },
@@ -60,38 +93,38 @@
       }
     },
     {
-      "id": "hook_slipper_clay_collage",
+      "id": "hook_sticker_diorama",
       "engine": "remotion",
-      "type": "vox_collage",
+      "type": "vox_sticker_collage",
       "startSec": 3.5,
       "durationSec": 4.75,
       "transition": "smoothleft",
       "transitionDurationSec": 0.25,
       "props": {
-        "paperMode": "cream",
-        "tag": "FORENSIC CLUE",
-        "image": "assets/images/kurup_charred_slipper.jpg",
-        "secondImage": "assets/images/kurup_forensic_clay_foot.jpg",
-        "headline": "గుర్తుపట్టింది ఒక పాత చెప్పు & మట్టి పాదం!",
-        "highlightText": "పాత చెప్పు & మట్టి పాదం!",
-        "tilt": -1.6
+        "palette": "crimson",
+        "badge": "FORENSIC CLUE • 1984",
+        "heroCutout": "assets/cutouts/clay_foot_sticker.png",
+        "leftCutout": "assets/cutouts/slipper_sticker.png",
+        "title": "పాత చెప్పు & మట్టి పాదం!",
+        "subtitle": "శవం ఎవరిదో తేల్చిన ఆధారం"
       }
     },
     {
-      "id": "movie_vs_reality",
+      "id": "movie_vs_reality_band",
       "engine": "remotion",
-      "type": "vox_collage",
+      "type": "vox_color_band",
       "startSec": 8.0,
       "durationSec": 8.75,
       "transition": "wipeleft",
       "transitionDurationSec": 0.25,
       "props": {
-        "paperMode": "dark",
-        "tag": "సినిమాలో చూపించని నిజం",
-        "image": "assets/images/kurup_crime_scene_fields.jpg",
+        "kicker": "సినిమాలో చూపించని నిజం",
         "headline": "కురుప్ సినిమాలో లేని అసలు ఫోరెన్సిక్ ట్విస్ట్!",
-        "highlightText": "అసలు ఫోరెన్సిక్ ట్విస్ట్!",
-        "tilt": 1.8
+        "bandColor": "#F5C518",
+        "bandSkew": -4,
+        "bgImage": "assets/images/kurup_crime_scene_fields.jpg",
+        "fgCutout": "assets/cutouts/ambassador_bw.png",
+        "fgDirection": "left_to_right"
       }
     },
     {
@@ -156,35 +189,42 @@
       }
     },
     {
-      "id": "gulf_kurup_belief",
+      "id": "gulf_kurup_orange_band",
       "engine": "remotion",
-      "type": "vox_fast_flash",
+      "type": "vox_color_band",
       "startSec": 29.0,
       "durationSec": 4.25,
       "transition": "smoothleft",
       "transitionDurationSec": 0.25,
       "props": {
-        "image": "assets/images/kurup_crime_scene_fields.jpg",
-        "badge": "అందరి నమ్మకం",
-        "title": "అది సుకుమార కురుప్ శవమే!",
-        "motion": "pan_right"
+        "kicker": "అందరి నమ్మకం",
+        "headline": "అది సుకుమార కురుప్ శవమే అనుకుండ్రు!",
+        "bandColor": "#E85002",
+        "bandSkew": 0,
+        "bgImage": "assets/images/kurup_crime_scene_fields.jpg",
+        "fgCutout": "assets/cutouts/fugitive_bw.png",
+        "fgDirection": "rise"
       }
     },
     {
-      "id": "insurance_motive_collage",
+      "id": "insurance_motive_chart",
       "engine": "remotion",
-      "type": "vox_collage",
+      "type": "vox_data_chart",
       "startSec": 33.0,
       "durationSec": 4.25,
       "transition": "wipeleft",
       "transitionDurationSec": 0.25,
       "props": {
-        "paperMode": "cream",
-        "tag": "MOTIVE • INSURANCE",
-        "image": "assets/images/kurup_insurance_docs.jpg",
-        "headline": "₹8 లక్షల లైఫ్ ఇన్సూరెన్స్ ప్లాన్!",
-        "highlightText": "₹8 లక్షల",
-        "tilt": -2.0
+        "circledPhrase": "₹8 లక్షల ఇన్సూరెన్స్ ప్లాన్",
+        "subtitle": "1984 లో భారీ లైఫ్ ఇన్సూరెన్స్ డబ్బుల కోసం స్కెచ్!",
+        "leftLabel": "1984 ప్లాన్",
+        "leftValue": "₹8 లక్షలు",
+        "leftSub": "తన చావు తానే సృష్టించిన కురుప్",
+        "rightLabel": "ఇప్పటి విలువ",
+        "rightValue": "₹1.5+ కోట్లు",
+        "rightSub": "ద్రవ్యోల్బణం ప్రకారం నేటి విలువ",
+        "yLabels": ["100%", "66%", "33%", "0%"],
+        "xLabels": ["1984", "1995", "2010", "2026"]
       }
     },
     {
@@ -249,18 +289,21 @@
       }
     },
     {
-      "id": "charred_slipper_reveal",
+      "id": "charred_slipper_grid",
       "engine": "remotion",
-      "type": "vox_fast_flash",
+      "type": "vox_grid_portrait",
       "startSec": 61.0,
       "durationSec": 4.75,
       "transition": "fade",
       "transitionDurationSec": 0.25,
       "props": {
-        "image": "assets/images/kurup_charred_slipper.jpg",
-        "badge": "ట్విస్ట్ #2 • పాత చెప్పు",
-        "title": "కేసు మలుపు తిప్పిన ఆధారం!",
-        "motion": "punch_in"
+        "cutoutImage": "assets/cutouts/slipper_sticker.png",
+        "medallionImage": "assets/images/kurup_crime_scene_fields.jpg",
+        "ribbonText": "కేసు మలుపు తిప్పిన చెప్పు!",
+        "yearText": "1984",
+        "subtitle": "కాలిన కారు పక్కనే దొరికిన పాత రబ్బరు చెప్పు",
+        "shadowColor": "#E85002",
+        "ribbonColor": "#F5C518"
       }
     },
     {
@@ -284,53 +327,69 @@
       }
     },
     {
-      "id": "chacko_victim_collage",
+      "id": "chacko_victim_teal_collage",
       "engine": "remotion",
-      "type": "vox_collage",
+      "type": "vox_sticker_collage",
       "startSec": 75.0,
       "durationSec": 6.25,
       "transition": "wipeleft",
       "transitionDurationSec": 0.25,
       "props": {
-        "paperMode": "dark",
-        "tag": "VICTIM IDENTIFIED",
-        "image": "assets/images/kurup_chacko_film_reel.jpg",
-        "headline": "అమాయక ఫిల్మ్ రిప్రజెంటేటివ్ చాకో!",
-        "highlightText": "చాకో!",
-        "tilt": -1.5
+        "palette": "teal",
+        "badge": "VICTIM IDENTIFIED",
+        "heroCutout": "assets/cutouts/chacko_reel_sticker.png",
+        "rightCutout": "assets/cutouts/slipper_sticker.png",
+        "title": "అమాయక ఫిల్మ్ రిప్రజెంటేటివ్ చాకో!",
+        "subtitle": "అచ్చం కురుప్ లాగే ఉండటమే ఆయన చేసిన తప్పా?"
       }
     },
     {
-      "id": "newsprint_archive_cut",
+      "id": "case_timeline_scroll",
       "engine": "remotion",
-      "type": "vox_fast_flash",
+      "type": "vox_timeline_scroll",
       "startSec": 81.0,
       "durationSec": 4.75,
       "transition": "fadeblack",
       "transitionDurationSec": 0.25,
       "props": {
-        "image": "assets/images/kurup_vintage_newspapers.jpg",
-        "badge": "1984 — 2026",
-        "bigStat": "42 ఏళ్లు",
-        "title": "ఇప్పటికీ దొరకని నిందితుడు!",
-        "motion": "pan_left"
+        "title": "42 ఏళ్ల పరారీ టైమ్‌లైన్",
+        "items": [
+          {
+            "year": "1984",
+            "label": "మావేలిక్కరలో చాకో హత్య — కారు దహనం",
+            "image": "assets/images/kurup_burning_ambassador.jpg"
+          },
+          {
+            "year": "1984",
+            "label": "మట్టి పాదం & చెప్పుతో అసలు నిజం బయటకు",
+            "image": "assets/images/kurup_forensic_clay_foot.jpg"
+          },
+          {
+            "year": "2026",
+            "label": "42+ ఏళ్లు గడిచినా కురుప్ ఆచూకీ మిస్టరీనే!",
+            "image": "assets/images/kurup_fugitive_shadow.jpg"
+          }
+        ]
       }
     },
     {
-      "id": "newspaper_fugitive",
+      "id": "newspaper_red_circle",
       "engine": "remotion",
-      "type": "editorial_headline",
+      "type": "vox_red_circle_news",
       "startSec": 85.5,
       "durationSec": 4.35,
       "transition": "smoothleft",
       "transitionDurationSec": 0.35,
       "props": {
-        "publication": "కేరళ క్రైమ్ ఆర్కైవ్స్",
-        "date": "1984 — ఇప్పటివరకు",
-        "headline": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్ — ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు!",
+        "topBanner": "1984 — 2026 ఆర్కైవ్ రిపోర్ట్",
+        "masthead": "KERALA CRIME ARCHIVE",
+        "date": "JANUARY 1984 • MOST WANTED",
+        "subjectCutout": "assets/cutouts/fugitive_bw.png",
+        "insetPhoto": "assets/images/kurup_burning_ambassador.jpg",
+        "headline": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్!",
         "highlightedText": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్",
-        "bodySnippet": "ఇంటర్‌పోల్ రెడ్ కార్నర్ నోటీసు ఉన్నా నేటికీ ఆచూకీ మిస్టరీనే.",
-        "highlightColor": "#F5C518"
+        "subcopy": "ఇంటర్‌పోల్ రెడ్ కార్నర్ నోటీసు ఉన్నా ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు నేటికీ దొరకలేదు.",
+        "circleColor": "#B91C1C"
       }
     },
     {
