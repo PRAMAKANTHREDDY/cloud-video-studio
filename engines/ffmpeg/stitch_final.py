@@ -503,34 +503,75 @@ def main() -> int:
         out_video=stitched_video,
     )
 
+    voice_dur = probe_duration(voice_override) if voice_override else (
+        probe_duration(Path(meta["voiceover"])) if meta.get("voiceover") and Path(meta["voiceover"]).exists() else 0.0
+    )
+    master_duration = max(total_duration, voice_dur + 0.4)
+
     build_mastered_audio(
         meta=meta,
         scenes_meta=ordered_scenes,
         scene_starts=scene_starts,
         transition_times=transition_times,
-        total_duration=total_duration,
+        total_duration=master_duration,
         voiceover_override=voice_override,
         out_audio=mastered_audio,
     )
 
-    run_cmd(
-        [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(stitched_video),
-            "-i",
-            str(mastered_audio),
-            "-c:v",
-            "copy",
-            "-c:a",
-            "copy",
-            "-shortest",
-            "-movflags",
-            "+faststart",
-            str(out_path),
-        ]
-    )
+    # Never chop off voiceover! If audio is slightly longer than video, freeze-hold the final frame cleanly.
+    extra_pad = max(0.0, master_duration - total_duration)
+    if extra_pad > 0.08:
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(stitched_video),
+                "-i",
+                str(mastered_audio),
+                "-filter_complex",
+                f"[0:v]tpad=stop_mode=clone:stop_duration={extra_pad:.3f}[vpad]",
+                "-map",
+                "[vpad]",
+                "-map",
+                "1:a",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "18",
+                "-c:a",
+                "copy",
+                "-t",
+                f"{master_duration:.3f}",
+                "-movflags",
+                "+faststart",
+                str(out_path),
+            ]
+        )
+    else:
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(stitched_video),
+                "-i",
+                str(mastered_audio),
+                "-c:v",
+                "copy",
+                "-c:a",
+                "copy",
+                "-t",
+                f"{master_duration:.3f}",
+                "-movflags",
+                "+faststart",
+                str(out_path),
+            ]
+        )
 
     if args.contact_sheet:
         generate_contact_sheet(

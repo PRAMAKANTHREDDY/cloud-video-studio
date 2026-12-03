@@ -8,6 +8,10 @@ import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
 import { SplitCompare } from "./templates/SplitCompare";
 import { SpotlightEvidence } from "./templates/SpotlightEvidence";
+import { VoxDetectiveBoard } from "./templates/VoxDetectiveBoard";
+import { VoxFastCutFlash } from "./templates/VoxFastCutFlash";
+import { VoxLungAutopsy } from "./templates/VoxLungAutopsy";
+import { VoxPaperCollage } from "./templates/VoxPaperCollage";
 
 const FilmGrainOverlay: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   if (!enabled) return null;
@@ -60,6 +64,18 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "spotlight_evidence":
       content = <SpotlightEvidence props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_collage":
+      content = <VoxPaperCollage props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_lung_autopsy":
+      content = <VoxLungAutopsy props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_detective_board":
+      content = <VoxDetectiveBoard props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_fast_flash":
+      content = <VoxFastCutFlash props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

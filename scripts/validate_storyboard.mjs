@@ -16,6 +16,10 @@ const VALID_REMOTION_TYPES = new Set([
   "quote_card",
   "split_compare",
   "spotlight_evidence",
+  "vox_collage",
+  "vox_lung_autopsy",
+  "vox_detective_board",
+  "vox_fast_flash",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",

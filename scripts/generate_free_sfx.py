@@ -24,7 +24,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Synthesize subtle dark tension BGM & whoosh SFX")
     parser.add_argument("--bgm-out", default="out/auto_bgm.wav")
     parser.add_argument("--whoosh-out", default="out/auto_whoosh.wav")
-    parser.add_argument("--duration", type=float, default=65.0)
+    parser.add_argument("--duration", type=float, default=120.0)
     args = parser.parse_args()
 
     bgm_path = Path(args.bgm_out)

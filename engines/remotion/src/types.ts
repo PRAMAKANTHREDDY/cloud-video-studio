@@ -7,7 +7,11 @@ export type RemotionSceneType =
   | "parallax_showcase"
   | "quote_card"
   | "split_compare"
-  | "spotlight_evidence";
+  | "spotlight_evidence"
+  | "vox_collage"
+  | "vox_lung_autopsy"
+  | "vox_detective_board"
+  | "vox_fast_flash";
 
 export type TransitionType =
   | "cut"

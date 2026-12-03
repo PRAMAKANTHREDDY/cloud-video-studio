@@ -99,10 +99,11 @@ def postprocess_and_join_parts(
     out_wav: Path,
     target_rms_db: float = -16.0,
     max_silence_sec: float = 0.4,
+    trim_silence: bool = True,
 ) -> Path:
     """
     Step 5 Voice-Preserving Post-Processing:
-      1. Gently trim dead-air silences >0.4s without touching natural breaths.
+      1. Optionally gently trim dead-air silences >0.4s without touching natural breaths.
       2. Match RMS volume between parts (~ -16 dB) with pure linear gain (ZERO pitch shift).
       3. Concatenate cleanly into 48 kHz stereo PCM WAV.
     """
@@ -114,27 +115,44 @@ def postprocess_and_join_parts(
         trimmed = tmp_dir / f"part_{idx:02d}_trim.wav"
         matched = tmp_dir / f"part_{idx:02d}_rms.wav"
 
-        # Trim ONLY overly long dead air (> max_silence_sec) — never pitch-shift!
-        run_ffmpeg(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(src),
-                "-af",
-                (
-                    f"silenceremove=start_periods=1:start_duration=0.05:start_threshold=-45dB:"
-                    f"stop_periods=-1:stop_duration={max_silence_sec:.2f}:stop_threshold=-42dB"
-                ),
-                "-ar",
-                "48000",
-                "-ac",
-                "2",
-                "-c:a",
-                "pcm_s16le",
-                str(trimmed),
-            ]
-        )
+        if trim_silence:
+            # Trim ONLY overly long dead air (> max_silence_sec) — never pitch-shift!
+            run_ffmpeg(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(src),
+                    "-af",
+                    (
+                        f"silenceremove=start_periods=1:start_duration=0.05:start_threshold=-45dB:"
+                        f"stop_periods=-1:stop_duration={max_silence_sec:.2f}:stop_threshold=-42dB"
+                    ),
+                    "-ar",
+                    "48000",
+                    "-ac",
+                    "2",
+                    "-c:a",
+                    "pcm_s16le",
+                    str(trimmed),
+                ]
+            )
+        else:
+            run_ffmpeg(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(src),
+                    "-ar",
+                    "48000",
+                    "-ac",
+                    "2",
+                    "-c:a",
+                    "pcm_s16le",
+                    str(trimmed),
+                ]
+            )
 
         # Fallback if aggressive silence detection emptied a very quiet clip
         if not trimmed.exists() or trimmed.stat().st_size < 4096:
@@ -396,21 +414,50 @@ def write_karaoke_ass(
     subs.save(str(out_ass))
 
 
+def _token_sim(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    if a in b or b in a:
+        return min(len(a), len(b)) / max(len(a), len(b))
+    # Character bigram Dice coefficient (works cleanly on Telugu Unicode syllables)
+    if len(a) < 2 or len(b) < 2:
+        return 0.0
+    sa = {a[i : i + 2] for i in range(len(a) - 1)}
+    sb = {b[i : i + 2] for i in range(len(b) - 1)}
+    return (2.0 * len(sa & sb)) / (len(sa) + len(sb))
+
+
 def sync_anchor_timings(
     storyboard: dict[str, Any], words: list[dict[str, Any]], total_audio_sec: float
 ) -> dict[str, Any]:
-    """Updates scene durationSec when scenes declare `anchorText` matching spoken words."""
+    """
+    Voice-First Exact Beat Sync:
+      - Matches each scene's `anchorText` against Whisper word timestamps using exact + fuzzy Telugu similarity.
+      - Interpolates smoothly if any intermediate beat isn't matched explicitly.
+      - Compensates for xfade transition overlaps so every cut lands frame-accurately on the spoken beat.
+      - Pads the final scene to `total_audio_sec + 0.6s` so the ending is NEVER cut off.
+    """
     scenes = storyboard.get("scenes") or []
-    if not words or not any(s.get("anchorText") for s in scenes):
+    if not scenes or total_audio_sec <= 0:
         return storyboard
 
+    n = len(scenes)
     norm_words = [re.sub(r"[^\w\u0C00-\u0C7F]+", "", w["word"].lower()) for w in words]
-    anchors: dict[int, float] = {}
+    anchors: dict[int, float] = {0: 0.0}
     search_from = 0
 
     for idx, scene in enumerate(scenes):
+        if idx == 0:
+            continue
+        # Priority 1: Explicit exact `startSec` locked directly to the real audio take
+        if isinstance(scene.get("startSec"), (int, float)) and float(scene["startSec"]) >= 0:
+            anchors[idx] = float(scene["startSec"])
+            print(f"  [sync] Scene {idx:02d} ({scene['id']}) -> {anchors[idx]:.2f}s (exact startSec)")
+            continue
         anchor = str(scene.get("anchorText") or "").strip()
-        if not anchor:
+        if not anchor or not words:
             continue
         tokens = [
             re.sub(r"[^\w\u0C00-\u0C7F]+", "", t.lower())
@@ -419,21 +466,56 @@ def sync_anchor_timings(
         ]
         if not tokens:
             continue
+
+        best_pos = -1
+        best_score = 0.0
+        # Search forward monotonically within a generous window so repeated words match the right beat
         for pos in range(search_from, len(norm_words) - len(tokens) + 1):
-            if norm_words[pos : pos + len(tokens)] == tokens:
-                anchors[idx] = words[pos]["start"]
-                search_from = pos + 1
-                break
+            score = sum(_token_sim(norm_words[pos + j], tokens[j]) for j in range(len(tokens))) / len(tokens)
+            if score > best_score:
+                best_score = score
+                best_pos = pos
+                if score >= 0.98:
+                    break
 
-    if not anchors:
-        return storyboard
+        if best_pos >= 0 and best_score >= 0.58:
+            anchors[idx] = max(0.0, words[best_pos]["start"] - 0.06)
+            search_from = best_pos + 1
+            print(f"  [sync] Scene {idx:02d} ({scene['id']}) -> {anchors[idx]:.2f}s (match={best_score:.2f} '{anchor}')")
 
-    sorted_idx = sorted(anchors.keys())
-    for k, s_idx in enumerate(sorted_idx):
-        start_t = anchors[s_idx]
-        end_t = anchors[sorted_idx[k + 1]] if k + 1 < len(sorted_idx) else total_audio_sec
-        scenes[s_idx]["durationSec"] = max(1.0, round(end_t - start_t, 2))
+    # Fill any unmatched scenes proportionally by their nominal durationSec between known anchors
+    known_indices = sorted(anchors.keys())
+    starts = [0.0] * n
+    for k, start_i in enumerate(known_indices):
+        starts[start_i] = anchors[start_i]
+        next_i = known_indices[k + 1] if k + 1 < len(known_indices) else n
+        if next_i - start_i > 1:
+            t0 = anchors[start_i]
+            t1 = anchors[next_i] if next_i < n else total_audio_sec
+            span = max(0.5, t1 - t0)
+            weights = [max(0.5, float(scenes[m].get("durationSec", 3.0))) for m in range(start_i, next_i)]
+            wsum = sum(weights)
+            acc = t0
+            for offset, m in enumerate(range(start_i, next_i)):
+                starts[m] = acc
+                acc += span * (weights[offset] / wsum)
 
+    # Convert target beat start times -> exact clip durations INCLUDING xfade overlap compensation
+    valid_xfades = {"fade", "fadeblack", "wipeleft", "wiperight", "slideleft", "smoothleft", "zoomin", "dissolve"}
+    final_end = total_audio_sec + 0.65
+    for idx in range(n):
+        t_start = starts[idx]
+        t_end = starts[idx + 1] if idx + 1 < n else final_end
+        dur = max(1.4, t_end - t_start)
+        if idx + 1 < n:
+            nxt = scenes[idx + 1]
+            tr = str(nxt.get("transition", "cut") or "cut").lower()
+            if tr in valid_xfades:
+                td = float(nxt.get("transitionDurationSec", 0.25))
+                dur += td
+        scenes[idx]["durationSec"] = round(dur, 2)
+
+    print(f"Synced {n} scenes to real audio ({total_audio_sec:.2f}s -> video target {final_end:.2f}s).")
     return storyboard
 
 
@@ -474,18 +556,22 @@ def main() -> int:
     language = str(meta.get("language", "te"))
     target_rms = float(meta.get("voiceTargetRmsDb", -16.0))
     max_silence = float(meta.get("voiceMaxSilenceSec", 0.4))
+    trim_silence = bool(meta.get("voiceTrimSilence", True))
 
     voice_path: Path | None = Path(meta["voiceover"]) if meta.get("voiceover") else None
     manual_parts = resolve_voice_parts(meta)
     tts_cfg = meta.get("tts") or {}
 
     if manual_parts:
-        print(f"Found {len(manual_parts)} manual AI Studio voice part(s); applying Step 5 post-processing ...")
-        voice_path = postprocess_and_join_parts(manual_parts, out_voice, target_rms, max_silence)
+        print(
+            f"Found {len(manual_parts)} manual AI Studio voice part(s); applying Step 5 post-processing "
+            f"(trim_silence={trim_silence}, target_rms={target_rms} dB, ZERO pitch shift) ..."
+        )
+        voice_path = postprocess_and_join_parts(manual_parts, out_voice, target_rms, max_silence, trim_silence)
         meta["voiceover"] = voice_path.as_posix()
     elif voice_path and voice_path.exists():
-        print(f"Using provided voiceover {voice_path}; applying gentle Step 5 silence trim & RMS match ...")
-        voice_path = postprocess_and_join_parts([voice_path], out_voice, target_rms, max_silence)
+        print(f"Using provided voiceover {voice_path}; applying Step 5 RMS match ...")
+        voice_path = postprocess_and_join_parts([voice_path], out_voice, target_rms, max_silence, trim_silence)
         meta["voiceover"] = voice_path.as_posix()
     elif tts_cfg.get("enabled") and tts_cfg.get("script"):
         provider = str(tts_cfg.get("provider", "gemini")).lower()
@@ -496,17 +582,17 @@ def main() -> int:
             raw_parts = synthesize_gemini_tts(script, tts_cfg, out_voice.parent / "_gemini_raw")
             voice_path = postprocess_and_join_parts(raw_parts, out_voice, target_rms, max_silence)
             meta["voiceover"] = voice_path.as_posix()
+        elif provider == "gemini" and not api_key:
+            raise RuntimeError(
+                "REFUSING robotic fallback: meta.tts.provider is 'gemini' (Gemini 3.8 Flash TTS / Charon), "
+                "but neither GEMINI_API_KEY secret nor manual AI Studio .wav files in assets/voice_parts/ were found. "
+                "Drop your Charon .wav in assets/voice_parts/part1.wav or add GEMINI_API_KEY to GitHub Secrets."
+            )
         else:
-            if provider == "gemini" and not api_key:
-                print(
-                    "[info] GEMINI_API_KEY secret not set and no manual WAV parts in assets/voice_parts/; "
-                    "falling back to free Edge-TTS Telugu voice so CI stays green. "
-                    "(Add GEMINI_API_KEY secret or drop AI Studio WAV files in assets/voice_parts/ to use Charon!)"
-                )
             fallback_voice = str(tts_cfg.get("fallbackEdgeVoice", "te-IN-MohanNeural"))
             fallback_rate = str(tts_cfg.get("rate", "+2%"))
             raw_mp3 = out_voice.parent / "_edge_raw.mp3"
-            print(f"Generating Edge-TTS fallback ({fallback_voice}) -> {raw_mp3}")
+            print(f"Generating Edge-TTS ({fallback_voice}) -> {raw_mp3}")
             asyncio.run(synthesize_edge_tts(script, fallback_voice, fallback_rate, raw_mp3))
             voice_path = postprocess_and_join_parts([raw_mp3], out_voice, target_rms, max_silence)
             meta["voiceover"] = voice_path.as_posix()
