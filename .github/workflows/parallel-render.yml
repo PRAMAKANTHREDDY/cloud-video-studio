@@ -57,7 +57,7 @@ jobs:
       - name: Validate storyboard.json
         run: node scripts/validate_storyboard.mjs
 
-      - name: Check if voiceover or TTS captioning is needed
+      - name: Check if voiceover, manual WAV parts, or TTS captioning is needed
         id: voice_check
         run: |
           node -e '
@@ -65,8 +65,11 @@ jobs:
             const sb = JSON.parse(fs.readFileSync("storyboard.json", "utf8"));
             const meta = sb.meta || {};
             const hasVoiceFile = Boolean(meta.voiceover && fs.existsSync(meta.voiceover));
+            const partsDir = meta.voicePartsDir || "assets/voice_parts";
+            const hasPartsDir = fs.existsSync(partsDir) && fs.readdirSync(partsDir).some((f) => /\.(wav|mp3|m4a|flac)$/i.test(f));
+            const hasPartsList = Array.isArray(meta.voiceParts) && meta.voiceParts.some((p) => fs.existsSync(p));
             const hasTts = Boolean(meta.tts && meta.tts.enabled && meta.tts.script);
-            const needed = hasVoiceFile || hasTts;
+            const needed = hasVoiceFile || hasPartsDir || hasPartsList || hasTts;
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `needed=${needed}\n`);
           '
 
@@ -77,13 +80,16 @@ jobs:
           cache: "pip"
 
       - if: steps.voice_check.outputs.needed == 'true'
-        name: Generate CI voiceover & word-level captions
+        name: Generate/post-process Telangana Telugu voiceover & word-level captions
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          pip install --quiet edge-tts faster-whisper pysubs2
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet google-genai edge-tts faster-whisper pysubs2
           python3 scripts/generate_voice_and_captions.py \
             --storyboard storyboard.json \
             --out-storyboard out/storyboard.resolved.json \
-            --out-voiceover out/voiceover.mp3 \
+            --out-voiceover out/voiceover.wav \
             --out-captions out/captions.ass \
             --generate-captions "${{ github.event_name != 'workflow_dispatch' || inputs.generate_captions != false }}"
 
@@ -106,7 +112,7 @@ jobs:
           name: resolved-plan
           path: |
             out/storyboard.resolved.json
-            out/voiceover.mp3
+            out/voiceover.wav
             out/captions.ass
           if-no-files-found: ignore
 
@@ -250,6 +256,7 @@ jobs:
       - if: steps.clip_cache.outputs.cache-hit != 'true'
         name: Render Manim scene inside pre-baked container
         run: |
+          apt-get update -qq && apt-get install -y -qq fonts-noto-core >/dev/null
           mkdir -p out/clips out/manim_tmp
           eval "$(python3 -c '
           import json, shlex
@@ -298,6 +305,7 @@ jobs:
 
       - name: Render 2 A/B Thumbnail PNGs
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core >/dev/null
           cd engines/map && npm install --no-audit --no-fund && npx playwright install chromium
           cd ../..
           NODE_PATH=engines/map/node_modules node scripts/render_thumbnails.mjs storyboard.json out/thumbnails
@@ -345,7 +353,7 @@ jobs:
             --storyboard out/storyboard.stitch.json \
             --clips-dir out/downloaded_clips \
             --captions out/captions.ass \
-            --voiceover out/voiceover.mp3 \
+            --voiceover out/voiceover.wav \
             --out "out/final_video_${{ matrix.aspect }}.mp4" \
             --contact-sheet "out/contact_sheet_${{ matrix.aspect }}.jpg"
 

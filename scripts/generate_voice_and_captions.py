@@ -1,38 +1,315 @@
 #!/usr/bin/env python3
 """
-Headless CI Voiceover + Word-Level Animated Captions Generator.
+Headless CI Voiceover & Telugu Word-Level Animated Captions Pipeline.
 
-Runs ONLY in GitHub Actions (never on the 8 GB laptop):
-  1. If meta.voiceover does not exist and meta.tts.enabled is true, generates
-     `out/voiceover.mp3` via free Microsoft Edge-TTS (supports English, Telugu, Hindi, etc.).
-  2. Runs `faster-whisper` (CPU int8) on the voiceover to extract millisecond word timestamps.
-  3. Writes animated karaoke/active-word-highlight subtitles to `out/captions.ass` via `pysubs2`.
-  4. Optionally auto-syncs `durationSec` of scenes that specify `anchorText` into `out/storyboard.resolved.json`.
+Runs ONLY in GitHub Actions (never on the 8 GB laptop). Supports 3 voice modes:
+  1. Manual Google AI Studio `.wav` parts (`meta.voiceParts` or `assets/voice_parts/*.wav`)
+  2. Automated Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, voice `Charon`, Telangana style prompt,
+     auto-chunked at ~450-500 words, requires `GEMINI_API_KEY` repo secret)
+  3. Free Edge-TTS Telugu fallback (`te-IN-MohanNeural`) when neither `.wav` parts nor `GEMINI_API_KEY` exist
+
+Step 5 Voice Post-Processing (strictly voice-preserving):
+  - Gently trims overly long dead-air silences (>0.4s)
+  - Matches RMS volume across parts to ~ -16.0 dB via pure gain
+  - NEVER applies pitch-shifting (no rubberband / asetrate)
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
+DEFAULT_TELANGANA_STYLE = (
+    "Speak casually, warmly, and naturally like a sharp 28-year-old Telangana / Hyderabadi "
+    "YouTube creator telling a jaw-dropping real-life story to a friend — expressive human pitch "
+    "variation, conversational rhythm, genuine curiosity and shock on plot twists, ZERO stiff "
+    "news-anchor or robotic narrator tone:"
+)
 
-async def synthesize_edge_tts(text: str, voice: str, rate: str, out_mp3: Path) -> None:
+
+def natural_sort_key(path: Path) -> list[Any]:
+    return [int(tok) if tok.isdigit() else tok.lower() for tok in re.split(r"(\d+)", path.name)]
+
+
+def run_ffmpeg(cmd: list[str], capture_stderr: bool = False) -> str:
+    proc = subprocess.run(
+        cmd,
+        check=False,
+        stdout=subprocess.PIPE if capture_stderr else None,
+        stderr=subprocess.PIPE if capture_stderr else None,
+        text=True,
+    )
+    if proc.returncode != 0:
+        if capture_stderr:
+            print(proc.stderr, file=sys.stderr)
+        raise RuntimeError(f"FFmpeg failed ({proc.returncode}): {' '.join(cmd[:6])}")
+    return proc.stderr if capture_stderr else ""
+
+
+def split_script_into_chunks(script: str, max_words: int = 480, max_chars: int = 3300) -> list[str]:
+    """Splits long Telugu scripts at natural paragraph/sentence breaks (~450-550 words / ~3.5-4 min)."""
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n+", script.strip()) if p.strip()]
+    chunks: list[str] = []
+    buf: list[str] = []
+    buf_words = 0
+    buf_chars = 0
+
+    def flush() -> None:
+        nonlocal buf, buf_words, buf_chars
+        if buf:
+            chunks.append("\n\n".join(buf))
+            buf = []
+            buf_words = 0
+            buf_chars = 0
+
+    for para in paragraphs:
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?।])\s+", para) if s.strip()]
+        for sent in sentences:
+            w = len(sent.split())
+            c = len(sent)
+            if buf and (buf_words + w > max_words or buf_chars + c > max_chars):
+                flush()
+            buf.append(sent)
+            buf_words += w
+            buf_chars += c
+
+    flush()
+    return chunks or [script.strip()]
+
+
+def measure_mean_db(audio_path: Path) -> float | None:
+    stderr = run_ffmpeg(
+        ["ffmpeg", "-hide_banner", "-i", str(audio_path), "-af", "volumedetect", "-f", "null", "-"],
+        capture_stderr=True,
+    )
+    match = re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?)\s*dB", stderr)
+    return float(match.group(1)) if match else None
+
+
+def postprocess_and_join_parts(
+    part_files: list[Path],
+    out_wav: Path,
+    target_rms_db: float = -16.0,
+    max_silence_sec: float = 0.4,
+) -> Path:
+    """
+    Step 5 Voice-Preserving Post-Processing:
+      1. Gently trim dead-air silences >0.4s without touching natural breaths.
+      2. Match RMS volume between parts (~ -16 dB) with pure linear gain (ZERO pitch shift).
+      3. Concatenate cleanly into 48 kHz stereo PCM WAV.
+    """
+    tmp_dir = out_wav.parent / "_voice_parts_proc"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    processed: list[Path] = []
+
+    for idx, src in enumerate(part_files):
+        trimmed = tmp_dir / f"part_{idx:02d}_trim.wav"
+        matched = tmp_dir / f"part_{idx:02d}_rms.wav"
+
+        # Trim ONLY overly long dead air (> max_silence_sec) — never pitch-shift!
+        run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(src),
+                "-af",
+                (
+                    f"silenceremove=start_periods=1:start_duration=0.05:start_threshold=-45dB:"
+                    f"stop_periods=-1:stop_duration={max_silence_sec:.2f}:stop_threshold=-42dB"
+                ),
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "pcm_s16le",
+                str(trimmed),
+            ]
+        )
+
+        # Fallback if aggressive silence detection emptied a very quiet clip
+        if not trimmed.exists() or trimmed.stat().st_size < 4096:
+            run_ffmpeg(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(src),
+                    "-ar",
+                    "48000",
+                    "-ac",
+                    "2",
+                    "-c:a",
+                    "pcm_s16le",
+                    str(trimmed),
+                ]
+            )
+
+        mean_db = measure_mean_db(trimmed)
+        if mean_db is not None:
+            gain_db = max(-12.0, min(12.0, target_rms_db - mean_db))
+            print(f"  Part {idx + 1} ({src.name}): mean={mean_db:.1f} dB -> applying {gain_db:+.1f} dB (target {target_rms_db:.1f} dB)")
+        else:
+            gain_db = 0.0
+
+        run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(trimmed),
+                "-af",
+                f"volume={gain_db:.2f}dB,alimiter=limit=0.95",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "pcm_s16le",
+                str(matched),
+            ]
+        )
+        processed.append(matched)
+
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    if len(processed) == 1:
+        run_ffmpeg(["ffmpeg", "-y", "-i", str(processed[0]), "-c:a", "copy", str(out_wav)])
+        return out_wav
+
+    # Insert subtle 0.15s natural breath gap between multi-part chunks
+    gap_wav = tmp_dir / "gap_150ms.wav"
+    run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=r=48000:cl=stereo",
+            "-t",
+            "0.15",
+            "-c:a",
+            "pcm_s16le",
+            str(gap_wav),
+        ]
+    )
+
+    concat_list = tmp_dir / "concat.txt"
+    lines: list[str] = []
+    for idx, p in enumerate(processed):
+        lines.append(f"file '{p.resolve().as_posix()}'")
+        if idx < len(processed) - 1:
+            lines.append(f"file '{gap_wav.resolve().as_posix()}'")
+    concat_list.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_list),
+            "-c:a",
+            "pcm_s16le",
+            str(out_wav),
+        ]
+    )
+    return out_wav
+
+
+def synthesize_gemini_tts(
+    script: str,
+    tts_cfg: dict[str, Any],
+    out_dir: Path,
+) -> list[Path]:
+    """Calls Gemini 3.8 Flash TTS (single-speaker Charon + Telangana style prompt) via google-genai SDK."""
+    from google import genai
+
+    client = genai.Client(http_options={"api_version": "v1beta"})
+    model = str(tts_cfg.get("model", "gemini-3.8-flash-tts"))
+    voice = str(tts_cfg.get("voice", "Charon"))
+    style = str(tts_cfg.get("style", DEFAULT_TELANGANA_STYLE))
+
+    chunks = split_script_into_chunks(script)
+    is_multipart = len(chunks) > 1
+    default_temp = 0.85 if is_multipart else 1.1
+    temperature = float(tts_cfg.get("temperature", default_temp))
+
+    print(
+        f"Synthesizing {len(chunks)} chunk(s) with {model} (voice={voice}, temperature={temperature}) ..."
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    part_paths: list[Path] = []
+
+    for idx, chunk_text in enumerate(chunks):
+        part_wav = out_dir / f"gemini_part_{idx + 1:02d}.wav"
+        interaction = client.interactions.create(
+            model=model,
+            input=[
+                {
+                    "type": "user_input",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": chunk_text,
+                            "annotations": [
+                                {
+                                    "type": "speech_metadata",
+                                    "style": style,
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+            response_format={"type": "audio"},
+            generation_config={
+                "temperature": temperature,
+                "speech_config": [{"voice": voice}],
+            },
+        )
+        if not interaction.output_audio or not interaction.output_audio.data:
+            raise RuntimeError(f"Gemini TTS returned no audio for chunk {idx + 1}")
+        part_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
+        part_paths.append(part_wav)
+        print(f"  Generated {part_wav.name} ({part_wav.stat().st_size:,} bytes)")
+
+    return part_paths
+
+
+async def synthesize_edge_tts(text: str, voice: str, rate: str, out_mp3: Path) -> Path:
     import edge_tts
 
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
     await communicate.save(str(out_mp3))
+    return out_mp3
 
 
-def extract_words(audio_path: Path, model_size: str = "base") -> tuple[list[dict[str, Any]], float]:
+def extract_words(
+    audio_path: Path,
+    language: str | None = "te",
+    model_size: str = "small",
+) -> tuple[list[dict[str, Any]], float]:
     from faster_whisper import WhisperModel
 
     model = WhisperModel(model_size, device="cpu", compute_type="int8")
-    segments, info = model.transcribe(str(audio_path), word_timestamps=True, vad_filter=True)
+    kwargs: dict[str, Any] = {"word_timestamps": True, "vad_filter": True}
+    if language and language.lower() != "auto":
+        kwargs["language"] = language
+    segments, info = model.transcribe(str(audio_path), **kwargs)
     words: list[dict[str, Any]] = []
     for seg in segments:
         if not seg.words:
@@ -52,7 +329,8 @@ def write_karaoke_ass(
     out_ass: Path,
     width: int,
     height: int,
-    max_words_per_line: int = 4,
+    font_name: str = "Noto Sans Telugu",
+    max_words_per_line: int = 3,
 ) -> None:
     import pysubs2
 
@@ -63,20 +341,19 @@ def write_karaoke_ass(
 
     is_vertical = height > width
     style = pysubs2.SSAStyle()
-    style.fontname = "Noto Sans"
-    style.fontsize = 68 if is_vertical else 56
+    style.fontname = font_name
+    style.fontsize = 62 if is_vertical else 52
     style.bold = True
-    style.primarycolor = pysubs2.Color(250, 204, 21, 0)   # Active highlight yellow (#FACC15)
-    style.secondarycolor = pysubs2.Color(248, 250, 252, 0) # Upcoming white
+    style.primarycolor = pysubs2.Color(250, 204, 21, 0)    # Active highlight yellow (#FACC15)
+    style.secondarycolor = pysubs2.Color(248, 250, 252, 0)  # White
     style.outlinecolor = pysubs2.Color(11, 14, 20, 0)
     style.backcolor = pysubs2.Color(0, 0, 0, 128)
     style.outline = 4.5
     style.shadow = 2.0
     style.alignment = 2  # Bottom-center
-    style.marginv = 260 if is_vertical else 78
+    style.marginv = 260 if is_vertical else 76
     subs.styles["Viral"] = style
 
-    # Group into punchy 3-4 word chunks with active-word highlight
     for chunk_start in range(0, len(words), max_words_per_line):
         chunk = words[chunk_start : chunk_start + max_words_per_line]
         if not chunk:
@@ -100,17 +377,20 @@ def write_karaoke_ass(
             for j, token_obj in enumerate(chunk):
                 clean = token_obj["word"].replace("{", "").replace("}", "")
                 if j == active_idx:
-                    rendered_tokens.append(f"{{\\c&H0015CCFA&\\fscx112\\fscy112}}{clean}{{\\fscx100\\fscy100\\c&H00FCFAF8&}}")
+                    rendered_tokens.append(
+                        f"{{\\c&H0015CCFA&\\fscx110\\fscy110}}{clean}{{\\fscx100\\fscy100\\c&H00FCFAF8&}}"
+                    )
                 else:
                     rendered_tokens.append(f"{{\\c&H00FCFAF8&}}{clean}")
 
-            event = pysubs2.SSAEvent(
-                start=start_ms,
-                end=end_ms,
-                style="Viral",
-                text=" ".join(rendered_tokens),
+            subs.events.append(
+                pysubs2.SSAEvent(
+                    start=start_ms,
+                    end=end_ms,
+                    style="Viral",
+                    text=" ".join(rendered_tokens),
+                )
             )
-            subs.events.append(event)
 
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     subs.save(str(out_ass))
@@ -124,7 +404,7 @@ def sync_anchor_timings(
     if not words or not any(s.get("anchorText") for s in scenes):
         return storyboard
 
-    norm_words = [re.sub(r"[^\w]+", "", w["word"].lower()) for w in words]
+    norm_words = [re.sub(r"[^\w\u0C00-\u0C7F]+", "", w["word"].lower()) for w in words]
     anchors: dict[int, float] = {}
     search_from = 0
 
@@ -132,7 +412,11 @@ def sync_anchor_timings(
         anchor = str(scene.get("anchorText") or "").strip()
         if not anchor:
             continue
-        tokens = [re.sub(r"[^\w]+", "", t.lower()) for t in anchor.split() if re.sub(r"[^\w]+", "", t.lower())]
+        tokens = [
+            re.sub(r"[^\w\u0C00-\u0C7F]+", "", t.lower())
+            for t in anchor.split()
+            if re.sub(r"[^\w\u0C00-\u0C7F]+", "", t.lower())
+        ]
         if not tokens:
             continue
         for pos in range(search_from, len(norm_words) - len(tokens) + 1):
@@ -144,22 +428,39 @@ def sync_anchor_timings(
     if not anchors:
         return storyboard
 
-    # Compute durations between consecutive anchored scenes
     sorted_idx = sorted(anchors.keys())
     for k, s_idx in enumerate(sorted_idx):
         start_t = anchors[s_idx]
         end_t = anchors[sorted_idx[k + 1]] if k + 1 < len(sorted_idx) else total_audio_sec
-        computed = max(1.0, round(end_t - start_t, 2))
-        scenes[s_idx]["durationSec"] = computed
+        scenes[s_idx]["durationSec"] = max(1.0, round(end_t - start_t, 2))
 
     return storyboard
 
 
+def resolve_voice_parts(meta: dict[str, Any]) -> list[Path]:
+    parts: list[Path] = []
+    if isinstance(meta.get("voiceParts"), list):
+        for item in meta["voiceParts"]:
+            p = Path(str(item))
+            if p.exists():
+                parts.append(p)
+    if not parts:
+        parts_dir = Path(str(meta.get("voicePartsDir", "assets/voice_parts")))
+        if parts_dir.exists() and parts_dir.is_dir():
+            found = [
+                p
+                for p in parts_dir.iterdir()
+                if p.is_file() and p.suffix.lower() in {".wav", ".mp3", ".m4a", ".flac"}
+            ]
+            parts = sorted(found, key=natural_sort_key)
+    return parts
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate CI voiceover and animated word-level captions")
+    parser = argparse.ArgumentParser(description="Generate/process Telangana Telugu voiceover & captions")
     parser.add_argument("--storyboard", default="storyboard.json")
     parser.add_argument("--out-storyboard", default="out/storyboard.resolved.json")
-    parser.add_argument("--out-voiceover", default="out/voiceover.mp3")
+    parser.add_argument("--out-voiceover", default="out/voiceover.wav")
     parser.add_argument("--out-captions", default="out/captions.ass")
     parser.add_argument("--generate-captions", default="true")
     args = parser.parse_args()
@@ -168,32 +469,64 @@ def main() -> int:
     meta = sb.get("meta") or {}
     out_sb = Path(args.out_storyboard)
     out_sb.parent.mkdir(parents=True, exist_ok=True)
+    out_voice = Path(args.out_voiceover)
 
-    voice_path = Path(meta["voiceover"]) if meta.get("voiceover") else None
+    language = str(meta.get("language", "te"))
+    target_rms = float(meta.get("voiceTargetRmsDb", -16.0))
+    max_silence = float(meta.get("voiceMaxSilenceSec", 0.4))
+
+    voice_path: Path | None = Path(meta["voiceover"]) if meta.get("voiceover") else None
+    manual_parts = resolve_voice_parts(meta)
     tts_cfg = meta.get("tts") or {}
 
-    if (not voice_path or not voice_path.exists()) and tts_cfg.get("enabled") and tts_cfg.get("script"):
-        out_voice = Path(args.out_voiceover)
-        voice_name = str(tts_cfg.get("voice", "en-US-AndrewNeural"))
-        rate = str(tts_cfg.get("rate", "+4%"))
-        print(f"Generating Edge-TTS voiceover ({voice_name}) -> {out_voice}")
-        asyncio.run(synthesize_edge_tts(str(tts_cfg["script"]), voice_name, rate, out_voice))
-        voice_path = out_voice
-        meta["voiceover"] = out_voice.as_posix()
+    if manual_parts:
+        print(f"Found {len(manual_parts)} manual AI Studio voice part(s); applying Step 5 post-processing ...")
+        voice_path = postprocess_and_join_parts(manual_parts, out_voice, target_rms, max_silence)
+        meta["voiceover"] = voice_path.as_posix()
+    elif voice_path and voice_path.exists():
+        print(f"Using provided voiceover {voice_path}; applying gentle Step 5 silence trim & RMS match ...")
+        voice_path = postprocess_and_join_parts([voice_path], out_voice, target_rms, max_silence)
+        meta["voiceover"] = voice_path.as_posix()
+    elif tts_cfg.get("enabled") and tts_cfg.get("script"):
+        provider = str(tts_cfg.get("provider", "gemini")).lower()
+        script = str(tts_cfg["script"])
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+        if provider == "gemini" and api_key:
+            raw_parts = synthesize_gemini_tts(script, tts_cfg, out_voice.parent / "_gemini_raw")
+            voice_path = postprocess_and_join_parts(raw_parts, out_voice, target_rms, max_silence)
+            meta["voiceover"] = voice_path.as_posix()
+        else:
+            if provider == "gemini" and not api_key:
+                print(
+                    "[info] GEMINI_API_KEY secret not set and no manual WAV parts in assets/voice_parts/; "
+                    "falling back to free Edge-TTS Telugu voice so CI stays green. "
+                    "(Add GEMINI_API_KEY secret or drop AI Studio WAV files in assets/voice_parts/ to use Charon!)"
+                )
+            fallback_voice = str(tts_cfg.get("fallbackEdgeVoice", "te-IN-MohanNeural"))
+            fallback_rate = str(tts_cfg.get("rate", "+2%"))
+            raw_mp3 = out_voice.parent / "_edge_raw.mp3"
+            print(f"Generating Edge-TTS fallback ({fallback_voice}) -> {raw_mp3}")
+            asyncio.run(synthesize_edge_tts(script, fallback_voice, fallback_rate, raw_mp3))
+            voice_path = postprocess_and_join_parts([raw_mp3], out_voice, target_rms, max_silence)
+            meta["voiceover"] = voice_path.as_posix()
 
     want_captions = str(args.generate_captions).lower() in ("1", "true", "yes")
     if want_captions and voice_path and voice_path.exists():
-        print(f"Extracting word timestamps with faster-whisper from {voice_path} ...")
-        words, total_dur = extract_words(voice_path, model_size=str(tts_cfg.get("whisperModel", "base")))
+        whisper_model = str(tts_cfg.get("whisperModel", "small" if language == "te" else "base"))
+        caption_font = str(meta.get("captionFont", "Noto Sans Telugu" if language == "te" else "Noto Sans"))
+        print(f"Extracting word timestamps (faster-whisper model={whisper_model}, lang={language}) ...")
+        words, total_dur = extract_words(voice_path, language=language, model_size=whisper_model)
         if words:
             write_karaoke_ass(
                 words=words,
                 out_ass=Path(args.out_captions),
                 width=int(meta.get("width", 1920)),
                 height=int(meta.get("height", 1080)),
+                font_name=caption_font,
             )
             sb = sync_anchor_timings(sb, words, total_dur)
-            print(f"Wrote {len(words)} timed words to {args.out_captions}")
+            print(f"Wrote {len(words)} timed words ({caption_font}) to {args.out_captions}")
         else:
             print("No speech words detected; skipping captions.")
     else:

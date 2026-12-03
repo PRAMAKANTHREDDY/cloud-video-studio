@@ -179,6 +179,18 @@ def render_photo_pan(meta: dict[str, Any], scene: dict[str, Any], out_path: Path
     run_ffmpeg(cmd)
 
 
+def resolve_fontfile_opt() -> str:
+    candidates = [
+        Path("/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/noto/NotoSansTelugu-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
+    ]
+    for p in candidates:
+        if p.exists():
+            return f"fontfile='{p.as_posix()}':"
+    return ""
+
+
 def render_color_card(meta: dict[str, Any], scene: dict[str, Any], out_path: Path) -> None:
     width = int(meta.get("width", 1920))
     height = int(meta.get("height", 1080))
@@ -192,17 +204,18 @@ def render_color_card(meta: dict[str, Any], scene: dict[str, Any], out_path: Pat
     subtitle = str(props.get("subtitle", ""))
 
     vf_parts = ["setsar=1", *build_look_filters(meta, props)]
-    font_size_main = max(36, int(min(width, height) * 0.065))
+    font_size_main = max(36, int(min(width, height) * 0.06))
     font_size_sub = max(24, int(min(width, height) * 0.032))
+    font_opt = resolve_fontfile_opt()
 
     vf_parts.append(
-        f"drawtext=text='{escape_drawtext(headline)}':fontcolor=white:fontsize={font_size_main}:"
+        f"drawtext={font_opt}text='{escape_drawtext(headline)}':fontcolor=white:fontsize={font_size_main}:"
         "x=(w-text_w)/2:y=(h-text_h)/2-24"
     )
     if subtitle:
         vf_parts.append(
-            f"drawtext=text='{escape_drawtext(subtitle)}':fontcolor=#94A3B8:fontsize={font_size_sub}:"
-            f"x=(w-text_w)/2:y=(h-text_h)/2+{int(font_size_main * 0.9)}"
+            f"drawtext={font_opt}text='{escape_drawtext(subtitle)}':fontcolor=#94A3B8:fontsize={font_size_sub}:"
+            f"x=(w-text_w)/2:y=(h-text_h)/2+{int(font_size_main * 0.95)}"
         )
 
     cmd = [

@@ -1,26 +1,36 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "How Parallel Cloud Rendering Cuts Video Builds by 10x",
+    "title": "క్లౌడ్ వీడియో స్టూడియో — పారలల్ రెండరింగ్",
+    "language": "te",
+    "captionFont": "Noto Sans Telugu",
     "width": 1920,
     "height": 1080,
     "fps": 30,
     "voiceover": "",
+    "voicePartsDir": "assets/voice_parts",
+    "voiceTargetRmsDb": -16.0,
+    "voiceMaxSilenceSec": 0.4,
     "bgMusic": "",
-    "bgMusicVolume": 0.18,
+    "bgMusicDb": -23.0,
     "transitionSfx": "",
     "transitionSfxVolume": 0.45,
     "tts": {
       "enabled": true,
-      "voice": "en-US-AndrewNeural",
-      "rate": "+4%",
-      "whisperModel": "base",
-      "script": "Rendering an entire documentary on an eight gigabyte laptop used to freeze your machine for hours. Instead of rendering one clip at a time, clip-level matrix parallelism spins up separate cloud runners simultaneously. Every motion graphic, animated 3D map, and Manim data chart renders at the exact same moment. Unchanged clips restore from cache in two seconds, and FFmpeg stitches transitions, mastered audio, and word-level captions automatically."
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Charon",
+      "temperature": 1.1,
+      "style": "Speak casually, warmly, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube creator telling a jaw-dropping real-life story to a friend — expressive human pitch variation, conversational rhythm, genuine curiosity and shock on plot twists, ZERO stiff news-anchor or robotic narrator tone:",
+      "fallbackEdgeVoice": "te-IN-MohanNeural",
+      "rate": "+2%",
+      "whisperModel": "small",
+      "script": "నిజానికి, ఎనిమిది జీబీ ల్యాప్‌టాప్ మీద ఒక పూర్తి డాక్యుమెంటరీ వీడియో రెండర్ చేయాలంటే సిస్టం మొత్తం హ్యాంగ్ అవుతది! కానీ, అక్కడే ఒక ట్విస్ట్... ఒక్కో సీన్ వరుసగా రెండర్ చేసే బదులు, గిట్‌హబ్ యాక్షన్స్ లో పారలల్ మ్యాట్రిక్స్ వాడితే ఏం జరుగుతదో చూడండ్రి. మోషన్ గ్రాఫిక్స్, త్రీడీ మ్యాప్స్, ఇంకా మానిమ్ చార్ట్స్ అన్నీ ఒకేసారి వేర్వేరు క్లౌడ్ సర్వర్లలో నడుస్తయి. మార్చని సీన్లు క్యాష్ నుండి రెండు సెకన్లలో వచ్చేస్తయి, చివరికి ఎఫ్‌ఎఫ్‌ఎంపెగ్ మొత్తం కలిపి పక్కా ఆడియో ఇంకా తెలుగు క్యాప్షన్స్ తో ఫైనల్ వీడియో రెడీ చేస్తది!"
     },
     "thumbnail": {
-      "badge": "ZERO LAPTOP LOAD",
-      "headline": "10X FASTER CLOUD VIDEO",
-      "stat": "FREE GITHUB ACTIONS MATRIX"
+      "badge": "తెలుగు క్రియేటర్ టెక్",
+      "headline": "ల్యాప్‌టాప్ లోడ్ జీరో!",
+      "stat": "పది రెట్లు ఫాస్ట్ క్లౌడ్ రెండరింగ్"
     },
     "theme": {
       "background": "#0B0E14",
@@ -29,7 +39,7 @@
       "accentSecondary": "#38BDF8",
       "textPrimary": "#F8FAFC",
       "textMuted": "#94A3B8",
-      "fontFamily": "'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
+      "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
       "filmGrain": true
     }
   },
@@ -41,10 +51,10 @@
       "durationSec": 4.5,
       "transition": "cut",
       "props": {
-        "eyebrow": "CLOUD VIDEO STUDIO",
-        "title": "Render 12 Scenes in 60 Seconds",
-        "subtitle": "Zero local rendering load on an 8 GB non-GPU laptop.",
-        "highlightWord": "60 Seconds"
+        "eyebrow": "క్లౌడ్ వీడియో స్టూడియో",
+        "title": "60 సెకన్లలో ఫుల్ వీడియో రెండర్!",
+        "subtitle": "8 GB ల్యాప్‌టాప్ మీద జీరో లోడ్ — 100% ఫ్రీ క్లౌడ్ మ్యాట్రిక్స్",
+        "highlightWord": "60 సెకన్లలో"
       }
     },
     {
@@ -55,11 +65,11 @@
       "transition": "smoothleft",
       "transitionDurationSec": 0.35,
       "props": {
-        "publication": "CREATOR INFRASTRUCTURE BRIEF",
-        "date": "2026 EDITION",
-        "headline": "Clip-Level Parallel Matrix Cuts Render Wall-Clock Time by 90%",
-        "highlightedText": "Cuts Render Wall-Clock Time by 90%",
-        "bodySnippet": "Each scene runs on its own isolated cloud runner with SHA256 caching so edits never re-render unchanged scenes."
+        "publication": "తెలుగు క్రియేటర్ బ్రీఫ్",
+        "date": "2026 ఎడిషన్",
+        "headline": "పారలల్ క్లిప్ మ్యాట్రిక్స్ తో వీడియో రెండర్ టైమ్ 90% తగ్గింది!",
+        "highlightedText": "వీడియో రెండర్ టైమ్ 90% తగ్గింది!",
+        "bodySnippet": "ప్రతి సీన్ వేర్వేరు క్లౌడ్ రన్నర్ లో ఒకేసారి రెండర్ అవుతది — మారని సీన్లు క్యాష్ నుండి 2 సెకన్లలో వస్తయి."
       }
     },
     {
@@ -70,12 +80,13 @@
       "transition": "fadeblack",
       "transitionDurationSec": 0.35,
       "props": {
-        "title": "Parallel Cloud Architecture",
+        "title": "పారలల్ క్లౌడ్ పైప్‌లైన్",
+        "font": "Noto Sans Telugu",
         "nodes": [
-          "storyboard.json",
-          "Plan + SHA256 Cache",
-          "Parallel Matrix",
-          "Mastered MP4"
+          "స్టోరీబోర్డ్",
+          "క్యాష్ ప్లాన్",
+          "పారలల్ రన్నర్స్",
+          "ఫైనల్ వీడియో"
         ]
       }
     },
@@ -88,8 +99,8 @@
       "transitionDurationSec": 0.4,
       "props": {
         "style": "dark",
-        "title": "Free 3D Map Flyover Engine",
-        "subtitle": "MapLibre GL + Playwright • Zero API Keys",
+        "title": "3D మ్యాప్ ఫ్లైఓవర్ ఇంజిన్",
+        "subtitle": "హైదరాబాద్ నుండి పాటలీపుత్ర — 100% ఫ్రీ మ్యాప్స్",
         "from": [78.4867, 17.385, 5.2],
         "to": [85.1376, 25.5941, 6.4],
         "fromPitch": 28,
@@ -102,8 +113,8 @@
           [85.1376, 25.5941]
         ],
         "markers": [
-          { "lng": 78.4867, "lat": 17.385, "label": "Hyderabad" },
-          { "lng": 85.1376, "lat": 25.5941, "label": "Pataliputra (Patna)" }
+          { "lng": 78.4867, "lat": 17.385, "label": "హైదరాబాద్" },
+          { "lng": 85.1376, "lat": 25.5941, "label": "పాటలీపుత్ర (పట్నా)" }
         ]
       }
     },
@@ -115,13 +126,13 @@
       "transition": "wipeleft",
       "transitionDurationSec": 0.35,
       "props": {
-        "heading": "WALL-CLOCK BUILD TIME",
-        "leftLabel": "SEQUENTIAL",
-        "leftValue": "8 min",
-        "leftDetail": "1 runner rendering 12 clips back-to-back",
-        "rightLabel": "CLIP MATRIX",
-        "rightValue": "48 sec",
-        "rightDetail": "Parallel cloud runners + SHA256 clip cache"
+        "heading": "రెండర్ టైమ్ పోలిక",
+        "leftLabel": "పాత పద్ధతి",
+        "leftValue": "8 నిమిషాలు",
+        "leftDetail": "ఒక్కో సీన్ వరుసగా ఒకే సర్వర్ లో రెండర్",
+        "rightLabel": "క్లిప్ మ్యాట్రిక్స్",
+        "rightValue": "48 సెకన్లు",
+        "rightDetail": "పారలల్ క్లౌడ్ రన్నర్స్ + ఆటో క్యాష్"
       }
     },
     {
@@ -133,8 +144,8 @@
       "transitionDurationSec": 0.4,
       "props": {
         "color": "#0B0E14",
-        "title": "Push storyboard.json -> Download MP4",
-        "subtitle": "Includes QA contact sheet & 2 A/B thumbnails"
+        "title": "పుష్ చేయండి — ఫైనల్ వీడియో రెడీ!",
+        "subtitle": "తెలుగు క్యాప్షన్స్ • మాస్టర్డ్ ఆడియో • థంబ్‌నెయిల్స్"
       }
     }
   ]

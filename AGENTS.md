@@ -69,7 +69,29 @@ This repository renders multi-engine videos **100% in GitHub Actions** using **c
 
 ---
 
-## 4. Adding New Scenes or Templates
+## 4. Telangana Telugu Voice & Script Rules (Mandatory)
+
+This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see `TELUGU_VOICE_GUIDE.md`). Whenever drafting scripts, captions, or `storyboard.json` scenes:
+
+1. **Spoken Telangana Telugu only (never bookish textbook Telugu):**
+   - Use `వస్తది`, `అవుతది`, `నడుస్తున్నది`, `అయినయ్`, `వచ్చిండ్రు`, `అనుకుండ్రు`, `చూడండ్రి`, `చేసుకోండ్రి` and conversational starters like `కానీ, అక్కడే...`, `నిజానికి,`, `ఇక్కడే ఒక ట్విస్ట్...`, `సరే,`, `హమ్మయ్య,`.
+2. **Phonetic Telugu script for ALL numbers, acronyms, and English loanwords inside `meta.tts.script`:**
+   - Never leave raw ASCII digits (`150`, `₹25,000`) or English acronyms (`G.O. 46`, `HMRL`, `AI`) inside spoken TTS scripts; write them phonetically in Telugu (`నూట యాభై`, `ఇరవై ఐదు వేలు`, `జీఓ నంబర్ నలభై ఆరు`, `హెచ్‌ఎంఆర్‌ఎల్`, `ఏఐ`).
+3. **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`) defaults:**
+   - Single-speaker voice: **`Charon`**.
+   - Temperature: **`1.1`** for single-chunk videos, **`0.85`** for multi-part (10+ min) videos so Parts 1–3 keep uniform vocal pitch.
+   - Chunk size: **~450–550 Telugu words (~3,500 chars)** per part at natural Act breaks.
+   - Style prompt: always describe a warm, sharp 28-year-old Telangana / Hyderabadi YouTube creator talking to a friend—never ask for a `"narrator"`, `"documentary voiceover"`, `"news anchor"`, or `"dramatic pauses"`.
+4. **Voice Post-Processing Rules (Zero Pitch-Shifting):**
+   - Only trim dead-air silences `>0.4s` gently and RMS-match parts to `-16 dB`.
+   - **NEVER** apply `rubberband`, `asetrate`, or any pitch-shifting filter to voiceover audio.
+   - Mix BGM at **`-23 dB`** under voice and master final output to **`-14.0 LUFS` (`-1.0 dBTP`)**.
+5. **Typography & Captions:**
+   - Always keep `Noto Sans Telugu` first in font stacks and `meta.language: "te"` so `faster-whisper` transcribes Telugu accurately and renders clean Telugu glyphs across Remotion, Manim, FFmpeg `.ass` captions, and thumbnails.
+
+---
+
+## 5. Adding New Scenes or Templates
 
 - **Remotion templates:** Add a React component in `engines/remotion/src/templates/`, register its `type` in `engines/remotion/src/SceneRouter.tsx` and `engines/remotion/src/types.ts`, and add it to `scripts/validate_storyboard.mjs`.
 - **Manim scenes:** Add a `Scene` subclass in `engines/manim/scenes.py` reading `json.loads(os.environ.get("SCENE_PROPS", "{}"))`.

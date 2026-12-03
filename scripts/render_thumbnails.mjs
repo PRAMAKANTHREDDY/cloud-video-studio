@@ -37,7 +37,7 @@ function buildThumbnailHtml(cfg, variant) {
       margin: 0; width: 1280px; height: 720px; overflow: hidden;
       background: ${bg};
       color: #F8FAFC;
-      font-family: 'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+      font-family: 'Noto Sans Telugu', 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
       display: flex; align-items: center; padding: 64px 76px;
     }
     .wrap { display: flex; flex-direction: column; gap: 22px; max-width: 980px; }

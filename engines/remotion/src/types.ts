@@ -77,7 +77,7 @@ export const DEFAULT_CLIP_PROPS: ClipInputProps = {
       accentSecondary: "#38BDF8",
       textPrimary: "#F8FAFC",
       textMuted: "#94A3B8",
-      fontFamily: "'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
+      fontFamily: "'Noto Sans Telugu', 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif",
       filmGrain: true,
     },
   },

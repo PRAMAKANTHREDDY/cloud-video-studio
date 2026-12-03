@@ -69,6 +69,40 @@ function main() {
     if (bgMusic && !fs.existsSync(bgMusic)) {
       warnings.push(`meta.bgMusic '${bgMusic}' does not exist locally.`);
     }
+
+    // Telangana Telugu TTS Script Linter (Step 2 & Step 3 rules)
+    const tts = sb.meta.tts || {};
+    if (sb.meta.language === "te" && tts.enabled && typeof tts.script === "string" && tts.script.trim()) {
+      const rawDigits = tts.script.match(/[0-9₹$%]+/g);
+      if (rawDigits) {
+        warnings.push(
+          `Telugu TTS script contains raw digits/symbols (${[...new Set(rawDigits)].slice(0, 6).join(", ")}). Spell numbers phonetically in Telugu script to prevent robotic accent switches.`,
+        );
+      }
+      const rawEnglish = tts.script.match(/[A-Za-z]{2,}/g);
+      if (rawEnglish) {
+        warnings.push(
+          `Telugu TTS script contains raw English words/acronyms (${[...new Set(rawEnglish)].slice(0, 6).join(", ")}). Spell them phonetically in Telugu script (e.g. హెచ్‌ఎంఆర్‌ఎల్, ఓపెన్ ఏఐ).`,
+        );
+      }
+      const wordCount = tts.script.trim().split(/\s+/).length;
+      if (wordCount > 550 && typeof tts.temperature === "number" && tts.temperature > 0.95) {
+        warnings.push(
+          `Script has ${wordCount} words (>550 multi-part threshold) with temperature=${tts.temperature}. Use 0.8-0.9 so Parts 1-3 keep consistent vocal pitch.`,
+        );
+      }
+      if (typeof tts.style === "string") {
+        // Check for positive use of forbidden stiff terms (ignoring "ZERO stiff news-anchor or robotic narrator")
+        const cleanedStyle = tts.style.replace(/zero[^,.:;]*/gi, "");
+        for (const banned of ["documentary voiceover", "dramatic pauses", "news anchor", "narrator"]) {
+          if (cleanedStyle.toLowerCase().includes(banned)) {
+            warnings.push(
+              `meta.tts.style contains '${banned}', which triggers a stiff robotic cadence. Describe a warm Telangana creator talking to a friend instead.`,
+            );
+          }
+        }
+      }
+    }
   }
 
   if (!Array.isArray(sb.scenes) || sb.scenes.length === 0) {

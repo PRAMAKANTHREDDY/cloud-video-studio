@@ -61,7 +61,7 @@ function buildHtml({ styleUrl, title, subtitle, accent, markers, route }) {
       padding: 18px 28px;
       border-radius: 10px;
       color: #F8FAFC;
-      font-family: 'Noto Sans', system-ui, sans-serif;
+      font-family: 'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif;
       max-width: 72%;
       box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
@@ -87,7 +87,7 @@ function buildHtml({ styleUrl, title, subtitle, accent, markers, route }) {
       border: 1px solid rgba(255,255,255,0.2);
       padding: 6px 14px;
       border-radius: 8px;
-      font-family: 'Noto Sans', system-ui, sans-serif;
+      font-family: 'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif;
       font-size: 20px;
       font-weight: 800;
       white-space: nowrap;

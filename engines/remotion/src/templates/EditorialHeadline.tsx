@@ -101,7 +101,7 @@ export const EditorialHeadline: React.FC<Props> = ({ props, theme, isVertical })
         <h2
           style={{
             margin: 0,
-            fontFamily: "Georgia, 'Noto Serif', serif",
+            fontFamily: "'Noto Serif Telugu', 'Noto Sans Telugu', Georgia, 'Noto Serif', serif",
             fontSize: isVertical ? 60 : 68,
             lineHeight: 1.18,
             fontWeight: 900,
@@ -116,7 +116,7 @@ export const EditorialHeadline: React.FC<Props> = ({ props, theme, isVertical })
             style={{
               marginTop: 32,
               marginBottom: 0,
-              fontFamily: "Georgia, 'Noto Serif', serif",
+              fontFamily: "'Noto Serif Telugu', 'Noto Sans Telugu', Georgia, 'Noto Serif', serif",
               fontSize: isVertical ? 32 : 28,
               lineHeight: 1.55,
               color: "#374151",

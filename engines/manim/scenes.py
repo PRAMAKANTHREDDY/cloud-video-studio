@@ -62,6 +62,10 @@ def target_duration(props: dict[str, Any], default: float = 5.0) -> float:
         return default
 
 
+def scene_font(props: dict[str, Any]) -> str:
+    return str(props.get("font", "Noto Sans Telugu"))
+
+
 def pad_to_duration(scene: Scene, start_time: float, total_sec: float) -> None:
     elapsed = scene.renderer.time - start_time
     remaining = total_sec - elapsed
@@ -159,9 +163,11 @@ class NetworkFlowScene(Scene):
         accent = str(props.get("accent", "#FACC15"))
         secondary = str(props.get("secondary", "#38BDF8"))
 
+        font = scene_font(props)
         title = Text(
             str(props.get("title", "Clip-Level Parallel Pipeline")),
-            font_size=38,
+            font=font,
+            font_size=36,
             weight="BOLD",
             color=WHITE,
         ).to_edge(UP, buff=0.65)
@@ -179,14 +185,14 @@ class NetworkFlowScene(Scene):
             is_last = idx == len(steps) - 1
             box = RoundedRectangle(
                 corner_radius=0.18,
-                width=4.6 if is_vertical else 2.6,
+                width=4.6 if is_vertical else 2.8,
                 height=1.15 if is_vertical else 1.25,
                 fill_color="#151B26",
                 fill_opacity=0.95,
                 stroke_color=accent if is_last else secondary,
                 stroke_width=3,
             )
-            label = Text(str(text), font_size=22 if is_vertical else 20, weight="BOLD", color=WHITE)
+            label = Text(str(text), font=font, font_size=22 if is_vertical else 20, weight="BOLD", color=WHITE)
             label.scale_to_fit_width(min(label.width, box.width - 0.35))
             label.move_to(box.get_center())
             boxes.add(VGroup(box, label))

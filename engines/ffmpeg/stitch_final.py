@@ -230,7 +230,14 @@ def build_mastered_audio(
         print(f"[warn] bgMusic not found at {music_path}; continuing without bgMusic.", file=sys.stderr)
         music_path = None
 
-    music_vol = float(meta.get("bgMusicVolume", 0.22))
+    music_db = meta.get("bgMusicDb")
+    if music_db is not None:
+        music_vol_filter = f"volume={float(music_db):.1f}dB"
+    elif meta.get("bgMusicVolume") is not None:
+        music_vol_filter = f"volume={float(meta['bgMusicVolume']):.3f}"
+    else:
+        # Step 5 default: subtle BGM at -23 dB under voice
+        music_vol_filter = "volume=-23.0dB"
     transition_sfx = Path(meta["transitionSfx"]) if meta.get("transitionSfx") else None
     if transition_sfx and not transition_sfx.exists():
         transition_sfx = None
@@ -295,7 +302,7 @@ def build_mastered_audio(
         fade_out_start = max(0.0, total_duration - 1.2)
         filter_parts.append(
             f"[{m_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-            f"atrim=0:{total_duration:.3f},volume={music_vol:.3f},"
+            f"atrim=0:{total_duration:.3f},{music_vol_filter},"
             f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.3f}:d=1.2[music_base]"
         )
         if voice_path:
@@ -321,12 +328,12 @@ def build_mastered_audio(
 
     if len(mix_labels) == 1:
         filter_parts.append(
-            f"{mix_labels[0]}loudnorm=I=-14:TP=-1.5:LRA=11[amaster]"
+            f"{mix_labels[0]}loudnorm=I=-14.0:TP=-1.0:LRA=11[amaster]"
         )
     else:
         filter_parts.append(
             f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,"
-            "loudnorm=I=-14:TP=-1.5:LRA=11[amaster]"
+            "loudnorm=I=-14.0:TP=-1.0:LRA=11[amaster]"
         )
 
     cmd.extend(
