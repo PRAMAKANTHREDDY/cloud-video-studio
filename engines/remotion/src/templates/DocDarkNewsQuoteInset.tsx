@@ -15,25 +15,23 @@ function resolveAsset(raw: unknown): string {
 }
 
 /**
- * Ref 89 — Dark Newspaper Editorial Headline + Highlighted Multi-Line Quote + Inset Illustration.
+ * Ref 89 — Dark Newspaper Editorial Headline + Highlighted Quote Card + Large Framed Photo.
+ * Balanced cleanly for both 9:16 Vertical Shorts (zero empty dead space) and 16:9 Long-Form.
  */
 export const DocDarkNewsQuoteInset: React.FC<Props> = ({ props, theme, isVertical }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
   const publication = String(props.publication ?? "THE CHRONICLE REPORT");
-  const headline = String(props.headline ?? "Why old numbers keep shaping new power maps");
-  const date = String(props.date ?? "2026 SPECIAL REPORT");
-  const quoteText = String(
-    props.quoteText ??
-      "Officials argued that a delimitation exercise undertaken after the fresh Census could change regional representation across states.",
-  );
-  const highlightPhrase = String(props.highlightPhrase ?? "a delimitation exercise undertaken after the fresh Census");
+  const headline = String(props.headline ?? "");
+  const date = String(props.date ?? "");
+  const quoteText = String(props.quoteText ?? "");
+  const highlightPhrase = String(props.highlightPhrase ?? "");
   const insetImage = resolveAsset(props.insetImage);
 
   const pageIn = spring({ frame, fps, config: { damping: 15, stiffness: 115 } });
-  const sweepPct = interpolate(frame, [14, 42], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const slowZoom = interpolate(frame, [0, durationInFrames], [1.0, 1.06]);
+  const sweepPct = interpolate(frame, [10, 36], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const slowZoom = interpolate(frame, [0, durationInFrames], [1.0, 1.07]);
 
   const renderQuote = () => {
     if (!highlightPhrase || !quoteText.includes(highlightPhrase)) return quoteText;
@@ -43,11 +41,13 @@ export const DocDarkNewsQuoteInset: React.FC<Props> = ({ props, theme, isVertica
         {quoteText.slice(0, idx)}
         <span
           style={{
-            backgroundImage: "linear-gradient(120deg, #EAB308 0%, #EAB308 100%)",
+            backgroundImage: "linear-gradient(120deg, #FACC15 0%, #EAB308 100%)",
             backgroundRepeat: "no-repeat",
-            backgroundSize: `${sweepPct}% 92%`,
-            color: sweepPct > 45 ? "#111318" : "#D4D4D8",
-            padding: "2px 6px",
+            backgroundSize: `${sweepPct}% 94%`,
+            color: sweepPct > 40 ? "#0B0E14" : "#F8FAFC",
+            fontWeight: 900,
+            padding: "2px 8px",
+            borderRadius: 4,
           }}
         >
           {highlightPhrase}
@@ -60,91 +60,92 @@ export const DocDarkNewsQuoteInset: React.FC<Props> = ({ props, theme, isVertica
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#141416",
-        backgroundImage: "radial-gradient(circle at 35% 30%, #242429 0%, #141416 70%, #0A0A0C 100%)",
-        color: "#F4F4F5",
+        backgroundColor: "#101116",
+        backgroundImage: "radial-gradient(circle at 40% 25%, #232530 0%, #101116 68%, #07080B 100%)",
+        color: "#F8FAFC",
         fontFamily: theme.fontFamily,
-        padding: isVertical ? "128px 42px 96px" : "64px 96px",
+        padding: isVertical ? "112px 48px 96px" : "64px 96px",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "center",
-        gap: 32,
+        justifyContent: "space-between",
+        gap: isVertical ? 34 : 36,
         overflow: "hidden",
       }}
     >
-      <div style={{ opacity: pageIn, display: "flex", flexDirection: "column", gap: 18 }}>
+      {/* Top Masthead & Headline */}
+      <div style={{ opacity: pageIn, display: "flex", flexDirection: "column", gap: 16 }}>
         <div
           style={{
-            fontFamily: `Georgia, 'Times New Roman', ${theme.fontFamily ?? "serif"}`,
-            fontStyle: "italic",
-            fontSize: isVertical ? 28 : 30,
-            fontWeight: 900,
-            color: "#E4E4E7",
-            lineHeight: 1.24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderBottom: "2px solid rgba(250,204,21,0.45)",
+            paddingBottom: 14,
           }}
         >
-          ♦ {publication}
+          <span
+            style={{
+              fontSize: isVertical ? 26 : 26,
+              fontWeight: 900,
+              letterSpacing: 2,
+              color: "#FACC15",
+            }}
+          >
+            ♦ {publication}
+          </span>
+          <span style={{ fontSize: 22, color: "#94A3B8", fontWeight: 700 }}>{date}</span>
         </div>
+
         <div
           style={{
-            fontFamily: `Georgia, 'Times New Roman', ${theme.fontFamily ?? "serif"}`,
-            fontSize: isVertical ? 44 : 52,
+            fontSize: isVertical ? 50 : 52,
             fontWeight: 900,
-            lineHeight: 1.24,
+            lineHeight: 1.26,
             color: "#FFFFFF",
+            paddingTop: 6,
           }}
         >
           {headline}
         </div>
-        <div style={{ fontSize: 22, color: "#A1A1AA", fontWeight: 600, lineHeight: 1.24 }}>{date}</div>
       </div>
 
-      {/* Bottom Split: Left Quote Body + Right Framed Inset Photo */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: isVertical ? "column" : "row",
-          alignItems: "center",
-          gap: isVertical ? 32 : 48,
-        }}
-      >
+      {/* Large Framed Archival Photograph */}
+      {insetImage ? (
         <div
           style={{
-            flex: 1.25,
-            fontFamily: `Georgia, 'Times New Roman', ${theme.fontFamily ?? "serif"}`,
-            fontSize: isVertical ? 30 : 32,
-            lineHeight: 1.48,
-            color: "#D4D4D8",
-          }}
-        >
-          {renderQuote()}
-        </div>
-
-        <div
-          style={{
-            flex: 0.9,
-            width: isVertical ? "90%" : undefined,
-            height: isVertical ? 360 : 340,
-            borderRadius: 10,
+            width: "100%",
+            height: isVertical ? 640 : 380,
+            borderRadius: 16,
             overflow: "hidden",
             border: "2px solid rgba(255,255,255,0.22)",
-            boxShadow: "0 22px 55px rgba(0,0,0,0.65)",
-            backgroundColor: "#27272A",
+            boxShadow: "0 26px 65px rgba(0,0,0,0.72)",
+            backgroundColor: "#1E293B",
+            opacity: pageIn,
           }}
         >
-          {insetImage ? (
-            <Img
-              src={insetImage}
-              style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${slowZoom})` }}
-            />
-          ) : (
-            <svg width="100%" height="100%" viewBox="0 0 400 300">
-              <rect width="400" height="300" fill="#27272A" />
-              <circle cx="200" cy="150" r="84" fill="#A16207" />
-              <polygon points="200,150 284,110 284,190" fill="#18181B" />
-            </svg>
-          )}
+          <Img
+            src={insetImage}
+            style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${slowZoom})` }}
+          />
         </div>
+      ) : null}
+
+      {/* Highlighted Quote Box */}
+      <div
+        style={{
+          padding: isVertical ? "32px 34px" : "28px 36px",
+          borderRadius: 16,
+          backgroundColor: "rgba(24, 26, 36, 0.92)",
+          borderLeft: "6px solid #FACC15",
+          boxShadow: "0 20px 50px rgba(0,0,0,0.55)",
+          fontFamily: `Georgia, 'Times New Roman', ${theme.fontFamily ?? "serif"}`,
+          fontSize: isVertical ? 36 : 32,
+          lineHeight: 1.44,
+          color: "#E2E8F0",
+          opacity: pageIn,
+        }}
+      >
+        “{renderQuote()}”
       </div>
     </AbsoluteFill>
   );

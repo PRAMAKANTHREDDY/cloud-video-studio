@@ -358,17 +358,28 @@ def generate_contact_sheet(
     scenes_meta: list[dict[str, Any]],
     final_video: Path,
     out_sheet: Path,
+    width: int = 1920,
+    height: int = 1080,
 ) -> None:
-    """Generates a tiny labeled QA contact sheet (1 midpoint frame per clip + audio waveform)."""
+    """Generates a crisp aspect-aware QA contact sheet AND individual high-res per-scene QA frames."""
     tmp_dir = out_sheet.parent / "_qa_frames"
     tmp_dir.mkdir(parents=True, exist_ok=True)
+    qa_export_dir = out_sheet.parent / "qa_frames"
+    qa_export_dir.mkdir(parents=True, exist_ok=True)
     thumbs: list[Path] = []
 
+    is_vertical = height > width
+    tile_w, tile_h = (360, 640) if is_vertical else (480, 270)
+    hi_w, hi_h = (540, 960) if is_vertical else (960, 540)
+
     for i, clip in enumerate(norm_clips):
-        mid = max(0.05, durations[i] * 0.5)
+        mid = max(0.05, durations[i] * 0.55)
         scene_id = scenes_meta[i].get("id", f"scene_{i}") if i < len(scenes_meta) else f"scene_{i}"
         label = f"{i:03d} {scene_id} ({durations[i]:.1f}s)".replace(":", "\\:").replace("'", "\\'")
         thumb = tmp_dir / f"thumb_{i:03d}.png"
+        hi_frame = qa_export_dir / f"{i:03d}_{scene_id}.jpg"
+
+        # High-resolution individual frame for strict per-scene QA inspection
         run_cmd(
             [
                 "ffmpeg",
@@ -380,18 +391,33 @@ def generate_contact_sheet(
                 "-frames:v",
                 "1",
                 "-vf",
+                f"scale={hi_w}:{hi_h}:force_original_aspect_ratio=decrease,pad={hi_w}:{hi_h}:(ow-iw)/2:(oh-ih)/2:color=#0B0E14",
+                "-q:v",
+                "3",
+                str(hi_frame),
+            ]
+        )
+
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(hi_frame),
+                "-frames:v",
+                "1",
+                "-vf",
                 (
-                    "scale=480:270:force_original_aspect_ratio=decrease,"
-                    "pad=480:270:(ow-iw)/2:(oh-ih)/2:color=#0B0E14,"
-                    "drawbox=x=0:y=0:w=480:h=34:color=black@0.72:t=fill,"
-                    f"drawtext=text='{label}':fontcolor=white:fontsize=18:x=10:y=8"
+                    f"scale={tile_w}:{tile_h},"
+                    f"drawbox=x=0:y=0:w={tile_w}:h=34:color=black@0.76:t=fill,"
+                    f"drawtext=text='{label}':fontcolor=white:fontsize=16:x=8:y=9"
                 ),
                 str(thumb),
             ]
         )
         thumbs.append(thumb)
 
-    cols = min(3, max(1, len(thumbs)))
+    cols = min(4 if is_vertical else 3, max(1, len(thumbs)))
     rows = math.ceil(len(thumbs) / cols)
     grid_path = tmp_dir / "grid.png"
     wave_path = tmp_dir / "wave.png"
@@ -413,7 +439,7 @@ def generate_contact_sheet(
     )
     run_cmd(grid_cmd)
 
-    grid_w = cols * 480 + (cols + 1) * 8
+    grid_w = cols * tile_w + (cols + 1) * 8
     run_cmd(
         [
             "ffmpeg",
@@ -580,6 +606,8 @@ def main() -> int:
             scenes_meta=ordered_scenes,
             final_video=out_path,
             out_sheet=Path(args.contact_sheet),
+            width=width,
+            height=height,
         )
 
     print(f"Final mastered video written to: {out_path} ({total_duration:.2f}s)")

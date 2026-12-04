@@ -1,6 +1,12 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { StoryboardTheme } from "../types";
+
+function resolveAsset(raw: unknown): string {
+  if (typeof raw !== "string" || !raw.trim()) return "";
+  if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
+  return staticFile(raw.replace(/^assets\//, "").replace(/^\/+/, ""));
+}
 
 interface DossierLine {
   text: string;
@@ -35,6 +41,8 @@ export const DocClassifiedDossier: React.FC<Props> = ({ props, theme, isVertical
   const stampText = String(props.stampText ?? "CLASSIFIED");
   const lensTarget = String(props.lensTarget ?? "1984");
   const footerStatus = String(props.footerStatus ?? "");
+  const evidenceImage = resolveAsset(props.evidenceImage ?? props.image);
+  const evidenceCaption = String(props.evidenceCaption ?? "");
   const rawLines = Array.isArray(props.lines) ? (props.lines as DossierLine[]) : DEFAULT_LINES;
   const lines = rawLines.length > 0 ? rawLines : DEFAULT_LINES;
 
@@ -76,6 +84,54 @@ export const DocClassifiedDossier: React.FC<Props> = ({ props, theme, isVertical
             "repeating-linear-gradient(6deg, rgba(255,214,170,0.08) 0px, rgba(255,214,170,0.08) 2px, transparent 2px, transparent 28px)",
         }}
       />
+
+      <div
+        style={{
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: isVertical ? 34 : 24,
+        }}
+      >
+        {/* Optional Pinned Polaroid Crime-Scene / Subject Evidence Photo */}
+        {evidenceImage ? (
+          <div
+            style={{
+              width: isVertical ? "88%" : "56%",
+              maxWidth: isVertical ? 860 : 780,
+              backgroundColor: "#FAF7F0",
+              padding: "16px 16px 22px",
+              borderRadius: 6,
+              boxShadow: "0 24px 60px rgba(0,0,0,0.75)",
+              transform: `rotate(1.8deg) scale(${interpolate(pageIn, [0, 1], [0.92, 1])})`,
+              opacity: pageIn,
+            }}
+          >
+            <div style={{ width: "100%", height: isVertical ? 460 : 280, overflow: "hidden", borderRadius: 3 }}>
+              <Img
+                src={evidenceImage}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+            {evidenceCaption ? (
+              <div
+                style={{
+                  marginTop: 12,
+                  fontFamily: `'Courier New', ${theme.fontFamily ?? "sans-serif"}`,
+                  fontSize: isVertical ? 26 : 22,
+                  fontWeight: 800,
+                  color: "#1E293B",
+                  textAlign: "center",
+                  lineHeight: 1.26,
+                }}
+              >
+                {evidenceCaption}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
       {/* Dark desk blotter */}
       <div
@@ -215,46 +271,28 @@ export const DocClassifiedDossier: React.FC<Props> = ({ props, theme, isVertical
           </div>
         ) : null}
 
-        {/* Glass Magnifying Lens hovering over highlighted target */}
-        <div
-          style={{
-            position: "absolute",
-            right: isVertical ? 46 : 84,
-            top: `${36 + highlightIdx * 11}%`,
-            width: isVertical ? 190 : 210,
-            height: isVertical ? 190 : 210,
-            borderRadius: "50%",
-            border: "7px solid #262930",
-            boxShadow:
-              "0 22px 44px rgba(0,0,0,0.45), inset 0 0 24px rgba(56,189,248,0.22), inset 14px 14px 28px rgba(255,255,255,0.4)",
-            background:
-              "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.48), rgba(250,204,21,0.22) 55%, rgba(15,23,42,0.12) 100%)",
-            backdropFilter: "contrast(1.12) brightness(1.06)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            transform: `translate(${interpolate(lensProgress, [0, 1], [110, 0])}px, ${
-              Math.sin(frame * 0.08) * 6
-            }px) scale(${interpolate(lensProgress, [0, 1], [0.85, 1.06])})`,
-            opacity: lensProgress,
-            pointerEvents: "none",
-          }}
-        >
+        {/* Year / Evidence Stamp Pill in bottom-right footer (never overlapping line text!) */}
+        {lensTarget ? (
           <div
             style={{
+              marginTop: 18,
+              alignSelf: "flex-end",
+              padding: "8px 22px",
+              borderRadius: 8,
+              border: "3px solid #1E293B",
+              backgroundColor: "rgba(250,204,21,0.35)",
               fontFamily: `'Courier New', ${theme.fontFamily ?? "sans-serif"}`,
-              fontSize: isVertical ? 40 : 42,
+              fontSize: isVertical ? 30 : 28,
               fontWeight: 900,
-              lineHeight: 1.24,
               color: "#0F172A",
-              textShadow: "0 1px 0 rgba(255,255,255,0.7)",
-              textAlign: "center",
-              padding: 8,
+              transform: `scale(${interpolate(lensProgress, [0, 1], [0.85, 1])}) rotate(-3deg)`,
+              opacity: lensProgress,
             }}
           >
-            {lensTarget}
+            FILE REF // {lensTarget}
           </div>
-        </div>
+        ) : null}
+      </div>
       </div>
     </AbsoluteFill>
   );

@@ -178,13 +178,14 @@ export const CctvTargetHud: React.FC<Props> = ({ props, theme, isVertical }) => 
             padding: "10px 30px",
             borderRadius: 999,
             border: "2.5px solid #FBBF24",
-            backgroundColor: "rgba(9, 14, 11, 0.86)",
+            backgroundColor: "rgba(9, 14, 11, 0.9)",
             color: "#FDE68A",
             fontFamily: `'Courier New', ${theme.fontFamily ?? "monospace"}`,
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: 900,
             lineHeight: 1.24,
             letterSpacing: 1.5,
+            whiteSpace: "nowrap",
           }}
         >
           {matchLabel}
@@ -195,15 +196,19 @@ export const CctvTargetHud: React.FC<Props> = ({ props, theme, isVertical }) => 
         <div
           style={{
             position: "absolute",
-            bottom: isVertical ? 136 : 56,
-            left: 80,
-            right: 80,
+            bottom: isVertical ? 128 : 56,
+            left: 64,
+            right: 64,
+            padding: "16px 28px",
+            borderRadius: 14,
+            backgroundColor: "rgba(4, 13, 9, 0.86)",
+            border: "1.5px solid rgba(74, 222, 128, 0.4)",
             textAlign: "center",
-            fontSize: isVertical ? 34 : 30,
-            fontWeight: 800,
+            fontSize: isVertical ? 38 : 32,
+            fontWeight: 900,
             lineHeight: 1.28,
-            color: "#DCFCE7",
-            textShadow: "0 4px 16px rgba(0,0,0,0.9)",
+            color: "#ECFDF5",
+            boxShadow: "0 16px 40px rgba(0,0,0,0.8)",
           }}
         >
           {caption}

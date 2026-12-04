@@ -1,7 +1,7 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "హార్ట్ అటాక్ డ్రామా చేసి పారిపోయి... ఒక్క ఫోటోతో దొరికిన బిలియనీర్ — John McAfee",
+    "title": "హార్ట్ అటాక్ డ్రామా చేసి పారిపోయి... ఒక్క ఫోటోతో దొరికిన బిలియనీర్ — John McAfee (v2 Verified)",
     "language": "te",
     "burnCaptions": false,
     "captionFont": "Noto Sans Telugu",
@@ -10,10 +10,10 @@
     "fps": 30,
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": true,
-    "voiceSpeed": 1.15,
+    "voiceTrimSilence": false,
+    "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.25,
+    "voiceMaxSilenceSec": 0.4,
     "bgMusic": "",
     "bgMusicDb": -23.0,
     "autoDarkBgm": true,
@@ -21,53 +21,77 @@
     "transitionSfxVolume": 0.34,
     "media": [
       {
-        "kind": "image_search",
-        "query": "John McAfee",
-        "provider": "wikimedia",
-        "orientation": "portrait",
-        "out": "assets/fetched/mcafee_portrait.jpg"
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/John_McAfee_%2827920583266%29.jpg",
+        "maxSize": 1800,
+        "credit": "Gage Skidmore / Wikimedia Commons (CC BY-SA 2.0)",
+        "out": "assets/fetched/mcafee_full_shoulders.jpg"
       },
       {
-        "kind": "image_search",
-        "query": "Belize jungle coast aerial",
-        "provider": "auto",
-        "orientation": "landscape",
-        "out": "assets/fetched/belize_jungle.jpg"
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/John_McAfee_%2827675686180%29.jpg",
+        "maxSize": 1800,
+        "credit": "Gage Skidmore / Wikimedia Commons (CC BY-SA 2.0)",
+        "out": "assets/fetched/mcafee_serious.jpg"
       },
       {
-        "kind": "image_search",
-        "query": "Barcelona Spain aerial city",
-        "provider": "wikimedia",
-        "orientation": "landscape",
-        "out": "assets/fetched/barcelona_city.jpg"
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/John_McAfee_Def_Con_%2814902350795%29.jpg",
+        "maxSize": 1800,
+        "credit": "DEF CON / Wikimedia Commons",
+        "out": "assets/fetched/mcafee_defcon.jpg"
+      },
+      {
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Police_in_Guatemala_City_Streets.jpg",
+        "maxSize": 1800,
+        "credit": "Wikimedia Commons",
+        "out": "assets/fetched/guatemala_police.jpg"
+      },
+      {
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Rio_Dulce%2C_Guatemala_2008.jpg",
+        "maxSize": 1600,
+        "credit": "Wikimedia Commons",
+        "out": "assets/fetched/rio_dulce_guatemala.jpg"
+      },
+      {
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Centre_Penitenciari_d%27Homes_de_Barcelona_%28la_Model%29%2C_situat_a_l%27Esquerra_de_l%27Eixample.jpg",
+        "maxSize": 1800,
+        "credit": "Barcelona Prison Archive / Wikimedia Commons",
+        "out": "assets/fetched/barcelona_prison.jpg"
       },
       {
         "kind": "web_screenshot",
         "url": "https://en.wikipedia.org/wiki/John_McAfee",
-        "selector": "#mw-content-text",
-        "width": 1080,
-        "height": 760,
-        "highlightText": ["John McAfee", "Guatemala", "EXIF"],
-        "out": "assets/fetched/mcafee_wiki.png"
+        "width": 660,
+        "height": 740,
+        "scrollToText": "Vice magazine",
+        "highlightText": ["Vice magazine", "Guatemala", "metadata", "arrested"],
+        "out": "assets/fetched/mcafee_wiki_vice.png"
       },
       {
-        "kind": "video_search",
-        "query": "computer code hacker screen",
-        "provider": "auto",
-        "durationSec": 5,
+        "kind": "video_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Typing_example.ogv",
+        "startSec": 1,
+        "durationSec": 4.5,
         "keepAudio": false,
-        "out": "assets/fetched/cyber_broll.mp4"
+        "credit": "Wikimedia Commons",
+        "out": "assets/fetched/typing_cyber_clip.mp4"
       }
     ],
     "cutouts": [
       {
-        "src": "assets/fetched/mcafee_portrait.jpg",
+        "src": "assets/fetched/mcafee_full_shoulders.jpg",
+        "cropBox": [0.16, 0.02, 0.90, 0.88],
         "out": "assets/cutouts/mcafee_bw.png",
         "grayscale": true,
         "stickerBorder": 0
       },
       {
-        "src": "assets/fetched/mcafee_portrait.jpg",
+        "src": "assets/fetched/mcafee_full_shoulders.jpg",
+        "cropBox": [0.16, 0.02, 0.90, 0.88],
         "out": "assets/cutouts/mcafee_sticker.png",
         "grayscale": true,
         "stickerBorder": 14
@@ -87,7 +111,7 @@
       "badge": "CYBER KING • CAUGHT BY 1 PHOTO",
       "headline": "యాంటీవైరస్ కనిపెట్టి... ఒక్క ఫోటోతో దొరికిపోయాడు!",
       "stat": "FAKE HEART ATTACK → EXIF GPS → SPAIN",
-      "image": "assets/fetched/mcafee_portrait.jpg"
+      "image": "assets/fetched/mcafee_serious.jpg"
     },
     "theme": {
       "background": "#0B0E14",
@@ -105,54 +129,54 @@
       "id": "hook_kinetic_wall",
       "engine": "remotion",
       "type": "kinetic_text_wall_cutout",
-      "durationSec": 2.6,
+      "durationSec": 3.6,
       "transition": "cut",
       "props": {
-        "repeatPhrase": "FAKE HEART ATTACK // CAUGHT",
-        "highlightPhrase": "ఒక్క సెల్ఫీతో దొరికిపోయిండు!",
+        "repeatPhrase": "FAKE HEART ATTACK // EXIF GPS",
+        "highlightPhrase": "ఒక్క సెల్ఫీతో దొరికిన బిలియనీర్!",
+        "bottomSubtitle": "పోలీసులను బురిడీ కొట్టి... ఒక్క ఫోటో వల్ల దొరికిండు!",
         "subjectCutout": "assets/cutouts/mcafee_bw.png",
         "bgTint": "#881313",
         "highlightColor": "#FACC15"
       }
     },
     {
-      "id": "hook_mcafee_sticker",
+      "id": "antivirus_origin_retro",
       "engine": "remotion",
-      "type": "vox_sticker_collage",
+      "type": "vox_fast_flash",
       "anchorText": "జాన్ మెకాఫీ",
-      "durationSec": 2.8,
+      "durationSec": 3.8,
       "transition": "smoothleft",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
-        "palette": "crimson",
-        "badge": "ANTIVIRUS CREATOR",
-        "heroCutout": "assets/cutouts/mcafee_sticker.png",
-        "title": "యాంటీవైరస్ కనిపెట్టిన జాన్ మెకాఫీ...",
-        "subtitle": "హ్యాకర్ లాగే ట్రాక్ అయిండు!"
+        "image": "assets/images/mcafee_retro_antivirus.jpg",
+        "badge": "1987 • FIRST ANTIVIRUS",
+        "title": "యాంటీవైరస్ కనిపెట్టిన జాన్ మెకాఫీ!",
+        "motion": "punch_in"
       }
     },
     {
-      "id": "map_belize_escape",
+      "id": "map_usa_to_belize",
       "engine": "map",
       "type": "flyover",
       "anchorText": "బెలీజ్ అడవుల్లో",
-      "durationSec": 3.0,
+      "durationSec": 3.8,
       "transition": "wipeleft",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
-        "style": "dark",
+        "style": "voyager",
         "accent": "#DC2626",
         "title": "అమెరికా → బెలీజ్ అడవులు",
         "subtitle": "వందల కోట్లు సంపాదించి అడవిలోకి",
-        "from": [-80.1918, 25.7617, 5.2],
-        "to": [-88.4976, 17.1899, 8.2],
-        "fromPitch": 28,
-        "toPitch": 50,
-        "fromBearing": -10,
-        "toBearing": 16,
+        "from": [-88.0, 24.5, 4.3],
+        "to": [-88.6, 17.4, 6.2],
+        "fromPitch": 15,
+        "toPitch": 36,
+        "fromBearing": 0,
+        "toBearing": 0,
         "route": [
           [-80.1918, 25.7617],
-          [-84.5, 21.5],
+          [-85.2, 21.6],
           [-88.4976, 17.1899]
         ],
         "markers": [
@@ -162,16 +186,21 @@
       }
     },
     {
-      "id": "belize_don_noir",
+      "id": "belize_compound_band",
       "engine": "remotion",
-      "type": "crimson_puppeteer_noir",
+      "type": "vox_color_band",
       "anchorText": "సాయుధ బాడీగార్డులతో",
-      "durationSec": 2.6,
-      "transition": "cut",
+      "durationSec": 3.8,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
       "props": {
-        "badge": "BELIZE COMPOUND",
-        "title": "ఒక డాన్ లాగా బతికిండు!",
-        "subtitle": "సాయుధ బాడీగార్డులు • రహస్య సామ్రాజ్యం"
+        "kicker": "BELIZE JUNGLE COMPOUND",
+        "headline": "సాయుధ గార్డులతో ఒక డాన్ లాగా బతికిండు!",
+        "bandColor": "#F5C518",
+        "bandSkew": -3,
+        "bgImage": "assets/images/mcafee_belize_compound.jpg",
+        "fgCutout": "assets/cutouts/mcafee_bw.png",
+        "fgDirection": "rise"
       }
     },
     {
@@ -179,79 +208,96 @@
       "engine": "remotion",
       "type": "doc_classified_dossier",
       "anchorText": "పక్కింటి వ్యక్తి",
-      "durationSec": 3.0,
+      "durationSec": 3.8,
       "transition": "wipeleft",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
+        "evidenceImage": "assets/images/mcafee_belize_compound.jpg",
+        "evidenceCaption": "AMBERGRIS CAYE, BELIZE • NOV 2012",
         "caseCode": "CASE FILE // BELIZE 2012",
         "stampText": "WANTED",
-        "lensTarget": "2012",
+        "lensTarget": "NOV 2012",
         "footerStatus": "NEIGHBOR MURDER INVESTIGATION",
         "lines": [
-          { "text": "LOCATION: AMBERGRIS CAYE, BELIZE", "redacted": false },
-          { "text": "INCIDENT: NEIGHBOR SHOT DEAD (NOV 2012)", "redacted": true, "peel": true },
-          { "text": "POLICE TARGET: JOHN MCAFEE MANHUNT", "highlight": true },
-          { "text": "STATUS: FLED ACROSS BORDER IN DISGUISE", "redacted": false }
+          { "text": "SCENE: AMBERGRIS CAYE BEACH VILLA", "redacted": false },
+          { "text": "INCIDENT: NEIGHBOR FOUND SHOT DEAD", "redacted": true, "peel": true },
+          { "text": "POLICE TARGET: JOHN MCAFEE MANHUNT", "highlight": true }
         ]
       }
     },
     {
-      "id": "cinema_escape_stamp",
+      "id": "disguise_escape_board",
       "engine": "remotion",
-      "type": "swiss_kinetic_stamp",
+      "type": "vox_detective_board",
       "anchorText": "సినిమాను మించిన",
-      "durationSec": 2.6,
-      "transition": "cut",
+      "durationSec": 4.2,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
       "props": {
-        "stampTag": "CINEMA ESCAPE",
-        "leadText": "ఫేక్",
-        "highlightText": "హార్ట్ అటాక్!",
-        "subline": "జుట్టుకు రంగు • దవడలో గమ్ • బోర్డర్ క్రాస్!",
-        "highlightColor": "#F5C518",
-        "accentColor": "#DC2626"
+        "title": "సినిమాను మించిన ఎస్కేప్ ప్లాన్!",
+        "backgroundImage": "assets/images/mcafee_belize_compound.jpg",
+        "nodes": [
+          {
+            "image": "assets/fetched/mcafee_defcon.jpg",
+            "label": "వేషం మార్చిండు",
+            "sublabel": "జుట్టుకు రంగు & దవడలో గమ్"
+          },
+          {
+            "image": "assets/fetched/guatemala_police.jpg",
+            "label": "ఫేక్ హార్ట్ అటాక్",
+            "sublabel": "పోలీసుల కళ్లముందే డ్రామా"
+          },
+          {
+            "image": "assets/fetched/rio_dulce_guatemala.jpg",
+            "label": "బోర్డర్ క్రాస్!",
+            "sublabel": "గ్వాటెమాలాలోకి పలాయనం"
+          }
+        ]
       }
     },
     {
-      "id": "cctv_border_hunt",
+      "id": "cctv_guatemala_patrol",
       "engine": "remotion",
       "type": "cctv_target_hud",
       "anchorText": "గ్వాటెమాలా పారిపోయిండు",
-      "durationSec": 2.8,
+      "durationSec": 3.4,
       "transition": "fadeblack",
       "transitionDurationSec": 0.2,
       "props": {
-        "image": "assets/fetched/mcafee_portrait.jpg",
-        "timestamp": "12:04:12 • CAM-07",
-        "matchLabel": "BORDER CROSSED • GUATEMALA",
-        "caption": "పోలీసుల కళ్లముందే బోర్డర్ దాటిండు!"
+        "image": "assets/fetched/guatemala_police.jpg",
+        "timestamp": "23:41:09 • BORDER CAM",
+        "matchLabel": "BORDER CROSSED",
+        "caption": "పోలీసుల కళ్లముందే గ్వాటెమాలా పారిపోయిండు!"
       }
     },
     {
-      "id": "police_missed_flash",
+      "id": "rio_dulce_hideout_flash",
       "engine": "remotion",
       "type": "vox_fast_flash",
       "anchorText": "చిన్న తప్పు",
-      "durationSec": 2.6,
+      "durationSec": 3.4,
       "transition": "cut",
       "props": {
-        "image": "assets/fetched/belize_jungle.jpg",
-        "badge": "MANHUNT FAILED",
+        "image": "assets/fetched/rio_dulce_guatemala.jpg",
+        "badge": "RIO DULCE • GUATEMALA",
         "title": "కానీ... అక్కడే ఒక చిన్న తప్పు!",
-        "motion": "punch_in"
+        "motion": "pan_right"
       }
     },
     {
-      "id": "wiki_secret_interview",
+      "id": "wiki_vice_interview",
       "engine": "remotion",
       "type": "doc_web_footage_card",
       "anchorText": "సీక్రెట్ ఇంటర్వ్యూ",
-      "durationSec": 3.0,
+      "durationSec": 3.8,
       "transition": "smoothleft",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
-        "image": "assets/fetched/mcafee_wiki.png",
+        "image": "assets/fetched/mcafee_wiki_vice.png",
+        "imageFit": "contain",
+        "pageBg": "#FFFFFF",
         "urlLabel": "en.wikipedia.org/wiki/John_McAfee",
-        "badge": "SECRET INTERVIEW",
+        "badge": "VICE INTERVIEW",
         "headline": "పరారీలో ఉండి రిపోర్టర్ కు ఇంటర్వ్యూ!",
         "subtext": "ఆ ఒక్క సెల్ఫీ ఫోటోనే మొత్తం ప్లాన్ ను కూల్చేసింది",
         "credit": "Source: Wikipedia"
@@ -262,33 +308,36 @@
       "engine": "remotion",
       "type": "ui_kinetic_phone",
       "anchorText": "జీపీఎస్ లొకేషన్",
-      "durationSec": 3.2,
+      "durationSec": 4.2,
       "transition": "wipeleft",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
         "breakingTag": "EXIF METADATA LEAKED",
-        "breakingTitle": "ఫోటోలో జీపీఎస్ లొకేషన్ దొరికింది!",
+        "breakingTitle": "ఫోటోలో జీపీఎస్ లొకేషన్ బయటపడింది!",
+        "screenImage": "assets/images/mcafee_exif_trace.jpg",
+        "exifLines": [
+          "CAMERA: iPhone 4S // VICE PHOTO",
+          "GPS LAT: 15° 39' 29.4\" N",
+          "GPS LON: 88° 59' 31.8\" W",
+          "TARGET: RIO DULCE, GUATEMALA"
+        ],
         "quoteHighlight": "GPS: 15.658° N, 88.994° W — CAUGHT!",
-        "accentColor": "#38BDF8",
-        "messages": [
-          { "sender": "REPORTER", "text": "ఇప్పుడే మెకాఫీతో ఫోటో ఆన్‌లైన్ లో పెట్టా...", "side": "left" },
-          { "sender": "POLICE", "text": "EXIF GPS లొకేషన్ లాక్ అయింది — రౌండ్ అప్!", "side": "left" }
-        ]
+        "accentColor": "#38BDF8"
       }
     },
     {
-      "id": "cyber_broll_clip",
+      "id": "cyber_typing_footage",
       "engine": "ffmpeg",
       "type": "raw_clip",
-      "input": "assets/fetched/cyber_broll.mp4",
+      "input": "assets/fetched/typing_cyber_clip.mp4",
       "anchorText": "సైబర్ సెక్యూరిటీ",
-      "durationSec": 2.6,
+      "durationSec": 3.2,
       "transition": "cut",
       "props": {
         "fit": "cover",
         "vignette": true,
         "filmGrain": true,
-        "sourceCredit": "Source: Wikimedia / Archive"
+        "sourceCredit": "Source: Wikimedia Commons"
       }
     },
     {
@@ -296,18 +345,18 @@
       "engine": "remotion",
       "type": "vox_red_circle_news",
       "anchorText": "నిమిషాల్లో అరెస్ట్",
-      "durationSec": 3.2,
+      "durationSec": 4.0,
       "transition": "smoothleft",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
         "topBanner": "DEC 2012 • ARRESTED",
         "masthead": "GLOBAL CYBER ARCHIVE",
-        "date": "GUATEMALA CITY",
+        "date": "GUATEMALA CITY • DEC 5, 2012",
         "subjectCutout": "assets/cutouts/mcafee_bw.png",
-        "insetPhoto": "assets/fetched/belize_jungle.jpg",
+        "insetPhoto": "assets/fetched/rio_dulce_guatemala.jpg",
         "headline": "ఒక్క ఫోటో మెటాడేటాతో అరెస్ట్!",
-        "highlightedText": "ఒక్క ఫోటోలోని సీక్రెట్ డేటా వల్ల అరెస్ట్",
-        "subcopy": "యాంటీవైరస్ గాడ్ ఫాదర్ ను నిమిషాల్లో ట్రాక్ చేసిన పోలీసులు.",
+        "highlightedText": "ఒక్క ఫోటో మెటాడేటాతో అరెస్ట్",
+        "subcopy": "యాంటీవైరస్ గాడ్ ఫాదర్ ను నిమిషాల్లో ట్రాక్ చేసిన గ్వాటెమాలా పోలీసులు.",
         "circleColor": "#B91C1C"
       }
     },
@@ -316,32 +365,36 @@
       "engine": "remotion",
       "type": "doc_dark_news_quote_inset",
       "anchorText": "స్పెయిన్ జైల్లో",
-      "durationSec": 3.0,
+      "durationSec": 4.0,
       "transition": "fade",
-      "transitionDurationSec": 0.2,
+      "transitionDurationSec": 0.25,
       "props": {
         "publication": "BARCELONA PRISON • 2021",
         "headline": "స్పెయిన్ జైల్లో అనుమానాస్పద మరణం!",
         "date": "JUNE 23, 2021",
         "quoteText": "Getting subtle messages from U.S. officials... If I suicide myself, I didn't. I was whackd.",
         "highlightPhrase": "If I suicide myself, I didn't.",
-        "insetImage": "assets/fetched/barcelona_city.jpg"
+        "insetImage": "assets/fetched/barcelona_prison.jpg"
       }
     },
     {
-      "id": "warning_post_stamp",
+      "id": "whackd_warning_spotlight",
       "engine": "remotion",
-      "type": "swiss_kinetic_stamp",
+      "type": "spotlight_evidence",
       "anchorText": "చనిపోయే ముందే",
-      "durationSec": 2.8,
-      "transition": "cut",
+      "durationSec": 4.0,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
       "props": {
-        "stampTag": "CHILLING WARNING",
-        "leadText": "ఆత్మహత్య",
-        "highlightText": "అనుకోకండి!",
-        "subline": "చనిపోయే ముందే మెకాఫీ పెట్టిన సీక్రెట్ పోస్ట్!",
-        "highlightColor": "#DC2626",
-        "accentColor": "#F5C518"
+        "image": "assets/fetched/mcafee_serious.jpg",
+        "badge": "CHILLING TWEET • 2019",
+        "title": "చనిపోయే ముందే సీక్రెట్ వార్నింగ్!",
+        "matchLabel": "ఆత్మహత్య అనుకోకండి — $WHACKD",
+        "subtitle": "నన్ను జైల్లో చంపేస్తే దాన్ని ఆత్మహత్య అనుకోకండి అని ముందే రాసిండు!",
+        "focusX": 50,
+        "focusY": 42,
+        "accent": "#DC2626",
+        "highlight": "#F5C518"
       }
     },
     {
@@ -349,26 +402,26 @@
       "engine": "remotion",
       "type": "vox_timeline_scroll",
       "anchorText": "ఆత్మహత్యా లేక",
-      "durationSec": 3.0,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.2,
+      "durationSec": 3.8,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.25,
       "props": {
         "title": "జాన్ మెకాఫీ — వైల్డ్ టైమ్‌లైన్",
         "items": [
           {
             "year": "1987",
-            "label": "మొదటి యాంటీవైరస్ — బిలియనీర్ రైజ్",
-            "image": "assets/fetched/mcafee_portrait.jpg"
+            "label": "ప్రపంచంలోనే మొదటి యాంటీవైరస్ — బిలియనీర్ రైజ్",
+            "image": "assets/images/mcafee_retro_antivirus.jpg"
           },
           {
             "year": "2012",
             "label": "హార్ట్ అటాక్ ఎస్కేప్ & EXIF ఫోటోతో అరెస్ట్",
-            "image": "assets/fetched/belize_jungle.jpg"
+            "image": "assets/images/mcafee_exif_trace.jpg"
           },
           {
             "year": "2021",
             "label": "స్పెయిన్ జైల్లో మిస్టరీ మరణం — వార్నింగ్ పోస్ట్",
-            "image": "assets/fetched/barcelona_city.jpg"
+            "image": "assets/fetched/barcelona_prison.jpg"
           }
         ]
       }
@@ -378,12 +431,12 @@
       "engine": "remotion",
       "type": "parallax_showcase",
       "anchorText": "కామెంట్ లో",
-      "durationSec": 3.2,
+      "durationSec": 4.2,
       "transition": "dissolve",
-      "transitionDurationSec": 0.25,
+      "transitionDurationSec": 0.3,
       "props": {
-        "image": "assets/fetched/mcafee_portrait.jpg",
-        "badge": "HACKED BY ONE PHOTO",
+        "image": "assets/fetched/mcafee_defcon.jpg",
+        "badge": "MYSTERY UNSOLVED",
         "title": "ఇది ఆత్మహత్యా లేక మర్డరా?",
         "caption": "మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!",
         "accent": "#DC2626"

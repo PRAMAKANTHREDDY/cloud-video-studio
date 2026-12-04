@@ -97,7 +97,7 @@ jobs:
           path: |
             assets/fetched
             out/media_manifest.json
-          key: fetched-media-v1-${{ hashFiles('storyboard.json', 'scripts/fetch_media.py') }}
+          key: fetched-media-v2-${{ hashFiles('storyboard.json', 'scripts/fetch_media.py') }}
 
       - if: steps.voice_check.outputs.need_media_browser == 'true' && steps.media_cache.outputs.cache-hit != 'true'
         name: Cache Playwright Chromium for website captures
@@ -130,7 +130,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: assets/cutouts
-          key: cutouts-v1-${{ hashFiles('storyboard.json', 'assets/images/**', 'assets/fetched/**', 'scripts/prepare_cutouts.py') }}
+          key: cutouts-v2-${{ hashFiles('storyboard.json', 'assets/images/**', 'assets/fetched/**', 'scripts/prepare_cutouts.py') }}
 
       - if: steps.voice_check.outputs.has_cutouts == 'true' && steps.cutouts_cache.outputs.cache-hit != 'true'
         name: Generate transparent PNG / white-sticker cutouts via rembg
@@ -507,4 +507,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: qa-contact-sheet-${{ matrix.aspect }}
-          path: out/contact_sheet_${{ matrix.aspect }}.jpg
+          path: |
+            out/contact_sheet_${{ matrix.aspect }}.jpg
+            out/qa_frames/*.jpg

@@ -24,9 +24,8 @@ function resolveAsset(raw: unknown): string {
 }
 
 /**
- * Framed Web / News Broadcast Footage & Website Capture Card.
- * Renders a fetched video clip (`props.video`) or website/article/image (`props.image`)
- * inside an editorial browser/monitor frame with source badge, headline, and attribution pill.
+ * Framed Web / News Broadcast Footage & Uncropped Website Capture Card.
+ * Uses `contain` padding for web articles by default so left/right margins are NEVER clipped.
  */
 export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical }) => {
   const frame = useCurrentFrame();
@@ -42,11 +41,13 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
   const keepAudio = Boolean(props.keepAudio ?? false);
   const startFromSec = Number(props.startFromSec ?? 0);
   const accent = String(props.accentColor ?? theme.accent ?? "#EF4444");
+  const imageFit = String(props.imageFit ?? "contain") as "contain" | "cover";
+  const pageBg = String(props.pageBg ?? "#FFFFFF");
 
   const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
   const scaleIn = interpolate(enter, [0, 1], [0.95, 1]);
   const slideY = interpolate(enter, [0, 1], [36, 0]);
-  const slowZoom = interpolate(frame, [0, durationInFrames], [1.0, 1.07]);
+  const slowZoom = interpolate(frame, [0, durationInFrames], [1.0, 1.05]);
   const badgePulse = 0.7 + 0.3 * Math.sin((frame / fps) * 6);
 
   return (
@@ -54,10 +55,10 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
       style={{
         backgroundColor: "#0B0E14",
         backgroundImage:
-          "radial-gradient(circle at 50% 25%, rgba(30,41,59,0.75) 0%, #0B0E14 72%)",
+          "radial-gradient(circle at 50% 25%, rgba(30,41,59,0.78) 0%, #0B0E14 72%)",
         color: "#F8FAFC",
         fontFamily: theme.fontFamily,
-        padding: isVertical ? "116px 40px 88px" : "48px 88px",
+        padding: isVertical ? "104px 40px 84px" : "48px 88px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -68,16 +69,15 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
       {/* Editorial Frame Window */}
       <div
         style={{
-          flex: headline ? 1 : undefined,
-          minHeight: isVertical ? 680 : 540,
-          maxHeight: isVertical ? 1040 : 660,
+          flex: 1,
+          maxHeight: isVertical ? 1240 : 680,
           display: "flex",
           flexDirection: "column",
           borderRadius: 18,
           overflow: "hidden",
-          border: "1.5px solid rgba(255,255,255,0.16)",
+          border: "2px solid rgba(255,255,255,0.18)",
           backgroundColor: "#111622",
-          boxShadow: "0 28px 70px rgba(0,0,0,0.65)",
+          boxShadow: "0 28px 70px rgba(0,0,0,0.68)",
           transform: `translateY(${slideY}px) scale(${scaleIn})`,
           opacity: enter,
         }}
@@ -85,31 +85,30 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
         {/* Top Browser / Broadcast Chrome Bar */}
         <div
           style={{
-            height: isVertical ? 58 : 50,
+            height: isVertical ? 60 : 50,
             padding: "0 20px",
             backgroundColor: "#181E2E",
-            borderBottom: "1px solid rgba(255,255,255,0.1)",
+            borderBottom: "1px solid rgba(255,255,255,0.12)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: 16,
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#EF4444" }} />
-            <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#F59E0B" }} />
-            <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#10B981" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+            <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#EF4444", flexShrink: 0 }} />
+            <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#F59E0B", flexShrink: 0 }} />
+            <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#10B981", flexShrink: 0 }} />
             <span
               style={{
-                marginLeft: 12,
+                marginLeft: 10,
                 fontSize: isVertical ? 22 : 20,
                 color: "#CBD5E1",
                 fontWeight: 600,
-                letterSpacing: "0.02em",
                 overflow: "hidden",
                 whiteSpace: "nowrap",
                 textOverflow: "ellipsis",
-                maxWidth: isVertical ? 520 : 960,
               }}
             >
               {urlLabel}
@@ -130,6 +129,7 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
                 fontWeight: 800,
                 color: "#F8FAFC",
                 letterSpacing: "0.06em",
+                flexShrink: 0,
               }}
             >
               <span
@@ -147,7 +147,18 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
         </div>
 
         {/* Main Media Viewport */}
-        <div style={{ position: "relative", flex: 1, overflow: "hidden", backgroundColor: "#05070B" }}>
+        <div
+          style={{
+            position: "relative",
+            flex: 1,
+            overflow: "hidden",
+            backgroundColor: imageSrc && imageFit === "contain" ? pageBg : "#05070B",
+            padding: imageSrc && imageFit === "contain" ? "16px 18px" : 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           {videoSrc ? (
             <OffthreadVideo
               src={videoSrc}
@@ -161,26 +172,12 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
               style={{
                 width: "100%",
                 height: "100%",
-                objectFit: "cover",
+                objectFit: imageFit,
                 objectPosition: "top center",
-                transform: `scale(${slowZoom})`,
+                transform: imageFit === "cover" ? `scale(${slowZoom})` : undefined,
               }}
             />
-          ) : (
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#64748B",
-                fontSize: 28,
-              }}
-            >
-              No media asset provided
-            </div>
-          )}
+          ) : null}
 
           {credit ? (
             <div
@@ -190,11 +187,11 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
                 bottom: 18,
                 padding: "6px 14px",
                 borderRadius: 8,
-                backgroundColor: "rgba(11,14,20,0.78)",
-                border: "1px solid rgba(255,255,255,0.16)",
+                backgroundColor: "rgba(11,14,20,0.82)",
+                border: "1px solid rgba(255,255,255,0.18)",
                 fontSize: 18,
-                color: "#E2E8F0",
-                fontWeight: 600,
+                color: "#F8FAFC",
+                fontWeight: 700,
               }}
             >
               {credit}
@@ -205,35 +202,14 @@ export const DocWebFootageCard: React.FC<Props> = ({ props, theme, isVertical })
 
       {/* Editorial Lower Headline & Subtext */}
       {headline || subtext ? (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-            opacity: enter,
-          }}
-        >
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, opacity: enter }}>
           {headline ? (
-            <div
-              style={{
-                fontSize: isVertical ? 44 : 42,
-                fontWeight: 900,
-                lineHeight: 1.26,
-                color: "#F8FAFC",
-              }}
-            >
+            <div style={{ fontSize: isVertical ? 44 : 42, fontWeight: 900, lineHeight: 1.26, color: "#F8FAFC" }}>
               {headline}
             </div>
           ) : null}
           {subtext ? (
-            <div
-              style={{
-                fontSize: isVertical ? 28 : 26,
-                fontWeight: 500,
-                lineHeight: 1.32,
-                color: "#94A3B8",
-              }}
-            >
+            <div style={{ fontSize: isVertical ? 28 : 26, fontWeight: 600, lineHeight: 1.3, color: "#CBD5E1" }}>
               {subtext}
             </div>
           ) : null}

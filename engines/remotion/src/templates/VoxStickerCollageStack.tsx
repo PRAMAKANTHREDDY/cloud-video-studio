@@ -155,26 +155,34 @@ export const VoxStickerCollageStack: React.FC<Props> = ({ props, theme, isVertic
         </div>
       ) : null}
 
-      {/* Center Hero White-Sticker Cutout Rising in Foreground */}
+      {/* Center Hero White-Sticker Cutout — cleanly masked inside circular medallion bottom when solo */}
       {heroCutout ? (
         <div
           style={{
             position: "absolute",
             left: "50%",
-            top: isVertical ? "45%" : "49%",
-            width: isVertical ? 600 : 580,
-            height: isVertical ? 680 : 620,
+            top: isVertical ? "44%" : "48%",
+            width: isVertical ? 596 : 544,
+            height: isVertical ? 596 : 544,
+            borderRadius: !leftCutout && !rightCutout ? "0 0 50% 50%" : undefined,
+            overflow: !leftCutout && !rightCutout ? "hidden" : "visible",
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-end",
             justifyContent: "center",
-            transform: `translate(-50%, ${interpolate(heroIn, [0, 1], [220, -50])}%) translate(${boilX}px, ${boilY}px) rotate(${boilRot}deg)`,
+            transform: `translate(-50%, ${interpolate(heroIn, [0, 1], [160, -50])}%) translate(${boilX}px, ${boilY}px) rotate(${boilRot}deg)`,
             opacity: heroIn,
             zIndex: 10,
           }}
         >
           <Img
             src={heroCutout}
-            style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", filter: WHITE_STICKER_FILTER }}
+            style={{
+              width: "96%",
+              height: "96%",
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              filter: WHITE_STICKER_FILTER,
+            }}
           />
         </div>
       ) : null}

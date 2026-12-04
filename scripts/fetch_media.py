@@ -262,7 +262,11 @@ def search_wikimedia_images(query: str, max_size: int) -> list[dict[str, Any]]:
     data = request_with_retry("GET", url, params=params).json()
     pages = (data.get("query") or {}).get("pages") or {}
     out: list[dict[str, Any]] = []
+    bad_keywords = ("shoot", "rampage", "bodycam", "graphic", "autopsy", "execution", "homicide")
     for page in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+        title_lower = str(page.get("title", "")).lower()
+        if any(b in title_lower for b in bad_keywords):
+            continue
         infos = page.get("imageinfo") or []
         if not infos:
             continue
@@ -730,7 +734,11 @@ def search_wikimedia_videos(query: str) -> list[dict[str, Any]]:
     data = request_with_retry("GET", "https://commons.wikimedia.org/w/api.php", params=params).json()
     pages = (data.get("query") or {}).get("pages") or {}
     out: list[dict[str, Any]] = []
+    bad_keywords = ("shoot", "rampage", "bodycam", "graphic", "autopsy", "execution", "homicide")
     for page in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+        title_lower = str(page.get("title", "")).lower()
+        if any(b in title_lower for b in bad_keywords):
+            continue
         infos = page.get("imageinfo") or []
         if not infos:
             continue
@@ -933,11 +941,13 @@ def fetch_web_screenshot(item: dict[str, Any], out_path: Path) -> dict[str, Any]
     height = int(item.get("height", 800) or 800)
     dpr = float(item.get("deviceScaleFactor", 2) or 2)
     scroll_y = int(item.get("scrollY", 0) or 0)
+    scroll_to_text = str(item.get("scrollToText", "")).strip()
     full_page = bool(item.get("fullPage", False))
     dark_mode = bool(item.get("darkMode", False))
     wait_ms = int(item.get("waitMs", 1500) or 1500)
     hide_cookies = bool(item.get("hideCookies", True))
     selector = item.get("selector")
+    clip_selector = bool(item.get("clipSelector", False))
     highlight_raw = item.get("highlightText")
     highlights = (
         [highlight_raw]
@@ -981,14 +991,29 @@ def fetch_web_screenshot(item: dict[str, Any], out_path: Path) -> dict[str, Any]
             page.add_style_tag(
                 content="""
                 [id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i],
-                [aria-label*="cookie" i], .fc-consent-root, #onetrust-consent-sdk {
+                [aria-label*="cookie" i], .fc-consent-root, #onetrust-consent-sdk,
+                #siteNotice, #centralNotice, .cn-fundraising, .frb-inline,
+                .vector-header-container, #mw-head, #mw-panel, .mw-editsection, .vector-page-toolbar {
                   display: none !important;
                   visibility: hidden !important;
                 }
+                body { padding: 12px 18px !important; }
                 """
             )
 
-        if scroll_y > 0:
+        if scroll_to_text:
+            page.evaluate(
+                """
+                (needle) => {
+                  const els = Array.from(document.querySelectorAll("p, li, h2, h3, blockquote, article div"));
+                  const hit = els.find((el) => (el.innerText || "").toLowerCase().includes(needle.toLowerCase()));
+                  if (hit) hit.scrollIntoView({ behavior: "instant", block: "center" });
+                }
+                """,
+                scroll_to_text,
+            )
+            page.wait_for_timeout(300)
+        elif scroll_y > 0:
             page.evaluate(f"window.scrollTo(0, {scroll_y})")
             page.wait_for_timeout(300)
 
@@ -1033,7 +1058,7 @@ def fetch_web_screenshot(item: dict[str, Any], out_path: Path) -> dict[str, Any]
         if is_jpg:
             ss_kwargs["quality"] = 90
 
-        if isinstance(selector, str) and selector.strip():
+        if isinstance(selector, str) and selector.strip() and clip_selector:
             loc = page.locator(selector.strip()).first
             loc.screenshot(**ss_kwargs)
         else:
