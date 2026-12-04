@@ -1,10 +1,14 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
+import { ArcadeGamingHud } from "./templates/ArcadeGamingHud";
 import { BlueHubVerifiedNodes } from "./templates/BlueHubVerifiedNodes";
 import { CardDeck3D } from "./templates/CardDeck3D";
 import { CctvTargetHud } from "./templates/CctvTargetHud";
 import { ChalkboardSketchNote } from "./templates/ChalkboardSketchNote";
+import { CinemaBoxOfficeMarquee } from "./templates/CinemaBoxOfficeMarquee";
+import { ComedyReactionBurst } from "./templates/ComedyReactionBurst";
+import { ComicActionPanels } from "./templates/ComicActionPanels";
 import { CrimsonPuppeteerNoir } from "./templates/CrimsonPuppeteerNoir";
 import { DocClassifiedDossier } from "./templates/DocClassifiedDossier";
 import { EditorialHeadline } from "./templates/EditorialHeadline";
@@ -20,15 +24,19 @@ import { IsoMoneyFlow } from "./templates/IsoMoneyFlow";
 import { KineticTextWallCutout } from "./templates/KineticTextWallCutout";
 import { MacroPortalMatchCut } from "./templates/MacroPortalMatchCut";
 import { MetricCounter } from "./templates/MetricCounter";
+import { MusicVinylPlayer } from "./templates/MusicVinylPlayer";
 import { ParallaxShowcase } from "./templates/ParallaxShowcase";
+import { PastelBentoShowcase } from "./templates/PastelBentoShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
 import { RisoHalftoneCollage } from "./templates/RisoHalftoneCollage";
 import { SplitCompare } from "./templates/SplitCompare";
 import { SplitWipeSlider } from "./templates/SplitWipeSlider";
+import { SportsVersusClash } from "./templates/SportsVersusClash";
 import { SpotlightEvidence } from "./templates/SpotlightEvidence";
 import { SwissKineticStamp } from "./templates/SwissKineticStamp";
 import { TechBlueprintCutaway } from "./templates/TechBlueprintCutaway";
 import { TextBehindSubjectAccused } from "./templates/TextBehindSubjectAccused";
+import { TravelBoardingPostcard } from "./templates/TravelBoardingPostcard";
 import { UiKineticPhone } from "./templates/UiKineticPhone";
 import { VhsCrtBroadcast } from "./templates/VhsCrtBroadcast";
 import { VoxColorBandDiorama } from "./templates/VoxColorBandDiorama";
@@ -220,6 +228,30 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "editorial_magazine_cover":
       content = <EditorialMagazineCover props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "cinema_boxoffice_marquee":
+      content = <CinemaBoxOfficeMarquee props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "comic_action_panels":
+      content = <ComicActionPanels props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "music_vinyl_player":
+      content = <MusicVinylPlayer props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "arcade_gaming_hud":
+      content = <ArcadeGamingHud props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pastel_bento_showcase":
+      content = <PastelBentoShowcase props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sports_versus_clash":
+      content = <SportsVersusClash props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "travel_boarding_postcard":
+      content = <TravelBoardingPostcard props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "comedy_reaction_burst":
+      content = <ComedyReactionBurst props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

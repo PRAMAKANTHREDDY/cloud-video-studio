@@ -47,7 +47,15 @@ export type RemotionSceneType =
   | "split_wipe_slider"
   | "wiretap_audio_wave"
   | "card_deck_3d"
-  | "editorial_magazine_cover";
+  | "editorial_magazine_cover"
+  | "cinema_boxoffice_marquee"
+  | "comic_action_panels"
+  | "music_vinyl_player"
+  | "arcade_gaming_hud"
+  | "pastel_bento_showcase"
+  | "sports_versus_clash"
+  | "travel_boarding_postcard"
+  | "comedy_reaction_burst";
 
 export type TransitionType =
   | "cut"

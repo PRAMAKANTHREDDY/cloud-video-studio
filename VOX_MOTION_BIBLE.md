@@ -72,6 +72,14 @@ Visual references are archived in `docs/style_references/`.
 | **Call Intercept / Voice Print / Verbatim Testimony** | `wiretap_audio_wave` | `ref_52` | Obsidian audio-lab grid + pulsing amber/crimson frequency spectrum & oscilloscope wave + `CALL INTERCEPTED` badge + quote card |
 | **Ranked Lists / Exhibits / Case-Study Card Deck** | `card_deck_3d` | `ref_53` | Sleek 3D fanned frosted-glass vertical cards with center active rim-lit `01` hero card + animated metric progress bars |
 | **Investigative Profile / Manhunt Cover Feature** | `editorial_magazine_cover` | `ref_54` | Crimson-bordered TIME/Wired magazine cover with giant serif masthead layered behind monochrome `rembg` portrait cutout |
+| **Movie Box-Office / OTT Records / Awards** | `cinema_boxoffice_marquee` | `ref_55` | Royal purple velvet + chasing golden marquee bulbs + spotlight cones + gleaming gold box-office counter & stars |
+| **Pop-Art Comic / Manga Twists / Easter Eggs** | `comic_action_panels` | `ref_56` | Canary-yellow Ben-Day dots + 3 slamming ink-bordered comic panels + manga speed-lines + rotated starburst callout |
+| **Songs / Soundtracks / Viral Audio / Podcasts** | `music_vinyl_player` | `ref_57` | Iridescent gradient + spinning black vinyl record sliding out of album cover + bouncing equalizer + scrubber + lyrics |
+| **Gaming / Esports / Skill Challenges / Boss Metaphors** | `arcade_gaming_hud` | `ref_58` | Scrolling synthwave perspective grid + segmented `P1` vs `BOSS` HP bars + `LEVEL UP!` banner + stat meters |
+| **Creator Recaps / App Launches / Top-4 Highlights** | `pastel_bento_showcase` | `ref_59` | Bright warm cream + 4 rounded tactile pastel bento tiles (`mint`, `coral`, `yellow`, `lavender`) with chunky offset shadows |
+| **IPL / Sports Matchups / Actor & Product Rivalries** | `sports_versus_clash` | `ref_60` | Diagonal cobalt-vs-orange split teams + slamming metallic `VS` center medallion + racing head-to-head stat bars |
+| **Travel Stories / City Jumps / Destination Guides** | `travel_boarding_postcard` | `ref_61` | Turquoise-sand backdrop + perforated boarding pass + animated curved flight path (`HYD ✈ TKY`) + arrival stamp |
+| **Comedy / Roasting / Memes / Jaw-Drop Moments** | `comedy_reaction_burst` | `ref_62` | Rotating orange/yellow sunburst rays + elastic comic-bordered reaction card + floating sticker pills |
 | **Medical / Scientific Mechanism (e.g., Lung Soot)** | `vox_lung_autopsy` | Custom SVG | Full-screen animated anatomical SVG cross-section with particle flow → whip-reveal forensic laser scan + impact stamp with micro-shake |
 | **Investigation Web / Connections** | `vox_detective_board` | Detective Board | Dark corkboard + sequentially pinned polaroid cutouts connected by self-drawing crimson yarn strings |
 | **Macro Evidence Spotlight** | `spotlight_evidence` | Forensic Lens | Darkened evidence photo + sweeping radial spotlight + pulsing crosshair reticle + verdict stamp |
@@ -82,13 +90,21 @@ Visual references are archived in `docs/style_references/`.
 
 ## 2.5 Smart Style Selection Rules (CRITICAL — ZERO Forceful Injection!)
 
-Having **47 templates** (`ref_01`–`ref_54`) does **NOT** mean cramming every style into one video! Always choose templates **only when the narration beat genuinely calls for them**, keeping a cohesive visual tone per episode:
+Having **55 templates** (`ref_01`–`ref_62`) does **NOT** mean cramming every style into one video! Always choose templates **only when the narration beat genuinely calls for them**, keeping a cohesive visual tone per episode:
 
 1. **Match Style Family to Episode Genre:**
-   - **True-Crime / History / Geopolitics / Investigative Documentaries:** Lead with the **Vox / Johnny Harris Editorial Family** (`vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, `vox_sticker_collage`, `vox_timeline_scroll`, `vox_population_grid`, `vox_concentric_hierarchy`, `vox_comparison_matrix`, `vox_detective_board`, `spotlight_evidence`, `doc_classified_dossier`, `riso_halftone_collage`, `cctv_target_hud`, `vhs_crt_broadcast`, `wiretap_audio_wave`, `editorial_magazine_cover`, `crimson_puppeteer_noir`, `map`). Do **NOT** randomly inject neon-purple `iman_orbit_pills` unless a specific beat explicitly explains a psychological trap or modern mind-trick!
+   - **True-Crime / History / Geopolitics / Investigative Documentaries:** Lead with the **Vox / Johnny Harris Editorial Family** (`vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, `vox_sticker_collage`, `vox_timeline_scroll`, `vox_population_grid`, `vox_concentric_hierarchy`, `vox_comparison_matrix`, `vox_detective_board`, `spotlight_evidence`, `doc_classified_dossier`, `riso_halftone_collage`, `cctv_target_hud`, `vhs_crt_broadcast`, `wiretap_audio_wave`, `editorial_magazine_cover`, `crimson_puppeteer_noir`, `map`). Do **NOT** randomly inject neon-purple `iman_orbit_pills` or bright comic `comic_action_panels` unless a beat explicitly matches!
    - **Psychology / Business / Finance / AI / Creator Growth / Self-Improvement:** Lead with the **Iman Gadzhi / Financial Terminal Dark-Glow Family** (`iman_orbit_pills`, `iman_icon_vs_grid`, `iman_glass_network`, `iman_3d_stage`, `fin_crash_terminal`, `iso_money_flow`, `blue_hub_verified_nodes`, `card_deck_3d`, `kinetic_text_wall_cutout`, `text_behind_subject_accused`, `vox_data_chart`) mixed cleanly with selective `vox_color_band` or `vox_comparison_matrix` beats for data clarity.
+   - **Entertainment / Cinema / Music / Gaming / Sports / Travel / Comedy:** Lead with the **Vibrant Pop-Culture Family** (`cinema_boxoffice_marquee`, `comic_action_panels`, `music_vinyl_player`, `arcade_gaming_hud`, `pastel_bento_showcase`, `sports_versus_clash`, `travel_boarding_postcard`, `comedy_reaction_burst`) paired selectively with `macro_portal_match_cut` and `swiss_kinetic_stamp`. Never dump dark crime noir onto lighthearted entertainment stories unless turning to a serious scandal beat!
    - **Hybrid / Tech / Education / Engineering / Macro Explainers:** Pair Vox paper infographics (`vox_data_chart`, `vox_population_grid`, `vox_comparison_matrix`, `vox_red_circle_news`) with `tech_blueprint_cutaway`, `chalkboard_sketch`, `split_wipe_slider`, `ui_kinetic_phone`, `flat_vector_orbital`, `macro_portal_match_cut`, and `swiss_kinetic_stamp`!
 2. **Never Force a Chart, Grid, or Map Without Real Substance:**
+   - Only use `cinema_boxoffice_marquee` for movie revenue milestones, awards, or blockbuster records.
+   - Only use `comic_action_panels` or `comedy_reaction_burst` for pop-culture twists, anime/movie lore, or playful comedic punchlines.
+   - Only use `music_vinyl_player` for tracks, soundtracks, viral songs, or audio highlights.
+   - Only use `arcade_gaming_hud` for gaming videos, challenges, or boss/stat comparisons.
+   - Only use `pastel_bento_showcase` for upbeat creator recaps, positive metrics, or app launches.
+   - Only use `sports_versus_clash` for real team/player/brand head-to-head matchups.
+   - Only use `travel_boarding_postcard` for travel routes, city jumps, or destination guides.
    - Only use `kinetic_text_wall_cutout`, `text_behind_subject_accused`, or `crimson_puppeteer_noir` for bold character hooks, dark exposes, or hidden-control thesis reveals.
    - Only use `macro_portal_match_cut` for zoom/match-cut transitions or fast series hooks (`01 / 08`).
    - Only use `blue_hub_verified_nodes` when mapping a central platform/AI tool to 4 verified users or components.
