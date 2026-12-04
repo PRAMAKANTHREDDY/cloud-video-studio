@@ -27,8 +27,28 @@ import { MetricCounter } from "./templates/MetricCounter";
 import { MusicVinylPlayer } from "./templates/MusicVinylPlayer";
 import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { PastelBentoShowcase } from "./templates/PastelBentoShowcase";
+import { PolAllianceRadar } from "./templates/PolAllianceRadar";
+import { PolApprovalTracker } from "./templates/PolApprovalTracker";
+import { PolBreakingNewsroom } from "./templates/PolBreakingNewsroom";
+import { PolBudgetTreemap } from "./templates/PolBudgetTreemap";
+import { PolDiplomaticSummit } from "./templates/PolDiplomaticSummit";
+import { PolElectionSwing } from "./templates/PolElectionSwing";
+import { PolIdeologyCompass } from "./templates/PolIdeologyCompass";
+import { PolParliamentHemicycle } from "./templates/PolParliamentHemicycle";
+import { PolPolicyGazette } from "./templates/PolPolicyGazette";
+import { PolSanctionsEmbargo } from "./templates/PolSanctionsEmbargo";
 import { QuoteCard } from "./templates/QuoteCard";
 import { RisoHalftoneCollage } from "./templates/RisoHalftoneCollage";
+import { SciAmberMainframe } from "./templates/SciAmberMainframe";
+import { SciCyberpunkGlitch } from "./templates/SciCyberpunkGlitch";
+import { SciDnaCrispr } from "./templates/SciDnaCrispr";
+import { SciHologramHud } from "./templates/SciHologramHud";
+import { SciMechaVisor } from "./templates/SciMechaVisor";
+import { SciMultiverseNexus } from "./templates/SciMultiverseNexus";
+import { SciNeuralSynapse } from "./templates/SciNeuralSynapse";
+import { SciQuantumBloch } from "./templates/SciQuantumBloch";
+import { SciSpacetimeWell } from "./templates/SciSpacetimeWell";
+import { SciStarshipOrbit } from "./templates/SciStarshipOrbit";
 import { SplitCompare } from "./templates/SplitCompare";
 import { SplitWipeSlider } from "./templates/SplitWipeSlider";
 import { SportsVersusClash } from "./templates/SportsVersusClash";
@@ -252,6 +272,66 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "comedy_reaction_burst":
       content = <ComedyReactionBurst props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_parliament_hemicycle":
+      content = <PolParliamentHemicycle props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_election_swing":
+      content = <PolElectionSwing props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_sanctions_embargo":
+      content = <PolSanctionsEmbargo props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_policy_gazette":
+      content = <PolPolicyGazette props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_approval_tracker":
+      content = <PolApprovalTracker props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_diplomatic_summit":
+      content = <PolDiplomaticSummit props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_budget_treemap":
+      content = <PolBudgetTreemap props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_breaking_newsroom":
+      content = <PolBreakingNewsroom props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_ideology_compass":
+      content = <PolIdeologyCompass props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_alliance_radar":
+      content = <PolAllianceRadar props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_hologram_hud":
+      content = <SciHologramHud props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_cyberpunk_glitch":
+      content = <SciCyberpunkGlitch props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_starship_orbit":
+      content = <SciStarshipOrbit props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_neural_synapse":
+      content = <SciNeuralSynapse props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_quantum_bloch":
+      content = <SciQuantumBloch props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_dna_crispr":
+      content = <SciDnaCrispr props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_spacetime_well":
+      content = <SciSpacetimeWell props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_amber_mainframe":
+      content = <SciAmberMainframe props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_multiverse_nexus":
+      content = <SciMultiverseNexus props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "sci_mecha_visor":
+      content = <SciMechaVisor props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

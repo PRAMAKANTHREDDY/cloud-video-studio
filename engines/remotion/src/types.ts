@@ -55,7 +55,27 @@ export type RemotionSceneType =
   | "pastel_bento_showcase"
   | "sports_versus_clash"
   | "travel_boarding_postcard"
-  | "comedy_reaction_burst";
+  | "comedy_reaction_burst"
+  | "pol_parliament_hemicycle"
+  | "pol_election_swing"
+  | "pol_sanctions_embargo"
+  | "pol_policy_gazette"
+  | "pol_approval_tracker"
+  | "pol_diplomatic_summit"
+  | "pol_budget_treemap"
+  | "pol_breaking_newsroom"
+  | "pol_ideology_compass"
+  | "pol_alliance_radar"
+  | "sci_hologram_hud"
+  | "sci_cyberpunk_glitch"
+  | "sci_starship_orbit"
+  | "sci_neural_synapse"
+  | "sci_quantum_bloch"
+  | "sci_dna_crispr"
+  | "sci_spacetime_well"
+  | "sci_amber_mainframe"
+  | "sci_multiverse_nexus"
+  | "sci_mecha_visor";
 
 export type TransitionType =
   | "cut"
