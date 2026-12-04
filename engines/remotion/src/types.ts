@@ -27,7 +27,15 @@ export type RemotionSceneType =
   | "iman_3d_stage"
   | "vox_org_tree"
   | "vox_geo_battle_map"
-  | "vox_parchment_explainer";
+  | "vox_parchment_explainer"
+  | "doc_classified_dossier"
+  | "fin_crash_terminal"
+  | "ui_kinetic_phone"
+  | "tech_blueprint_cutaway"
+  | "swiss_kinetic_stamp"
+  | "riso_halftone_collage"
+  | "iso_money_flow"
+  | "flat_vector_orbital";
 
 export type TransitionType =
   | "cut"

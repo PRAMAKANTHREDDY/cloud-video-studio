@@ -1,17 +1,25 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
+import { DocClassifiedDossier } from "./templates/DocClassifiedDossier";
 import { EditorialHeadline } from "./templates/EditorialHeadline";
+import { FinCrashTerminal } from "./templates/FinCrashTerminal";
+import { FlatVectorOrbital } from "./templates/FlatVectorOrbital";
 import { HookTitle } from "./templates/HookTitle";
 import { Iman3DPerspectiveStage } from "./templates/Iman3DPerspectiveStage";
 import { ImanGlassNetwork } from "./templates/ImanGlassNetwork";
 import { ImanIconVsGrid } from "./templates/ImanIconVsGrid";
 import { ImanOrbitPills } from "./templates/ImanOrbitPills";
+import { IsoMoneyFlow } from "./templates/IsoMoneyFlow";
 import { MetricCounter } from "./templates/MetricCounter";
 import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
+import { RisoHalftoneCollage } from "./templates/RisoHalftoneCollage";
 import { SplitCompare } from "./templates/SplitCompare";
 import { SpotlightEvidence } from "./templates/SpotlightEvidence";
+import { SwissKineticStamp } from "./templates/SwissKineticStamp";
+import { TechBlueprintCutaway } from "./templates/TechBlueprintCutaway";
+import { UiKineticPhone } from "./templates/UiKineticPhone";
 import { VoxColorBandDiorama } from "./templates/VoxColorBandDiorama";
 import { VoxComparisonMatrix } from "./templates/VoxComparisonMatrix";
 import { VoxConcentricHierarchy } from "./templates/VoxConcentricHierarchy";
@@ -140,6 +148,30 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "vox_parchment_explainer":
       content = <VoxParchmentExplainer props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_classified_dossier":
+      content = <DocClassifiedDossier props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "fin_crash_terminal":
+      content = <FinCrashTerminal props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "ui_kinetic_phone":
+      content = <UiKineticPhone props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "tech_blueprint_cutaway":
+      content = <TechBlueprintCutaway props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "swiss_kinetic_stamp":
+      content = <SwissKineticStamp props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "riso_halftone_collage":
+      content = <RisoHalftoneCollage props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "iso_money_flow":
+      content = <IsoMoneyFlow props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "flat_vector_orbital":
+      content = <FlatVectorOrbital props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

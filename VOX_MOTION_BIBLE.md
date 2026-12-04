@@ -52,6 +52,14 @@ Visual references are archived in `docs/style_references/`.
 | **Government / Empire / Corporate Chain of Command** | `vox_org_tree` | `ref_25` | Warm map-paper backdrop + top apex silhouette + curved dashed ink paths + star/diamond-clipped portrait nodes |
 | **Geopolitics / Wars / Historical Empire Borders** | `vox_geo_battle_map` | `ref_27`–`ref_30` | Vintage topographic map + cross-hatched territory zones + top era chapter pill + octagonal faction medallions + glowing dotted trade/influence arcs |
 | **Ancient History / "How X Works" Visual Board** | `vox_parchment_explainer` | `ref_31`–`ref_34` | Aged parchment paper + hand-painted terracotta & slate-teal brush banners + illustrated hero + animated `1 → 2 → 3 → 4` step flow |
+| **Classified Dossier / Leaked Memo / Declassified Reveal** | `doc_classified_dossier` | `ref_35` | Overhead walnut desk + aged ivory dossier + peeling black redaction strips + sweeping yellow highlighter + `CLASSIFIED` stamp + glass magnifying lens |
+| **Stock Crash / Market Boom / Financial Reversal** | `fin_crash_terminal` | `ref_36` | Obsidian terminal grid + animated emerald candlesticks rising to vertical red crash threshold + crimson plunge + frosted glass KPI cards |
+| **WhatsApp/DM Leaks / Push Alerts / Viral Messages** | `ui_kinetic_phone` | `ref_37` | 3D-tilted dark smartphone + layered Z-depth frosted chat bubbles + `BREAKING` push alert with pulsing red dot + popping quote card |
+| **Engineering Cutaway / Forensic Architecture / CAD Spec** | `tech_blueprint_cutaway` | `ref_38` | Deep cobalt blueprint grid + self-drawing white X-ray cutaway strokes + expanding cyan dimension arrows + pulsing target callout rings |
+| **Ultra-Fast Hook / Thesis Pivot / Bold Reveal Card** | `swiss_kinetic_stamp` | `ref_39` | Pure jet-black Swiss hairline grid + snapped crimson corner stamp + giant ivory headline + sweeping acid-yellow highlight block + red underline |
+| **Vintage 1970s–90s Street Photo / Zine Highlight** | `riso_halftone_collage` | `ref_40` | Warm newsprint + jagged torn-paper frame with solid black offset shadow + duotone teal/vermilion halftone dot photo + hand-drawn red circle & arrow |
+| **Shell Companies / Laundering / Supply-Chain Flow** | `iso_money_flow` | `ref_41` | Matte dark-slate isometric grid + frosted-glass 3D block nodes + glowing dotted gold & cyan directional flow ribbons + floating percentage pills |
+| **Macro Global Scale / Space / Climate / Future Cities** | `flat_vector_orbital` | `ref_42` | Deep cosmic indigo-violet starry sky + curved planetary horizon & city skyline with warm rim light + rotating dual gold/coral orbital rings |
 | **Medical / Scientific Mechanism (e.g., Lung Soot)** | `vox_lung_autopsy` | Custom SVG | Full-screen animated anatomical SVG cross-section with particle flow → whip-reveal forensic laser scan + impact stamp with micro-shake |
 | **Investigation Web / Connections** | `vox_detective_board` | Detective Board | Dark corkboard + sequentially pinned polaroid cutouts connected by self-drawing crimson yarn strings |
 | **Macro Evidence Spotlight** | `spotlight_evidence` | Forensic Lens | Darkened evidence photo + sweeping radial spotlight + pulsing crosshair reticle + verdict stamp |
@@ -62,13 +70,21 @@ Visual references are archived in `docs/style_references/`.
 
 ## 2.5 Smart Style Selection Rules (CRITICAL — ZERO Forceful Injection!)
 
-Having **24 templates** does **NOT** mean cramming every style into one video! Always choose templates **only when the narration beat genuinely calls for them**, keeping a cohesive visual tone per episode:
+Having **35 templates** (`ref_01`–`ref_42`) does **NOT** mean cramming every style into one video! Always choose templates **only when the narration beat genuinely calls for them**, keeping a cohesive visual tone per episode:
 
 1. **Match Style Family to Episode Genre:**
-   - **True-Crime / History / Geopolitics / Investigative Documentaries:** Lead with the **Vox / Johnny Harris Editorial Family** (`vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, `vox_sticker_collage`, `vox_timeline_scroll`, `vox_population_grid`, `vox_concentric_hierarchy`, `vox_comparison_matrix`, `vox_detective_board`, `spotlight_evidence`, `map`). Do **NOT** randomly inject neon-purple `iman_orbit_pills` unless a specific beat explicitly explains a psychological trap or modern mind-trick!
-   - **Psychology / Business / Finance / AI / Creator Growth / Self-Improvement:** Lead with the **Iman Gadzhi / Modern Dark-Glow Family** (`iman_orbit_pills`, `iman_icon_vs_grid`, `iman_glass_network`, `iman_3d_stage`, `vox_data_chart`) mixed cleanly with selective `vox_color_band` or `vox_comparison_matrix` beats for data clarity.
-   - **Hybrid Explainers (e.g. Stock Market Crashes, Tech Empires, Economic History):** Pair Vox paper infographics (`vox_data_chart`, `vox_population_grid`, `vox_comparison_matrix`, `vox_red_circle_news`) with selective modern dark-glow beats (`iman_glass_network`, `iman_3d_stage`) ONLY at clear Act transitions!
+   - **True-Crime / History / Geopolitics / Investigative Documentaries:** Lead with the **Vox / Johnny Harris Editorial Family** (`vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, `vox_sticker_collage`, `vox_timeline_scroll`, `vox_population_grid`, `vox_concentric_hierarchy`, `vox_comparison_matrix`, `vox_detective_board`, `spotlight_evidence`, `doc_classified_dossier`, `riso_halftone_collage`, `map`). Do **NOT** randomly inject neon-purple `iman_orbit_pills` unless a specific beat explicitly explains a psychological trap or modern mind-trick!
+   - **Psychology / Business / Finance / AI / Creator Growth / Self-Improvement:** Lead with the **Iman Gadzhi / Financial Terminal Dark-Glow Family** (`iman_orbit_pills`, `iman_icon_vs_grid`, `iman_glass_network`, `iman_3d_stage`, `fin_crash_terminal`, `iso_money_flow`, `vox_data_chart`) mixed cleanly with selective `vox_color_band` or `vox_comparison_matrix` beats for data clarity.
+   - **Hybrid / Tech / Engineering / Macro Explainers:** Pair Vox paper infographics (`vox_data_chart`, `vox_population_grid`, `vox_comparison_matrix`, `vox_red_circle_news`) with `tech_blueprint_cutaway` (when dissecting how a machine/vehicle/structure works), `ui_kinetic_phone` (when quoting real texts/alerts), `flat_vector_orbital` (for macro global/climate/future systems), and `swiss_kinetic_stamp` (for crisp Act pivots or 1–2s Short hooks)!
 2. **Never Force a Chart, Grid, or Map Without Real Substance:**
+   - Only use `doc_classified_dossier` when citing official reports, police/government files, or hidden dates/clauses.
+   - Only use `fin_crash_terminal` when showing a real boom-then-crash financial curve or percentage drop.
+   - Only use `ui_kinetic_phone` when showing messages, leaks, social alerts, or digital communications.
+   - Only use `tech_blueprint_cutaway` when breaking down physical architecture, hardware, or engineering cross-sections.
+   - Only use `swiss_kinetic_stamp` sparingly for punchy 1.5–2.5s Short hooks or sharp Act breaks.
+   - Only use `riso_halftone_collage` for gritty archival 1970s–90s street scenes or print-zine callouts.
+   - Only use `iso_money_flow` when tracing multi-hop funds, shell networks, or supply chains.
+   - Only use `flat_vector_orbital` for macro planet/city/climate/space/satellite scale beats.
    - Only use `vox_population_grid` when the script cites a real ratio/percentage or scale.
    - Only use `vox_concentric_hierarchy` when explaining power/control layers.
    - Only use `vox_comparison_matrix` or `iman_icon_vs_grid` when contrasting two concrete sides.
