@@ -1,7 +1,7 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "1984 కాలిన కారు & మట్టి పాదం — సుకుమార కురుప్ (v4 Fast Voice + Internet Media)",
+    "title": "హార్ట్ అటాక్ డ్రామా చేసి పారిపోయి... ఒక్క ఫోటోతో దొరికిన బిలియనీర్ — John McAfee",
     "language": "te",
     "burnCaptions": false,
     "captionFont": "Noto Sans Telugu",
@@ -10,10 +10,10 @@
     "fps": 30,
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": false,
-    "voiceSpeed": 1.12,
+    "voiceTrimSilence": true,
+    "voiceSpeed": 1.15,
     "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.4,
+    "voiceMaxSilenceSec": 0.25,
     "bgMusic": "",
     "bgMusicDb": -23.0,
     "autoDarkBgm": true,
@@ -22,56 +22,53 @@
     "media": [
       {
         "kind": "image_search",
-        "query": "Hindustan Ambassador car",
+        "query": "John McAfee",
         "provider": "wikimedia",
-        "orientation": "landscape",
-        "out": "assets/fetched/ambassador_real.jpg"
+        "orientation": "portrait",
+        "out": "assets/fetched/mcafee_portrait.jpg"
       },
       {
-        "kind": "video_search",
-        "query": "fire flames",
+        "kind": "image_search",
+        "query": "Belize jungle coast aerial",
         "provider": "auto",
-        "durationSec": 5,
-        "keepAudio": false,
-        "out": "assets/fetched/fire_broll.mp4"
+        "orientation": "landscape",
+        "out": "assets/fetched/belize_jungle.jpg"
+      },
+      {
+        "kind": "image_search",
+        "query": "Barcelona Spain aerial city",
+        "provider": "wikimedia",
+        "orientation": "landscape",
+        "out": "assets/fetched/barcelona_city.jpg"
       },
       {
         "kind": "web_screenshot",
-        "url": "https://en.wikipedia.org/wiki/Sukumara_Kurup",
+        "url": "https://en.wikipedia.org/wiki/John_McAfee",
+        "selector": "#mw-content-text",
         "width": 1080,
         "height": 760,
-        "highlightText": ["Sukumara Kurup", "Chacko"],
-        "out": "assets/fetched/kurup_wiki.png"
+        "highlightText": ["John McAfee", "Guatemala", "EXIF"],
+        "out": "assets/fetched/mcafee_wiki.png"
+      },
+      {
+        "kind": "video_search",
+        "query": "computer code hacker screen",
+        "provider": "auto",
+        "durationSec": 5,
+        "keepAudio": false,
+        "out": "assets/fetched/cyber_broll.mp4"
       }
     ],
     "cutouts": [
       {
-        "src": "assets/images/kurup_midnight_highway.jpg",
-        "out": "assets/cutouts/ambassador_bw.png",
+        "src": "assets/fetched/mcafee_portrait.jpg",
+        "out": "assets/cutouts/mcafee_bw.png",
         "grayscale": true,
         "stickerBorder": 0
       },
       {
-        "src": "assets/images/kurup_charred_slipper.jpg",
-        "out": "assets/cutouts/slipper_sticker.png",
-        "grayscale": true,
-        "stickerBorder": 14
-      },
-      {
-        "src": "assets/images/kurup_forensic_clay_foot.jpg",
-        "out": "assets/cutouts/clay_foot_sticker.png",
-        "grayscale": true,
-        "stickerBorder": 14
-      },
-      {
-        "src": "assets/images/kurup_fugitive_shadow.jpg",
-        "out": "assets/cutouts/fugitive_bw.png",
-        "grayscale": true,
-        "stickerBorder": 0
-      },
-      {
-        "src": "assets/images/kurup_chacko_film_reel.jpg",
-        "out": "assets/cutouts/chacko_reel_sticker.png",
+        "src": "assets/fetched/mcafee_portrait.jpg",
+        "out": "assets/cutouts/mcafee_sticker.png",
         "grayscale": true,
         "stickerBorder": 14
       }
@@ -82,19 +79,19 @@
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.15,
-      "style": "Speak briskly, energetically, and naturally like a sharp 28-year-old Telangana / Hyderabadi YouTube Shorts creator telling a shocking true-crime mystery to a friend — crisp fast-paced conversational rhythm, tight transitions between sentences, expressive human pitch variation, genuine shock on plot twists, ZERO slow dragging pauses and ZERO stiff news-anchor or robotic narrator tone:",
+      "style": "Speak fast, punchy, and gripping like a top Telangana / Hyderabadi YouTube Shorts storyteller dropping an unbelievable cyber-thriller twist to a friend — zero slow pauses, sharp hook energy from the first word, expressive human pitch variation, rising tension on the disguise escape and chilling final twist, ZERO news-anchor or robotic narrator tone:",
       "whisperModel": "small",
-      "script": "కాలిపోయిన కారులో ఒక శవం... కానీ ఆ శవం ఎవరిదో కనిపెట్టింది ఒక పాత చెప్పు, ఇంకా మట్టితో చేసిన పాదం! దుల్కర్ సల్మాన్ కురుప్ సినిమా చూసిండ్రు కదా? కానీ సినిమాలో పూర్తిగా చూపించని అసలు ఫోరెన్సిక్ ట్విస్ట్ వింటే మైండ్ బ్లాక్ అవుతది! పందొమ్మిది వందల ఎనభై నాలుగు, జనవరి ఇరవై రెండు, అర్ధరాత్రి... కేరళలోని మావేలిక్కర రోడ్డు మీద ఒక తెల్ల అంబాసిడర్ కారు భగ్గున కాలిపోతున్నది! లోపల పూర్తిగా కాలిపోయిన ఒక శవం... అందరూ అది గల్ఫ్ లో పనిచేసే సుకుమార కురుప్ శవమే అనుకుండ్రు, ఎందుకంటే ఆయన పేరు మీద ఎనిమిది లక్షల రూపాయల ఇన్సూరెన్స్ ఉన్నది! కానీ, ఇక్కడే అసలు ట్విస్ట్... పోస్ట్‌మార్టం చేసిన డాక్టర్ ఒక్క క్షణం షాక్ అయిండు! మంటల్లో బతికున్న మనిషి కాలితే, గాలి గొట్టం లోపల నల్లటి పొగ మసి ఉండాలె. కానీ ఆ శవం ఊపిరితిత్తుల్లో ఒక్క కణం కూడా మసి లేదు! అంటే... కారు తగలబెట్టక ముందే ఆయన్ని చంపేసిండ్రు! సరే, మరి ఆ శవం ఎవరిది? ముఖం, వేలిముద్రలు ఏవీ మిగల్లేదు. అప్పుడు పోలీసులకు కాలిన కారు దగ్గర ఒక పాత రబ్బరు చెప్పు దొరికింది. ఫోరెన్సిక్ నిపుణులు కాలిపోయిన పాదాన్ని మట్టితో మళ్లీ తయారు చేసి, అదే రోజు అదృశ్యమైన చాకో చెప్పులో పెట్టి చూస్తే... కరెక్ట్ గా ఫిట్ అయింది! అది సుకుమార కురుప్ కాదు, అచ్చం తనలాగే ఉండే ఫిల్మ్ రిప్రజెంటేటివ్ చాకో! ఇన్సూరెన్స్ డబ్బుల కోసం ఒక అమాయకుడిని చంపి, తన చావు తానే ప్లాన్ చేసిన సుకుమార కురుప్... నలభై రెండు ఏళ్లు దాటినా ఇప్పటికీ దొరకలేదు! ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు... ఇంకా బతికే ఉన్నాడా, లేక విదేశాల్లో వేరే పేరుతో బతుకుతున్నాడా? మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!"
+      "script": "ఒక దేశపు పోలీసుల కళ్లలో కారం కొట్టి, హార్ట్ అటాక్ నాటకం ఆడి పారిపోయిన ఒక బిలియనీర్... చివరికి ఒకే ఒక్క సెల్ఫీ ఫోటో వల్ల ఎలా దొరికిపోయిండో తెలుసా? ఆయనెవరో కాదు... మన కంప్యూటర్లను హ్యాకర్ల నుంచి కాపాడే ప్రపంచంలోనే మొదటి యాంటీవైరస్ కనిపెట్టిన జాన్ మెకాఫీ! వందల కోట్లు సంపాదించి, అమెరికా వదిలి బెలీజ్ అడవుల్లో సాయుధ బాడీగార్డులతో ఒక డాన్ లాగా బతికిండు! కానీ ఒక రోజు, తన పక్కింటి వ్యక్తి శవమై కనిపించగానే... పోలీసుల గన్ గురి మెకాఫీ వైపు తిరిగింది! అక్కడే సినిమాను మించిన ట్విస్ట్! జుట్టుకు రంగు వేసుకుని, దవడలో గమ్ పెట్టుకుని, కళ్ళముందే ఫేక్ హార్ట్ అటాక్ డ్రామా ఆడి... బోర్డర్ దాటి గ్వాటెమాలా పారిపోయిండు! పోలీసులు కూడా ఆయన్ని పట్టుకోలేకపోయిండ్రు... కానీ, అక్కడే ఒక చిన్న తప్పు! పరారీలో ఉండి ఒక రిపోర్టర్ కు సీక్రెట్ ఇంటర్వ్యూ ఇచ్చిండు. ఆ రిపోర్టర్ మెకాఫీతో దిగిన ఫోటోను ఆన్‌లైన్ లో పెట్టేసిండు... కానీ అందులోని జీపీఎస్ లొకేషన్ డిలీట్ చేయడం మర్చిపోయిండు! ప్రపంచానికే సైబర్ సెక్యూరిటీ నేర్పిన గాడ్ ఫాదర్... ఒకే ఒక్క ఫోటోలోని సీక్రెట్ డేటా వల్ల నిమిషాల్లో అరెస్ట్ అయిండు! తర్వాత స్పెయిన్ జైల్లో ఆయన అనుమానాస్పదంగా చనిపోయిండు... కానీ చనిపోయే ముందే ఆయన పెట్టిన ఒక్క పోస్ట్ చూస్తే మీకు మైండ్ బ్లాక్ అవుతది... నన్ను జైల్లో చంపేస్తే దాన్ని ఆత్మహత్య అనుకోకండి అని రాసిండు! ఇంతకీ అది ఆత్మహత్యా లేక మర్డరా? మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!"
     },
     "thumbnail": {
-      "badge": "1984 నిజమైన ఫోరెన్సిక్ క్లూ",
-      "headline": "కురుప్ సినిమాలో చూపించని నిజం!",
-      "stat": "మట్టి పాదం + 0% మసి • 42 ఏళ్లుగా పరారీలో",
-      "image": "assets/images/kurup_burning_ambassador.jpg"
+      "badge": "CYBER KING • CAUGHT BY 1 PHOTO",
+      "headline": "యాంటీవైరస్ కనిపెట్టి... ఒక్క ఫోటోతో దొరికిపోయాడు!",
+      "stat": "FAKE HEART ATTACK → EXIF GPS → SPAIN",
+      "image": "assets/fetched/mcafee_portrait.jpg"
     },
     "theme": {
-      "background": "#0E0C0A",
-      "surface": "#1A1612",
+      "background": "#0B0E14",
+      "surface": "#151B26",
       "accent": "#F5C518",
       "accentSecondary": "#DC2626",
       "textPrimary": "#F8FAFC",
@@ -105,108 +102,188 @@
   },
   "scenes": [
     {
-      "id": "hook_burning_car",
+      "id": "hook_kinetic_wall",
       "engine": "remotion",
-      "type": "vox_fast_flash",
-      "startSec": 0.0,
-      "durationSec": 3.75,
+      "type": "kinetic_text_wall_cutout",
+      "durationSec": 2.6,
       "transition": "cut",
       "props": {
-        "image": "assets/images/kurup_burning_ambassador.jpg",
-        "badge": "CASE FILE • 1984",
-        "title": "కాలిపోయిన కారులో ఒక శవం!",
-        "motion": "punch_in"
+        "repeatPhrase": "FAKE HEART ATTACK // CAUGHT",
+        "highlightPhrase": "ఒక్క సెల్ఫీతో దొరికిపోయిండు!",
+        "subjectCutout": "assets/cutouts/mcafee_bw.png",
+        "bgTint": "#881313",
+        "highlightColor": "#FACC15"
       }
     },
     {
-      "id": "hook_sticker_diorama",
+      "id": "hook_mcafee_sticker",
       "engine": "remotion",
       "type": "vox_sticker_collage",
-      "startSec": 3.5,
-      "durationSec": 4.75,
+      "anchorText": "జాన్ మెకాఫీ",
+      "durationSec": 2.8,
       "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
+      "transitionDurationSec": 0.2,
       "props": {
         "palette": "crimson",
-        "badge": "FORENSIC CLUE • 1984",
-        "heroCutout": "assets/cutouts/clay_foot_sticker.png",
-        "leftCutout": "assets/cutouts/slipper_sticker.png",
-        "title": "పాత చెప్పు & మట్టి పాదం!",
-        "subtitle": "శవం ఎవరిదో తేల్చిన ఆధారం"
+        "badge": "ANTIVIRUS CREATOR",
+        "heroCutout": "assets/cutouts/mcafee_sticker.png",
+        "title": "యాంటీవైరస్ కనిపెట్టిన జాన్ మెకాఫీ...",
+        "subtitle": "హ్యాకర్ లాగే ట్రాక్ అయిండు!"
       }
     },
     {
-      "id": "movie_vs_reality_band",
-      "engine": "remotion",
-      "type": "vox_color_band",
-      "startSec": 8.0,
-      "durationSec": 8.75,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "kicker": "సినిమాలో చూపించని నిజం",
-        "headline": "కురుప్ సినిమాలో లేని అసలు ఫోరెన్సిక్ ట్విస్ట్!",
-        "bandColor": "#F5C518",
-        "bandSkew": -4,
-        "bgImage": "assets/images/kurup_crime_scene_fields.jpg",
-        "fgCutout": "assets/cutouts/ambassador_bw.png",
-        "fgDirection": "left_to_right"
-      }
-    },
-    {
-      "id": "midnight_highway_1984",
-      "engine": "remotion",
-      "type": "vox_fast_flash",
-      "startSec": 16.5,
-      "durationSec": 4.25,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "image": "assets/fetched/ambassador_real.jpg",
-        "badge": "జనవరి 22, 1984 • అర్ధరాత్రి",
-        "title": "కేరళ హైవే — తెల్ల అంబాసిడర్",
-        "motion": "pan_right"
-      }
-    },
-    {
-      "id": "kerala_3d_map",
+      "id": "map_belize_escape",
       "engine": "map",
       "type": "flyover",
-      "startSec": 20.5,
-      "durationSec": 5.25,
-      "transition": "fade",
-      "transitionDurationSec": 0.25,
+      "anchorText": "బెలీజ్ అడవుల్లో",
+      "durationSec": 3.0,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.2,
       "props": {
         "style": "dark",
         "accent": "#DC2626",
-        "title": "మావేలిక్కర • కేరళ",
-        "subtitle": "జనవరి 22, 1984 • క్రైమ్ స్పాట్",
-        "from": [76.3388, 9.4981, 8.2],
-        "to": [76.535, 9.2535, 10.6],
-        "fromPitch": 30,
-        "toPitch": 52,
-        "fromBearing": -12,
-        "toBearing": 18,
+        "title": "అమెరికా → బెలీజ్ అడవులు",
+        "subtitle": "వందల కోట్లు సంపాదించి అడవిలోకి",
+        "from": [-80.1918, 25.7617, 5.2],
+        "to": [-88.4976, 17.1899, 8.2],
+        "fromPitch": 28,
+        "toPitch": 50,
+        "fromBearing": -10,
+        "toBearing": 16,
         "route": [
-          [76.3388, 9.4981],
-          [76.44, 9.37],
-          [76.535, 9.2535]
+          [-80.1918, 25.7617],
+          [-84.5, 21.5],
+          [-88.4976, 17.1899]
         ],
         "markers": [
-          { "lng": 76.3388, "lat": 9.4981, "label": "ఆలప్పుళ" },
-          { "lng": 76.535, "lat": 9.2535, "label": "మావేలిక్కర" }
+          { "lng": -80.1918, "lat": 25.7617, "label": "అమెరికా" },
+          { "lng": -88.4976, "lat": 17.1899, "label": "బెలీజ్ అడవులు" }
         ]
       }
     },
     {
-      "id": "burning_car_wreck",
+      "id": "belize_don_noir",
+      "engine": "remotion",
+      "type": "crimson_puppeteer_noir",
+      "anchorText": "సాయుధ బాడీగార్డులతో",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "badge": "BELIZE COMPOUND",
+        "title": "ఒక డాన్ లాగా బతికిండు!",
+        "subtitle": "సాయుధ బాడీగార్డులు • రహస్య సామ్రాజ్యం"
+      }
+    },
+    {
+      "id": "belize_murder_dossier",
+      "engine": "remotion",
+      "type": "doc_classified_dossier",
+      "anchorText": "పక్కింటి వ్యక్తి",
+      "durationSec": 3.0,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "caseCode": "CASE FILE // BELIZE 2012",
+        "stampText": "WANTED",
+        "lensTarget": "2012",
+        "footerStatus": "NEIGHBOR MURDER INVESTIGATION",
+        "lines": [
+          { "text": "LOCATION: AMBERGRIS CAYE, BELIZE", "redacted": false },
+          { "text": "INCIDENT: NEIGHBOR SHOT DEAD (NOV 2012)", "redacted": true, "peel": true },
+          { "text": "POLICE TARGET: JOHN MCAFEE MANHUNT", "highlight": true },
+          { "text": "STATUS: FLED ACROSS BORDER IN DISGUISE", "redacted": false }
+        ]
+      }
+    },
+    {
+      "id": "cinema_escape_stamp",
+      "engine": "remotion",
+      "type": "swiss_kinetic_stamp",
+      "anchorText": "సినిమాను మించిన",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "stampTag": "CINEMA ESCAPE",
+        "leadText": "ఫేక్",
+        "highlightText": "హార్ట్ అటాక్!",
+        "subline": "జుట్టుకు రంగు • దవడలో గమ్ • బోర్డర్ క్రాస్!",
+        "highlightColor": "#F5C518",
+        "accentColor": "#DC2626"
+      }
+    },
+    {
+      "id": "cctv_border_hunt",
+      "engine": "remotion",
+      "type": "cctv_target_hud",
+      "anchorText": "గ్వాటెమాలా పారిపోయిండు",
+      "durationSec": 2.8,
+      "transition": "fadeblack",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "image": "assets/fetched/mcafee_portrait.jpg",
+        "timestamp": "12:04:12 • CAM-07",
+        "matchLabel": "BORDER CROSSED • GUATEMALA",
+        "caption": "పోలీసుల కళ్లముందే బోర్డర్ దాటిండు!"
+      }
+    },
+    {
+      "id": "police_missed_flash",
+      "engine": "remotion",
+      "type": "vox_fast_flash",
+      "anchorText": "చిన్న తప్పు",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "image": "assets/fetched/belize_jungle.jpg",
+        "badge": "MANHUNT FAILED",
+        "title": "కానీ... అక్కడే ఒక చిన్న తప్పు!",
+        "motion": "punch_in"
+      }
+    },
+    {
+      "id": "wiki_secret_interview",
+      "engine": "remotion",
+      "type": "doc_web_footage_card",
+      "anchorText": "సీక్రెట్ ఇంటర్వ్యూ",
+      "durationSec": 3.0,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "image": "assets/fetched/mcafee_wiki.png",
+        "urlLabel": "en.wikipedia.org/wiki/John_McAfee",
+        "badge": "SECRET INTERVIEW",
+        "headline": "పరారీలో ఉండి రిపోర్టర్ కు ఇంటర్వ్యూ!",
+        "subtext": "ఆ ఒక్క సెల్ఫీ ఫోటోనే మొత్తం ప్లాన్ ను కూల్చేసింది",
+        "credit": "Source: Wikipedia"
+      }
+    },
+    {
+      "id": "exif_gps_phone_leak",
+      "engine": "remotion",
+      "type": "ui_kinetic_phone",
+      "anchorText": "జీపీఎస్ లొకేషన్",
+      "durationSec": 3.2,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "breakingTag": "EXIF METADATA LEAKED",
+        "breakingTitle": "ఫోటోలో జీపీఎస్ లొకేషన్ దొరికింది!",
+        "quoteHighlight": "GPS: 15.658° N, 88.994° W — CAUGHT!",
+        "accentColor": "#38BDF8",
+        "messages": [
+          { "sender": "REPORTER", "text": "ఇప్పుడే మెకాఫీతో ఫోటో ఆన్‌లైన్ లో పెట్టా...", "side": "left" },
+          { "sender": "POLICE", "text": "EXIF GPS లొకేషన్ లాక్ అయింది — రౌండ్ అప్!", "side": "left" }
+        ]
+      }
+    },
+    {
+      "id": "cyber_broll_clip",
       "engine": "ffmpeg",
       "type": "raw_clip",
-      "input": "assets/fetched/fire_broll.mp4",
-      "startSec": 25.5,
-      "durationSec": 3.75,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.25,
+      "input": "assets/fetched/cyber_broll.mp4",
+      "anchorText": "సైబర్ సెక్యూరిటీ",
+      "durationSec": 2.6,
+      "transition": "cut",
       "props": {
         "fit": "cover",
         "vignette": true,
@@ -215,218 +292,99 @@
       }
     },
     {
-      "id": "gulf_kurup_orange_band",
+      "id": "arrested_red_circle",
       "engine": "remotion",
-      "type": "vox_color_band",
-      "startSec": 29.0,
-      "durationSec": 4.25,
+      "type": "vox_red_circle_news",
+      "anchorText": "నిమిషాల్లో అరెస్ట్",
+      "durationSec": 3.2,
       "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
+      "transitionDurationSec": 0.2,
       "props": {
-        "kicker": "అందరి నమ్మకం",
-        "headline": "అది సుకుమార కురుప్ శవమే అనుకుండ్రు!",
-        "bandColor": "#E85002",
-        "bandSkew": 0,
-        "bgImage": "assets/images/kurup_crime_scene_fields.jpg",
-        "fgCutout": "assets/cutouts/fugitive_bw.png",
-        "fgDirection": "rise"
+        "topBanner": "DEC 2012 • ARRESTED",
+        "masthead": "GLOBAL CYBER ARCHIVE",
+        "date": "GUATEMALA CITY",
+        "subjectCutout": "assets/cutouts/mcafee_bw.png",
+        "insetPhoto": "assets/fetched/belize_jungle.jpg",
+        "headline": "ఒక్క ఫోటో మెటాడేటాతో అరెస్ట్!",
+        "highlightedText": "ఒక్క ఫోటోలోని సీక్రెట్ డేటా వల్ల అరెస్ట్",
+        "subcopy": "యాంటీవైరస్ గాడ్ ఫాదర్ ను నిమిషాల్లో ట్రాక్ చేసిన పోలీసులు.",
+        "circleColor": "#B91C1C"
       }
     },
     {
-      "id": "insurance_motive_chart",
+      "id": "spain_prison_quote",
       "engine": "remotion",
-      "type": "vox_data_chart",
-      "startSec": 33.0,
-      "durationSec": 4.25,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "circledPhrase": "₹8 లక్షల ఇన్సూరెన్స్ ప్లాన్",
-        "subtitle": "1984 లో భారీ లైఫ్ ఇన్సూరెన్స్ డబ్బుల కోసం స్కెచ్!",
-        "leftLabel": "1984 ప్లాన్",
-        "leftValue": "₹8 లక్షలు",
-        "leftSub": "తన చావు తానే సృష్టించిన కురుప్",
-        "rightLabel": "ఇప్పటి విలువ",
-        "rightValue": "₹1.5+ కోట్లు",
-        "rightSub": "ద్రవ్యోల్బణం ప్రకారం నేటి విలువ",
-        "yLabels": ["100%", "66%", "33%", "0%"],
-        "xLabels": ["1984", "1995", "2010", "2026"]
-      }
-    },
-    {
-      "id": "autopsy_room_shock",
-      "engine": "remotion",
-      "type": "vox_fast_flash",
-      "startSec": 37.0,
-      "durationSec": 6.25,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "image": "assets/images/kurup_autopsy_lab.jpg",
-        "badge": "ట్విస్ట్ #1 • ఆటాప్సీ రూమ్",
-        "title": "పోస్ట్‌మార్టం డాక్టర్ షాక్!",
-        "motion": "zoom_out"
-      }
-    },
-    {
-      "id": "vox_lung_soot_diagram",
-      "engine": "remotion",
-      "type": "vox_lung_autopsy",
-      "startSec": 43.0,
-      "durationSec": 12.75,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "title": "ఫోరెన్సిక్ టెస్ట్ #1 — ఊపిరితిత్తులు",
-        "aliveLabel": "మంటల్లో బతికి ఉంటే",
-        "aliveSub": "గాలి గొట్టంలో నల్లటి పొగ మసి (SOOT)",
-        "autopsyLabel": "1984 పోస్ట్‌మార్టం రిపోర్ట్",
-        "autopsyStamp": "0% మసి — ముందే హత్య చేసిండ్రు!"
-      }
-    },
-    {
-      "id": "detective_board_deadend",
-      "engine": "remotion",
-      "type": "vox_detective_board",
-      "startSec": 55.5,
-      "durationSec": 5.75,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "title": "మరి ఆ శవం ఎవరిది?",
-        "backgroundImage": "assets/images/kurup_crime_scene_fields.jpg",
-        "nodes": [
-          {
-            "image": "assets/images/kurup_burning_ambassador.jpg",
-            "label": "కాలిపోయిన శవం",
-            "sublabel": "ముఖం గుర్తుపట్టలేని స్థితి"
-          },
-          {
-            "image": "assets/images/kurup_autopsy_lab.jpg",
-            "label": "వేలిముద్రలు లేవు",
-            "sublabel": "పోలీసులకు డెడ్ ఎండ్"
-          },
-          {
-            "image": "assets/images/kurup_charred_slipper.jpg",
-            "label": "ఒకే ఒక క్లూ!",
-            "sublabel": "కారు దగ్గర పాత చెప్పు"
-          }
-        ]
-      }
-    },
-    {
-      "id": "charred_slipper_grid",
-      "engine": "remotion",
-      "type": "vox_grid_portrait",
-      "startSec": 61.0,
-      "durationSec": 4.75,
+      "type": "doc_dark_news_quote_inset",
+      "anchorText": "స్పెయిన్ జైల్లో",
+      "durationSec": 3.0,
       "transition": "fade",
-      "transitionDurationSec": 0.25,
+      "transitionDurationSec": 0.2,
       "props": {
-        "cutoutImage": "assets/cutouts/slipper_sticker.png",
-        "medallionImage": "assets/images/kurup_crime_scene_fields.jpg",
-        "ribbonText": "కేసు మలుపు తిప్పిన చెప్పు!",
-        "yearText": "1984",
-        "subtitle": "కాలిన కారు పక్కనే దొరికిన పాత రబ్బరు చెప్పు",
-        "shadowColor": "#E85002",
-        "ribbonColor": "#F5C518"
+        "publication": "BARCELONA PRISON • 2021",
+        "headline": "స్పెయిన్ జైల్లో అనుమానాస్పద మరణం!",
+        "date": "JUNE 23, 2021",
+        "quoteText": "Getting subtle messages from U.S. officials... If I suicide myself, I didn't. I was whackd.",
+        "highlightPhrase": "If I suicide myself, I didn't.",
+        "insetImage": "assets/fetched/barcelona_city.jpg"
       }
     },
     {
-      "id": "clay_foot_spotlight",
+      "id": "warning_post_stamp",
       "engine": "remotion",
-      "type": "spotlight_evidence",
-      "startSec": 65.5,
-      "durationSec": 9.75,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
+      "type": "swiss_kinetic_stamp",
+      "anchorText": "చనిపోయే ముందే",
+      "durationSec": 2.8,
+      "transition": "cut",
       "props": {
-        "image": "assets/images/kurup_forensic_clay_foot.jpg",
-        "badge": "ఫోరెన్సిక్ క్లూ #2",
-        "title": "మట్టితో పాదం రీకన్‌స్ట్రక్షన్",
-        "matchLabel": "100% ఫిట్ — చాకో చెప్పు!",
-        "subtitle": "అది సుకుమార కురుప్ శవం కాదు!",
-        "focusX": 50,
-        "focusY": 52,
-        "accent": "#DC2626",
-        "highlight": "#F5C518"
+        "stampTag": "CHILLING WARNING",
+        "leadText": "ఆత్మహత్య",
+        "highlightText": "అనుకోకండి!",
+        "subline": "చనిపోయే ముందే మెకాఫీ పెట్టిన సీక్రెట్ పోస్ట్!",
+        "highlightColor": "#DC2626",
+        "accentColor": "#F5C518"
       }
     },
     {
-      "id": "chacko_victim_teal_collage",
-      "engine": "remotion",
-      "type": "vox_sticker_collage",
-      "startSec": 75.0,
-      "durationSec": 6.25,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "palette": "teal",
-        "badge": "VICTIM IDENTIFIED",
-        "heroCutout": "assets/cutouts/chacko_reel_sticker.png",
-        "rightCutout": "assets/cutouts/slipper_sticker.png",
-        "title": "అమాయక ఫిల్మ్ రిప్రజెంటేటివ్ చాకో!",
-        "subtitle": "అచ్చం కురుప్ లాగే ఉండటమే ఆయన చేసిన తప్పా?"
-      }
-    },
-    {
-      "id": "case_timeline_scroll",
+      "id": "mcafee_timeline",
       "engine": "remotion",
       "type": "vox_timeline_scroll",
-      "startSec": 81.0,
-      "durationSec": 4.75,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.25,
+      "anchorText": "ఆత్మహత్యా లేక",
+      "durationSec": 3.0,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.2,
       "props": {
-        "title": "42 ఏళ్ల పరారీ టైమ్‌లైన్",
+        "title": "జాన్ మెకాఫీ — వైల్డ్ టైమ్‌లైన్",
         "items": [
           {
-            "year": "1984",
-            "label": "మావేలిక్కరలో చాకో హత్య — కారు దహనం",
-            "image": "assets/images/kurup_burning_ambassador.jpg"
+            "year": "1987",
+            "label": "మొదటి యాంటీవైరస్ — బిలియనీర్ రైజ్",
+            "image": "assets/fetched/mcafee_portrait.jpg"
           },
           {
-            "year": "1984",
-            "label": "మట్టి పాదం & చెప్పుతో అసలు నిజం బయటకు",
-            "image": "assets/images/kurup_forensic_clay_foot.jpg"
+            "year": "2012",
+            "label": "హార్ట్ అటాక్ ఎస్కేప్ & EXIF ఫోటోతో అరెస్ట్",
+            "image": "assets/fetched/belize_jungle.jpg"
           },
           {
-            "year": "2026",
-            "label": "42+ ఏళ్లు గడిచినా కురుప్ ఆచూకీ మిస్టరీనే!",
-            "image": "assets/images/kurup_fugitive_shadow.jpg"
+            "year": "2021",
+            "label": "స్పెయిన్ జైల్లో మిస్టరీ మరణం — వార్నింగ్ పోస్ట్",
+            "image": "assets/fetched/barcelona_city.jpg"
           }
         ]
       }
     },
     {
-      "id": "newspaper_red_circle",
-      "engine": "remotion",
-      "type": "doc_web_footage_card",
-      "startSec": 85.5,
-      "durationSec": 4.35,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.35,
-      "props": {
-        "image": "assets/fetched/kurup_wiki.png",
-        "urlLabel": "en.wikipedia.org/wiki/Sukumara_Kurup",
-        "badge": "ARCHIVE RECORD",
-        "headline": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్!",
-        "subtext": "ఇంటర్‌పోల్ రెడ్ కార్నర్ నోటీసు ఉన్నా నేటికీ ఆచూకీ లేదు.",
-        "credit": "Source: Wikipedia"
-      }
-    },
-    {
-      "id": "unsolved_ending",
+      "id": "ending_mystery_cta",
       "engine": "remotion",
       "type": "parallax_showcase",
-      "startSec": 89.5,
-      "durationSec": 9.8,
+      "anchorText": "కామెంట్ లో",
+      "durationSec": 3.2,
       "transition": "dissolve",
-      "transitionDurationSec": 0.35,
+      "transitionDurationSec": 0.25,
       "props": {
-        "image": "assets/images/kurup_fugitive_shadow.jpg",
-        "badge": "42+ ఏళ్లుగా మిస్టరీ",
-        "title": "కురుప్ ఇంకా బతికే ఉన్నాడా?",
+        "image": "assets/fetched/mcafee_portrait.jpg",
+        "badge": "HACKED BY ONE PHOTO",
+        "title": "ఇది ఆత్మహత్యా లేక మర్డరా?",
         "caption": "మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!",
         "accent": "#DC2626"
       }
