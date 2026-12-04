@@ -51,6 +51,29 @@ def build_look_filters(meta: dict[str, Any], props: dict[str, Any]) -> list[str]
     return filters
 
 
+def build_credit_drawtext(props: dict[str, Any], width: int, height: int) -> str | None:
+    credit = str(props.get("sourceCredit", "")).strip()
+    if not credit:
+        return None
+    pos = str(props.get("creditPosition", "bottom_right")).lower()
+    font_size = max(18, int(min(width, height) * 0.024))
+    pad_x = max(24, int(width * 0.03))
+    pad_y = max(24, int(height * 0.03))
+    if pos == "top_right":
+        xy = f"x=w-tw-{pad_x}:y={pad_y}"
+    elif pos == "top_left":
+        xy = f"x={pad_x}:y={pad_y}"
+    elif pos == "bottom_left":
+        xy = f"x={pad_x}:y=h-th-{pad_y}"
+    else:  # bottom_right default
+        xy = f"x=w-tw-{pad_x}:y=h-th-{pad_y}"
+    font_opt = resolve_fontfile_opt()
+    return (
+        f"drawtext={font_opt}text='{escape_drawtext(credit)}':fontcolor=#F8FAFC@0.92:"
+        f"fontsize={font_size}:box=1:boxcolor=#0B0E14@0.65:boxborderw=10:{xy}"
+    )
+
+
 def render_raw_clip(meta: dict[str, Any], scene: dict[str, Any], out_path: Path) -> None:
     src = Path(str(scene.get("input", "")))
     if not src.exists():
@@ -62,14 +85,12 @@ def render_raw_clip(meta: dict[str, Any], scene: dict[str, Any], out_path: Path)
     duration = max(0.2, float(scene.get("durationSec", 4.0)))
     start_time = max(0.0, float(scene.get("startTime", 0.0)))
     props = scene.get("props") or {}
+    fit_mode = str(props.get("fit", "cover")).lower()
 
-    vf_parts = [
-        f"scale={width}:{height}:force_original_aspect_ratio=increase",
-        f"crop={width}:{height}",
-        f"fps={fps}",
-        "setsar=1",
-        *build_look_filters(meta, props),
-    ]
+    look_filters = build_look_filters(meta, props)
+    credit_filter = build_credit_drawtext(props, width, height)
+    if credit_filter:
+        look_filters.append(credit_filter)
 
     cmd = [
         "ffmpeg",
@@ -82,8 +103,29 @@ def render_raw_clip(meta: dict[str, Any], scene: dict[str, Any], out_path: Path)
         str(src),
         "-t",
         f"{duration:.3f}",
-        "-vf",
-        ",".join(vf_parts),
+    ]
+
+    if fit_mode in ("blur_pad", "contain"):
+        tail = ",".join([f"fps={fps}", "setsar=1", *look_filters])
+        filter_complex = (
+            f"[0:v]split=2[bg][fg];"
+            f"[bg]scale={width}:{height}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},boxblur=24:6,eq=brightness=-0.12[bgb];"
+            f"[fg]scale={width}:{height}:force_original_aspect_ratio=decrease[fgf];"
+            f"[bgb][fgf]overlay=(W-w)/2:(H-h)/2,{tail}[vout]"
+        )
+        cmd += ["-filter_complex", filter_complex, "-map", "[vout]"]
+    else:
+        vf_parts = [
+            f"scale={width}:{height}:force_original_aspect_ratio=increase",
+            f"crop={width}:{height}",
+            f"fps={fps}",
+            "setsar=1",
+            *look_filters,
+        ]
+        cmd += ["-vf", ",".join(vf_parts)]
+
+    cmd += [
         "-an",
         "-c:v",
         "libx264",
@@ -151,6 +193,9 @@ def render_photo_pan(meta: dict[str, Any], scene: dict[str, Any], out_path: Path
         "setsar=1",
         *build_look_filters(meta, props),
     ]
+    credit_filter = build_credit_drawtext(props, width, height)
+    if credit_filter:
+        vf_parts.append(credit_filter)
 
     cmd = [
         "ffmpeg",

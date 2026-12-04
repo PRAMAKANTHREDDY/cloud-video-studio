@@ -87,7 +87,8 @@ export type RemotionSceneType =
   | "doc_redhead_money_collage"
   | "vox_dark_glow_curve"
   | "ui_dark_phase_roadmap"
-  | "vox_cream_state_figures";
+  | "vox_cream_state_figures"
+  | "doc_web_footage_card";
 
 export type TransitionType =
   | "cut"

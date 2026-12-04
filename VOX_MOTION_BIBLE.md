@@ -182,3 +182,41 @@ Having **87 templates** (`ref_01`–`ref_101`) does **NOT** mean cramming every 
 ## 4. Using Automatic `rembg` Transparent Cutouts
 
 Any image in `assets/images/<name>.jpg` listed in `meta.cutouts` (or referenced as `assets/cutouts/<name>.png` in any scene) is automatically converted into a crisp transparent PNG cutout by `scripts/prepare_cutouts.py` during `plan-clips` (cached via SHA256 so each image is cut out only once!).
+
+---
+
+## 5. Cloud Internet Media, News Footage & Website Screenshots (`meta.media`)
+
+When a storyboard needs real internet photos, news/archival/web video footage, or live news-website captures, declare a `meta.media` array in `storyboard.json`. GitHub Actions (`plan-clips`) automatically fetches everything into `assets/fetched/` **before** `prepare_cutouts.py` runs (zero heavy downloads on the laptop):
+
+```json
+"media": [
+  {
+    "kind": "image_search",
+    "query": "Charminar Hyderabad",
+    "provider": "auto",
+    "orientation": "landscape",
+    "out": "assets/fetched/charminar.jpg"
+  },
+  {
+    "kind": "video_url",
+    "url": "https://www.youtube.com/watch?v=...",
+    "startSec": 14,
+    "durationSec": 6,
+    "keepAudio": false,
+    "out": "assets/fetched/news_clip.mp4"
+  },
+  {
+    "kind": "web_screenshot",
+    "url": "https://en.wikipedia.org/wiki/Telangana",
+    "highlightText": "Telangana",
+    "width": 1280,
+    "height": 800,
+    "out": "assets/fetched/wiki_article.png"
+  }
+]
+```
+
+- **Chaining fetched media → `rembg` cutouts:** Set `meta.cutouts[].src` to `"assets/fetched/portrait.jpg"` and `out` to `"assets/cutouts/portrait_cutout.png"`.
+- **News footage in 9:16 Shorts:** Use `"engine": "ffmpeg", "type": "raw_clip", "input": "assets/fetched/news_clip.mp4", "props": { "fit": "blur_pad", "sourceCredit": "Source: News Archive" }` OR Remotion `"type": "doc_web_footage_card"` (`props.video` / `props.image`, `props.urlLabel`, `props.headline`, `props.badge`).
+- **Optional faster stock B-roll:** Add GitHub repository secrets `PEXELS_API_KEY` or `PIXABAY_API_KEY`; otherwise `provider: "auto"` uses keyless Wikimedia Commons, Wikipedia, Openverse, Internet Archive, and `yt-dlp`. Never target paywalled, DRM, or CAPTCHA-gated URLs.

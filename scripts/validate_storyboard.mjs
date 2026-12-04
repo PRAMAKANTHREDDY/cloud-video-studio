@@ -96,6 +96,14 @@ const VALID_REMOTION_TYPES = new Set([
   "vox_dark_glow_curve",
   "ui_dark_phase_roadmap",
   "vox_cream_state_figures",
+  "doc_web_footage_card",
+]);
+const VALID_MEDIA_KINDS = new Set([
+  "image_url",
+  "image_search",
+  "video_url",
+  "video_search",
+  "web_screenshot",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",
@@ -136,6 +144,7 @@ function main() {
 
   const errors = [];
   const warnings = [];
+  const plannedOutputs = new Set();
 
   if (!sb.meta || typeof sb.meta !== "object") {
     errors.push("Missing top-level `meta` object.");
@@ -150,6 +159,66 @@ function main() {
     }
     if (bgMusic && !fs.existsSync(bgMusic)) {
       warnings.push(`meta.bgMusic '${bgMusic}' does not exist locally.`);
+    }
+
+    if (sb.meta.media !== undefined) {
+      if (!Array.isArray(sb.meta.media)) {
+        errors.push("`meta.media` must be an array.");
+      } else {
+        const seenOut = new Set();
+        sb.meta.media.forEach((m, idx) => {
+          const mp = `meta.media[${idx}]`;
+          if (!m || typeof m !== "object") {
+            errors.push(`${mp}: entry must be an object.`);
+            return;
+          }
+          const outNorm = typeof m.out === "string" ? m.out.trim().replace(/\\/g, "/") : "";
+          const segments = outNorm.split("/").filter(Boolean);
+          if (
+            !outNorm ||
+            !outNorm.startsWith("assets/fetched/") ||
+            outNorm.length <= "assets/fetched/".length ||
+            segments.includes("..")
+          ) {
+            errors.push(`${mp}: \`out\` must be a safe path under 'assets/fetched/' (got '${m.out ?? ""}').`);
+          } else if (seenOut.has(outNorm)) {
+            errors.push(`${mp}: duplicate \`out\` path '${outNorm}'.`);
+          } else {
+            seenOut.add(outNorm);
+            plannedOutputs.add(outNorm);
+          }
+
+          if (!VALID_MEDIA_KINDS.has(m.kind)) {
+            errors.push(`${mp}: invalid \`kind\` '${m.kind}'. Expected one of ${[...VALID_MEDIA_KINDS].join(", ")}.`);
+          } else if (m.kind === "image_url" || m.kind === "video_url" || m.kind === "web_screenshot") {
+            if (typeof m.url !== "string" || !/^https?:\/\//i.test(m.url.trim())) {
+              errors.push(`${mp}: \`${m.kind}\` requires an http(s) \`url\`.`);
+            }
+          } else if (m.kind === "image_search" || m.kind === "video_search") {
+            if (typeof m.query !== "string" || !m.query.trim()) {
+              errors.push(`${mp}: \`${m.kind}\` requires a non-empty \`query\`.`);
+            }
+          }
+
+          if (m.startSec !== undefined && (typeof m.startSec !== "number" || !Number.isFinite(m.startSec) || m.startSec < 0)) {
+            errors.push(`${mp}: \`startSec\` must be a finite number >= 0.`);
+          }
+          if (
+            m.durationSec !== undefined &&
+            (typeof m.durationSec !== "number" || !Number.isFinite(m.durationSec) || m.durationSec <= 0)
+          ) {
+            errors.push(`${mp}: \`durationSec\` must be a finite number > 0.`);
+          }
+        });
+      }
+    }
+
+    if (Array.isArray(sb.meta.cutouts)) {
+      for (const c of sb.meta.cutouts) {
+        if (c && typeof c.out === "string" && c.out.trim()) {
+          plannedOutputs.add(c.out.trim().replace(/\\/g, "/"));
+        }
+      }
     }
 
     // Telangana Telugu TTS Script Linter (Step 2 & Step 3 rules)
@@ -242,7 +311,8 @@ function main() {
         if (!VALID_FFMPEG_TYPES.has(fType)) {
           errors.push(`${prefix}: FFmpeg scene requires valid \`type\` (${[...VALID_FFMPEG_TYPES].join(", ")}).`);
         }
-        if (fType === "raw_clip" && (!s.input || !fs.existsSync(s.input))) {
+        const normalizedInput = typeof s.input === "string" ? s.input.trim().replace(/\\/g, "/") : "";
+        if (fType === "raw_clip" && (!normalizedInput || (!fs.existsSync(normalizedInput) && !plannedOutputs.has(normalizedInput)))) {
           warnings.push(`${prefix}: raw_clip input '${s.input || ""}' does not exist locally.`);
         }
       } else if (s.engine === "map") {

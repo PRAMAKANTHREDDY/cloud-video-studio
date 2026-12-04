@@ -15,6 +15,7 @@ media/
 *.mov
 *.wav
 !assets/**
+assets/fetched/
 
 # OS / Editor
 .DS_Store

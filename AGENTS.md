@@ -99,4 +99,18 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
 - **Remotion templates:** Add a React component in `engines/remotion/src/templates/`, register its `type` in `engines/remotion/src/SceneRouter.tsx` and `engines/remotion/src/types.ts`, and add it to `scripts/validate_storyboard.mjs`.
 - **Manim scenes:** Add a `Scene` subclass in `engines/manim/scenes.py` reading `json.loads(os.environ.get("SCENE_PROPS", "{}"))`.
 - **Map scenes:** Use `"engine": "map"` with `props.from`, `props.to`, `props.markers`, `props.route`, `props.pitch`, and `props.style` (`dark` | `positron` | `voyager`).
-- **FFmpeg scenes:** Use `"engine": "ffmpeg"` with `type: "photo_pan"` | `"raw_clip"` | `"color_card"`.
+- **FFmpeg scenes:** Use `"engine": "ffmpeg"` with `type: "photo_pan"` | `"raw_clip"` | `"color_card"`. On `raw_clip`, set `props.fit: "blur_pad"` for widescreen news footage in 9:16 vertical Shorts and optional `props.sourceCredit` + `props.creditPosition` on `raw_clip`/`photo_pan`.
+
+---
+
+## 6. Cloud Internet Media & Footage Fetching (`meta.media`)
+
+`scripts/fetch_media.py` runs inside GitHub Actions `plan-clips` **before** `prepare_cutouts.py` and `plan_matrix.mjs` (never on the local laptop), downloading public internet assets into `assets/fetched/` (gitignored locally, cached via `actions/cache@v4`, and written with provenance in `out/media_manifest.json`):
+
+- **`image_url`**: Direct HTTPS image URL normalized via Pillow (`url`, `out`, optional `maxSize`).
+- **`image_search`**: Free keyless search across Wikimedia Commons, Wikipedia PageImages, and Openverse, plus optional Pexels/Pixabay when `PEXELS_API_KEY` / `PIXABAY_API_KEY` secrets are set (`query`, `out`, optional `provider`, `orientation`, `minWidth`).
+- **`video_url`**: Public web, news-channel, YouTube, Internet Archive, or direct `.mp4` URLs trimmed cleanly via `yt-dlp` + `ffmpeg` (`url`, `out`, optional `startSec`, `durationSec`, `maxHeight`, `keepAudio`).
+- **`video_search`**: Free B-roll/news search across Pexels/Pixabay (when keyed), Wikimedia Commons, Internet Archive, and public YouTube (`query`, `out`, optional `provider`, `startSec`, `durationSec`, `maxSourceDurationSec`, `keepAudio`).
+- **`web_screenshot`**: Headless Playwright Chromium capture of live news articles, Wikipedia pages, government sites, or web apps (`url`, `out`, optional `width`, `height`, `selector`, `scrollY`, `fullPage`, `darkMode`, `highlightText`).
+
+Fetched images in `assets/fetched/` can chain directly into `meta.cutouts` (`rembg`), `photo_pan`, `doc_web_footage_card`, or any Remotion template; fetched video clips feed directly into `raw_clip` or `doc_web_footage_card`. Never attempt to bypass paywalls, logins, DRM, or CAPTCHAs/anti-bot gates.

@@ -53,6 +53,42 @@ function hashFileOrDir(targetPath) {
   return h.digest("hex").slice(0, 12);
 }
 
+const ASSET_EXT_RE = /\.(png|jpe?g|webp|gif|mp4|mov|webm|mkv|m4v|wav|mp3|m4a|flac|svg)$/i;
+
+function collectSceneAssetPaths(value, found = new Set()) {
+  if (typeof value === "string") {
+    const raw = value.trim().replace(/\\/g, "/");
+    if (raw && !/^https?:\/\//i.test(raw) && (raw.startsWith("assets/") || ASSET_EXT_RE.test(raw))) {
+      if (fs.existsSync(raw)) {
+        found.add(raw);
+      } else {
+        const underAssets = path.posix.join("assets", raw.replace(/^\/+/, ""));
+        if (fs.existsSync(underAssets)) found.add(underAssets);
+      }
+    }
+    return found;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectSceneAssetPaths(item, found);
+    return found;
+  }
+  if (value && typeof value === "object") {
+    for (const v of Object.values(value)) collectSceneAssetPaths(v, found);
+  }
+  return found;
+}
+
+function hashSceneAssets(scene) {
+  const paths = [...collectSceneAssetPaths(scene)].sort();
+  if (paths.length === 0) return "none";
+  const h = crypto.createHash("sha256");
+  for (const p of paths) {
+    h.update(p);
+    h.update(fs.readFileSync(p));
+  }
+  return h.digest("hex").slice(0, 12);
+}
+
 function resolveAspects(requested, meta) {
   const req = String(requested || "auto").toLowerCase();
   const baseW = Number(meta.width || 1920);
@@ -116,7 +152,7 @@ function main() {
 
       const paddedIndex = String(idx).padStart(3, "0");
       const cutoutHash = hashFileOrDir("assets/cutouts");
-      const assetHash = hashFileOrDir(s.input || s.props?.image || "");
+      const assetHash = hashSceneAssets(s);
       const keyPayload = JSON.stringify({
         aspect: asp.aspect,
         width: asp.width,

@@ -17,6 +17,7 @@ import { DocGazettePopoutClauses } from "./templates/DocGazettePopoutClauses";
 import { DocRedheadMoneyCollage } from "./templates/DocRedheadMoneyCollage";
 import { DocTerritoryGlowMap } from "./templates/DocTerritoryGlowMap";
 import { DocTornPaperScrollReveal } from "./templates/DocTornPaperScrollReveal";
+import { DocWebFootageCard } from "./templates/DocWebFootageCard";
 import { EditorialHeadline } from "./templates/EditorialHeadline";
 import { EditorialMagazineCover } from "./templates/EditorialMagazineCover";
 import { FinCrashTerminal } from "./templates/FinCrashTerminal";
@@ -380,6 +381,9 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "vox_cream_state_figures":
       content = <VoxCreamStateFigures props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_web_footage_card":
+      content = <DocWebFootageCard props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (
