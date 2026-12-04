@@ -120,7 +120,7 @@ jobs:
           if [ "${{ steps.voice_check.outputs.need_media_browser }}" = "true" ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
             pip install --quiet playwright
-            python3 -m playwright install --with-deps chromium
+            python3 -m playwright install chromium
           fi
           python3 scripts/fetch_media.py --storyboard storyboard.json --manifest out/media_manifest.json
 

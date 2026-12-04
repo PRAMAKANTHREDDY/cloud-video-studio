@@ -1,7 +1,7 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "1984 కాలిన కారు & మట్టి పాదం — సుకుమార కురుప్ (Mixed-Media Vox v3)",
+    "title": "1984 కాలిన కారు & మట్టి పాదం — సుకుమార కురుప్ (v4 Fast Voice + Internet Media)",
     "language": "te",
     "burnCaptions": false,
     "captionFont": "Noto Sans Telugu",
@@ -19,6 +19,31 @@
     "autoDarkBgm": true,
     "transitionSfx": "",
     "transitionSfxVolume": 0.34,
+    "media": [
+      {
+        "kind": "image_search",
+        "query": "Hindustan Ambassador car",
+        "provider": "wikimedia",
+        "orientation": "landscape",
+        "out": "assets/fetched/ambassador_real.jpg"
+      },
+      {
+        "kind": "video_search",
+        "query": "fire flames",
+        "provider": "auto",
+        "durationSec": 5,
+        "keepAudio": false,
+        "out": "assets/fetched/fire_broll.mp4"
+      },
+      {
+        "kind": "web_screenshot",
+        "url": "https://en.wikipedia.org/wiki/Sukumara_Kurup",
+        "width": 1080,
+        "height": 760,
+        "highlightText": ["Sukumara Kurup", "Chacko"],
+        "out": "assets/fetched/kurup_wiki.png"
+      }
+    ],
     "cutouts": [
       {
         "src": "assets/images/kurup_midnight_highway.jpg",
@@ -137,7 +162,7 @@
       "transition": "fadeblack",
       "transitionDurationSec": 0.25,
       "props": {
-        "image": "assets/images/kurup_midnight_highway.jpg",
+        "image": "assets/fetched/ambassador_real.jpg",
         "badge": "జనవరి 22, 1984 • అర్ధరాత్రి",
         "title": "కేరళ హైవే — తెల్ల అంబాసిడర్",
         "motion": "pan_right"
@@ -176,17 +201,17 @@
     {
       "id": "burning_car_wreck",
       "engine": "ffmpeg",
-      "type": "photo_pan",
-      "input": "assets/images/kurup_burning_ambassador.jpg",
+      "type": "raw_clip",
+      "input": "assets/fetched/fire_broll.mp4",
       "startSec": 25.5,
       "durationSec": 3.75,
       "transition": "fadeblack",
       "transitionDurationSec": 0.25,
       "props": {
-        "motion": "zoom_in",
-        "zoomAmount": 0.22,
+        "fit": "cover",
         "vignette": true,
-        "filmGrain": true
+        "filmGrain": true,
+        "sourceCredit": "Source: Wikimedia / Archive"
       }
     },
     {
@@ -376,21 +401,18 @@
     {
       "id": "newspaper_red_circle",
       "engine": "remotion",
-      "type": "vox_red_circle_news",
+      "type": "doc_web_footage_card",
       "startSec": 85.5,
       "durationSec": 4.35,
       "transition": "smoothleft",
       "transitionDurationSec": 0.35,
       "props": {
-        "topBanner": "1984 — 2026 ఆర్కైవ్ రిపోర్ట్",
-        "masthead": "KERALA CRIME ARCHIVE",
-        "date": "JANUARY 1984 • MOST WANTED",
-        "subjectCutout": "assets/cutouts/fugitive_bw.png",
-        "insetPhoto": "assets/images/kurup_burning_ambassador.jpg",
+        "image": "assets/fetched/kurup_wiki.png",
+        "urlLabel": "en.wikipedia.org/wiki/Sukumara_Kurup",
+        "badge": "ARCHIVE RECORD",
         "headline": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్!",
-        "highlightedText": "42 ఏళ్లుగా దొరకని సుకుమార కురుప్",
-        "subcopy": "ఇంటర్‌పోల్ రెడ్ కార్నర్ నోటీసు ఉన్నా ఇండియాలో అత్యధిక కాలం పరారీలో ఉన్న నిందితుడు నేటికీ దొరకలేదు.",
-        "circleColor": "#B91C1C"
+        "subtext": "ఇంటర్‌పోల్ రెడ్ కార్నర్ నోటీసు ఉన్నా నేటికీ ఆచూకీ లేదు.",
+        "credit": "Source: Wikipedia"
       }
     },
     {

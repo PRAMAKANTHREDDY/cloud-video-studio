@@ -538,7 +538,7 @@ def download_and_normalize_video(
         if is_direct_video_url(url):
             # Try direct HTTP seek/trim via ffmpeg first when small trimmed segment is requested
             if duration_sec and duration_sec > 0:
-                direct_cmd = ["ffmpeg", "-y"]
+                direct_cmd = ["ffmpeg", "-y", "-user_agent", USER_AGENT]
                 if start_sec > 0:
                     direct_cmd += ["-ss", f"{start_sec:.3f}"]
                 direct_cmd += [
