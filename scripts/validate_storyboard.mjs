@@ -160,6 +160,11 @@ function main() {
     if (bgMusic && !fs.existsSync(bgMusic)) {
       warnings.push(`meta.bgMusic '${bgMusic}' does not exist locally.`);
     }
+    if (sb.meta.voiceSpeed !== undefined) {
+      if (typeof sb.meta.voiceSpeed !== "number" || !Number.isFinite(sb.meta.voiceSpeed) || sb.meta.voiceSpeed < 0.5 || sb.meta.voiceSpeed > 2.0) {
+        errors.push("`meta.voiceSpeed` must be a finite number between 0.5 and 2.0.");
+      }
+    }
 
     if (sb.meta.media !== undefined) {
       if (!Array.isArray(sb.meta.media)) {

@@ -82,9 +82,9 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
    - Temperature: **`1.1`** for single-chunk videos, **`0.85`** for multi-part (10+ min) videos so Parts 1–3 keep uniform vocal pitch.
    - Chunk size: **~450–550 Telugu words (~3,500 chars)** per part at natural Act breaks.
    - Style prompt: always describe a warm, sharp 28-year-old Telangana / Hyderabadi YouTube creator talking to a friend—never ask for a `"narrator"`, `"documentary voiceover"`, `"news anchor"`, or `"dramatic pauses"`.
-4. **Voice Post-Processing Rules (Zero Pitch-Shifting, Zero Artificial Speedup, Zero Robot Fallback):**
+4. **Voice Post-Processing Rules (Zero Pitch-Shifting, Pitch-Preserving Speedup, Zero Robot Fallback):**
    - Only trim dead-air silences `>0.4s` gently (or set `voiceTrimSilence: false` on single-take voiceovers with explicit `startSec` sync) and RMS-match parts to `-16 dB`.
-   - **NEVER** apply `rubberband`, `asetrate`, or `atempo` speedup to voiceover audio. To make voiceover brisker for Shorts, direct brisk energetic pacing in the Google AI Studio Style Instructions at generation time.
+   - Use `meta.voiceSpeed` (default `1.12`, valid range `0.5`–`2.0`) for pitch-preserving FFmpeg `atempo` playback speedup — `sync_anchor_timings` automatically scales explicit `startSec` anchors by `1 / voiceSpeed` so visuals stay locked to the brisker audio. **NEVER** apply pitch-shifting (`asetrate` or `rubberband`).
    - **NEVER** silently fall back to robotic Edge-TTS when `meta.tts.provider === "gemini"`.
 5. **Typography, Mixed-Media Vox Design & Captions (Read `VOX_MOTION_BIBLE.md`!):**
    - Before authoring or editing any `storyboard.json` or Remotion template (for both **9:16 Shorts** and **16:9 Long-Form videos**), follow **`VOX_MOTION_BIBLE.md`** and `docs/style_references/`.

@@ -11,6 +11,7 @@
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": false,
+    "voiceSpeed": 1.12,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.4,
     "bgMusic": "",

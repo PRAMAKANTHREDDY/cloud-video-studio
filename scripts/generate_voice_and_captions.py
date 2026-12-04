@@ -8,10 +8,11 @@ Runs ONLY in GitHub Actions (never on the 8 GB laptop). Supports 3 voice modes:
      auto-chunked at ~450-500 words, requires `GEMINI_API_KEY` repo secret)
   3. Free Edge-TTS Telugu fallback (`te-IN-MohanNeural`) when neither `.wav` parts nor `GEMINI_API_KEY` exist
 
-Step 5 Voice Post-Processing (strictly voice-preserving):
+Step 5 Voice Post-Processing (strictly pitch-preserving):
   - Gently trims overly long dead-air silences (>0.4s)
   - Matches RMS volume across parts to ~ -16.0 dB via pure gain
-  - NEVER applies pitch-shifting (no rubberband / asetrate)
+  - Optionally speeds up playback cleanly via pitch-preserving FFmpeg `atempo` (`meta.voiceSpeed`, default 1.12)
+  - NEVER applies pitch-shifting (no asetrate / rubberband)
 """
 
 from __future__ import annotations
@@ -94,18 +95,28 @@ def measure_mean_db(audio_path: Path) -> float | None:
     return float(match.group(1)) if match else None
 
 
+def build_atempo_filter(speed: float) -> str | None:
+    """Clamps speed to [0.5, 2.0] and returns FFmpeg pitch-preserving atempo filter (or None if ~1.0x)."""
+    clamped = max(0.5, min(2.0, float(speed)))
+    if abs(clamped - 1.0) <= 1e-4:
+        return None
+    return f"atempo={clamped:.4f}"
+
+
 def postprocess_and_join_parts(
     part_files: list[Path],
     out_wav: Path,
     target_rms_db: float = -16.0,
     max_silence_sec: float = 0.4,
     trim_silence: bool = True,
+    voice_speed: float = 1.0,
 ) -> Path:
     """
-    Step 5 Voice-Preserving Post-Processing:
+    Step 5 Pitch-Preserving Voice Post-Processing:
       1. Optionally gently trim dead-air silences >0.4s without touching natural breaths.
       2. Match RMS volume between parts (~ -16 dB) with pure linear gain (ZERO pitch shift).
       3. Concatenate cleanly into 48 kHz stereo PCM WAV.
+      4. Optionally apply pitch-preserving FFmpeg `atempo` (`voice_speed`).
     """
     tmp_dir = out_wav.parent / "_voice_parts_proc"
     tmp_dir.mkdir(parents=True, exist_ok=True)
@@ -199,51 +210,73 @@ def postprocess_and_join_parts(
         processed.append(matched)
 
     out_wav.parent.mkdir(parents=True, exist_ok=True)
+    atempo_filter = build_atempo_filter(voice_speed)
+    joined_target = tmp_dir / "joined_1x.wav" if atempo_filter else out_wav
+
     if len(processed) == 1:
-        run_ffmpeg(["ffmpeg", "-y", "-i", str(processed[0]), "-c:a", "copy", str(out_wav)])
-        return out_wav
+        run_ffmpeg(["ffmpeg", "-y", "-i", str(processed[0]), "-c:a", "copy", str(joined_target)])
+    else:
+        # Insert subtle 0.15s natural breath gap between multi-part chunks
+        gap_wav = tmp_dir / "gap_150ms.wav"
+        run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "lavfi",
+                "-i",
+                "anullsrc=r=48000:cl=stereo",
+                "-t",
+                "0.15",
+                "-c:a",
+                "pcm_s16le",
+                str(gap_wav),
+            ]
+        )
 
-    # Insert subtle 0.15s natural breath gap between multi-part chunks
-    gap_wav = tmp_dir / "gap_150ms.wav"
-    run_ffmpeg(
-        [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "lavfi",
-            "-i",
-            "anullsrc=r=48000:cl=stereo",
-            "-t",
-            "0.15",
-            "-c:a",
-            "pcm_s16le",
-            str(gap_wav),
-        ]
-    )
+        concat_list = tmp_dir / "concat.txt"
+        lines: list[str] = []
+        for idx, p in enumerate(processed):
+            lines.append(f"file '{p.resolve().as_posix()}'")
+            if idx < len(processed) - 1:
+                lines.append(f"file '{gap_wav.resolve().as_posix()}'")
+        concat_list.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    concat_list = tmp_dir / "concat.txt"
-    lines: list[str] = []
-    for idx, p in enumerate(processed):
-        lines.append(f"file '{p.resolve().as_posix()}'")
-        if idx < len(processed) - 1:
-            lines.append(f"file '{gap_wav.resolve().as_posix()}'")
-    concat_list.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_list),
+                "-c:a",
+                "pcm_s16le",
+                str(joined_target),
+            ]
+        )
 
-    run_ffmpeg(
-        [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "concat",
-            "-safe",
-            "0",
-            "-i",
-            str(concat_list),
-            "-c:a",
-            "pcm_s16le",
-            str(out_wav),
-        ]
-    )
+    if atempo_filter:
+        print(f"  Applying pitch-preserving playback speed: {float(voice_speed):.2f}x ({atempo_filter})", flush=True)
+        run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(joined_target),
+                "-af",
+                atempo_filter,
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "pcm_s16le",
+                str(out_wav),
+            ]
+        )
     return out_wav
 
 
@@ -430,19 +463,24 @@ def _token_sim(a: str, b: str) -> float:
 
 
 def sync_anchor_timings(
-    storyboard: dict[str, Any], words: list[dict[str, Any]], total_audio_sec: float
+    storyboard: dict[str, Any],
+    words: list[dict[str, Any]],
+    total_audio_sec: float,
+    voice_speed: float = 1.0,
 ) -> dict[str, Any]:
     """
     Voice-First Exact Beat Sync:
       - Matches each scene's `anchorText` against Whisper word timestamps using exact + fuzzy Telugu similarity.
+      - Scales explicit 1.0x `startSec` anchors by `1 / voice_speed` when playback speed != 1.0x.
       - Interpolates smoothly if any intermediate beat isn't matched explicitly.
       - Compensates for xfade transition overlaps so every cut lands frame-accurately on the spoken beat.
-      - Pads the final scene to `total_audio_sec + 0.6s` so the ending is NEVER cut off.
+      - Pads the final scene to `total_audio_sec + 0.65s` so the ending is NEVER cut off.
     """
     scenes = storyboard.get("scenes") or []
     if not scenes or total_audio_sec <= 0:
         return storyboard
 
+    eff_speed = max(0.5, min(2.0, float(voice_speed or 1.0)))
     n = len(scenes)
     norm_words = [re.sub(r"[^\w\u0C00-\u0C7F]+", "", w["word"].lower()) for w in words]
     anchors: dict[int, float] = {0: 0.0}
@@ -451,10 +489,18 @@ def sync_anchor_timings(
     for idx, scene in enumerate(scenes):
         if idx == 0:
             continue
-        # Priority 1: Explicit exact `startSec` locked directly to the real audio take
+        # Priority 1: Explicit exact `startSec` locked directly to the real audio take (scaled if sped up)
         if isinstance(scene.get("startSec"), (int, float)) and float(scene["startSec"]) >= 0:
-            anchors[idx] = float(scene["startSec"])
-            print(f"  [sync] Scene {idx:02d} ({scene['id']}) -> {anchors[idx]:.2f}s (exact startSec)")
+            raw_start = float(scene["startSec"])
+            scaled_start = raw_start / eff_speed
+            anchors[idx] = scaled_start
+            if abs(eff_speed - 1.0) > 1e-4:
+                print(
+                    f"  [sync] Scene {idx:02d} ({scene['id']}) -> {scaled_start:.2f}s "
+                    f"(startSec {raw_start:.2f}s @ {eff_speed:.2f}x)"
+                )
+            else:
+                print(f"  [sync] Scene {idx:02d} ({scene['id']}) -> {anchors[idx]:.2f}s (exact startSec)")
             continue
         anchor = str(scene.get("anchorText") or "").strip()
         if not anchor or not words:
@@ -579,6 +625,7 @@ def main() -> int:
     target_rms = float(meta.get("voiceTargetRmsDb", -16.0))
     max_silence = float(meta.get("voiceMaxSilenceSec", 0.4))
     trim_silence = bool(meta.get("voiceTrimSilence", True))
+    voice_speed = float(meta.get("voiceSpeed", 1.12))
 
     voice_path: Path | None = Path(meta["voiceover"]) if meta.get("voiceover") else None
     manual_parts = resolve_voice_parts(meta)
@@ -587,13 +634,13 @@ def main() -> int:
     if manual_parts:
         print(
             f"Found {len(manual_parts)} manual AI Studio voice part(s); applying Step 5 post-processing "
-            f"(trim_silence={trim_silence}, target_rms={target_rms} dB, ZERO pitch shift) ..."
+            f"(trim_silence={trim_silence}, target_rms={target_rms} dB, speed={voice_speed:.2f}x, ZERO pitch shift) ..."
         )
-        voice_path = postprocess_and_join_parts(manual_parts, out_voice, target_rms, max_silence, trim_silence)
+        voice_path = postprocess_and_join_parts(manual_parts, out_voice, target_rms, max_silence, trim_silence, voice_speed)
         meta["voiceover"] = voice_path.as_posix()
     elif voice_path and voice_path.exists():
-        print(f"Using provided voiceover {voice_path}; applying Step 5 RMS match ...")
-        voice_path = postprocess_and_join_parts([voice_path], out_voice, target_rms, max_silence, trim_silence)
+        print(f"Using provided voiceover {voice_path}; applying Step 5 RMS match (speed={voice_speed:.2f}x) ...")
+        voice_path = postprocess_and_join_parts([voice_path], out_voice, target_rms, max_silence, trim_silence, voice_speed)
         meta["voiceover"] = voice_path.as_posix()
     elif tts_cfg.get("enabled") and tts_cfg.get("script"):
         provider = str(tts_cfg.get("provider", "gemini")).lower()
@@ -602,7 +649,7 @@ def main() -> int:
 
         if provider == "gemini" and api_key:
             raw_parts = synthesize_gemini_tts(script, tts_cfg, out_voice.parent / "_gemini_raw")
-            voice_path = postprocess_and_join_parts(raw_parts, out_voice, target_rms, max_silence)
+            voice_path = postprocess_and_join_parts(raw_parts, out_voice, target_rms, max_silence, True, voice_speed)
             meta["voiceover"] = voice_path.as_posix()
         elif provider == "gemini" and not api_key:
             raise RuntimeError(
@@ -616,7 +663,7 @@ def main() -> int:
             raw_mp3 = out_voice.parent / "_edge_raw.mp3"
             print(f"Generating Edge-TTS ({fallback_voice}) -> {raw_mp3}")
             asyncio.run(synthesize_edge_tts(script, fallback_voice, fallback_rate, raw_mp3))
-            voice_path = postprocess_and_join_parts([raw_mp3], out_voice, target_rms, max_silence)
+            voice_path = postprocess_and_join_parts([raw_mp3], out_voice, target_rms, max_silence, True, voice_speed)
             meta["voiceover"] = voice_path.as_posix()
 
     cli_want_captions = str(args.generate_captions).lower() in ("1", "true", "yes")
@@ -656,7 +703,7 @@ def main() -> int:
         else:
             print(f"Captions disabled (burnCaptions=false) and exact startSec sync active; audio={total_dur:.2f}s.")
 
-        sb = sync_anchor_timings(sb, words, total_dur)
+        sb = sync_anchor_timings(sb, words, total_dur, voice_speed=voice_speed)
     else:
         print("Skipping captions and audio sync (no voiceover available).")
 
