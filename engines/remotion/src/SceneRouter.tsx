@@ -11,6 +11,12 @@ import { ComedyReactionBurst } from "./templates/ComedyReactionBurst";
 import { ComicActionPanels } from "./templates/ComicActionPanels";
 import { CrimsonPuppeteerNoir } from "./templates/CrimsonPuppeteerNoir";
 import { DocClassifiedDossier } from "./templates/DocClassifiedDossier";
+import { DocConstitutionArticle } from "./templates/DocConstitutionArticle";
+import { DocDarkNewsQuoteInset } from "./templates/DocDarkNewsQuoteInset";
+import { DocGazettePopoutClauses } from "./templates/DocGazettePopoutClauses";
+import { DocRedheadMoneyCollage } from "./templates/DocRedheadMoneyCollage";
+import { DocTerritoryGlowMap } from "./templates/DocTerritoryGlowMap";
+import { DocTornPaperScrollReveal } from "./templates/DocTornPaperScrollReveal";
 import { EditorialHeadline } from "./templates/EditorialHeadline";
 import { EditorialMagazineCover } from "./templates/EditorialMagazineCover";
 import { FinCrashTerminal } from "./templates/FinCrashTerminal";
@@ -37,6 +43,7 @@ import { PolIdeologyCompass } from "./templates/PolIdeologyCompass";
 import { PolParliamentHemicycle } from "./templates/PolParliamentHemicycle";
 import { PolPolicyGazette } from "./templates/PolPolicyGazette";
 import { PolSanctionsEmbargo } from "./templates/PolSanctionsEmbargo";
+import { PolStateConstituencyMap } from "./templates/PolStateConstituencyMap";
 import { QuoteCard } from "./templates/QuoteCard";
 import { RisoHalftoneCollage } from "./templates/RisoHalftoneCollage";
 import { SciAmberMainframe } from "./templates/SciAmberMainframe";
@@ -57,11 +64,15 @@ import { SwissKineticStamp } from "./templates/SwissKineticStamp";
 import { TechBlueprintCutaway } from "./templates/TechBlueprintCutaway";
 import { TextBehindSubjectAccused } from "./templates/TextBehindSubjectAccused";
 import { TravelBoardingPostcard } from "./templates/TravelBoardingPostcard";
+import { UiDarkPhaseRoadmap } from "./templates/UiDarkPhaseRoadmap";
 import { UiKineticPhone } from "./templates/UiKineticPhone";
 import { VhsCrtBroadcast } from "./templates/VhsCrtBroadcast";
+import { VoxClayPlatformRatio } from "./templates/VoxClayPlatformRatio";
 import { VoxColorBandDiorama } from "./templates/VoxColorBandDiorama";
 import { VoxComparisonMatrix } from "./templates/VoxComparisonMatrix";
 import { VoxConcentricHierarchy } from "./templates/VoxConcentricHierarchy";
+import { VoxCreamStateFigures } from "./templates/VoxCreamStateFigures";
+import { VoxDarkGlowCurve } from "./templates/VoxDarkGlowCurve";
 import { VoxDataChartReveal } from "./templates/VoxDataChartReveal";
 import { VoxDetectiveBoard } from "./templates/VoxDetectiveBoard";
 import { VoxFastCutFlash } from "./templates/VoxFastCutFlash";
@@ -73,6 +84,7 @@ import { VoxPaperCollage } from "./templates/VoxPaperCollage";
 import { VoxParchmentExplainer } from "./templates/VoxParchmentExplainer";
 import { VoxPopulationGrid } from "./templates/VoxPopulationGrid";
 import { VoxRedCircleNewspaper } from "./templates/VoxRedCircleNewspaper";
+import { VoxSplitLockVsBars } from "./templates/VoxSplitLockVsBars";
 import { VoxStickerCollageStack } from "./templates/VoxStickerCollageStack";
 import { VoxTimelineScroll } from "./templates/VoxTimelineScroll";
 import { WiretapAudioWave } from "./templates/WiretapAudioWave";
@@ -332,6 +344,42 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "sci_mecha_visor":
       content = <SciMechaVisor props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_territory_glow_map":
+      content = <DocTerritoryGlowMap props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_constitution_dark_article":
+      content = <DocConstitutionArticle props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_clay_platform_ratio":
+      content = <VoxClayPlatformRatio props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_split_lock_vs_bars":
+      content = <VoxSplitLockVsBars props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_gazette_popout_clauses":
+      content = <DocGazettePopoutClauses props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_dark_news_quote_inset":
+      content = <DocDarkNewsQuoteInset props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "pol_state_constituency_map":
+      content = <PolStateConstituencyMap props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_torn_paper_scroll_reveal":
+      content = <DocTornPaperScrollReveal props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "doc_redhead_money_collage":
+      content = <DocRedheadMoneyCollage props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_dark_glow_curve":
+      content = <VoxDarkGlowCurve props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "ui_dark_phase_roadmap":
+      content = <UiDarkPhaseRoadmap props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vox_cream_state_figures":
+      content = <VoxCreamStateFigures props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (

@@ -84,6 +84,18 @@ const VALID_REMOTION_TYPES = new Set([
   "sci_amber_mainframe",
   "sci_multiverse_nexus",
   "sci_mecha_visor",
+  "doc_territory_glow_map",
+  "doc_constitution_dark_article",
+  "vox_clay_platform_ratio",
+  "vox_split_lock_vs_bars",
+  "doc_gazette_popout_clauses",
+  "doc_dark_news_quote_inset",
+  "pol_state_constituency_map",
+  "doc_torn_paper_scroll_reveal",
+  "doc_redhead_money_collage",
+  "vox_dark_glow_curve",
+  "ui_dark_phase_roadmap",
+  "vox_cream_state_figures",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",
