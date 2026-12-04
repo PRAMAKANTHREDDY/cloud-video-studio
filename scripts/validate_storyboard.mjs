@@ -44,6 +44,18 @@ const VALID_REMOTION_TYPES = new Set([
   "riso_halftone_collage",
   "iso_money_flow",
   "flat_vector_orbital",
+  "kinetic_text_wall_cutout",
+  "macro_portal_match_cut",
+  "blue_hub_verified_nodes",
+  "crimson_puppeteer_noir",
+  "text_behind_subject_accused",
+  "cctv_target_hud",
+  "chalkboard_sketch",
+  "vhs_crt_broadcast",
+  "split_wipe_slider",
+  "wiretap_audio_wave",
+  "card_deck_3d",
+  "editorial_magazine_cover",
 ]);
 const VALID_MANIM_CLASSES = new Set([
   "DataBarChartScene",

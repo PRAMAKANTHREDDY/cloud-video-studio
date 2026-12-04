@@ -1,8 +1,14 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
+import { BlueHubVerifiedNodes } from "./templates/BlueHubVerifiedNodes";
+import { CardDeck3D } from "./templates/CardDeck3D";
+import { CctvTargetHud } from "./templates/CctvTargetHud";
+import { ChalkboardSketchNote } from "./templates/ChalkboardSketchNote";
+import { CrimsonPuppeteerNoir } from "./templates/CrimsonPuppeteerNoir";
 import { DocClassifiedDossier } from "./templates/DocClassifiedDossier";
 import { EditorialHeadline } from "./templates/EditorialHeadline";
+import { EditorialMagazineCover } from "./templates/EditorialMagazineCover";
 import { FinCrashTerminal } from "./templates/FinCrashTerminal";
 import { FlatVectorOrbital } from "./templates/FlatVectorOrbital";
 import { HookTitle } from "./templates/HookTitle";
@@ -11,15 +17,20 @@ import { ImanGlassNetwork } from "./templates/ImanGlassNetwork";
 import { ImanIconVsGrid } from "./templates/ImanIconVsGrid";
 import { ImanOrbitPills } from "./templates/ImanOrbitPills";
 import { IsoMoneyFlow } from "./templates/IsoMoneyFlow";
+import { KineticTextWallCutout } from "./templates/KineticTextWallCutout";
+import { MacroPortalMatchCut } from "./templates/MacroPortalMatchCut";
 import { MetricCounter } from "./templates/MetricCounter";
 import { ParallaxShowcase } from "./templates/ParallaxShowcase";
 import { QuoteCard } from "./templates/QuoteCard";
 import { RisoHalftoneCollage } from "./templates/RisoHalftoneCollage";
 import { SplitCompare } from "./templates/SplitCompare";
+import { SplitWipeSlider } from "./templates/SplitWipeSlider";
 import { SpotlightEvidence } from "./templates/SpotlightEvidence";
 import { SwissKineticStamp } from "./templates/SwissKineticStamp";
 import { TechBlueprintCutaway } from "./templates/TechBlueprintCutaway";
+import { TextBehindSubjectAccused } from "./templates/TextBehindSubjectAccused";
 import { UiKineticPhone } from "./templates/UiKineticPhone";
+import { VhsCrtBroadcast } from "./templates/VhsCrtBroadcast";
 import { VoxColorBandDiorama } from "./templates/VoxColorBandDiorama";
 import { VoxComparisonMatrix } from "./templates/VoxComparisonMatrix";
 import { VoxConcentricHierarchy } from "./templates/VoxConcentricHierarchy";
@@ -36,6 +47,7 @@ import { VoxPopulationGrid } from "./templates/VoxPopulationGrid";
 import { VoxRedCircleNewspaper } from "./templates/VoxRedCircleNewspaper";
 import { VoxStickerCollageStack } from "./templates/VoxStickerCollageStack";
 import { VoxTimelineScroll } from "./templates/VoxTimelineScroll";
+import { WiretapAudioWave } from "./templates/WiretapAudioWave";
 
 const FilmGrainOverlay: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   if (!enabled) return null;
@@ -172,6 +184,42 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
       break;
     case "flat_vector_orbital":
       content = <FlatVectorOrbital props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "kinetic_text_wall_cutout":
+      content = <KineticTextWallCutout props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "macro_portal_match_cut":
+      content = <MacroPortalMatchCut props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "blue_hub_verified_nodes":
+      content = <BlueHubVerifiedNodes props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "crimson_puppeteer_noir":
+      content = <CrimsonPuppeteerNoir props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "text_behind_subject_accused":
+      content = <TextBehindSubjectAccused props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "cctv_target_hud":
+      content = <CctvTargetHud props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "chalkboard_sketch":
+      content = <ChalkboardSketchNote props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "vhs_crt_broadcast":
+      content = <VhsCrtBroadcast props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "split_wipe_slider":
+      content = <SplitWipeSlider props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "wiretap_audio_wave":
+      content = <WiretapAudioWave props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "card_deck_3d":
+      content = <CardDeck3D props={props} theme={theme} isVertical={isVertical} />;
+      break;
+    case "editorial_magazine_cover":
+      content = <EditorialMagazineCover props={props} theme={theme} isVertical={isVertical} />;
       break;
     default:
       content = (
