@@ -122,6 +122,9 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           FLICKR_API_KEY: ${{ secrets.FLICKR_API_KEY }}
+          OPENVERSE_APP_NAME: ${{ secrets.OPENVERSE_APP_NAME }}
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
         run: |
           pip install --quiet requests pillow numpy google-genai
           if [ "${{ steps.voice_check.outputs.need_media_video }}" = "true" ]; then
