@@ -547,20 +547,19 @@ def sync_anchor_timings(
                 starts[m] = acc
                 acc += span * (weights[offset] / wsum)
 
-    # Convert target beat start times -> exact clip durations INCLUDING xfade overlap compensation
-    valid_xfades = {"fade", "fadeblack", "wipeleft", "wiperight", "slideleft", "smoothleft", "zoomin", "dissolve"}
+    # Beat start times -> clip durations, frame-exact and without drift:
+    #  - stitch_final.py centres every xfade on the boundary (it pads both clips), so durations must NOT
+    #    be lengthened for transitions here (that pushed every later scene late);
+    #  - boundaries are rounded to whole frames FROM THE ABSOLUTE START TIMES, so rounding never adds up;
+    #  - a too-short scene borrows time from the next one instead of pushing every later cut late.
+    fps = int((storyboard.get("meta") or {}).get("fps", 30) or 30)
     final_end = total_audio_sec + 0.65
+    min_gap = 0.5
+    for idx in range(1, n):
+        starts[idx] = max(starts[idx], starts[idx - 1] + min_gap)
+    frames = [round(t * fps) for t in starts] + [max(round(final_end * fps), round(starts[-1] * fps) + round(min_gap * fps))]
     for idx in range(n):
-        t_start = starts[idx]
-        t_end = starts[idx + 1] if idx + 1 < n else final_end
-        dur = max(1.4, t_end - t_start)
-        if idx + 1 < n:
-            nxt = scenes[idx + 1]
-            tr = str(nxt.get("transition", "cut") or "cut").lower()
-            if tr in valid_xfades:
-                td = float(nxt.get("transitionDurationSec", 0.25))
-                dur += td
-        scenes[idx]["durationSec"] = round(dur, 2)
+        scenes[idx]["durationSec"] = round((frames[idx + 1] - frames[idx]) / fps, 6)
 
     print(f"Synced {n} scenes to real audio ({total_audio_sec:.2f}s -> video target {final_end:.2f}s).")
     return storyboard

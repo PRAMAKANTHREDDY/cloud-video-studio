@@ -292,7 +292,7 @@ export const ProFullbleed: React.FC<ProTemplateProps> = ({ props, theme, beats, 
   const src = str(props, "media") || str(props, "video") || str(props, "image");
   return (
     <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe}
-      background={<><SmartMedia src={src} fit="cover" move={(str(props, "motion") as "push_in") || "push_in"} beats={beats} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} speed={num(props, "speed", 1)} startSec={num(props, "startSec", 0)} darken={0.05} /><Scrims top={0.45} bottom={0.5} /></>}>
+      background={<><SmartMedia src={src} fit="cover" move={(str(props, "motion") as "push_in") || "push_in"} beats={[...(beats || []), 8]} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} speed={num(props, "speed", 1)} startSec={num(props, "startSec", 0)} darken={0.05} /><Scrims top={0.45} bottom={0.5} /></>}>
       <div style={{ position: "absolute", left: L.safe.left, top: L.safe.top + 10 * L.u }}>
         <Sticker text={str(props, "kicker")} bg={theme.accent2} color="#fff" at={3} rotate={0} size={L.type.label} />
       </div>

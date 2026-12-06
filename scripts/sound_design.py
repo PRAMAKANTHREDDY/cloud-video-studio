@@ -266,6 +266,8 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
         if i > 0 and moods[i] in ("reveal", "proud") and moods[i - 1] not in ("reveal", "proud"):
             add("riser", t0 - 1.6, 0.8)   # rises, then the music drops out for 0.5 s ...
             add("hit", t0 + 0.02, 1.0)    # ... and the reveal lands on a hit
+        if typ == "pro_fullbleed" and (props.get("sticker") or props.get("label")):
+            add("hit", t0 + 8 / fps, 0.55)  # the sticker lands with the photo's punch zoom
         if typ == "pro_hook" and i == 0:
             add("boom", 0.02)
         elif typ == "pro_kinetic":

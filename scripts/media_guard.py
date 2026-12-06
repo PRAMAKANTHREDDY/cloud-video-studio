@@ -201,9 +201,19 @@ def _frames_for_vision(path: Path, n: int = 3) -> list[bytes]:
     return out
 
 
+_GEMINI_DOWN: list[bool] = [False]  # set once the key's quota is used up: stop asking for the rest of the run
+
+
+def _note_gemini_error(exc: Exception) -> None:
+    if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+        if not _GEMINI_DOWN[0]:
+            print("[vision] Gemini quota used up: picture checks off for the rest of this run", flush=True)
+        _GEMINI_DOWN[0] = True
+
+
 def vision_check(path: Path, expect: str, model: str | None = None) -> dict[str, Any] | None:
     """Gemini check. Returns {"ok": bool, "why": str} or None when it cannot run (no key / SDK / error)."""
-    if os.environ.get("CVS_VISION_CHECK", "1") == "0" or not os.environ.get("GEMINI_API_KEY"):
+    if os.environ.get("CVS_VISION_CHECK", "1") == "0" or not os.environ.get("GEMINI_API_KEY") or _GEMINI_DOWN[0]:
         return None
     try:
         from google import genai  # type: ignore
@@ -222,8 +232,81 @@ def vision_check(path: Path, expect: str, model: str | None = None) -> dict[str,
         ok = bool(data.get("matches", True)) and not bool(data.get("burned_text", False))
         return {"ok": ok, "why": str(data.get("why", ""))[:200], "matches": data.get("matches"), "burned_text": data.get("burned_text")}
     except Exception as exc:  # noqa: BLE001
-        print(f"[vision] check skipped for {path.name}: {exc}", flush=True)
+        _note_gemini_error(exc)
+        print(f"[vision] check skipped for {path.name}: {str(exc)[:160]}", flush=True)
         return None
+
+
+RANK_PROMPT = """You are the picture editor of a fast, high-retention YouTube Short. The line being spoken needs: "{expect}".
+You get {n} candidates, numbered 1..{n} in order{video_note}.
+Score EACH candidate 1-10 on:
+- relevance: does it clearly show what the line needs (right subject, right country/people, right film or person)?
+- impact: would it stop a viewer scrolling: striking composition, dramatic light, faces / emotion, scale, motion?
+- quality: sharp, large enough, no watermark, no subtitles / tickers / big title text baked in.
+Answer ONLY with JSON: {{"scores": [{{"i": 1, "relevance": 0, "impact": 0, "quality": 0, "best_frame": 1, "why": "<few words>"}}, ...]}}"""
+
+_RANK_CACHE_FILE = Path("assets/fetched/_rank_cache.json")
+
+
+def rank_media(paths: list[Path], expect: str, video_frames: int = 0) -> list[dict[str, Any]] | None:
+    """ONE Gemini call that scores several candidates for the same line (saves quota vs one call each).
+    Returns [{"i", "relevance", "impact", "quality", "best_frame", "why"}] in input order, or None when
+    Gemini can't run (no key, quota used up, error): callers then fall back to the one-by-one checks.
+    For clips, `video_frames` frames per candidate are sent and best_frame (1-based) says which one is best."""
+    if not paths or os.environ.get("CVS_VISION_CHECK", "1") == "0" or not os.environ.get("GEMINI_API_KEY") or _GEMINI_DOWN[0]:
+        return None
+    import hashlib
+    key = hashlib.sha256((expect + "|" + "|".join(hashlib.sha256(p.read_bytes()).hexdigest() for p in paths)).encode()).hexdigest()
+    try:
+        cache = json.loads(_RANK_CACHE_FILE.read_text(encoding="utf-8")) if _RANK_CACHE_FILE.exists() else {}
+    except Exception:  # noqa: BLE001
+        cache = {}
+    if key in cache:
+        return cache[key]
+    try:
+        from google.genai import types  # type: ignore
+        client = gemini_client()
+        parts = []
+        for k, p in enumerate(paths, 1):
+            frames = _frames_for_vision(p, n=video_frames or 3) if p.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"} else [_small_jpeg(p)]
+            parts.append(types.Part.from_text(text=f"Candidate {k}:"))
+            parts += [types.Part.from_bytes(data=b, mime_type="image/jpeg") for b in frames if b]
+        note = f" (each clip as {video_frames or 3} frames in time order)" if video_frames else ""
+        resp = gemini_generate(client, "flash", log=lambda *_: None,
+                               contents=[*parts, RANK_PROMPT.format(expect=expect, n=len(paths), video_note=note)],
+                               config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0))
+        data = json.loads(resp.text or "{}")
+        by_i = {int(x.get("i", 0)): x for x in data.get("scores") or [] if isinstance(x, dict)}
+        out = []
+        for k in range(1, len(paths) + 1):
+            x = by_i.get(k, {})
+            out.append({"i": k, "relevance": float(x.get("relevance", 0) or 0), "impact": float(x.get("impact", 0) or 0),
+                        "quality": float(x.get("quality", 0) or 0), "best_frame": int(x.get("best_frame", 1) or 1),
+                        "why": str(x.get("why", ""))[:120]})
+        cache[key] = out
+        try:
+            _RANK_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+            _RANK_CACHE_FILE.write_text(json.dumps(cache), encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+        return out
+    except Exception as exc:  # noqa: BLE001
+        _note_gemini_error(exc)
+        print(f"[rank] skipped ({str(exc)[:120]})", flush=True)
+        return None
+
+
+def _small_jpeg(path: Path, size: int = 512) -> bytes:
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((size, size))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=80)
+        return buf.getvalue()
+    except Exception:  # noqa: BLE001
+        return path.read_bytes()
 
 
 # ---- Gemini model choice -------------------------------------------------------------------

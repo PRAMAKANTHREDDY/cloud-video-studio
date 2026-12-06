@@ -456,10 +456,14 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
     else:
         typ, props = "pro_fullbleed", {"media": m0, "kicker": kicker, "sticker": sticker}
     scene = {"id": f"s{i:02d}_{style}", "engine": "remotion", "type": typ, "durationSec": 3.0,
-             "transition": "cut" if i == 0 else ["swipe", "cut", "whip", "cut"][i % 4], "props": props}
+             # hard cuts on the word; a whip / flash only at section changes (every 4th scene)
+             "transition": "cut" if i == 0 or i % 4 else ("flash" if str(sc.get("mood", "")).lower() == "reveal" else "whip"),
+             "transitionDurationSec": 0.2, "props": props}
     if sc.get("anchorText"):
         scene["anchorText"] = sc["anchorText"]
     mood = str(sc.get("mood", "")).lower()
+    if mood == "reveal" and isinstance(scene.get("props"), dict):
+        scene["props"].setdefault("fx", ["light_leak"])  # warm light-leak flash on reveal moments
     if mood in {"calm", "tension", "reveal", "drive", "heartbeat", "proud"}:
         scene["mood"] = mood
     grade = str(sc.get("grade", "")).lower()

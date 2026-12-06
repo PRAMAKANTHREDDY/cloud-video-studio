@@ -39,7 +39,7 @@ from urllib.parse import quote, unquote, urlparse
 import sys as _sys
 
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
-from media_guard import GUARD_VERSION, burned_text_frames, has_burned_text, metadata_conflict, vision_check  # noqa: E402
+from media_guard import GUARD_VERSION, burned_text_frames, has_burned_text, metadata_conflict, rank_media, vision_check  # noqa: E402
 
 USER_AGENT = "CloudVideoStudio/1.0 (+https://github.com/PRAMAKANTHREDDY/cloud-video-studio)"
 FETCHED_ROOT = Path("assets/fetched").resolve()
@@ -237,6 +237,9 @@ def pick_and_download_image(
         ordered = ordered[skip:] + ordered[:skip]
 
     names = subject_names(str(item.get("query") or query))
+    picked = ai_pick_image(ordered, out_path, min_width, max_size, item, query)
+    if picked is not None:
+        return picked or None  # {} = Gemini looked and nothing was good enough -> next provider
     for cand in ordered:
         if blocked_source(cand.get("url"), cand.get("pageUrl")):
             continue
@@ -286,6 +289,77 @@ def pick_and_download_image(
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] candidate image failed ({cand.get('url')}): {exc}", flush=True)
     return None
+
+
+RANK_TOP_N = 6
+RANK_MIN_RELEVANCE = 6
+RANK_MIN_IMPACT = 5
+
+
+def ai_pick_image(
+    ordered: list[dict[str, Any]], out_path: Path, min_width: int, max_size: int, item: dict[str, Any], query: str
+) -> dict[str, Any] | None:
+    """Download the ~6 largest clean candidates and let ONE Gemini call score them (relevance, impact,
+    quality). Returns the picked entry, {} when none is good enough, or None when Gemini can't run
+    (the caller then uses the old one-by-one checks)."""
+    if not query or not os.environ.get("GEMINI_API_KEY") or os.environ.get("CVS_VISION_CHECK", "1") == "0":
+        return None
+    avoid = [str(a) for a in (item.get("avoid") or [])]
+    pool = [c for c in ordered
+            if not blocked_source(c.get("url"), c.get("pageUrl")) and not license_blocked(c.get("license"))
+            and not metadata_conflict(query, " ".join([str(c.get("meta", "")), unquote(str(c.get("pageUrl", "")))]), avoid)]
+    pool.sort(key=lambda c: -(int(c.get("width") or 0) * int(c.get("height") or 0)))
+    tmp: list[tuple[dict[str, Any], Path, int, int]] = []
+    for k, cand in enumerate(pool[: RANK_TOP_N + 2]):
+        if len(tmp) >= RANK_TOP_N:
+            break
+        p = out_path.with_name(f"{out_path.stem}_cand{k}.jpg")
+        try:
+            raw, ctype = download_binary_capped(cand["url"], MAX_IMAGE_BYTES, IMAGE_TIMEOUT_SEC)
+            if ctype and not ctype.startswith("image/") and ctype != "application/octet-stream":
+                continue
+            w, h = save_normalized_image(raw, p, max_size=max_size)
+            if w < min(320, min_width):
+                p.unlink(missing_ok=True)
+                continue
+            tmp.append((cand, p, w, h))
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] candidate image failed ({cand.get('url')}): {exc}", flush=True)
+    if not tmp:
+        return None
+    try:
+        scores = rank_media([t[1] for t in tmp], query)
+        if scores is None:
+            return None
+        ranked = sorted(zip(tmp, scores), key=lambda x: -(x[1]["relevance"] + x[1]["impact"] + x[1]["quality"]))
+        for (cand, p, w, h), sc in ranked:
+            if sc["relevance"] < RANK_MIN_RELEVANCE or sc["impact"] < RANK_MIN_IMPACT or sc["quality"] < 4:
+                continue
+            shutil.move(str(p), str(out_path))
+            print(f"[rank] {out_path.name}: picked {cand.get('provider')} {str(cand.get('pageUrl'))[:80]} "
+                  f"(rel {sc['relevance']:.0f}, impact {sc['impact']:.0f}, quality {sc['quality']:.0f}: {sc['why']})", flush=True)
+            if cand.get("trackUrl"):
+                try:
+                    request_with_retry("GET", cand["trackUrl"], headers=cand.get("trackHeaders"), timeout=10)
+                except Exception:  # noqa: BLE001
+                    pass
+            return {
+                "guard": GUARD_VERSION,
+                "vision": {"ok": True, "why": sc["why"], "matches": True, "scores": sc},
+                "provider": cand.get("provider", "web"),
+                "sourceUrl": cand.get("pageUrl") or cand["url"],
+                "downloadUrl": cand["url"],
+                "credit": cand.get("author", ""),
+                "license": cand.get("license", ""),
+                "width": w,
+                "height": h,
+            }
+        best = ranked[0][1] if ranked else {}
+        print(f"[rank] {out_path.name}: no candidate good enough for '{query}' (best rel {best.get('relevance', 0):.0f}, impact {best.get('impact', 0):.0f})", flush=True)
+        return {}
+    finally:
+        for _, p, _, _ in tmp:
+            p.unlink(missing_ok=True)
 
 
 def search_wikimedia_images(query: str, max_size: int) -> list[dict[str, Any]]:
@@ -1262,6 +1336,64 @@ def youtube_search_urls(query: str, max_source_duration: int, n: int = 5) -> lis
     return urls
 
 
+RANK_VIDEO_N = 3
+
+
+def ai_pick_video(cands: list[dict[str, Any]], out_path: Path, item: dict[str, Any], query: str,
+                  start_sec: float, duration_sec: float, max_height: int, keep_audio: bool) -> dict[str, Any] | None:
+    """Download up to 3 clean clips and score them in ONE Gemini call (3 frames each). The clip window
+    then starts at the frame Gemini liked best. None = Gemini can't run (old first-good-clip logic)."""
+    expect = str(item.get("expect") or query)
+    if not cands or not os.environ.get("GEMINI_API_KEY") or os.environ.get("CVS_VISION_CHECK", "1") == "0":
+        return None
+    got: list[tuple[dict[str, Any], Path]] = []
+    for k, cand in enumerate(cands[:6]):
+        if len(got) >= RANK_VIDEO_N:
+            break
+        p = out_path.with_name(f"{out_path.stem}_cand{k}{out_path.suffix}")
+        try:
+            # a longer window so a later "best moment" still leaves a full-length clip
+            download_and_normalize_video(cand["url"], p, start_sec=start_sec, duration_sec=duration_sec * 2,
+                                         max_height=max_height, keep_audio=keep_audio)
+            guard_video_or_raise({**item, "expect": ""}, p)  # text guard only; Gemini judges the subject below
+            got.append((cand, p))
+        except Exception as exc:  # noqa: BLE001
+            p.unlink(missing_ok=True)
+            print(f"[warn] candidate video failed ({cand.get('url')}): {exc}", flush=True)
+    if not got:
+        return None
+    try:
+        scores = rank_media([g[1] for g in got], expect, video_frames=3)
+        if scores is None:
+            return None
+        ranked = sorted(zip(got, scores), key=lambda x: -(x[1]["relevance"] + x[1]["impact"] + x[1]["quality"]))
+        for (cand, p), sc in ranked:
+            if sc["relevance"] < RANK_MIN_RELEVANCE or sc["impact"] < RANK_MIN_IMPACT or sc["quality"] < 4:
+                continue
+            # frames were taken at 1/6, 3/6, 5/6 of the clip: start a little before the best one
+            span = duration_sec * 2
+            begin = max(0.0, min(span - duration_sec, span * (2 * max(1, min(3, sc["best_frame"])) - 1) / 6 - 0.5))
+            run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", f"{begin:.2f}", "-i", str(p), "-t", f"{duration_sec:.2f}",
+                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "19", "-movflags", "+faststart",
+                     *([] if keep_audio else ["-an"]), str(out_path)])
+            print(f"[rank] {out_path.name}: picked {cand.get('provider')} {str(cand.get('pageUrl'))[:80]} from {begin:.1f}s "
+                  f"(rel {sc['relevance']:.0f}, impact {sc['impact']:.0f}, quality {sc['quality']:.0f}: {sc['why']})", flush=True)
+            return {
+                "guard": GUARD_VERSION,
+                "vision": {"ok": True, "why": sc["why"], "matches": True, "scores": sc},
+                "provider": cand["provider"],
+                "sourceUrl": cand["pageUrl"],
+                "downloadUrl": cand["url"],
+                "credit": cand.get("author", ""),
+                "license": cand.get("license", ""),
+            }
+        print(f"[rank] {out_path.name}: no clip good enough for '{expect}'", flush=True)
+        return {}
+    finally:
+        for _, p in got:
+            p.unlink(missing_ok=True)
+
+
 def fetch_video_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     query = str(item.get("query", "")).strip()
     if not query:
@@ -1317,13 +1449,13 @@ def fetch_video_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
             print(f"[warn] {prov} video search failed for '{query}': {exc}", flush=True)
             continue
 
+        cands = [c for c in cands if not blocked_source(c.get("url"), c.get("pageUrl")) and not license_blocked(c.get("license"))]
+        picked = ai_pick_video(cands, out_path, item, query, start_sec, duration_sec, max_height, keep_audio)
+        if picked:
+            return picked
+        if picked == {}:
+            continue  # Gemini looked at the best clips of this provider and none was good enough
         for cand in cands:
-            if blocked_source(cand.get("url"), cand.get("pageUrl")):
-                print(f"[guard] skip video {cand.get('pageUrl')}: on assets/media_blocklist.txt", flush=True)
-                continue
-            if license_blocked(cand.get("license")):
-                print(f"[guard] skip video {cand.get('pageUrl')}: licence {cand.get('license')} is NC/ND", flush=True)
-                continue
             try:
                 download_and_normalize_video(
                     cand["url"],

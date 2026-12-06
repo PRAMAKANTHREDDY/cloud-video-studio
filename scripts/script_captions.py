@@ -77,7 +77,10 @@ def tokenize(script: str) -> list[str]:
 
 
 def align(words: list[str], pauses: list[tuple[float, float]], total: float) -> list[dict]:
-    # speech intervals = complement of pauses
+    """Script words -> times. Pauses in the voice are matched to word boundaries (preferring sentence /
+    clause ends) with a small monotonic alignment, then words are spread by syllable weight only BETWEEN
+    matched pauses. A timing error can no longer build up across the whole voiceover: it resets at every
+    matched pause, so scene cuts and captions stay on the spoken word."""
     speech: list[tuple[float, float]] = []
     cur = 0.0
     for s, e in pauses:
@@ -88,42 +91,90 @@ def align(words: list[str], pauses: list[tuple[float, float]], total: float) -> 
         speech.append((cur, total))
     if not speech:
         speech = [(0.0, total)]
-    speech_total = sum(e - s for s, e in speech)
+    speech_total = sum(e - s for s, e in speech) or total or 1.0
 
-    def speech_to_real(t: float) -> float:
+    def speech_to_real(t: float, right: bool = False) -> float:
         acc = 0.0
-        for s, e in speech:
+        for k, (s, e) in enumerate(speech):
             seg = e - s
-            if t <= acc + seg + 1e-9:
-                return s + (t - acc)
+            last = k == len(speech) - 1
+            if t < acc + seg - 1e-9 or (not right and t <= acc + seg + 1e-9) or last:
+                return min(e, s + max(0.0, t - acc))
             acc += seg
         return speech[-1][1]
 
+    # interior pauses (between two stretches of speech) in speech-time
+    interior: list[tuple[float, float, float]] = []  # (speech time, pause start, pause length)
+    acc = 0.0
+    for k in range(len(speech) - 1):
+        acc += speech[k][1] - speech[k][0]
+        interior.append((acc, speech[k][1], speech[k + 1][0] - speech[k][1]))
+
     weights = [syllables(w) for w in words]
     total_w = sum(weights) or 1.0
-    out = []
-    acc = 0.0
-    for w, wt in zip(words, weights):
-        a = acc / total_w * speech_total
-        acc += wt
-        b = acc / total_w * speech_total
-        out.append({"text": w, "start": speech_to_real(a), "end": speech_to_real(b - 1e-6)})
+    cum = []
+    run = 0.0
+    for wt in weights:
+        run += wt
+        cum.append(run / total_w)
+    n_b = max(0, len(words) - 1)  # boundary j sits after word j
+    bonus = [3.0 if SENTENCE_END.search(words[j]) else 2.0 if CLAUSE_END.search(words[j]) else 0.0 for j in range(n_b)]
 
-    # snap sentence/clause ends onto nearby pauses (keeps captions from drifting across sentences)
-    pause_starts = [p[0] for p in pauses]
-    pause_ends = [p[1] for p in pauses]
-    for i, item in enumerate(out[:-1]):
-        if not (SENTENCE_END.search(item["text"]) or CLAUSE_END.search(item["text"])):
-            continue
-        near = min(range(len(pause_starts)), key=lambda k: abs(pause_starts[k] - item["end"]), default=None)
-        if near is None or abs(pause_starts[near] - item["end"]) > 0.6:
-            continue
-        item["end"] = pause_starts[near]
-        out[i + 1]["start"] = max(out[i + 1]["start"], pause_ends[near]) if out[i + 1]["start"] < pause_ends[near] + 0.6 else out[i + 1]["start"]
-    # keep monotonic and sane
+    M = len(interior)
+    INF = float("inf")
+    skip = [1.0 + 3.0 * min(1.0, p[2]) for p in interior]
+
+    def match(m: int, j: int) -> float:
+        d = abs(cum[j] - interior[m][0] / speech_total)
+        return INF if d > 0.06 else 100.0 * d - bonus[j]
+
+    # dp[m][j]: best cost using the first m pauses and the first j boundaries
+    dp = [[0.0] * (n_b + 1) for _ in range(M + 1)]
+    bt = [[0] * (n_b + 1) for _ in range(M + 1)]  # 0 = boundary unused, 1 = pause skipped, 2 = matched
+    for m in range(1, M + 1):
+        dp[m][0] = dp[m - 1][0] + skip[m - 1]
+        bt[m][0] = 1
+        for j in range(1, n_b + 1):
+            best, how = dp[m][j - 1], 0
+            c = dp[m - 1][j] + skip[m - 1]
+            if c < best:
+                best, how = c, 1
+            mc = match(m - 1, j - 1)
+            if mc < INF:
+                c = dp[m - 1][j - 1] + mc
+                if c < best:
+                    best, how = c, 2
+            dp[m][j], bt[m][j] = best, how
+    knots: list[tuple[float, float]] = []  # (weight fraction, speech time) at matched boundaries
+    m, j = M, n_b
+    while m > 0 and j > 0:
+        how = bt[m][j]
+        if how == 2:
+            knots.append((cum[j - 1], interior[m - 1][0]))
+            m, j = m - 1, j - 1
+        elif how == 1:
+            m -= 1
+        else:
+            j -= 1
+    knots.reverse()
+    knots = [(0.0, 0.0)] + knots + [(1.0, speech_total)]
+
+    def w_to_speech(f: float) -> float:
+        for (f0, t0), (f1, t1) in zip(knots, knots[1:]):
+            if f <= f1 + 1e-12:
+                return t0 + (t1 - t0) * ((f - f0) / (f1 - f0) if f1 > f0 else 0.0)
+        return speech_total
+
+    out = []
+    prev = 0.0
+    for w, c in zip(words, cum):
+        a, b = w_to_speech(prev), w_to_speech(c)
+        out.append({"text": w, "start": speech_to_real(a, right=True), "end": speech_to_real(b)})
+        prev = c
     for i in range(1, len(out)):
         out[i]["start"] = max(out[i]["start"], out[i - 1]["start"] + 0.04)
         out[i - 1]["end"] = max(out[i - 1]["start"] + 0.06, min(out[i - 1]["end"], out[i]["start"]))
+    print(f"[captions] aligned {len(knots) - 2} of {M} pauses to word boundaries", file=sys.stderr)
     return out
 
 

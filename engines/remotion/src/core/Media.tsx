@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
-import { beatPulse, cameraMove, CameraMove } from "./motion";
+import { AbsoluteFill, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { beatPulse, cameraMove, CameraMove, EASE_OUT } from "./motion";
 import { useLayout } from "./layout";
 
 const VIDEO_RE = /\.(mp4|mov|webm|m4v|mkv)$/i;
@@ -26,16 +26,19 @@ export const WholePicture: React.FC<{
   cam?: { scale: number; x: number; y: number; rotate: number };
   pulse?: number;
   blur?: number;
-}> = ({ render, cam = { scale: 1, x: 0, y: 0, rotate: 0 }, pulse = 1, blur }) => {
+  /** direct framing for stills: scale (<= 1) and position as a share (-1..1) of the free margin */
+  framing?: { s: number; fx: number; fy: number };
+}> = ({ render, cam = { scale: 1, x: 0, y: 0, rotate: 0 }, pulse = 1, blur, framing }) => {
   const L = useLayout();
   // camera scales run ~1.0-1.2; map them into 0.92-1.0 so the picture never grows past its box
-  const s = Math.min(1, 0.92 + Math.max(0, cam.scale * pulse - 1) * 0.45);
+  const s = framing ? Math.min(1, framing.s * pulse) : Math.min(1, 0.92 + Math.max(0, cam.scale * pulse - 1) * 0.45);
   const margin = (1 - s) / 2; // share of the box free on each side
-  const mx = Math.max(-margin * L.width, Math.min(margin * L.width, cam.x * 0.5));
-  const my = Math.max(-margin * L.height, Math.min(margin * L.height, cam.y * 0.5));
+  const mx = framing ? framing.fx * margin * L.width : Math.max(-margin * L.width, Math.min(margin * L.width, cam.x * 0.5));
+  const my = framing ? framing.fy * margin * L.height : Math.max(-margin * L.height, Math.min(margin * L.height, cam.y * 0.5));
   return (
     <>
-      <AbsoluteFill style={{ transform: "scale(1.3)", filter: `blur(${(blur ?? 36) * L.u}px) brightness(0.5) saturate(1.2)` }}>
+      {/* the blurred bed drifts the other way (parallax), so even a still photo feels like a camera move */}
+      <AbsoluteFill style={{ transform: `translate(${-mx * 0.6}px, ${-my * 0.6}px) scale(1.3)`, filter: `blur(${(blur ?? 36) * L.u}px) brightness(0.5) saturate(1.2)` }}>
         {render({ width: "100%", height: "100%", objectFit: "cover" })}
       </AbsoluteFill>
       <AbsoluteFill style={{ transform: `translate(${mx}px, ${my}px) scale(${s})` }}>
@@ -44,6 +47,37 @@ export const WholePicture: React.FC<{
     </>
   );
 };
+
+/** Framings a still photo hops between (scale, x, y as a share of the free margin). Never past 100%, so
+ *  nothing is ever cropped; the changes read as a new shot every ~1.6 s instead of one frozen picture. */
+const STILL_FRAMINGS = [
+  { s: 0.9, fx: -0.8, fy: -0.6 },
+  { s: 1.0, fx: 0, fy: 0 },
+  { s: 0.86, fx: 0.8, fy: 0.5 },
+  { s: 0.95, fx: -0.4, fy: 0.8 },
+];
+
+export function stillFraming(frame: number, fps: number, seed: number, beatSec = 1.6): { s: number; fx: number; fy: number } {
+  const beat = Math.max(1, Math.round(beatSec * fps));
+  const k = Math.floor(frame / beat);
+  const local = frame - k * beat;
+  const n = STILL_FRAMINGS.length;
+  const cur = STILL_FRAMINGS[(k + seed) % n];
+  const prev = STILL_FRAMINGS[(k - 1 + seed + n * 100) % n];
+  const hop = k === 0 ? 1 : interpolate(local, [0, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
+  const drift = (local / beat) * 0.03 * (k % 2 === 0 ? 1 : -1); // slow push-in / pull-out inside each beat
+  return {
+    s: Math.min(1, prev.s + (cur.s - prev.s) * hop + drift),
+    fx: prev.fx + (cur.fx - prev.fx) * hop,
+    fy: prev.fy + (cur.fy - prev.fy) * hop,
+  };
+}
+
+function seedOf(src: string): number {
+  let h = 0;
+  for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
+  return h % 4;
+}
 
 /**
  * Full-frame media that is never static and never badly cropped.
@@ -92,9 +126,13 @@ export const SmartMedia: React.FC<{
     );
 
   if (mode === "whole") {
+    // stills: a new framing every ~1.6 s + a punch zoom (up to +8%) on each beat; clips keep the camera move
+    const still = !isVideo(src);
+    const framing = still ? stillFraming(frame, L.fps, seedOf(src)) : undefined;
+    const punch = still ? beatPulse(frame, L.fps, beats, 0.08 * intensity) : pulse;
     return (
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-        <WholePicture render={media} cam={cam} pulse={pulse} />
+        <WholePicture render={media} cam={cam} pulse={punch} framing={framing} />
         <AbsoluteFill style={{ background: `rgba(0,0,0,${darken})` }} />
       </AbsoluteFill>
     );
