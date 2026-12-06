@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "చైనా రోబో సైన్యం vs ఇండియా డ్రోన్ సైన్యం — రేపటి యుద్ధం ఎవరిది?",
+    "title": "టాలీవుడ్‌కి AI ముప్పు నిజమేనా?",
     "language": "te",
     "width": 1080,
     "height": 1920,
@@ -20,241 +20,18 @@
     "captions": {
       "enabled": true,
       "mode": "script",
-      "wordsPerPage": 3,
-      "burn": false
+      "wordsPerPage": 3
     },
     "progressBar": true,
     "burnCaptions": false,
-    "media": [
-      {
-        "kind": "video_search",
-        "query": "Spot robot",
-        "out": "assets/fetched/v_robot_dog.mp4",
-        "provider": "wikimedia",
-        "durationSec": 5,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/images/zhuhai_demolition_crawl.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "UCAV 2025 V-J Parade",
-        "out": "assets/fetched/military_drone.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/zhuhai_humanoid_proving_ground.jpg"
-        ],
-        "expect": "Chinese military drone at a parade"
-      },
-      {
-        "kind": "image_search",
-        "query": "Wing Loong drone",
-        "out": "assets/fetched/big_uav.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/military_drone.jpg",
-          "assets/images/zhuhai_humanoid_proving_ground.jpg"
-        ],
-        "expect": "Chinese Wing Loong military drone"
-      },
-      {
-        "kind": "image_search",
-        "query": "Indian Army soldiers Republic Day parade contingent",
-        "out": "assets/fetched/indian_army.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "expect": "Indian Army soldiers in Indian uniforms",
-        "avoid": [
-          "Yudh Abhyas"
-        ],
-        "optional": true,
-        "fallback": [
-          "assets/fetched/india_parade.jpg",
-          "assets/fetched/akash_launcher.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Indian Army drone",
-        "out": "assets/fetched/soldier_drone.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "expect": "Indian Army soldier or Indian military drone",
-        "optional": true,
-        "fallback": [
-          "assets/fetched/india_parade.jpg",
-          "assets/fetched/akash_launcher.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Flag of India",
-        "out": "assets/fetched/flag_india.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "expect": "flag of India"
-      },
-      {
-        "kind": "image_search",
-        "query": "Akash missile launcher Republic Day",
-        "out": "assets/fetched/akash_launcher.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/india_parade.jpg",
-          "assets/fetched/flag_india.jpg"
-        ],
-        "expect": "Indian Akash missile launcher"
-      },
-      {
-        "kind": "image_search",
-        "query": "Zhuhai Airshow 2024 robot dog",
-        "out": "assets/fetched/pla_robot_dog.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/v_robot_dog.mp4",
-          "assets/images/zhuhai_demolition_crawl.jpg"
-        ],
-        "expect": "Chinese military robot dog"
-      },
-      {
-        "kind": "image_search",
-        "query": "Indian Army Republic Day parade",
-        "out": "assets/fetched/india_parade.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/flag_india.jpg"
-        ],
-        "expect": "Indian Army soldiers marching"
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/news2_fuxi.mp4",
-        "startSec": 0,
-        "durationSec": 5,
-        "pickBest": true,
-        "searchSec": 45,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/images/zhuhai_humanoid_proving_ground.jpg",
-          "assets/images/zhuhai_teleop_center.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: China's humanoid robot soldier drill, discussed in our own narration",
-          "credit": "auto"
-        },
-        "expect": "Chinese humanoid robot soldier"
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=-XYGbqnrTZw",
-        "out": "assets/fetched/news2_robot_wolves.mp4",
-        "startSec": 0,
-        "durationSec": 4,
-        "pickBest": true,
-        "searchSec": 90,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/pla_robot_dog.jpg",
-          "assets/fetched/v_robot_dog.mp4",
-          "assets/images/zhuhai_demolition_crawl.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: PLA robot-wolf exercise, discussed in our own narration",
-          "credit": "auto"
-        },
-        "expect": "Chinese military robot dogs (robot wolves)"
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=htVdj6OBADk",
-        "out": "assets/fetched/news2_jiutian.mp4",
-        "startSec": 0,
-        "durationSec": 4,
-        "pickBest": true,
-        "searchSec": 45,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/big_uav.jpg",
-          "assets/fetched/military_drone.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: Jiutian drone mothership first flight, discussed in our own narration",
-          "credit": "auto"
-        },
-        "expect": "Chinese Jiutian drone mothership aircraft"
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=yuADZrN8LAQ",
-        "out": "assets/fetched/news2_ashni.mp4",
-        "startSec": 0,
-        "durationSec": 5,
-        "pickBest": true,
-        "searchSec": 60,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/soldier_drone.jpg",
-          "assets/fetched/india_parade.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: Indian Army Ashni drone platoons, discussed in our own narration",
-          "credit": "auto"
-        },
-        "expect": "Indian Army soldiers flying small drones"
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=W1aZD4QgHZw",
-        "out": "assets/fetched/news2_sindoor.mp4",
-        "startSec": 0,
-        "durationSec": 5,
-        "pickBest": true,
-        "searchSec": 120,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/akash_launcher.jpg",
-          "assets/fetched/india_parade.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: Operation Sindoor air defence, discussed in our own narration",
-          "credit": "auto"
-        },
-        "expect": "Indian air defence missile system"
-      }
-    ],
-    "cutouts": [],
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.1,
-      "style": "Speak like a calm, confident 28-year-old Telangana / Hyderabadi defence & tech YouTube creator telling a friend something surprising: clear and unhurried, natural pauses between ideas, a little punch on the twists, never rushed, never a stiff news-anchor or robotic tone:",
-      "script": "ఒక వైపు మనిషిలా నడిచే రోబో సైనికులు... ఇంకో వైపు ఆకాశం నిండా డ్రోన్లు! చైనా వర్సెస్ ఇండియా... రేపటి యుద్ధం ఎవరిది? చివరి వరకు చూడండ్రి... ఒక్క విషయంలో ఇండియా చాలా ముందుంది!\n\nముందు చైనా. నొరింకో కంపెనీ ఫూషీ అనే హ్యూమనాయిడ్ రోబోను బయటపెట్టింది. దూరంగా కూర్చున్న ఆపరేటర్ కదిలితే... రోబో అచ్చం అలాగే కదుల్తది!\n\nదానికంటే ముందే రోబో తోడేళ్లు వచ్చినయ్. డెబ్బై కిలోలు, వీపు మీద రైఫిల్!\n\nఆకాశంలో జియుటియన్ డ్రోన్ మదర్‌షిప్... ఆరు టన్నుల బరువు, డ్రోన్ల గుంపును ఒకేసారి వదుల్తది.\n\nసరే, మరి ఇండియా? ఇక్కడే ట్విస్ట్! ఇండియా రోబోలను కాదు... ప్రతి సైనికుడినే డ్రోన్ పైలట్ గా మారుస్తుంది! ప్రతి ఇన్‌ఫాంట్రీ బెటాలియన్ లో ఒక అశ్ని డ్రోన్ ప్లటూన్. రెండు వేల ఇరవై ఏడు కల్లా ప్రతి జవాన్ డ్రోన్ పైలటే. ఇంకా మన సొంత కామికాజీ డ్రోన్... నాగాస్త్ర!\n\nఇప్పుడు అసలు పాయింట్. చైనా రోబోలు ఇప్పటిదాకా డ్రిల్స్ లోనే. కానీ ఇండియా ఆపరేషన్ సిందూర్ లో నిజమైన డ్రోన్ యుద్ధమే చేసింది! పాకిస్తాన్ ఒక్క రాత్రిలో మూడు నాలుగు వందల డ్రోన్లు పంపితే... మన ఎయిర్ డిఫెన్స్ గాల్లోనే కూల్చేసింది.\n\nమరి మీ ఉద్దేశంలో... రేపటి యుద్ధం గెలిచేది రోబో సైన్యమా? డ్రోన్ సైన్యమా? కామెంట్ లో చెప్పండ్రి!"
-    },
-    "thumbnail": {
-      "badge": "CHINA vs INDIA",
-      "headline": "రోబో సైన్యం vs డ్రోన్ సైన్యం!",
-      "stat": "ROBOT WOLVES • ASHNI DRONES",
-      "image": "assets/images/zhuhai_humanoid_proving_ground.jpg"
+      "style": "Speak like a friendly 28-year-old Hyderabadi / Telangana urban creator: Energetic, dramatic and inquisitive tone balancing cinematic excitement with genuine concern for film workers., natural and human:",
+      "script": "తెలుగు సినిమాకి, మన స్టార్ హీరోలకి ఒక పెద్ద డేంజర్ వచ్చేసింది … దాని పేరు AI! ఇది ఫ్యూచర్ కాదు, ఆల్రెడీ మొదలైపోయింది.\n\nఇండియాలో ఫస్ట్ ఫుల్ AI సినిమా 'చిరంజీవి హనుమాన్: ది ఎటర్నల్' ఆల్రెడీ అనౌన్స్ అయింది. అంతేకాదు, ఈ డిసెంబర్ 24న 'అవిరా' అనే 100% AI మైథాలజీ సినిమా డైరెక్ట్‌గా PVR థియేటర్లలోకే వస్తోంది — అందులో ఒక్క మనిషి కూడా నటించలేదు!\n\nఇదంతా ఎంత ఫాస్ట్‌గా మారుతుందో చూడండి — బెంగళూరు కుర్రాడు సుజల్ జైస్వార్ కోట్ల బడ్జెట్ లేకుండా, హాలీవుడ్ సెటప్ లేకుండా AI తో 'దేశీ బ్యాట్‌మాన్' వీడియోలు చేస్తే కోట్లమంది ఫిదా అయిపోయారు. ఇదే వేవ్ ఇప్పుడు మన టాలీవుడ్‌లోకి కూడా వచ్చేసింది. 'అంబాస్ రివెంజ్' లాంటి ఫుల్ AI సినిమాలు కూడా వస్తున్నాయి.\n\nఇక్కడితో ఆగలేదు — ఇదే టెక్నాలజీతో రేపు సీనియర్ ఎన్టీఆర్, సావిత్రి గార్లను మళ్ళీ 4Kలో స్క్రీన్ మీద చూపిస్తే? గూస్‌బంప్స్ వస్తాయా … లేక భయమేస్తుందా?\n\nవినడానికి ఇది క్రేజీగా ఉన్నా, దీని వెనుక ఒక పెద్ద డార్క్ సైడ్ ఉంది. ఇలాగే జరిగితే హైదరాబాద్ ఫిల్మ్ నగర్‌లో వేలమంది జూనియర్ ఆర్టిస్ట్స్, డబ్బింగ్ ఆర్టిస్ట్స్, చిన్న VFX స్టూడియోల బతుకు ఏమవుతుంది?\n\nనిజం ఏంటంటే — సినిమా ఇండస్ట్రీ పూర్తిగా మారిపోతోంది. AI స్టార్ హీరోలను ఆపలేదు కానీ, కథ లేకుండా కేవలం గ్రాఫిక్స్‌తో లాగేసే సినిమాలను మాత్రం ఖచ్చితంగా చంపేస్తుంది.\n\nఅందుకే ఒకే ప్రశ్న — హీరో లేని AI సినిమాకి ₹300 పెట్టి థియేటర్‌కి వెళ్తారా? 'Yes' లేదా 'No' కామెంట్ చేయండి!"
     },
     "theme": {
       "background": "#0B0E14",
@@ -266,391 +43,1312 @@
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
       "filmGrain": true
     },
-    "sources": {
-      "facts": [
-        "Fuxi humanoid (NORINCO, Aug 2026): https://en.people.cn/n3/2026/0819/c90000-20490139.html",
-        "Robot wolves in PLA drill (~70 kg, QBZ-191 rifle, Jul 2025): https://en.people.cn/n3/2025/0716/c90000-20340789.html",
-        "Jiutian first flight 11 Dec 2025, 25 m wingspan, 6 t payload: https://theaviationist.com/2025/12/11/china-jiutian-drone-mothership/",
-        "Ashni platoon in every infantry battalion; 100% infantry drone-proficient by 2027: https://ianslive.in/indian-army-raises-drone-warriors-in-a-year-every-formation-now-has-ashni-platoon--20260505201810",
-        "Nagastra-1 indigenous loitering munition (Solar Industries): https://theprint.in/world/indian-army-inducts-indigenous-nagastra-1-kamikaze-drones-from-solar-industries/2132156",
-        "Pakistan used 300-400 drones at 36 locations (MEA briefing, 9 May 2025): https://www.business-standard.com/external-affairs-defence-security/news/pakistan-drone-attack-attempt-turkey-drones-civilian-sirspace-mea-brief-125050900142_1.html"
-      ],
-      "media": "Fetched in CI from Wikimedia Commons / Openverse / Pexels / Pixabay only (no YouTube). Each file's source URL, author and license are written to out/media_manifest.json. assets/images/zhuhai_* are the channel's own images."
-    },
     "sound": {
       "music": "auto",
       "musicDb": -15,
       "sfx": true
     },
+    "pacing": "calm",
     "fairUse": {
-      "maxClipSec": 6,
+      "maxClipSec": 4,
       "maxSharePct": 50,
-      "note": "News excerpts: each on screen for 4s or less at a time, muted, resized into frames/cards under our own Telugu commentary, on-screen 'Source:' credit, credits.txt in the description. Clip windows are auto-picked to skip channel title cards."
+      "note": "News excerpts: max 4 s each, muted, shown inside frames under our own Telugu commentary, on-screen Source credit, credits.txt in the description."
     },
-    "pacing": "calm"
+    "cutouts": [
+      {
+        "src": "assets/fetched/ai_cinema/s02_0_photo.jpg",
+        "out": "assets/cutouts/ai_cinema/s02.png",
+        "keepFrame": true,
+        "fallback": "assets/fetched/ai_cinema/s02_0_photo.jpg"
+      }
+    ],
+    "media": [
+      {
+        "kind": "image_search",
+        "query": "AI generated digital human face screen",
+        "expect": "a digital or AI-generated human face or avatar on a screen",
+        "out": "assets/fetched/ai_cinema/s00_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "AI generated digital human face screen",
+        "expect": "a digital or AI-generated human face or avatar on a screen",
+        "out": "assets/fetched/ai_cinema/s00_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s00_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "AI generated digital human face screen close up",
+        "expect": "a digital or AI-generated human face or avatar on a screen",
+        "out": "assets/fetched/ai_cinema/s01_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "humanoid robot film camera",
+        "expect": "a humanoid robot, ideally next to a film camera",
+        "out": "assets/fetched/ai_cinema/s02_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Chiranjeevi Hanuman The Eternal AI film teaser",
+        "expect": "teaser, poster or news report about the AI film Chiranjeevi Hanuman The Eternal (Hanuman imagery)",
+        "out": "assets/fetched/ai_cinema/s03_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: teaser, poster or news report about the AI film Chiranjeevi Hanuman The Eternal (Hanuman imagery), discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Chiranjeevi Hanuman The Eternal AI film teaser news",
+        "expect": "teaser, poster or news report about the AI film Chiranjeevi Hanuman The Eternal (Hanuman imagery)",
+        "out": "assets/fetched/ai_cinema/s03_0_news.mp4",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s03_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: teaser, poster or news report about the AI film Chiranjeevi Hanuman The Eternal (Hanuman imagery), discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "Chiranjeevi Hanuman The Eternal AI film teaser close up",
+        "expect": "teaser, poster or news report about the AI film Chiranjeevi Hanuman The Eternal (Hanuman imagery)",
+        "out": "assets/fetched/ai_cinema/s04_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: teaser, poster or news report about the AI film Chiranjeevi Hanuman The Eternal (Hanuman imagery), discussed in our own Telugu narration",
+          "credit": "auto"
+        },
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "Avira AI mythology film PVR release",
+        "expect": "poster, trailer or news report about the AI mythology film Avira",
+        "out": "assets/fetched/ai_cinema/s05_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: poster, trailer or news report about the AI mythology film Avira, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Avira AI mythology film PVR release news",
+        "expect": "poster, trailer or news report about the AI mythology film Avira",
+        "out": "assets/fetched/ai_cinema/s05_0_news.mp4",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s05_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: poster, trailer or news report about the AI mythology film Avira, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "Avira AI mythology film PVR release close up",
+        "expect": "poster, trailer or news report about the AI mythology film Avira",
+        "out": "assets/fetched/ai_cinema/s06_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: poster, trailer or news report about the AI mythology film Avira, discussed in our own Telugu narration",
+          "credit": "auto"
+        },
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "empty cinema hall red seats screen",
+        "expect": "an empty cinema hall with seats facing the screen",
+        "out": "assets/fetched/ai_cinema/s07_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "empty cinema hall red seats screen",
+        "expect": "an empty cinema hall with seats facing the screen",
+        "out": "assets/fetched/ai_cinema/s07_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s07_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "AI video generation computer screen",
+        "expect": "a computer screen showing AI image or video generation",
+        "out": "assets/fetched/ai_cinema/s08_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "AI video generation computer screen",
+        "expect": "a computer screen showing AI image or video generation",
+        "out": "assets/fetched/ai_cinema/s08_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s08_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "video editing timeline computer",
+        "expect": "video editing software on a computer screen",
+        "out": "assets/fetched/ai_cinema/s08_1_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "video editing timeline computer",
+        "expect": "video editing software on a computer screen",
+        "out": "assets/fetched/ai_cinema/s08_1_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s08_1_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "digital neural network animation",
+        "expect": "abstract digital network / AI graphics",
+        "out": "assets/fetched/ai_cinema/s08_2_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "digital neural network animation",
+        "expect": "abstract digital network / AI graphics",
+        "out": "assets/fetched/ai_cinema/s08_2_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s08_2_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "big film set crew camera crane",
+        "expect": "a big film shooting set with crew and a camera crane",
+        "out": "assets/fetched/ai_cinema/s10_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "big film set crew camera crane",
+        "expect": "a big film shooting set with crew and a camera crane",
+        "out": "assets/fetched/ai_cinema/s10_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s10_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "young man editing video on laptop",
+        "expect": "one young person working on a laptop",
+        "out": "assets/fetched/ai_cinema/s10_1_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "young man editing video on laptop",
+        "expect": "one young person working on a laptop",
+        "out": "assets/fetched/ai_cinema/s10_1_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s10_1_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Desi Batman AI video Sujal Jaiswar",
+        "expect": "frame from the viral AI 'Desi Batman' video or a news report about it",
+        "out": "assets/fetched/ai_cinema/s11_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: frame from the viral AI 'Desi Batman' video or a news report about it, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Desi Batman AI video Sujal Jaiswar news",
+        "expect": "frame from the viral AI 'Desi Batman' video or a news report about it",
+        "out": "assets/fetched/ai_cinema/s11_0_news.mp4",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s11_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: frame from the viral AI 'Desi Batman' video or a news report about it, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "people watching phone screen smiling",
+        "expect": "people watching a phone screen",
+        "out": "assets/fetched/ai_cinema/s12_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "people watching phone screen smiling",
+        "expect": "people watching a phone screen",
+        "out": "assets/fetched/ai_cinema/s12_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s12_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Ramoji Film City Hyderabad",
+        "expect": "Ramoji Film City or a Telugu film studio in Hyderabad",
+        "out": "assets/fetched/ai_cinema/s13_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "Ramoji Film City Hyderabad",
+        "expect": "Ramoji Film City or a Telugu film studio in Hyderabad",
+        "out": "assets/fetched/ai_cinema/s13_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s13_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Ambas Revenge AI film",
+        "expect": "poster, trailer or report about the AI film Amba's Revenge",
+        "out": "assets/fetched/ai_cinema/s14_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: poster, trailer or report about the AI film Amba's Revenge, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Ambas Revenge AI film news",
+        "expect": "poster, trailer or report about the AI film Amba's Revenge",
+        "out": "assets/fetched/ai_cinema/s14_0_news.mp4",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s14_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: poster, trailer or report about the AI film Amba's Revenge, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "N. T. Rama Rao",
+        "expect": "portrait of the Telugu actor N. T. Rama Rao (Sr. NTR)",
+        "out": "assets/fetched/ai_cinema/s15_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: portrait of the Telugu actor N. T. Rama Rao (Sr. NTR), discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "Savitri actress",
+        "expect": "portrait of the Telugu actress Savitri (1950s-60s)",
+        "out": "assets/fetched/ai_cinema/s15_1_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: portrait of the Telugu actress Savitri (1950s-60s), discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "Savitri actress close up",
+        "expect": "portrait of the Telugu actress Savitri (1950s-60s)",
+        "out": "assets/fetched/ai_cinema/s16_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: portrait of the Telugu actress Savitri (1950s-60s), discussed in our own Telugu narration",
+          "credit": "auto"
+        },
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "N. T. Rama Rao close up",
+        "expect": "portrait of the Telugu actor N. T. Rama Rao (Sr. NTR)",
+        "out": "assets/fetched/ai_cinema/s17_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: portrait of the Telugu actor N. T. Rama Rao (Sr. NTR), discussed in our own Telugu narration",
+          "credit": "auto"
+        },
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "film set lights dark silhouette crew",
+        "expect": "a dark film set with lights and crew silhouettes",
+        "out": "assets/fetched/ai_cinema/s18_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "film set lights dark silhouette crew",
+        "expect": "a dark film set with lights and crew silhouettes",
+        "out": "assets/fetched/ai_cinema/s18_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s18_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "film set lights dark silhouette crew close up",
+        "expect": "a dark film set with lights and crew silhouettes",
+        "out": "assets/fetched/ai_cinema/s19_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "Hyderabad city close up",
+        "expect": "Hyderabad city",
+        "out": "assets/fetched/ai_cinema/s21_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "webSearch": true,
+        "fairUse": {
+          "purpose": "news commentary: Hyderabad city, discussed in our own Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "image_search",
+        "query": "dubbing studio microphone voice actor",
+        "expect": "a voice actor at a studio microphone",
+        "out": "assets/fetched/ai_cinema/s22_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "dubbing studio microphone voice actor",
+        "expect": "a voice actor at a studio microphone",
+        "out": "assets/fetched/ai_cinema/s22_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s22_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "VFX artist working computer studio",
+        "expect": "a VFX / graphics artist at a computer",
+        "out": "assets/fetched/ai_cinema/s22_1_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "VFX artist working computer studio",
+        "expect": "a VFX / graphics artist at a computer",
+        "out": "assets/fetched/ai_cinema/s22_1_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s22_1_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Indian cinema fans celebration theatre",
+        "expect": "fans celebrating a film outside or inside an Indian cinema",
+        "out": "assets/fetched/ai_cinema/s23_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "Indian cinema fans celebration theatre",
+        "expect": "fans celebrating a film outside or inside an Indian cinema",
+        "out": "assets/fetched/ai_cinema/s23_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s23_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "crowd cheering cinema hall India",
+        "expect": "a cheering audience in a cinema hall",
+        "out": "assets/fetched/ai_cinema/s23_1_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "crowd cheering cinema hall India",
+        "expect": "a cheering audience in a cinema hall",
+        "out": "assets/fetched/ai_cinema/s23_1_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s23_1_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "film camera shooting set India",
+        "expect": "a film camera on a shooting set",
+        "out": "assets/fetched/ai_cinema/s23_2_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "film camera shooting set India",
+        "expect": "a film camera on a shooting set",
+        "out": "assets/fetched/ai_cinema/s23_2_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s23_2_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "crowd cheering cinema hall India close up",
+        "expect": "a cheering audience in a cinema hall",
+        "out": "assets/fetched/ai_cinema/s24_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "skip": 1
+      },
+      {
+        "kind": "image_search",
+        "query": "digital pixels disintegrate dark",
+        "expect": "digital graphics breaking into pixels on a dark background",
+        "out": "assets/fetched/ai_cinema/s25_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "digital pixels disintegrate dark",
+        "expect": "digital graphics breaking into pixels on a dark background",
+        "out": "assets/fetched/ai_cinema/s25_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s25_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "cinema ticket in hand multiplex",
+        "expect": "a cinema ticket or a multiplex entrance",
+        "out": "assets/fetched/ai_cinema/s26_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "provider": "pexels,pixabay,wikimedia,archive",
+        "query": "cinema ticket in hand multiplex",
+        "expect": "a cinema ticket or a multiplex entrance",
+        "out": "assets/fetched/ai_cinema/s26_0_clip.mp4",
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/ai_cinema/s26_0_photo.jpg",
+          "assets/images/bg_dark.png"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "cinema ticket in hand multiplex close up",
+        "expect": "a cinema ticket or a multiplex entrance",
+        "out": "assets/fetched/ai_cinema/s27_0_photo.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "skip": 1
+      }
+    ]
   },
   "scenes": [
     {
-      "id": "hook",
+      "id": "s00_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/news2_fuxi.mp4",
-        "focusX": 35,
-        "kicker": "CHINA 🇨🇳",
-        "sticker": "రోబో సైనికులు 🤖",
+        "media": "assets/fetched/ai_cinema/s00_0_clip.mp4",
+        "kicker": "",
+        "sticker": "సినిమాకి AI డేంజర్! ⚠️",
         "grade": "tech"
       },
       "mood": "tension"
     },
     {
-      "id": "drones_sky",
+      "id": "s01_fullbleed",
       "engine": "remotion",
-      "type": "pro_cards",
-      "durationSec": 3.0,
-      "transition": "swipe",
-      "props": {
-        "items": [
-          {
-            "media": "assets/fetched/news2_jiutian.mp4",
-            "from": "left",
-            "label": "ఆకాశంలో"
-          },
-          {
-            "media": "assets/fetched/soldier_drone.jpg",
-            "from": "right",
-            "label": "డ్రోన్లు 🚁",
-            "atSec": 0.7
-          }
-        ],
-        "grade": "tech"
-      },
-      "anchorText": "ఇంకో వైపు"
-    },
-    {
-      "id": "versus",
-      "engine": "remotion",
-      "type": "pro_versus",
+      "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "a": {
-          "media": "assets/fetched/military_drone.jpg",
-          "label": "CHINA 🇨🇳"
-        },
-        "b": {
-          "media": "assets/fetched/indian_army.jpg",
-          "label": "INDIA 🇮🇳"
-        },
-        "prompt": "రేపటి యుద్ధం ఎవరిది?"
+        "media": "assets/fetched/ai_cinema/s01_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
       },
-      "anchorText": "చైనా వర్సెస్",
+      "anchorText": "పెద్ద డేంజర్ వచ్చేసింది",
       "mood": "tension"
     },
     {
-      "id": "teaser",
+      "id": "s02_popout",
       "engine": "remotion",
-      "type": "pro_cards",
-      "durationSec": 3.0,
-      "transition": "swipe",
-      "props": {
-        "title": "చివరి వరకు చూడండ్రి 👀",
-        "items": [
-          {
-            "media": "assets/fetched/big_uav.jpg",
-            "from": "left"
-          },
-          {
-            "media": "assets/fetched/news2_robot_wolves.mp4",
-            "from": "right",
-            "aspect": 0.9
-          },
-          {
-            "media": "assets/fetched/india_parade.jpg",
-            "from": "left",
-            "label": "ఇండియా ముందు!"
-          }
-        ]
-      },
-      "anchorText": "చివరి వరకు"
-    },
-    {
-      "id": "fuxi",
-      "engine": "remotion",
-      "type": "pro_window",
+      "type": "pro_popout",
       "durationSec": 3.0,
       "transition": "whip",
       "props": {
-        "media": "assets/fetched/news2_fuxi.mp4",
-        "kicker": "CHINA • NORINCO • AUG 2026",
-        "label": "'ఫూషీ' హ్యూమనాయిడ్ రోబో",
+        "image": "assets/fetched/ai_cinema/s02_0_photo.jpg",
+        "cutout": "assets/cutouts/ai_cinema/s02.png",
+        "sticker": "ఇప్పుడే మొదలైంది! 🤖",
+        "kicker": "",
+        "glow": "#38BDF8",
         "grade": "tech"
       },
-      "anchorText": "ముందు చైనా.",
+      "anchorText": "ఇది ఫ్యూచర్ కాదు,",
       "mood": "tension"
     },
     {
-      "id": "fuxi_avatar",
+      "id": "s03_window",
       "engine": "remotion",
-      "type": "pro_fullbleed",
+      "type": "pro_window",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/images/zhuhai_teleop_center.jpg",
-        "focusX": 50,
-        "kicker": "AVATAR MODE 🎮",
-        "sticker": "ఆపరేటర్ = రోబో",
+        "media": "assets/fetched/ai_cinema/s03_0_news.mp4",
+        "kicker": "FIRST AI FILM • INDIA",
+        "label": "చిరంజీవి హనుమాన్: ది ఎటర్నల్",
         "grade": "tech"
       },
-      "anchorText": "దూరంగా కూర్చున్న"
+      "anchorText": "ఇండియాలో ఫస్ట్ ఫుల్",
+      "mood": "drive"
     },
     {
-      "id": "robot_wolves",
+      "id": "s04_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "swipe",
       "props": {
-        "media": "assets/fetched/news2_robot_wolves.mp4",
-        "focusY": 60,
-        "sticker": "రోబో తోడేళ్లు 🐺",
-        "grade": "tech"
+        "media": "assets/fetched/ai_cinema/s04_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
       },
-      "anchorText": "దానికంటే ముందే"
+      "anchorText": "హనుమాన్: ది ఎటర్నల్'",
+      "mood": "drive"
     },
     {
-      "id": "wolf_weight",
+      "id": "s05_stat",
       "engine": "remotion",
       "type": "pro_stat_card",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/v_robot_dog.mp4",
-        "kicker": "ROBOT WOLF",
-        "value": 70,
-        "suffix": "kg",
-        "label": "వీపు మీద రైఫిల్!",
+        "media": "assets/fetched/ai_cinema/s05_0_news.mp4",
+        "kicker": "",
+        "value": 100,
+        "prefix": "",
+        "suffix": "%",
+        "label": "AI సినిమా",
         "from": "right",
         "grade": "tech"
       },
-      "anchorText": "డెబ్బై"
-    },
-    {
-      "id": "jiutian",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 3.0,
-      "transition": "whip",
-      "props": {
-        "media": "assets/fetched/news2_jiutian.mp4",
-        "kicker": "CHINA • FIRST FLIGHT • DEC 2025",
-        "label": "జియుటియన్ డ్రోన్ మదర్‌షిప్",
-        "grade": "tech"
-      },
-      "anchorText": "ఆకాశంలో జియుటియన్"
-    },
-    {
-      "id": "jiutian_payload",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "props": {
-        "media": "assets/fetched/big_uav.jpg",
-        "kicker": "JIUTIAN",
-        "value": 6,
-        "suffix": "టన్నులు",
-        "label": "డ్రోన్ల గుంపు ఒకేసారి",
-        "from": "left",
-        "grade": "tech"
-      },
-      "anchorText": "ఆరు టన్నుల"
-    },
-    {
-      "id": "twist",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "props": {
-        "media": "assets/fetched/india_parade.jpg",
-        "kicker": "INDIA 🇮🇳",
-        "sticker": "ఇక్కడే ట్విస్ట్ 🔥",
-        "fx": [
-          "rgb_pulse"
-        ],
-        "grade": "proud"
-      },
-      "anchorText": "సరే, మరి",
+      "anchorText": "అంతేకాదు, ఈ డిసెంబర్",
       "mood": "reveal"
     },
     {
-      "id": "soldier_pilot",
+      "id": "s06_fullbleed",
       "engine": "remotion",
-      "type": "pro_cards",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s06_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "మైథాలజీ సినిమా డైరెక్ట్‌గా",
+      "mood": "reveal"
+    },
+    {
+      "id": "s07_mystery",
+      "engine": "remotion",
+      "type": "pro_mystery",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s07_0_photo.jpg",
+        "sticker": "ఒక్క నటుడు కూడా లేడు? 😱",
+        "kicker": "",
+        "grade": "danger"
+      },
+      "anchorText": "అందులో ఒక్క మనిషి",
+      "mood": "heartbeat"
+    },
+    {
+      "id": "s08_montage",
+      "engine": "remotion",
+      "type": "pro_montage",
       "durationSec": 3.0,
       "transition": "swipe",
       "props": {
-        "items": [
-          {
-            "media": "assets/fetched/indian_army.jpg",
-            "from": "left",
-            "label": "సైనికుడు"
-          },
-          {
-            "media": "assets/fetched/soldier_drone.jpg",
-            "from": "right",
-            "label": "= డ్రోన్ పైలట్ 🎯",
-            "atSec": 1.0
-          }
+        "media": [
+          "assets/fetched/ai_cinema/s08_0_clip.mp4",
+          "assets/fetched/ai_cinema/s08_1_clip.mp4",
+          "assets/fetched/ai_cinema/s08_2_clip.mp4"
         ],
-        "grade": "proud"
+        "accelerate": true,
+        "grade": "tech"
       },
-      "anchorText": "ఇండియా రోబోలను",
+      "anchorText": "ఇదంతా ఎంత",
       "mood": "drive"
     },
     {
-      "id": "ashni_platoon",
+      "id": "s09_map",
       "engine": "remotion",
-      "type": "pro_window",
+      "type": "pro_map",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/news2_ashni.mp4",
-        "kicker": "INDIA • ASHNI PLATOON",
-        "label": "ప్రతి బెటాలియన్ లో డ్రోన్ ప్లటూన్",
-        "grade": "proud"
-      },
-      "anchorText": "ప్రతి ఇన్ఫాంట్రీ బెటాలియన్"
-    },
-    {
-      "id": "target_2027",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "props": {
-        "media": "assets/fetched/news2_ashni.mp4",
-        "startSec": 2,
-        "kicker": "TARGET 2027",
-        "value": 100,
-        "suffix": "%",
-        "label": "ప్రతి జవాన్ డ్రోన్ పైలట్",
-        "from": "left",
-        "grade": "proud"
-      },
-      "anchorText": "రెండు వేల ఇరవై"
-    },
-    {
-      "id": "nagastra",
-      "engine": "remotion",
-      "type": "pro_cards",
-      "durationSec": 3.0,
-      "transition": "swipe",
-      "props": {
-        "bg": "assets/fetched/flag_india.jpg",
-        "items": [
+        "outlines": [
           {
-            "media": "assets/fetched/soldier_drone.jpg",
-            "from": "bottom",
-            "label": "నాగాస్త్ర 🇮🇳 మేడ్ ఇన్ ఇండియా",
-            "focusX": 45
+            "name": "Karnataka",
+            "kind": "state",
+            "label": "కర్ణాటక",
+            "atSec": 0.2
+          },
+          {
+            "name": "Bengaluru",
+            "kind": "district",
+            "state": "Karnataka",
+            "label": "బెంగళూరు",
+            "atSec": 1.0
           }
         ],
-        "grade": "proud"
+        "kicker": "",
+        "sticker": "బెంగళూరు కుర్రాడు 📍",
+        "grade": "warm"
       },
-      "anchorText": "ఇంకా మన సొంత"
+      "anchorText": "బెంగళూరు కుర్రాడు సుజల్",
+      "mood": "drive"
     },
     {
-      "id": "real_point",
+      "id": "s10_versus",
       "engine": "remotion",
       "type": "pro_versus",
       "durationSec": 3.0,
       "transition": "whip",
       "props": {
         "a": {
-          "media": "assets/fetched/news2_robot_wolves.mp4",
-          "label": "చైనా: డ్రిల్స్ లోనే"
+          "media": "assets/fetched/ai_cinema/s10_0_clip.mp4",
+          "label": "కోట్ల బడ్జెట్"
         },
         "b": {
-          "media": "assets/fetched/news2_sindoor.mp4",
-          "label": "ఇండియా: నిజమైన యుద్ధం",
-          "zoom": 1.15
-        }
+          "media": "assets/fetched/ai_cinema/s10_1_clip.mp4",
+          "label": "ఒక్క లాప్‌టాప్"
+        },
+        "prompt": "",
+        "grade": "tech"
       },
-      "anchorText": "ఇప్పుడు అసలు పాయింట్"
+      "anchorText": "హాలీవుడ్ సెటప్ లేకుండా",
+      "mood": "drive"
     },
     {
-      "id": "sindoor",
+      "id": "s11_cards",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "items": [
+          {
+            "media": "assets/fetched/ai_cinema/s11_0_news.mp4",
+            "from": "left",
+            "label": "దేశీ బ్యాట్మాన్ 🦇"
+          }
+        ],
+        "grade": "warm"
+      },
+      "anchorText": "AI తో 'దేశీ",
+      "mood": "drive"
+    },
+    {
+      "id": "s12_typed",
+      "engine": "remotion",
+      "type": "pro_typed",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s12_0_photo.jpg",
+        "text": "కోట్లమంది ఫిదా 😍",
+        "kicker": "",
+        "grade": "warm"
+      },
+      "anchorText": "కోట్లమంది ఫిదా అయిపోయారు",
+      "mood": "drive"
+    },
+    {
+      "id": "s13_window",
       "engine": "remotion",
       "type": "pro_window",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/news2_sindoor.mp4",
-        "kicker": "OPERATION SINDOOR • MAY 2025",
-        "label": "నిజమైన డ్రోన్ యుద్ధం",
-        "grade": "danger"
+        "media": "assets/fetched/ai_cinema/s13_0_clip.mp4",
+        "kicker": "TOLLYWOOD",
+        "label": "టాలీవుడ్",
+        "grade": "warm"
       },
-      "anchorText": "కానీ ఇండియా ఆపరేషన్",
+      "anchorText": "ఇదే వేవ్ ఇప్పుడు",
       "mood": "drive"
     },
     {
-      "id": "pak_drones",
+      "id": "s14_cards",
       "engine": "remotion",
-      "type": "pro_stat_card",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "items": [
+          {
+            "media": "assets/fetched/ai_cinema/s14_0_news.mp4",
+            "from": "left",
+            "label": "అంబాస్ రివెంజ్ ⚡"
+          }
+        ],
+        "grade": "tech"
+      },
+      "anchorText": "'అంబాస్ రివెంజ్' లాంటి ఫుల్",
+      "mood": "drive"
+    },
+    {
+      "id": "s15_slider",
+      "engine": "remotion",
+      "type": "pro_slider",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/news2_sindoor.mp4",
-        "startSec": 2,
-        "kicker": "MEA BRIEFING • 9 MAY 2025",
-        "prefix": "300-",
-        "value": 400,
-        "label": "ఒక్క రాత్రిలో డ్రోన్లు",
-        "from": "right",
-        "grade": "danger"
+        "a": {
+          "media": "assets/fetched/ai_cinema/s15_0_photo.jpg",
+          "label": ""
+        },
+        "b": {
+          "media": "assets/fetched/ai_cinema/s15_1_photo.jpg",
+          "label": ""
+        },
+        "grade": "tech"
       },
-      "anchorText": "పాకిస్తాన్ ఒక్క రాత్రిలో"
+      "anchorText": "ఇక్కడితో ఆగలేదు",
+      "mood": "reveal"
     },
     {
-      "id": "shot_down",
+      "id": "s16_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "swipe",
       "props": {
-        "media": "assets/fetched/akash_launcher.jpg",
-        "kicker": "AIR DEFENCE",
-        "sticker": "గాల్లోనే కూల్చేసింది 💥",
-        "motion": "handheld",
-        "grade": "proud"
+        "media": "assets/fetched/ai_cinema/s16_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
       },
-      "anchorText": "మన ఎయిర్ డిఫెన్స్",
-      "mood": "proud"
+      "anchorText": "ఎన్టీఆర్, సావిత్రి గార్లను",
+      "mood": "reveal"
     },
     {
-      "id": "cta",
+      "id": "s17_fullbleed",
       "engine": "remotion",
-      "type": "pro_versus",
+      "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "a": {
-          "media": "assets/fetched/military_drone.jpg",
-          "label": "రోబో సైన్యమా? 🤖"
-        },
-        "b": {
-          "media": "assets/fetched/soldier_drone.jpg",
-          "label": "డ్రోన్ సైన్యమా? 🚁"
-        },
-        "prompt": "కామెంట్ లో చెప్పండి 👇",
-        "promptAtSec": 1.5
+        "media": "assets/fetched/ai_cinema/s17_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
       },
-      "anchorText": "మరి మీ ఉద్దేశంలో",
-      "mood": "calm"
+      "anchorText": "మీద చూపిస్తే? గూస్‌బంప్స్",
+      "mood": "reveal"
+    },
+    {
+      "id": "s18_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s18_0_clip.mp4",
+        "kicker": "",
+        "sticker": "డార్క్ సైడ్ ⚠️",
+        "grade": "danger"
+      },
+      "anchorText": "వినడానికి ఇది క్రేజీగా",
+      "mood": "tension"
+    },
+    {
+      "id": "s19_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s19_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "ఒక పెద్ద డార్క్",
+      "mood": "tension"
+    },
+    {
+      "id": "s20_map",
+      "engine": "remotion",
+      "type": "pro_map",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "pins": [],
+        "outlines": [
+          {
+            "name": "Telangana",
+            "kind": "state",
+            "label": "తెలంగాణ",
+            "atSec": 0.2
+          },
+          {
+            "name": "Hyderabad",
+            "kind": "district",
+            "state": "Telangana",
+            "label": "హైదరాబాద్",
+            "atSec": 0.9
+          },
+          {
+            "name": "Film Nagar",
+            "kind": "area",
+            "near": "Hyderabad",
+            "state": "Telangana",
+            "label": "ఫిల్మ్ నగర్",
+            "atSec": 1.7
+          }
+        ],
+        "kicker": "",
+        "sticker": "ఫిల్మ్ నగర్ బతుకు? 💔",
+        "grade": "danger"
+      },
+      "anchorText": "ఇలాగే జరిగితే హైదరాబాద్",
+      "mood": "tension"
+    },
+    {
+      "id": "s21_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s21_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "వేలమంది జూనియర్ ఆర్టిస్ట్స్,",
+      "mood": "tension"
+    },
+    {
+      "id": "s22_cards",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "items": [
+          {
+            "media": "assets/fetched/ai_cinema/s22_0_clip.mp4",
+            "from": "left",
+            "label": "వేలమంది ఉద్యోగాలు? 😟"
+          },
+          {
+            "media": "assets/fetched/ai_cinema/s22_1_clip.mp4",
+            "from": "right",
+            "label": "",
+            "atSec": 0.7
+          }
+        ],
+        "grade": "danger"
+      },
+      "anchorText": "చిన్న VFX స్టూడియోల",
+      "mood": "tension"
+    },
+    {
+      "id": "s23_montage",
+      "engine": "remotion",
+      "type": "pro_montage",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": [
+          "assets/fetched/ai_cinema/s23_0_clip.mp4",
+          "assets/fetched/ai_cinema/s23_1_clip.mp4",
+          "assets/fetched/ai_cinema/s23_2_clip.mp4"
+        ],
+        "accelerate": true,
+        "grade": "warm"
+      },
+      "anchorText": "నిజం ఏంటంటే",
+      "mood": "reveal"
+    },
+    {
+      "id": "s24_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s24_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "మారిపోతోంది. AI స్టార్",
+      "mood": "reveal"
+    },
+    {
+      "id": "s25_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s25_0_clip.mp4",
+        "kicker": "",
+        "sticker": "కథ లేకుంటే ఖతమ్! 🛑",
+        "grade": "danger"
+      },
+      "anchorText": "కథ లేకుండా కేవలం",
+      "mood": "tension"
+    },
+    {
+      "id": "s26_stat",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s26_0_clip.mp4",
+        "kicker": "",
+        "value": 300,
+        "prefix": "₹",
+        "suffix": "",
+        "label": "టికెట్",
+        "from": "left",
+        "grade": "tech"
+      },
+      "anchorText": "అందుకే ఒకే ప్రశ్న",
+      "mood": "tension"
+    },
+    {
+      "id": "s27_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s27_0_photo.jpg",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "AI సినిమాకి ₹300",
+      "mood": "tension"
+    },
+    {
+      "id": "s28_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/fetched/ai_cinema/s00_0_clip.mp4",
+        "kicker": "",
+        "sticker": "YES or NO? కామెంట్ చేయండి 👇",
+        "grade": "warm"
+      },
+      "anchorText": "'Yes' లేదా 'No'",
+      "mood": "drive"
     }
   ]
 }
