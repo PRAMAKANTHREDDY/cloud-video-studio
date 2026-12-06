@@ -117,7 +117,20 @@ const GRADES: Record<string, { tint: string; edge: string; blend: React.CSSPrope
   warm: { tint: "rgba(251,146,60,0.14)", edge: "rgba(60,25,0,0.35)", blend: "soft-light" },
   proud: { tint: "rgba(255,153,51,0.16)", edge: "rgba(19,136,8,0.22)", blend: "soft-light" },
 };
+/** One consistent cinematic look for every pro scene: cool teal shadows, warm highlights, a soft
+ *  vignette. (The per-mood red / blue tints made scenes feel like different videos.) grade "none" = off. */
 const MoodGrade: React.FC<{ grade: string }> = ({ grade }) => {
+  void GRADES;
+  if (grade === "none") return null;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,105,125,0.20) 0%, rgba(0,80,100,0.10) 45%, rgba(255,150,70,0.12) 100%)", mixBlendMode: "soft-light" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(255,170,90,0.10) 0%, rgba(0,0,0,0) 55%)", mixBlendMode: "soft-light" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,10,20,0.42) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+const LegacyMoodGrade: React.FC<{ grade: string }> = ({ grade }) => {
   const g = GRADES[grade];
   if (!g) return null;
   return (
@@ -146,7 +159,7 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
     const sc = scene as unknown as Record<string, unknown>;
     const grade = String((props as Record<string, unknown>).grade ?? sc.grade ?? GRADE_FOR_MOOD[String(sc.mood ?? "")] ?? "");
     return (
-      <AbsoluteFill>
+      <AbsoluteFill style={{ filter: "contrast(1.07) saturate(1.05)" }}>
         <ProRouter
           type={sceneType}
           props={props}
@@ -155,6 +168,7 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
           debugSafe={Boolean(preview.safeAreas)}
         />
         <MoodGrade grade={grade} />
+        {false ? <LegacyMoodGrade grade={grade} /> : null}
       </AbsoluteFill>
     );
   }

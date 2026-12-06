@@ -1,10 +1,57 @@
 {
   "name": "ai_cinema",
-  "note": "Hand-picked media for scripts_in/ai_cinema.txt. Map scenes (Bengaluru, Film Nagar) and the last scene (repeats the hook) are left to the plan.",
+  "note": "Hand-picked real media + art direction for scripts_in/ai_cinema.txt. Reuses the recorded Charon voice (no new TTS).",
+  "meta": {
+    "voiceSource": "file",
+    "voiceover": "assets/voice/ai_cinema_voice.wav",
+    "voiceTrimSilence": false,
+    "voiceSpeed": 1.0,
+    "sound": {
+      "musicDb": -13.0
+    }
+  },
   "scenes": [
     {
       "anchor": "తెలుగు సినిమాకి, మన",
       "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
+          "license": "CC BY 3.0",
+          "credit": "Bollywood Hungama / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Chiranjeevi",
+          "expect": "Chiranjeevi"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Mahesh_Babu_at_Selvandhan_Audio_Launch.jpg",
+          "license": "CC BY-SA 3.0",
+          "credit": "Silverscreen / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Mahesh Babu",
+          "expect": "Mahesh Babu"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
+          "license": "CC BY-SA 3.0",
+          "credit": "Gage Skidmore / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Prabhas",
+          "expect": "Prabhas"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Allu_Arjun_National_Award.jpg",
+          "license": "GODL-India",
+          "credit": "President's Secretariat / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Allu Arjun",
+          "expect": "Allu Arjun"
+        }
+      ],
+      "extra": [
         {
           "type": "footage",
           "url": "https://cdn.pixabay.com/video/2024/04/20/208682_large.mp4",
@@ -18,25 +65,13 @@
           "query": "AI generated digital human face"
         }
       ],
-      "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2024/05/20/212818_large.mp4",
-          "page": "https://pixabay.com/videos/id-212818/",
-          "license": "Pixabay Content License",
-          "credit": "NickyPe / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 2,
-          "durationSec": 4,
-          "query": "AI digital face"
-        }
-      ],
       "edit": {
-        "fx": [
-          "rgb_pulse"
-        ]
-      }
+        "style": "montage",
+        "sticker": "స్టార్ హీరోలకి డేంజర్!",
+        "mood": "tension",
+        "fx": []
+      },
+      "extraSticker": "దాని పేరు AI!"
     },
     {
       "anchor": "ఇది ఫ్యూచర్ కాదు,",
@@ -52,27 +87,25 @@
           "startSec": 1,
           "durationSec": 4,
           "query": "humanoid robot"
-        }
-      ],
-      "extra": [
+        },
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2025/02/18/259277_large.mp4",
-          "page": "https://pixabay.com/videos/id-259277/",
+          "url": "https://cdn.pixabay.com/video/2023/11/21/189998-887067364_large.mp4",
+          "page": "https://pixabay.com/videos/id-189998/",
           "license": "Pixabay Content License",
-          "credit": "doktorkleinmusic / Pixabay",
+          "credit": "ninosouza / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
           "startSec": 1,
           "durationSec": 4,
-          "query": "humanoid robot"
+          "query": "video editing timeline"
         }
       ],
       "edit": {
         "style": "fullbleed",
-        "fx": [
-          "scanlines"
-        ]
+        "sticker": "ఆల్రెడీ మొదలైంది",
+        "mood": "tension",
+        "fx": []
       }
     },
     {
@@ -85,34 +118,38 @@
           "license": "fair use",
           "credit": "Lokmat Times (ANI)",
           "usage": "fair_use",
+          "provider": "news site",
           "query": "Chiranjeevi Hanuman The Eternal first look",
           "web": true,
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "provider": "news site"
+          "purpose": "news commentary on this AI film, discussed in our own Telugu narration"
         }
       ],
       "extra": [
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
-          "license": "CC BY 3.0",
-          "credit": "Bollywood Hungama / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Chiranjeevi",
-          "expect": "Chiranjeevi"
-        },
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Hampi_-_Uddana_Veerabhadra_Temple_-_Hanuman_-_2.jpg",
-          "license": "CC BY-SA 4.0",
-          "credit": "Ingo Mehling / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Hanuman",
-          "expect": "Hanuman"
-        }
+        [
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
+            "license": "CC BY 3.0",
+            "credit": "Bollywood Hungama / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Chiranjeevi",
+            "expect": "Chiranjeevi"
+          },
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Hampi_-_Uddana_Veerabhadra_Temple_-_Hanuman_-_2.jpg",
+            "license": "CC BY-SA 4.0",
+            "credit": "Ingo Mehling / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Hanuman",
+            "expect": "Hanuman"
+          }
+        ]
       ],
       "edit": {
-        "transition": "whip"
+        "kicker": "FIRST AI FILM",
+        "mood": "drive",
+        "fx": []
       }
     },
     {
@@ -129,19 +166,37 @@
         }
       ],
       "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
-          "page": "https://pixabay.com/videos/id-80685/",
-          "license": "Pixabay Content License",
-          "credit": "Tolmachev_Alexander / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 4,
-          "durationSec": 5,
-          "query": "cinema screen red seats"
-        }
-      ]
+        [
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
+            "page": "https://pixabay.com/videos/id-9597/",
+            "license": "Pixabay Content License",
+            "credit": "artista_sk / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 2,
+            "durationSec": 4,
+            "query": "film projector running"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
+            "page": "https://pixabay.com/videos/id-80685/",
+            "license": "Pixabay Content License",
+            "credit": "Tolmachev_Alexander / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 4,
+            "durationSec": 5,
+            "query": "cinema screen red seats"
+          }
+        ]
+      ],
+      "edit": {
+        "mood": "reveal",
+        "fx": []
+      }
     },
     {
       "anchor": "అందులో ఒక్క మనిషి",
@@ -160,26 +215,14 @@
         }
       ],
       "edit": {
-        "fx": [
-          "vignette_pulse"
-        ]
+        "sticker": "ఒక్క నటుడు కూడా లేడు?",
+        "mood": "heartbeat",
+        "fx": []
       }
     },
     {
       "anchor": "ఇదంతా ఎంత ఫాస్ట్గా",
       "media": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2024/02/25/201906-916894582_large.mp4",
-          "page": "https://pixabay.com/videos/id-201906/",
-          "license": "Pixabay Content License",
-          "credit": "David_SMC / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 2,
-          "durationSec": 4,
-          "query": "AI brain network"
-        },
         {
           "type": "footage",
           "url": "https://cdn.pixabay.com/video/2023/11/21/189998-887067364_large.mp4",
@@ -203,8 +246,25 @@
           "startSec": 3,
           "durationSec": 4,
           "query": "AI neural network"
+        },
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2016/05/12/3180-166339024_large.mp4",
+          "page": "https://pixabay.com/videos/id-3180/",
+          "license": "Pixabay Content License",
+          "credit": "Coverr-Free-Footage / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 1,
+          "durationSec": 4,
+          "query": "scrolling videos on a phone"
         }
-      ]
+      ],
+      "edit": {
+        "sticker": "ఎంత ఫాస్ట్ అంటే…",
+        "mood": "drive",
+        "fx": []
+      }
     },
     {
       "anchor": "హాలీవుడ్ సెటప్ లేకుండా",
@@ -230,7 +290,11 @@
           "durationSec": 4,
           "query": "young man working on laptop"
         }
-      ]
+      ],
+      "edit": {
+        "mood": "drive",
+        "fx": []
+      }
     },
     {
       "anchor": "AI తో 'దేశీ బ్యాట్మాన్'",
@@ -242,10 +306,10 @@
           "license": "fair use",
           "credit": "OneIndia",
           "usage": "fair_use",
+          "provider": "news site",
           "query": "Desi Batman Sujal Jaiswar",
           "web": true,
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "provider": "news site"
+          "purpose": "news commentary on this AI film, discussed in our own Telugu narration"
         },
         {
           "type": "photo",
@@ -254,30 +318,44 @@
           "license": "fair use",
           "credit": "The Nod Mag",
           "usage": "fair_use",
+          "provider": "news site",
           "query": "Desi Batman AI video",
           "web": true,
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "provider": "news site"
+          "purpose": "news commentary on this AI film, discussed in our own Telugu narration"
         }
-      ]
+      ],
+      "edit": {
+        "mood": "drive",
+        "fx": []
+      }
     },
     {
       "anchor": "కోట్లమంది ఫిదా అయిపోయారు",
       "media": [
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2020/05/04/38084-416330724_large.mp4",
-          "page": "https://pixabay.com/videos/id-38084/",
+          "url": "https://cdn.pixabay.com/video/2015/09/09/736-138808023_large.mp4",
+          "page": "https://pixabay.com/videos/id-736/",
           "license": "Pixabay Content License",
-          "credit": "mephala1980 / Pixabay",
+          "credit": "elchao / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
-          "startSec": 1,
+          "startSec": 2,
           "durationSec": 4,
-          "query": "people watching phone"
-        }
-      ],
-      "extra": [
+          "query": "hands holding a phone"
+        },
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
+          "page": "https://pixabay.com/videos/id-1630/",
+          "license": "Pixabay Content License",
+          "credit": "Coverr-Free-Footage / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 2,
+          "durationSec": 4,
+          "query": "crowd cheering lights"
+        },
         {
           "type": "footage",
           "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
@@ -290,11 +368,29 @@
           "durationSec": 4,
           "query": "watching phone"
         }
-      ]
+      ],
+      "edit": {
+        "style": "fullbleed",
+        "sticker": "కోట్లమంది ఫిదా",
+        "mood": "drive",
+        "fx": []
+      }
     },
     {
       "anchor": "ఇదే వేవ్ ఇప్పుడు",
       "media": [
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2024/02/13/200435-912684337_large.mp4",
+          "page": "https://pixabay.com/videos/id-200435/",
+          "license": "Pixabay Content License",
+          "credit": "Hemanth28 / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 2,
+          "durationSec": 4,
+          "query": "Hyderabad skyline aerial"
+        },
         {
           "type": "photo",
           "url": "https://commons.wikimedia.org/wiki/File:Ramoji_Film_City_(9).jpg",
@@ -303,9 +399,7 @@
           "usage": "licensed",
           "query": "Ramoji Film City",
           "expect": "Ramoji Film City"
-        }
-      ],
-      "extra": [
+        },
         {
           "type": "photo",
           "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Film_Nagar,_Hyderabad.jpg",
@@ -317,7 +411,11 @@
         }
       ],
       "edit": {
-        "transition": "whip"
+        "style": "fullbleed",
+        "sticker": "మన టాలీవుడ్‌లోకి",
+        "mood": "drive",
+        "transition": "zoom",
+        "fx": []
       }
     },
     {
@@ -330,10 +428,10 @@
           "license": "fair use",
           "credit": "Sakshi Post",
           "usage": "fair_use",
+          "provider": "news site",
           "query": "Ambas Revenge AI film poster",
           "web": true,
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "provider": "news site"
+          "purpose": "news commentary on this AI film, discussed in our own Telugu narration"
         },
         {
           "type": "photo",
@@ -344,7 +442,11 @@
           "query": "Telugu Film Chamber",
           "expect": "Telugu Film Chamber"
         }
-      ]
+      ],
+      "edit": {
+        "mood": "drive",
+        "fx": []
+      }
     },
     {
       "anchor": "ఇక్కడితో ఆగలేదు",
@@ -369,26 +471,29 @@
         }
       ],
       "extra": [
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_in_Shavukaru_(1950).jpg",
-          "license": "Public domain",
-          "credit": "Vijaya Productions / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "N. T. Rama Rao Shavukaru",
-          "expect": "N. T. Rama Rao Shavukaru"
-        },
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Santi_(1952_Film).jpg",
-          "license": "Public domain",
-          "credit": "Andhrapatrika / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Santi 1952 Telugu film poster",
-          "expect": "Santi 1952 Telugu film poster"
-        }
+        [
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_in_Shavukaru_(1950).jpg",
+            "license": "Public domain",
+            "credit": "Vijaya Productions / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "N. T. Rama Rao Shavukaru",
+            "expect": "N. T. Rama Rao Shavukaru"
+          },
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Santi_(1952_Film).jpg",
+            "license": "Public domain",
+            "credit": "Andhrapatrika / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Santi 1952 Telugu film poster",
+            "expect": "Santi 1952 Telugu film poster"
+          }
+        ]
       ],
       "edit": {
+        "mood": "reveal",
         "fx": [
           "light_leak"
         ]
@@ -397,6 +502,18 @@
     {
       "anchor": "గూస్‌బంప్స్ వస్తాయా",
       "media": [
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2023/11/21/190117-887464159_large.mp4",
+          "page": "https://pixabay.com/videos/id-190117/",
+          "license": "Pixabay Content License",
+          "credit": "u_dtemfv9uhm / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 1,
+          "durationSec": 4,
+          "query": "couple watching a film in a cinema"
+        },
         {
           "type": "footage",
           "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
@@ -410,24 +527,10 @@
           "query": "cinema screen red seats"
         }
       ],
-      "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2017/06/06/9615-220523787_large.mp4",
-          "page": "https://pixabay.com/videos/id-9615/",
-          "license": "Pixabay Content License",
-          "credit": "Jacques_Barrette / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 1,
-          "durationSec": 4,
-          "query": "film countdown leader"
-        }
-      ],
       "edit": {
-        "fx": [
-          "vignette_pulse"
-        ]
+        "sticker": "గూస్‌బంప్సా? భయమా?",
+        "mood": "heartbeat",
+        "fx": []
       }
     },
     {
@@ -435,36 +538,91 @@
       "media": [
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2022/06/20/121113-724685797_large.mp4",
-          "page": "https://pixabay.com/videos/id-121113/",
+          "url": "https://cdn.pixabay.com/video/2026/10/22/384504_large.mp4",
+          "page": "https://pixabay.com/videos/id-384504/",
           "license": "Pixabay Content License",
-          "credit": "blackmarketmusic / Pixabay",
+          "credit": "MrWashingt0n / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
           "startSec": 1,
           "durationSec": 4,
-          "query": "dark studio lights"
+          "query": "silhouette in a dark corridor"
+        },
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4",
+          "page": "https://pixabay.com/videos/id-20837/",
+          "license": "Pixabay Content License",
+          "credit": "harambewashere2016 / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 1,
+          "durationSec": 4,
+          "query": "dark corridor light"
         }
       ],
       "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2022/06/20/121114-724685801_large.mp4",
-          "page": "https://pixabay.com/videos/id-121114/",
-          "license": "Pixabay Content License",
-          "credit": "blackmarketmusic / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 0.5,
-          "durationSec": 4,
-          "query": "dark studio lights"
-        }
+        [
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2022/06/20/121114-724685801_large.mp4",
+            "page": "https://pixabay.com/videos/id-121114/",
+            "license": "Pixabay Content License",
+            "credit": "blackmarketmusic / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 0.5,
+            "durationSec": 4,
+            "query": "dark studio lights"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4",
+            "page": "https://pixabay.com/videos/id-20837/",
+            "license": "Pixabay Content License",
+            "credit": "harambewashere2016 / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 1,
+            "durationSec": 4,
+            "query": "dark corridor light"
+          }
+        ]
       ],
       "edit": {
-        "fx": [
-          "letterbox"
-        ]
+        "sticker": "డార్క్ సైడ్",
+        "mood": "tension",
+        "transition": "fadeblack",
+        "fx": []
       }
+    },
+    {
+      "anchor": "ఇలాగే జరిగితే హైదరాబాద్",
+      "extra": [
+        [
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Film_Nagar,_Hyderabad.jpg",
+            "license": "CC BY-SA 4.0",
+            "credit": "iMahesh / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Film Nagar Hyderabad",
+            "expect": "Film Nagar Hyderabad"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2022/07/01/122748-726192594_large.mp4",
+            "page": "https://pixabay.com/videos/id-122748/",
+            "license": "Pixabay Content License",
+            "credit": "blackmarketmusic / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 1,
+            "durationSec": 4,
+            "query": "sound studio artist at computer"
+          }
+        ]
+      ]
     },
     {
       "anchor": "చిన్న VFX స్టూడియోల",
@@ -479,51 +637,54 @@
           "expect": "dubbing studio"
         },
         {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ramanaidu_studios,_Film_Nagar,_Hyderabad.jpg",
-          "license": "CC BY-SA 4.0",
-          "credit": "iMahesh / Wikimedia Commons",
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2022/06/20/121113-724685797_large.mp4",
+          "page": "https://pixabay.com/videos/id-121113/",
+          "license": "Pixabay Content License",
+          "credit": "blackmarketmusic / Pixabay",
+          "provider": "pixabay",
           "usage": "licensed",
-          "query": "Ramanaidu studios",
-          "expect": "Ramanaidu studios"
+          "startSec": 1,
+          "durationSec": 4,
+          "query": "dark studio lights"
         }
       ],
       "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2016/09/21/5618-183691573_large.mp4",
-          "page": "https://pixabay.com/videos/id-5618/",
-          "license": "Pixabay Content License",
-          "credit": "PIRO4D / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 3,
-          "durationSec": 4,
-          "query": "wall of screens VFX"
-        }
-      ]
+        [
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2016/09/21/5618-183691573_large.mp4",
+            "page": "https://pixabay.com/videos/id-5618/",
+            "license": "Pixabay Content License",
+            "credit": "PIRO4D / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 3,
+            "durationSec": 4,
+            "query": "wall of screens VFX"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2022/07/01/122748-726192594_large.mp4",
+            "page": "https://pixabay.com/videos/id-122748/",
+            "license": "Pixabay Content License",
+            "credit": "blackmarketmusic / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 1,
+            "durationSec": 4,
+            "query": "sound studio artist at computer"
+          }
+        ]
+      ],
+      "edit": {
+        "mood": "tension",
+        "fx": []
+      }
     },
     {
       "anchor": "నిజం ఏంటంటే",
       "media": [
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Mahesh_Babu_at_Selvandhan_Audio_Launch.jpg",
-          "license": "CC BY-SA 3.0",
-          "credit": "Silverscreen / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Mahesh Babu",
-          "expect": "Mahesh Babu"
-        },
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
-          "license": "CC BY-SA 3.0",
-          "credit": "Gage Skidmore / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Prabhas",
-          "expect": "Prabhas"
-        },
         {
           "type": "photo",
           "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_Jr._in_2021.jpg",
@@ -544,6 +705,18 @@
         },
         {
           "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
+          "page": "https://pixabay.com/videos/id-1630/",
+          "license": "Pixabay Content License",
+          "credit": "Coverr-Free-Footage / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 2,
+          "durationSec": 4,
+          "query": "crowd cheering lights"
+        },
+        {
+          "type": "footage",
           "url": "https://cdn.pixabay.com/video/2015/11/07/1275-145116912_medium.mp4",
           "page": "https://pixabay.com/videos/id-1275/",
           "license": "Pixabay Content License",
@@ -556,17 +729,33 @@
         }
       ],
       "extra": [
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
-          "license": "CC BY 3.0",
-          "credit": "Bollywood Hungama / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Chiranjeevi",
-          "expect": "Chiranjeevi"
-        }
+        [
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
+            "license": "CC BY-SA 3.0",
+            "credit": "Gage Skidmore / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Prabhas",
+            "expect": "Prabhas"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
+            "page": "https://pixabay.com/videos/id-1630/",
+            "license": "Pixabay Content License",
+            "credit": "Coverr-Free-Footage / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 2,
+            "durationSec": 4,
+            "query": "crowd cheering lights"
+          }
+        ]
       ],
       "edit": {
+        "sticker": "ఇండస్ట్రీ మారిపోతోంది",
+        "mood": "proud",
         "fx": [
           "light_leak"
         ]
@@ -586,9 +775,7 @@
           "startSec": 1,
           "durationSec": 4,
           "query": "digital glitch breakup"
-        }
-      ],
-      "extra": [
+        },
         {
           "type": "footage",
           "url": "https://cdn.pixabay.com/video/2016/09/21/5618-183691573_large.mp4",
@@ -603,31 +790,55 @@
         }
       ],
       "edit": {
-        "fx": [
-          "rgb_pulse"
-        ]
+        "sticker": "కథ లేకుంటే ఖతమ్!",
+        "mood": "tension",
+        "fx": []
       }
     },
     {
       "anchor": "అందుకే ఒకే ప్రశ్న",
       "media": [],
-      "edit": {
-        "sameAs": 5
-      },
       "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2017/06/06/9615-220523787_large.mp4",
-          "page": "https://pixabay.com/videos/id-9615/",
-          "license": "Pixabay Content License",
-          "credit": "Jacques_Barrette / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 1,
-          "durationSec": 4,
-          "query": "film countdown leader"
-        }
-      ]
+        [
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
+            "page": "https://pixabay.com/videos/id-9597/",
+            "license": "Pixabay Content License",
+            "credit": "artista_sk / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 2,
+            "durationSec": 4,
+            "query": "film projector running"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2023/11/21/190117-887464159_large.mp4",
+            "page": "https://pixabay.com/videos/id-190117/",
+            "license": "Pixabay Content License",
+            "credit": "u_dtemfv9uhm / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 1,
+            "durationSec": 4,
+            "query": "couple watching a film in a cinema"
+          }
+        ]
+      ],
+      "edit": {
+        "sameAs": 5,
+        "mood": "tension"
+      }
+    },
+    {
+      "anchor": "'Yes' లేదా 'No'",
+      "media": [],
+      "edit": {
+        "sameAs": 1,
+        "sticker": "YES or NO? కామెంట్ చేయండి",
+        "mood": "drive"
+      }
     }
   ]
 }

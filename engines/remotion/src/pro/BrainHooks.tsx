@@ -4,7 +4,7 @@ import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
 import { EASE_OUT } from "../core/motion";
 import { ProScene } from "../core/ProScene";
 import { useFontsReady } from "../core/fonts";
-import { Bed, Fill, Sticker } from "./EditorialStyles";
+import { Bed, Fill, Pop, Sticker } from "./EditorialStyles";
 import { num, ProTemplateProps, str } from "./shared";
 
 /*
@@ -40,7 +40,7 @@ export const ProMystery: React.FC<ProTemplateProps> = ({ props, theme, beats, de
   const r = interpolate(frame, [rv, rv + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
   const blur = interpolate(r, [0, 1], [38, 0]) * L.u;
   const q = spring({ frame: frame - 3, fps, config: { damping: 9, mass: 0.6 } });
-  const wob = Math.sin(frame / 5) * 4;
+  const wob = 0;
   const w = L.width * 0.86, h = w * 0.72;
   const flash = frame < rv ? 0 : interpolate(frame, [rv, rv + 5], [0.7, 0], { extrapolateRight: "clamp" });
   return (
@@ -57,9 +57,7 @@ export const ProMystery: React.FC<ProTemplateProps> = ({ props, theme, beats, de
       <div style={{ position: "absolute", left: L.safe.left, top: L.safe.top - 10 * L.u }}>
         <Sticker text={str(props, "kicker")} bg={theme.accent2} color="#fff" at={2} rotate={0} size={L.type.label} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: L.safe.top + (L.captionBand.top - L.safe.top + h) / 2 + 30 * L.u, textAlign: "center" }}>
-        <Sticker text={str(props, "sticker")} at={8} rotate={-2} />
-      </div>
+      <Pop text={str(props, "sticker")} at={6} top={L.safe.top + (L.captionBand.top - L.safe.top + h) / 2 + 20 * L.u} accent={theme.accent} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />
     </ProScene>
   );

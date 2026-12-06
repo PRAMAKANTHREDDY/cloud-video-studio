@@ -332,8 +332,10 @@ def split_long(script: str, scenes: list[dict[str, Any]]) -> list[dict[str, Any]
                 continue
             extra = sc.get("_extra") or []
             if extra:  # hand-picked second shot from the media list
-                out.append({"anchorText": cand, "style": "fullbleed", "mood": sc.get("mood", ""), "sticker": "",
-                            "media": [dict(extra[(part - 1) % len(extra)], query=extra[(part - 1) % len(extra)].get("query") or sc.get("anchorText", ""))]})
+                ex = extra[(part - 1) % len(extra)]
+                shots = ex if isinstance(ex, list) else [ex]  # one item, or a list = several shots
+                out.append({"anchorText": cand, "style": "fullbleed", "mood": sc.get("mood", ""), "sticker": str(sc.get("_extraSticker", "")),
+                            "media": [dict(m, query=m.get("query") or sc.get("anchorText", "")) for m in shots if isinstance(m, dict)]})
                 continue
             reqs = [r for r in (sc.get("media") or []) if isinstance(r, dict)] or [{"type": "photo", "query": "Hyderabad city"}]
             r = reqs[part % len(reqs)]
@@ -372,6 +374,14 @@ def pinned_item(r: dict[str, Any], base: str, backup: dict[str, Any]) -> dict[st
     return item
 
 
+def load_media_list_meta(path: str) -> dict[str, Any]:
+    """Optional top-level "meta" of a media list (voice file, sound, captions...): merged into the storyboard meta."""
+    if not path:
+        return {}
+    m = json.loads(Path(path).read_text(encoding="utf-8")).get("meta")
+    return m if isinstance(m, dict) else {}
+
+
 def load_media_list(path: str) -> list[dict[str, Any]]:
     """media_lists/NAME.json: {"scenes": [{"anchor": "...", "media": [...], "extra": [...], "edit": {...}}]}"""
     if not path:
@@ -396,7 +406,9 @@ def apply_media_list(plan: dict[str, Any], entries: list[dict[str, Any]]) -> int
             sc["media"] = [dict(m, query=m.get("query") or sc.get("anchorText", "")) for m in e["media"] if isinstance(m, dict)]
             pinned += 1 if any(m.get("url") for m in sc["media"]) else 0
         if isinstance(e.get("extra"), list):
-            sc["_extra"] = [m for m in e["extra"] if isinstance(m, dict)]
+            sc["_extra"] = [m for m in e["extra"] if isinstance(m, (dict, list))]
+        if e.get("extraSticker"):
+            sc["_extraSticker"] = str(e["extraSticker"])
         ed = e.get("edit") or {}
         for k in EDIT_SCENE_KEYS:
             if k in ed:
@@ -522,7 +534,7 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
         for it in items:  # a map needs no downloads
             it["_drop"] = True
     elif style == "montage":
-        typ, props = "pro_montage", {"media": paths or [m0], "accelerate": True}
+        typ, props = "pro_montage", {"media": paths or [m0], "accelerate": True, "sticker": sticker}
     elif style == "popout":
         typ = "pro_popout"
         cut = f"assets/cutouts/{name}/s{i:02d}.png"
@@ -533,6 +545,8 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
         typ, props = "pro_share", {"group": "ఫ్యామిలీ ❤️", "sticker": sticker, "bg": p0}
     else:
         typ, props = "pro_fullbleed", {"media": m0, "kicker": kicker, "sticker": sticker}
+        if len(paths) > 1:  # more pictures for this beat: the scene cuts to them (~1.2-2 s a shot)
+            props["alts"] = paths[1:4]
     scene = {"id": f"s{i:02d}_{style}", "engine": "remotion", "type": typ, "durationSec": 3.0,
              # hard cuts on the word; a whip / flash only at section changes (every 4th scene)
              "transition": "cut" if i == 0 or i % 4 else ("flash" if str(sc.get("mood", "")).lower() == "reveal" else "whip"),
@@ -540,7 +554,7 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
     if sc.get("anchorText"):
         scene["anchorText"] = sc["anchorText"]
     mood = str(sc.get("mood", "")).lower()
-    if mood == "reveal" and isinstance(scene.get("props"), dict):
+    if mood == "reveal" and isinstance(scene.get("props"), dict) and sc.get("_orig") is not None:
         scene["props"].setdefault("fx", ["light_leak"])  # warm light-leak flash on reveal moments
     if mood in {"calm", "tension", "reveal", "drive", "heartbeat", "proud"}:
         scene["mood"] = mood
@@ -575,6 +589,8 @@ def build_storyboard(name: str, script: str, plan: dict[str, Any], voice_style: 
     qcount: dict[str, int] = {}
     raw = [dict(x, _orig=k) for k, x in enumerate(plan.get("scenes") or []) if isinstance(x, dict)]
     orig_map: dict[int, int] = {}
+    # the first words of every paragraph: a new section starts there (one smooth move between sections)
+    para_starts = [" ".join(norm(p).split()[:2]) for p in re.split(r"\n\s*\n", script) if p.strip()]
     for i, sc in enumerate(split_long(script, fix_anchors(script, raw))):
         if str(sc.get("style", "")).lower() == "popout":
             popouts += 1
@@ -587,6 +603,14 @@ def build_storyboard(name: str, script: str, plan: dict[str, Any], voice_style: 
         if ref > 0 and (ref - 1) in orig_map:
             sc["_same"] = scene_media[orig_map[ref - 1]]
         scene, items = build_scene(name, i, sc)
+        if i > 0 and not (sc.get("_edit") or {}).get("transition"):
+            anchor = norm(str(sc.get("anchorText", "")))
+            if str(sc.get("mood", "")).lower() == "reveal" and str(scenes[-1].get("mood", "")) != "reveal":
+                scene["transition"], scene["transitionDurationSec"] = "fadeblack", 0.2  # a black blink before a reveal
+            elif any(ps and anchor.startswith(ps) for ps in para_starts):
+                scene["transition"], scene["transitionDurationSec"] = ("zoom" if len(scenes) % 2 else "whip"), 0.25
+            else:
+                scene["transition"] = "cut"  # clean cuts on the words
         if sc.get("_orig") is not None and sc["_orig"] not in orig_map:
             orig_map[sc["_orig"]] = len(scene_media)
         scene_media.append(sc.get("_paths") or ([], []))
@@ -654,6 +678,8 @@ def main() -> int:
         log(f"media list {ml}: hand-picked media pinned on {apply_media_list(plan, load_media_list(ml))} scene(s)")
 
     sb = build_storyboard(name, script, plan, args.voice_style)
+    for k, v in load_media_list_meta(ml).items():  # e.g. voiceSource "file" + voiceover, sound
+        sb["meta"][k] = {**sb["meta"][k], **v} if isinstance(v, dict) and isinstance(sb["meta"].get(k), dict) else v
     if args.series and sb["scenes"]:
         sb["scenes"][0]["props"]["kicker"] = args.series[:20]
     if sb["scenes"]:
@@ -661,7 +687,13 @@ def main() -> int:
         first_media = next((v for k, v in sb["scenes"][0]["props"].items() if k in ("media", "bg")), "")
         last = sb["scenes"][-1]
         if first_media and last["type"] in ("pro_fullbleed", "pro_window"):
-            last["props"]["media"] = first_media
+            if isinstance(first_media, list):  # a montage hook: run its shots so the LAST one is the first frame
+                fm = [x for x in first_media if isinstance(x, str)]
+                last["props"]["media"] = fm[1 % len(fm)]
+                if last["type"] == "pro_fullbleed" and len(fm) > 1:
+                    last["props"]["alts"] = fm[2:] + fm[:1]
+            else:
+                last["props"]["media"] = first_media
     sb_path = vdir / "storyboard.json"
     sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     log(f"storyboard: {sb_path.relative_to(ROOT)} ({len(sb['scenes'])} scenes, {len(sb['meta']['media'])} media requests)")

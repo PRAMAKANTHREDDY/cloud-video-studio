@@ -1,11 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Freeze, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Freeze, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
 import { Scrims, SmartMedia } from "../core/Media";
 import { EASE_IN_OUT, EASE_OUT, enter, impactShake } from "../core/motion";
 import { ProScene, Zone } from "../core/ProScene";
 import { Headline, Kicker } from "../core/Text";
 import { list, num, ProTemplateProps, str } from "./shared";
+import { Pop } from "./EditorialStyles";
 
 /**
  * pro_montage — rapid flash-cut montage (0.25-0.6s per shot) with a zoom kick and a white
@@ -29,9 +30,11 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
   while (idx < n - 1 && frame >= bounds[idx + 1]) idx++;
   const per = durationInFrames / n;
   const local = frame - bounds[idx];
-  const kick = interpolate(local, [0, 5], [1.06, 1], { extrapolateRight: "clamp", easing: EASE_OUT });
-  const flash = interpolate(local, [0, 2.5], [0.45, 0], { extrapolateRight: "clamp" });
-  const tilt = (idx % 2 ? 1 : -1) * interpolate(local, [0, 6], [2.2, 0], { extrapolateRight: "clamp" });
+  // clean cuts: no zoom kick, no white flash, no tilt (they read as jitter)
+  void local;
+  const kick = 1;
+  const flash = 0;
+  const tilt = 0;
   const starts = media.map((_, i) => Math.round(bounds[i]));
   void per;
   return (
@@ -42,7 +45,11 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
       debugSafe={debugSafe}
       background={
         <AbsoluteFill style={{ transform: `scale(${kick}) rotate(${tilt}deg)` }}>
-          <SmartMedia key={idx} src={media[idx] ?? ""} move={idx % 2 ? "pan_left" : "push_in"} fit="cover" darken={0.2} beats={[]} />
+          <Sequence key={idx} from={Math.round(bounds[idx])} layout="none">
+            <AbsoluteFill>
+              <SmartMedia src={media[idx] ?? ""} move={idx % 2 ? "pan_left" : "push_in"} fit="cover" darken={0.2} beats={[]} shotFrames={Math.max(1, Math.round(bounds[idx + 1] - bounds[idx]))} />
+            </AbsoluteFill>
+          </Sequence>
           <Scrims top={0.6} bottom={0.4} />
         </AbsoluteFill>
       }
@@ -57,6 +64,7 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
         </Zone>
       ) : null}
       <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />
+      <Pop text={str(props, "sticker")} at={Math.round(0.25 * fps)} accent={theme.accent} />
     </ProScene>
   );
 };

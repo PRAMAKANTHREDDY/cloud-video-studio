@@ -50,10 +50,7 @@ export const ProScene: React.FC<{
   const b = beats && beats.length ? beats : defaultBeats(L.durationInFrames, L.fps);
   const cam = cameraMove(move, frame, L.durationInFrames, L.u, intensity);
   const pulse = beatPulse(frame, L.fps, b, 0.025);
-  const exitPush = interpolate(frame, [L.durationInFrames - 6, L.durationInFrames], [1, 1.035], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exitPush = 1; // no zoom jump before the cut
   const flashOpacity = flash ? interpolate(frame, [0, 3], [0.3, 0], { extrapolateRight: "clamp" }) : 0;
 
   return (

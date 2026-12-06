@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
-import { isVideo, resolveAsset, SmartMedia, Scrims, WholePicture } from "../core/Media";
-import { EASE_OUT } from "../core/motion";
+import { isVideo, resolveAsset, SmartMedia, Scrims, useImageAspect, WholePicture } from "../core/Media";
+import { EASE_IN_OUT, EASE_OUT } from "../core/motion";
 import { ProScene } from "../core/ProScene";
 import { useFontsReady } from "../core/fonts";
-import { num, objs, ProTemplateProps, str } from "./shared";
+import { list, num, objs, ProTemplateProps, str } from "./shared";
 
 /*
  * Editorial / documentary styles (Dec 2026): footage stays the hero, text stays small.
@@ -19,21 +19,22 @@ type Dir = "left" | "right" | "top" | "bottom";
 const springIn = (frame: number, fps: number, at: number, soft = false) =>
   spring({ frame: frame - at, fps, config: soft ? { damping: 18, mass: 0.9, stiffness: 120 } : { damping: 13, mass: 0.7, stiffness: 150 } });
 
-/** Fills its box with a photo or (muted) video, with a slow push so it is never static. */
-export const Fill: React.FC<{ src: string; focusX?: number; focusY?: number; speed?: number; push?: number; startSec?: number; zoom?: number }> = ({ src, focusX = 50, focusY = 50, speed = 1, push = 0.06, startSec = 0, zoom = 1 }) => {
+/** Fills its box with a photo or (muted) video with one smooth Ken Burns push (see WholePicture). */
+export const Fill: React.FC<{ src: string; focusX?: number; focusY?: number; speed?: number; push?: number; startSec?: number; zoom?: number; boxAspect?: number }> = ({ src, focusX = 50, focusY = 50, speed = 1, push = 0.06, startSec = 0, zoom = 1, boxAspect }) => {
   const frame = useCurrentFrame();
   const L = useLayout();
   const url = resolveAsset(src);
-  // NO-CROP RULE: the whole picture is always visible (zoom/focus props are ignored); it sits on a
-  // blurred copy of itself and slowly grows from 92% to 100% of its box.
-  void zoom; void focusX; void focusY;
-  const camScale = 1 + Math.max(0.1, push * 2.2) * Math.min(1, frame / Math.max(1, L.durationInFrames));
+  const video = isVideo(src);
+  const aspect = useImageAspect(url, video);
+  void zoom;
+  const lin = Math.min(1, frame / Math.max(1, L.durationInFrames));
+  const camScale = 1 + Math.min(0.08, push) * (EASE_IN_OUT(lin) * 0.6 + lin * 0.4);
   if (!url) return <div style={{ width: "100%", height: "100%", background: "#1F2937" }} />;
   const render = (style: React.CSSProperties) =>
-    isVideo(src) ? <OffthreadVideo src={url} muted style={style} startFrom={Math.round(startSec * L.fps)} playbackRate={Math.max(0.25, Math.min(4, speed))} /> : <Img src={url} style={style} />;
+    video ? <OffthreadVideo src={url} muted style={style} startFrom={Math.round(startSec * L.fps)} playbackRate={Math.max(0.25, Math.min(4, speed))} /> : <Img src={url} style={style} />;
   return (
     <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#0B0E14" }}>
-      <WholePicture render={render} cam={{ scale: camScale, x: 0, y: 0, rotate: 0 }} blur={24} />
+      <WholePicture render={render} cam={{ scale: camScale, x: 0, y: 0, rotate: 0 }} blur={24} video={video} aspect={aspect} boxAspect={boxAspect ?? 16 / 9} focusX={focusX} focusY={focusY} />
     </div>
   );
 };
@@ -68,6 +69,38 @@ export const Sticker: React.FC<{ text: string; bg?: string; color?: string; at?:
       }}
     >
       {text}
+    </div>
+  );
+};
+
+const EMOJI_RE = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu;
+
+/**
+ * Kinetic word pop: the scene's 2-4 key words, big and bold (white with a dark outline and shadow,
+ * the last word in the accent colour). Scales and slides in over 6 frames on the spoken word, then
+ * sits still. Use at most one per scene. Emojis are dropped (they look like stickers).
+ */
+export const Pop: React.FC<{ text: string; at?: number; top?: number; accent?: string; size?: number }> = ({ text, at = 5, top, accent = "#FACC15", size }) => {
+  const frame = useCurrentFrame();
+  const L = useLayout();
+  useFontsReady();
+  const clean = (text || "").replace(EMOJI_RE, "").replace(/\s+/g, " ").trim();
+  if (!clean || frame < at) return null;
+  const p = interpolate(frame, [at, at + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
+  const words = clean.split(" ");
+  const fs = size ?? Math.max(L.type.h2 * 0.95, Math.min(L.type.h1 * 1.1, (L.safe.right - L.safe.left) / Math.max(4, Math.min(12, clean.length * 0.5))));
+  return (
+    <div style={{ position: "absolute", left: L.safe.left, right: L.width - L.safe.right, top: top ?? L.height * 0.34, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+      <div style={{
+        fontFamily: TELUGU_FONT_STACK, fontWeight: 900, fontSize: fs, lineHeight: 1.28, textAlign: "center", color: "#FFFFFF",
+        WebkitTextStroke: `${Math.max(2, fs * 0.045)}px rgba(0,0,0,0.85)`, paintOrder: "stroke fill",
+        textShadow: `0 ${fs * 0.06}px ${fs * 0.22}px rgba(0,0,0,0.75)`,
+        transform: `translateY(${(1 - p) * fs * 0.35}px) scale(${1.14 - 0.14 * p})`, opacity: p,
+      }}>
+        {words.map((w, i) => (
+          <span key={i} style={{ color: i === words.length - 1 && words.length > 1 ? accent : "#FFFFFF" }}>{w}{i < words.length - 1 ? " " : ""}</span>
+        ))}
+      </div>
     </div>
   );
 };
@@ -111,7 +144,7 @@ const Card: React.FC<{
   const dx = interpolate(p, [0, 1], [far[0], 0]);
   const dy = interpolate(p, [0, 1], [far[1], 0]);
   const t = (frame - at) / fps;
-  const bob = Math.sin(t * 1.6 + x) * 6 * L.u;
+  const bob = -t * 4 * L.u; // a slow, steady upward drift (no bobbing)
   const rot = interpolate(p, [0, 1], [rotate + (from === "left" ? -14 : from === "right" ? 14 : 6), rotate]);
   const b = border ?? 10 * L.u;
   return (
@@ -124,7 +157,7 @@ const Card: React.FC<{
       }}
     >
       <div style={{ width: "100%", height: "100%", overflow: "hidden", borderRadius: 8 * L.u, background: "#111" }}>
-        <Fill src={src} focusX={focusX} focusY={focusY} speed={speed} startSec={startSec} />
+        <Fill src={src} focusX={focusX} focusY={focusY} speed={speed} startSec={startSec} boxAspect={(w - 2 * b) / Math.max(1, h - 2 * b)} />
       </div>
       {label ? (
         <div style={{ position: "absolute", left: b + 14 * L.u, top: b + 14 * L.u, maxWidth: w - 2 * b - 28 * L.u }}>
@@ -218,7 +251,7 @@ export const ProWindow: React.FC<ProTemplateProps> = ({ props, theme, beats, deb
           boxShadow: `0 ${30 * L.u}px ${70 * L.u}px rgba(0,0,0,0.65)`, border: `${4 * L.u}px solid rgba(255,255,255,0.85)`,
         }}
       >
-        <Fill src={src} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 45)} speed={num(props, "speed", 1)} push={0.08} startSec={num(props, "startSec", 0)} zoom={1} />
+        <Fill src={src} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 45)} speed={num(props, "speed", 1)} push={0.08} startSec={num(props, "startSec", 0)} zoom={1} boxAspect={w / Math.max(1, h)} />
       </div>
       {label ? (
         <div style={{ position: "absolute", left: x + 24 * L.u, top: y + h - 130 * L.u, display: "flex", alignItems: "stretch", transform: `translateX(${interpolate(lt, [0, 1], [-L.width, 0])}px)` }}>
@@ -256,7 +289,7 @@ export const ProVersus: React.FC<ProTemplateProps> = ({ props, theme, beats, deb
       transform: `translateY(${interpolate(p, [0, 1], [isTop ? -mid * 0.3 : (L.height - mid) * 0.3, 0])}px)`, opacity: interpolate(p, [0, 0.35], [0.4, 1], { extrapolateRight: "clamp" }),
       clipPath: isTop ? `polygon(0 0, 100% 0, 100% 92%, 0 100%)` : `polygon(0 8%, 100% 0, 100% 100%, 0 100%)`,
     }}>
-      <Fill src={str(side, "media") || str(side, "image")} focusX={num(side, "focusX", 50)} focusY={num(side, "focusY", 50)} push={0.08} startSec={num(side, "startSec", 0)} zoom={num(side, "zoom", 1)} />
+      <Fill src={str(side, "media") || str(side, "image")} focusX={num(side, "focusX", 50)} focusY={num(side, "focusY", 50)} push={0.08} startSec={num(side, "startSec", 0)} zoom={num(side, "zoom", 1)} boxAspect={L.width / (isTop ? mid : L.height - mid)} />
       <AbsoluteFill style={{ background: isTop ? "linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%)" : "linear-gradient(0deg, rgba(0,0,0,0.75), rgba(0,0,0,0) 55%)" }} />
       <div style={{ position: "absolute", left: L.safe.left, top: isTop ? L.safe.top : 90 * L.u }}>
         <Sticker text={str(side, "label")} bg={color} color={color === theme.accent ? "#0B0E14" : "#fff"} at={isTop ? 8 : 14} rotate={isTop ? -2 : 2} />
@@ -290,15 +323,26 @@ export const ProVersus: React.FC<ProTemplateProps> = ({ props, theme, beats, deb
 export const ProFullbleed: React.FC<ProTemplateProps> = ({ props, theme, beats, debugSafe }) => {
   const L = useLayout();
   const src = str(props, "media") || str(props, "video") || str(props, "image");
+  // a long scene shows its next picture (props.alts) instead of holding one shot: ~1.2-2 s per shot
+  const shots = [src, ...list(props, "alts").filter((x) => x && x !== src)];
+  const n = Math.max(1, Math.min(shots.length, Math.floor(L.durationInFrames / (1.2 * L.fps))));
+  const per = Math.ceil(L.durationInFrames / n);
+  const motion = str(props, "motion") as "push_in";
   return (
     <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe}
-      background={<><SmartMedia src={src} fit="cover" move={(str(props, "motion") as "push_in") || "push_in"} beats={[...(beats || []), 8]} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} speed={num(props, "speed", 1)} startSec={num(props, "startSec", 0)} darken={0.05} /><Scrims top={0.45} bottom={0.5} /></>}>
+      background={<>
+        {shots.slice(0, n).map((m, i) => (
+          <Sequence key={i} from={i * per} durationInFrames={i === n - 1 ? L.durationInFrames - i * per : per} layout="none">
+            <AbsoluteFill>
+              <SmartMedia src={m} fit="cover" move={i === 0 && motion ? motion : undefined} shotFrames={per} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} speed={num(props, "speed", 1)} startSec={i === 0 ? num(props, "startSec", 0) : 0} darken={0.05} />
+            </AbsoluteFill>
+          </Sequence>
+        ))}
+        <Scrims top={0.45} bottom={0.5} /></>}>
       <div style={{ position: "absolute", left: L.safe.left, top: L.safe.top + 10 * L.u }}>
         <Sticker text={str(props, "kicker")} bg={theme.accent2} color="#fff" at={3} rotate={0} size={L.type.label} />
       </div>
-      <div style={{ position: "absolute", left: L.safe.left, top: L.captionBand.top - 150 * L.u }}>
-        <Sticker text={str(props, "sticker") || str(props, "label")} bg={theme.accent} at={8} rotate={-2.5} />
-      </div>
+      <Pop text={str(props, "sticker") || str(props, "label")} at={Math.round(num(props, "popAtSec", 0.2) * L.fps)} accent={theme.accent} />
     </ProScene>
   );
 };
@@ -322,8 +366,9 @@ export const ProStatCard: React.FC<ProTemplateProps> = ({ props, theme, beats, d
   // punch: when the number lands, the card kicks to 108% and shakes for a few frames
   const land = 6 + Math.round(fps * 0.9);
   const k = frame - land;
-  const punch = k >= 0 && k < 10 ? 1 + 0.08 * Math.exp(-k / 3) : 1;
-  const shake = k >= 0 && k < 8 ? Math.sin(k * 2.6) * 9 * L.u * (1 - k / 8) : 0;
+  void k;
+  const punch = 1;
+  const shake = 0;
   return (
     <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe}
       background={<><SmartMedia src={src} fit="cover" move="push_in" beats={beats} darken={0.25} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} startSec={num(props, "startSec", 0)} /><Scrims top={0.3} bottom={0.5} /></>}>
@@ -392,9 +437,7 @@ export const ProPopout: React.FC<ProTemplateProps> = ({ props, theme, beats, deb
       <div style={{ position: "absolute", left: L.safe.left, top: L.safe.top - 10 * L.u }}>
         <Sticker text={str(props, "kicker")} bg={theme.accent2} color="#fff" at={2} rotate={0} size={L.type.label} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: L.captionBand.top - 150 * L.u, textAlign: "center" }}>
-        <Sticker text={str(props, "sticker")} at={at + 4} rotate={-2} />
-      </div>
+      <Pop text={str(props, "sticker")} at={at + 4} top={L.captionBand.top - 260 * L.u} accent={theme.accent} />
     </ProScene>
   );
 };

@@ -130,3 +130,13 @@ Put your own links in `media_lists/<name>.json` and the studio uses them instead
 - Credits: every item goes into `out/credits.txt`; fair-use items are listed first under
   **Fair use items** (and appended to `publish.md` with `apply_credits.py --publish`).
 - Never use pirated uploads, fan edits or watermarked stock. Never NC / ND licences (the channel is monetised).
+
+More media-list options (Dec 2026 edit pass):
+- Give a `fullbleed` scene 2-4 media items: it cuts between them (~1.2-2 s a shot) instead of holding one picture.
+- An `extra` entry may be a list of items: the split part of a long scene then gets several shots too.
+  `extraSticker` sets the kinetic words on that split part.
+- A top-level `"meta"` is merged into the storyboard, e.g. reuse a recorded voice instead of new TTS:
+  `"meta": {"voiceSource": "file", "voiceover": "assets/voice/NAME.wav", "voiceTrimSilence": false, "sound": {"musicDb": -13}}`.
+- Look: every shot gets one smooth Ken Burns move (no shake, no punch zooms), stickers are big kinetic word pops,
+  one teal-orange grade for the whole video, hard cuts on words and one smooth move at each new paragraph,
+  a short black blink before a reveal, and sound hits only at the hook, section changes and reveals.

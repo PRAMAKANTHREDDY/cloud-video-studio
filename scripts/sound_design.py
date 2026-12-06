@@ -234,12 +234,12 @@ def build_music(scenes: list[dict[str, Any]], starts: list[float], total: float,
             ff(["-i", str(cur), "-i", str(parts[k]), "-filter_complex", f"[0][1]acrossfade=d={xf}:c1=tri:c2=tri", str(nxt)])
             cur = nxt
     out.parent.mkdir(parents=True, exist_ok=True)
-    fade_out = max(0.0, total - 1.5)
+    fade_out = max(0.0, total - 0.6)  # short tail so the loop back to the hook stays tight
     # half a second of silence right before each reveal, so the reveal hits harder
     gaps = [starts[i] for i in range(1, len(moods)) if moods[i] in ("reveal", "proud") and moods[i - 1] not in ("reveal", "proud") and starts[i] > 1.0]
     dips = "".join(f",volume=0.04:enable='between(t,{g - 0.5:.3f},{g:.3f})'" for g in gaps)
     # normalise the bed to -14 LUFS so "musicDb" means "this many dB under a normal voice"
-    ff(["-i", str(cur), "-af", f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-2:LRA=11,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out:.3f}:d=1.5{dips}", "-ar", str(SR), str(out)])
+    ff(["-i", str(cur), "-af", f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-2:LRA=11,afade=t=in:st=0:d=0.03,afade=t=out:st={fade_out:.3f}:d=0.6{dips}", "-ar", str(SR), str(out)])
     print(f"[sound] music bed: {' -> '.join(m for m, _ in merged)} ({total:.1f}s)")
     return out
 
@@ -266,10 +266,10 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
         if i > 0 and moods[i] in ("reveal", "proud") and moods[i - 1] not in ("reveal", "proud"):
             add("riser", t0 - 1.6, 0.8)   # rises, then the music drops out for 0.5 s ...
             add("hit", t0 + 0.02, 1.0)    # ... and the reveal lands on a hit
-        if typ == "pro_fullbleed" and (props.get("sticker") or props.get("label")):
-            add("hit", t0 + 8 / fps, 0.55)  # the sticker lands with the photo's punch zoom
-        if typ == "pro_hook" and i == 0:
-            add("boom", 0.02)
+        # clean sound: hits only at the hook, section changes and number reveals (no hit on every sticker)
+        if i == 0:
+            add("boom", 0.0, 1.0)  # the hook lands on a hard hit, no fade-in
+            add("hit", 0.0, 0.8)
         elif typ == "pro_kinetic":
             lines = props.get("lines") or [props.get("title")]
             n = max(1, len(lines))
@@ -287,9 +287,7 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
         elif typ == "pro_chapter":
             add("boom", t0 + 0.02, 0.7)
         elif typ == "pro_montage":
-            n = max(1, len(props.get("media") or []))
-            for k in range(1, n):
-                add("shutter", t0 + k * d / n)
+            pass  # clean cuts, the music carries the rhythm
         elif typ == "pro_callout":
             fz = float(props.get("freezeAtSec", 0.5))
             add("hit", t0 + fz, 0.8)
@@ -311,10 +309,9 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             items = props.get("items") or []
             n = max(1, len(items))
             span = min(1.1, d * 0.55 / n)
-            for k, it in enumerate(items[:3]):
+            for k, it in enumerate(items[:1]):
                 at = float(it.get("atSec", k * span)) if isinstance(it, dict) else k * span
-                add("whoosh", t0 + at - 0.05, 0.75)
-                add("pop", t0 + at + 0.3, 0.6)
+                add("whoosh", t0 + at - 0.05, 0.5)
         elif typ == "pro_window":
             add("whoosh", t0 + 0.0, 0.7)
             if isinstance(props.get("inset"), dict):
@@ -323,11 +320,7 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             add("whoosh", t0, 0.8)
             add("hit", t0 + 12 / fps, 0.9)
         elif typ == "pro_stat_card":
-            add("whoosh", t0 + 0.05, 0.7)
-            for k in range(3):
-                add("tick", t0 + 0.25 + k * 0.25, 0.7)
-            add("ding", t0 + 1.1)
-            add("hit", t0 + 1.1, 0.6)  # the number lands with a punch
+            add("hit", t0 + 1.1, 0.7)  # the number lands
         elif typ == "pro_map":
             add("whoosh", t0 + 0.1, 0.6)
             for k, pn in enumerate(props.get("pins") or []):
@@ -337,7 +330,7 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
                 if isinstance(r, dict):
                     add("hit", t0 + float(r.get("atSec", 0.8)), 0.6)
         elif typ == "pro_mystery":
-            add("riser", t0 + 0.1, 0.6)
+            add("heartbeat", t0 + 0.1, 0.7) if "heartbeat" in SFX_RECIPES else add("riser", t0 + 0.1, 0.6)
             if props.get("revealAtSec") is not None:
                 add("hit", t0 + float(props["revealAtSec"]), 1.0)
         elif typ == "pro_rank":
@@ -357,7 +350,7 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             add("whoosh", t0 + pa - 0.15, 0.7)
             add("boom", t0 + pa + 0.05, 0.75)
         elif typ == "pro_fullbleed":
-            add("pop", t0 + 8 / fps, 0.6)
+            pass  # clean: no pop on every shot
         elif typ == "pro_phone":
             ans = props.get("answerAtSec"); hang = props.get("hangupAtSec"); red = props.get("redialAtSec")
             if props.get("ring", True) and (ans is None or float(ans) > 0.4) and (red is None or float(red) > 0.4):
