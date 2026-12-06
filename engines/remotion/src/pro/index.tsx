@@ -13,6 +13,7 @@ import { FxLayer } from "../core/Fx";
 import { ProCards, ProFullbleed, ProPopout, ProStatCard, ProVersus, ProWindow } from "./EditorialStyles";
 import { ProMap } from "./MapStyles";
 import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHooks";
+import { ProArchiveCollage, ProAtlasZoom, ProColdOpen, ProFreezeIntro, ProGridPick, ProMarkerSpotlight, ProPollEnder, ProProofHeadline, ProRedacted, ProStatSlam, ProThenNow, ProTimelineScrub } from "./CreatorStyles";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
 
 /**
@@ -58,6 +59,19 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_ticker: ProTicker,
   pro_typed: ProTyped,
   pro_map: ProMap,
+  // creator styles: real footage fills the frame, no subtitles/cards/tints (docs/CREATOR_TEMPLATES.md)
+  pro_cold_open: ProColdOpen,
+  pro_proof_headline: ProProofHeadline,
+  pro_atlas_zoom: ProAtlasZoom,
+  pro_stat_slam: ProStatSlam,
+  pro_then_now: ProThenNow,
+  pro_marker_spotlight: ProMarkerSpotlight,
+  pro_archive_collage: ProArchiveCollage,
+  pro_poll_ender: ProPollEnder,
+  pro_freeze_intro: ProFreezeIntro,
+  pro_timeline_scrub: ProTimelineScrub,
+  pro_redacted: ProRedacted,
+  pro_grid_pick: ProGridPick,
 };
 
 export const ProRouter: React.FC<{

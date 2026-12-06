@@ -13,6 +13,11 @@ import "@fontsource/noto-sans/600.css";
 import "@fontsource/noto-sans/700.css";
 import "@fontsource/noto-sans/800.css";
 import "@fontsource/noto-sans/900.css";
+// display faces for the creator-style templates (pro/CreatorStyles.tsx)
+import "@fontsource/anton/400.css";
+import "@fontsource/oswald/700.css";
+import "@fontsource/special-elite/400.css";
+import "@fontsource/permanent-marker/400.css";
 import { continueRender, delayRender } from "remotion";
 
 let waited = false;
@@ -24,6 +29,11 @@ export function waitForFonts(): void {
   const loads = weights.flatMap((w) => [
     document.fonts.load(`${w} 40px "Noto Sans Telugu"`, "తెలుగు"),
     document.fonts.load(`${w} 40px "Noto Sans"`, "Aa0"),
+  ]).concat([
+    document.fonts.load(`400 40px "Anton"`, "Aa0"),
+    document.fonts.load(`700 40px "Oswald"`, "Aa0"),
+    document.fonts.load(`400 40px "Special Elite"`, "Aa0"),
+    document.fonts.load(`400 40px "Permanent Marker"`, "Aa0"),
   ]);
   Promise.all(loads)
     .catch(() => undefined)
