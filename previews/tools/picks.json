@@ -1,0 +1,14 @@
+{
+ "cold": {"file": "chiranjeevi_0.jpg", "fx": 0.45, "fy": 0.15},
+ "proof_bg": {"file": "theatre_facade_1.jpg"},
+ "atlas_photo": {"file": "theatre_facade_2.jpg"},
+ "stat": {"file": "single_screen_2.jpg", "fx": 0.5, "fy": 0.5},
+ "then": {"file": "film_shoot_2.jpg", "fy": 0.4},
+ "now": {"file": "servers_2.jpg"},
+ "spot": {"file": "film_camera_0.jpg", "fx": 0.42, "fy": 0.5, "cx": 560, "cy": 820, "rx": 300, "ry": 300, "label": "REAL CAMERA", "label_te": "ఇక అవసరం లేదా?"},
+ "col1": {"file": "ntr_sr_0.jpg", "fy": 0.4},
+ "col2": {"file": "projector_0.jpg", "fy": 0.5},
+ "col3": {"file": "robot_2.jpg", "fy": 0.3},
+ "yes": {"file": "theatre_facade_2.jpg"},
+ "no": {"file": "single_screen_0.jpg"}
+}
