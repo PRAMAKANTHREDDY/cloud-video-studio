@@ -1,7 +1,15 @@
 """Fetch sample CC images from Wikimedia Commons for template previews."""
 import json, os, re, sys, time, urllib.parse, urllib.request
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-UA = {"User-Agent": "cvs-template-preview/1.0 (preview script)"}
+UA = {"User-Agent": "TemplatePreviewFetcher/1.1 (GitHub Actions; low-volume, one-off)"}
+def get(url, tries=5):
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == tries-1: raise
+            time.sleep(8 * (i+1))
+import urllib.error
 QUERIES = {
   "prasads_imax": "Prasads IMAX Hyderabad",
   "ramoji": "Ramoji Film City",
@@ -9,8 +17,8 @@ QUERIES = {
   "prabhas": "Prabhas actor",
   "ntr_sr": "N. T. Rama Rao",
   "savitri": "Savitri actress",
-  "single_screen": "cinema hall India theatre interior",
-  "theatre_facade": "Sudarshan theatre Hyderabad",
+  "single_screen": "cinema auditorium seats",
+  "theatre_facade": "cinema theatre Hyderabad",
   "projector": "35mm film projector",
   "film_camera": "Arri film camera",
   "servers": "data center server racks",
@@ -29,7 +37,7 @@ for key, q in QUERIES.items():
          "iiprop":"url|extmetadata|size","iiurlwidth":"1600"}
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)
     try:
-        d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30))
+        d = json.loads(get(url))
     except Exception as e:
         print("fail", key, e); continue
     pages = sorted(d.get("query",{}).get("pages",{}).values(), key=lambda x: x.get("index",99))
@@ -43,12 +51,12 @@ for key, q in QUERIES.items():
         src = ii.get("thumburl") or ii.get("url")
         fn = f"{key}_{n}.jpg"
         try:
-            data = urllib.request.urlopen(urllib.request.Request(src, headers=UA), timeout=60).read()
+            data = get(src)
             open(os.path.join(OUT, fn),"wb").write(data)
         except Exception as e:
             print("dl fail", fn, e); continue
         meta[fn] = {"title": pg["title"], "license": lic, "artist": art, "page": ii.get("descriptionurl")}
-        n += 1; time.sleep(0.5)
+        n += 1; time.sleep(2.5)
         if n >= 3: break
-    print(key, n)
+    print(key, n); time.sleep(3)
 json.dump(meta, open(os.path.join(OUT,"credits.json"),"w"), indent=1, ensure_ascii=False)

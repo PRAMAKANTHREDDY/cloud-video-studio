@@ -13,4 +13,4 @@ jobs:
       - run: python3 previews/tools/fetch_commons.py previews/media
       - run: |
           git config user.name "preview-bot"; git config user.email "preview-bot@users.noreply.github.com"
-          git add previews/media && git commit -m "Fetch preview sample media" && git push
+          git add -f previews/media && git commit -m "Fetch preview sample media" && git push
