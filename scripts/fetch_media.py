@@ -741,21 +741,43 @@ def wants_web_search(item: dict[str, Any]) -> bool:
     return False
 
 
+def resolve_commons_file(url: str) -> tuple[str, dict[str, str]]:
+    """A Wikimedia Commons file page (https://commons.wikimedia.org/wiki/File:X.jpg) -> direct image URL
+    plus its author / licence, so a media list can just paste the page link."""
+    m = re.search(r"commons\.wikimedia\.org/wiki/(File:[^?#]+)", url)
+    if not m:
+        return url, {}
+    data = request_with_retry("GET", "https://commons.wikimedia.org/w/api.php", params={
+        "action": "query", "format": "json", "titles": unquote(m.group(1)), "prop": "imageinfo",
+        "iiprop": "url|extmetadata", "iiurlwidth": "1920"}).json()
+    page = next(iter((data.get("query") or {}).get("pages", {}).values()), {})
+    ii = (page.get("imageinfo") or [{}])[0]
+    em = ii.get("extmetadata") or {}
+    return ii.get("thumburl") or ii.get("url") or url, {
+        "license": strip_html((em.get("LicenseShortName") or {}).get("value", "")),
+        "credit": strip_html((em.get("Artist") or {}).get("value", ""))[:60],
+        "page": url,
+    }
+
+
 def fetch_image_url(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     url = str(item.get("url", "")).strip()
     if not url:
         raise ValueError("image_url requires 'url'")
+    url, commons = resolve_commons_file(url)
     max_size = int(item.get("maxSize", 1920) or 1920)
     raw, ctype = download_binary_capped(url, MAX_IMAGE_BYTES, IMAGE_TIMEOUT_SEC)
     if ctype and not ctype.startswith("image/") and ctype != "application/octet-stream":
         raise RuntimeError(f"URL did not return an image Content-Type ({ctype}): {url}")
     w, h = save_normalized_image(raw, out_path, max_size=max_size)
+    host = urlparse(url).netloc.lower()
+    provider = str(item.get("provider") or ("wikimedia" if commons or "wikimedia.org" in host else "pixabay" if "pixabay.com" in host else "direct_url"))
     return {
-        "provider": "direct_url",
-        "sourceUrl": url,
+        "provider": provider,
+        "sourceUrl": str(item.get("page") or commons.get("page") or url),
         "downloadUrl": url,
-        "credit": str(item.get("credit", "")),
-        "license": str(item.get("license", "")),
+        "credit": str(item.get("credit") or commons.get("credit", "")),
+        "license": str(item.get("license") or commons.get("license", "")),
         "width": w,
         "height": h,
     }
@@ -1104,13 +1126,14 @@ def fetch_video_url(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
             max_height=max_height,
             keep_audio=keep_audio,
         )
-    guard_video_or_raise(item, out_path)
+    # hand-picked clips: only the burned-text guard (the person chose the subject, no Gemini check)
+    guard_video_or_raise({**item, "expect": ""} if item.get("pinned") else item, out_path)
     credit = str(item.get("credit", "")).strip()
     if (not credit or credit.lower() == "auto") and not is_direct_video_url(url):
         credit = lookup_channel_name(url) or credit
     return {
-        "provider": "direct_url" if is_direct_video_url(url) else "yt-dlp",
-        "sourceUrl": url,
+        "provider": str(item.get("provider") or ("pixabay" if "pixabay.com" in url else "direct_url" if is_direct_video_url(url) else "yt-dlp")),
+        "sourceUrl": str(item.get("page") or url),
         "downloadUrl": url,
         "credit": "" if credit.lower() == "auto" else credit,
         "license": str(item.get("license", "")),
@@ -1632,7 +1655,7 @@ def cached_media_problem(item: dict[str, Any], out_path: Path, prev: dict[str, A
         return ""
     if kind in {"video_url", "video_search"} and not item.get("allowText") and has_burned_text(out_path):
         return "subtitles / tickers baked into the picture"
-    expect = str(item.get("expect") or "")
+    expect = "" if item.get("pinned") else str(item.get("expect") or "")
     if expect and kind in {"image_search", "image_url", "video_url", "video_search"}:
         vc = vision_check(out_path, expect)
         if vc is not None and not vc["ok"]:
@@ -1669,7 +1692,14 @@ def process_media_item(item: dict[str, Any], force: bool, prev: dict[str, Any] |
             "guard": GUARD_VERSION,
         }
 
-    if kind == "image_url":
+    if kind == "image_url" and item.get("pinned") and item.get("fallbackSearch"):
+        try:
+            info = fetch_image_url(item, out_path)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[pinned] {out_path.name}: {item.get('url')} failed ({exc}); searching instead", flush=True)
+            info = fetch_image_search({**item["fallbackSearch"], "out": item["out"]}, out_path)
+            info["pinnedFailed"] = True
+    elif kind == "image_url":
         info = fetch_image_url(item, out_path)
     elif kind == "image_search":
         info = fetch_image_search(item, out_path)
@@ -1708,6 +1738,8 @@ def enforce_fair_use_request(item: dict[str, Any], policy: dict[str, Any]) -> di
     item = dict(item)
     kind = str(item.get("kind", ""))
     provider = str(item.get("provider", "auto")).lower()
+    if item.get("pinned") and item.get("usage") == "licensed":
+        return item  # hand-picked CC / public-domain / stock item with its licence stated
     may_be_third_party = kind in {"video_url", "web_screenshot"} or (kind == "image_url" and not item.get("license")) or "youtube" in provider or (kind == "video_search" and provider == "auto")
     if kind == "video_search" and provider == "auto":
         # never let an "auto" search silently fall through to YouTube without fair-use details
@@ -1737,6 +1769,8 @@ def enforce_fair_use_request(item: dict[str, Any], policy: dict[str, Any]) -> di
 def classify_usage(entry: dict[str, Any], item: dict[str, Any]) -> dict[str, Any]:
     prov = str(entry.get("provider", "")).lower()
     third = prov in FAIR_USE_PROVIDERS or item.get("kind") == "web_screenshot"
+    if item.get("pinned") and item.get("usage") in ("licensed", "fair_use") and not entry.get("pinnedFailed"):
+        third = item["usage"] == "fair_use"
     entry["usage"] = "fair_use" if third else "licensed"
     if third:
         fu = item.get("fairUse") or {}

@@ -94,3 +94,39 @@ same video (logged as `[credits] sNN: no clean media, reusing ...`), so the vide
 - node, ffmpeg, Python with `requests`, `pillow`, `google-genai`, and `yt-dlp` for news clips (see `docs/LOCAL_RENDER.md`).
 
 Fair use is a legal judgement, not a guarantee. News clips are kept short, muted, credited and under your own commentary to lower the risk.
+
+## Media lists (hand-picked real media)
+
+Put your own links in `media_lists/<name>.json` and the studio uses them instead of searching.
+`make_video.py` picks it up by itself when the name matches (or pass `--media-list media_lists/x.json`).
+
+```json
+{"scenes": [
+  {"anchor": "first words of the plan scene",
+   "media": [
+     {"type": "photo", "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
+      "license": "CC BY-SA 3.0", "credit": "Gage Skidmore / Wikimedia Commons", "usage": "licensed"},
+     {"type": "footage", "url": "https://cdn.pixabay.com/video/.../x_large.mp4", "page": "https://pixabay.com/videos/id-123/",
+      "license": "Pixabay Content License", "credit": "user / Pixabay", "usage": "licensed", "startSec": 1, "durationSec": 4},
+     {"type": "photo", "url": "https://news-site/poster.jpg", "page": "https://news-site/article",
+      "license": "fair use", "credit": "Site name", "usage": "fair_use"}
+   ],
+   "extra": [ ...second shot for the split part of a long scene... ],
+   "edit": {"style": "fullbleed", "sticker": "...", "transition": "whip", "fx": ["light_leak"], "sameAs": 5}}
+]}
+```
+
+- `anchor` matches the plan scene's `anchorText`. Scenes not in the list keep the plan's own search.
+- `url`: a direct image or clip link, a Wikimedia Commons file page (author and licence are read for you),
+  or a YouTube / official video link with `startSec` and `endSec` (fair-use clips are cut to 4 s at most).
+- Pinned items skip the automated search and the Gemini picture check (you chose them); clips still get
+  the burned-in-text check. If a pinned image link fails, the normal search runs for that slot; a failed
+  clip falls back to the scene's searched still.
+- `usage`: `licensed` (CC BY / CC BY-SA / CC0 / public domain / GODL / Pixabay) or `fair_use` (posters,
+  news photos, trailers). Leave `license` empty or "fair use" and it counts as fair use.
+- `edit`: `style`, `sticker`, `kicker`, `label`, `text`, `mood`, `grade`, `stat`, `versus`, `sameAs`
+  (1-based plan scene to repeat), `transition` (cut, whip, flash, fade, ...) and `fx`
+  (light_leak, letterbox, scanlines, rgb_pulse, vignette_pulse).
+- Credits: every item goes into `out/credits.txt`; fair-use items are listed first under
+  **Fair use items** (and appended to `publish.md` with `apply_credits.py --publish`).
+- Never use pirated uploads, fan edits or watermarked stock. Never NC / ND licences (the channel is monetised).

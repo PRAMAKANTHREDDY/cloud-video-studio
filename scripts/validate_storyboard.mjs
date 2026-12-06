@@ -320,6 +320,8 @@ function lintQuality(sb, errors, warnings, plannedOutputs) {
   let thirdSec = 0;
   (meta.media || []).forEach((m, i) => {
     const prov = String(m.provider || "auto").toLowerCase();
+    // hand-picked items with a stated licence (CC / public domain / Pixabay) are not third-party fair use
+    if (m.pinned && m.usage === "licensed" && m.license) return;
     const third = m.kind === "video_url" || m.kind === "web_screenshot" || (m.kind === "image_url" && !m.license) || prov.includes("youtube");
     if (!third) return;
     const where = `meta.media[${i}] (${m.out})`;

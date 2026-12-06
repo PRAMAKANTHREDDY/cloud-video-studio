@@ -330,11 +330,79 @@ def split_long(script: str, scenes: list[dict[str, Any]]) -> list[dict[str, Any]
                     break
             else:
                 continue
+            extra = sc.get("_extra") or []
+            if extra:  # hand-picked second shot from the media list
+                out.append({"anchorText": cand, "style": "fullbleed", "mood": sc.get("mood", ""), "sticker": "",
+                            "media": [dict(extra[(part - 1) % len(extra)], query=extra[(part - 1) % len(extra)].get("query") or sc.get("anchorText", ""))]})
+                continue
             reqs = [r for r in (sc.get("media") or []) if isinstance(r, dict)] or [{"type": "photo", "query": "Hyderabad city"}]
             r = reqs[part % len(reqs)]
             out.append({"anchorText": cand, "style": "fullbleed", "mood": sc.get("mood", ""), "sticker": "",
                         "media": [{"type": "photo", "query": f"{r.get('query', '')} close up".strip(), "expect": r.get("expect", r.get("query", ""))}]})
     return out
+
+
+VIDEO_EXTS = (".mp4", ".webm", ".mov", ".m4v")
+
+
+def pinned_item(r: dict[str, Any], base: str, backup: dict[str, Any]) -> dict[str, Any]:
+    """A hand-picked media item (media list / plan entry with "url"). Downloaded as is: no automated search
+    and no Gemini check (only the burned-text guard for clips). If the URL fails, the normal search runs."""
+    url = str(r["url"]).strip()
+    video = str(r.get("type", "")).lower() in ("video", "footage", "news", "clip") or "youtube.com" in url or "youtu.be" in url \
+        or url.lower().split("?")[0].endswith(VIDEO_EXTS)
+    usage = str(r.get("usage") or ("fair_use" if str(r.get("license", "")).lower() in ("", "fair use", "fair-use", "fair_use") else "licensed"))
+    common = {"pinned": True, "optional": True, "credit": str(r.get("credit", "")), "license": str(r.get("license", "")),
+              "page": str(r.get("page") or ""), "provider": str(r.get("provider") or ""), "usage": usage,
+              "expect": norm(str(r.get("expect", "")))}
+    if usage == "fair_use":
+        common["fairUse"] = {"purpose": str(r.get("purpose") or "news commentary, discussed in our own Telugu narration"),
+                             "credit": str(r.get("credit") or "auto")}
+    if video:
+        start = float(r.get("startSec", 0) or 0)
+        end = float(r.get("endSec", 0) or 0)
+        dur = (end - start) if end > start else float(r.get("durationSec", 4) or 4)
+        if usage == "fair_use":
+            dur = min(dur, 4.0)
+        item = {"kind": "video_url", "url": url, "out": f"{base}_pin.mp4", "startSec": start, "durationSec": round(dur, 2),
+                "maxHeight": 1080, **common, "fallback": [backup["out"], "assets/images/bg_dark.png"]}
+    else:
+        item = {"kind": "image_url", "url": url, "out": f"{base}_pin.jpg", "maxSize": 1920, **common,
+                "fallbackSearch": {k: v for k, v in backup.items() if k not in ("out", "fallback")}, "fallback": ["assets/images/bg_dark.png"]}
+    return item
+
+
+def load_media_list(path: str) -> list[dict[str, Any]]:
+    """media_lists/NAME.json: {"scenes": [{"anchor": "...", "media": [...], "extra": [...], "edit": {...}}]}"""
+    if not path:
+        return []
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return [x for x in (data.get("scenes") or []) if isinstance(x, dict) and x.get("anchor")]
+
+
+EDIT_SCENE_KEYS = ("style", "sticker", "kicker", "label", "text", "mood", "grade", "stat", "versus", "map", "sameAs")
+
+
+def apply_media_list(plan: dict[str, Any], entries: list[dict[str, Any]]) -> int:
+    """Pins hand-picked media and edit choices onto the plan's scenes (matched by anchorText)."""
+    pinned = 0
+    for e in entries:
+        anchor = norm(str(e["anchor"]))
+        sc = next((x for x in plan.get("scenes") or [] if norm(str(x.get("anchorText", ""))) == anchor), None)
+        if sc is None:
+            log(f"media list: no plan scene starts with '{e['anchor']}' (skipped)")
+            continue
+        if isinstance(e.get("media"), list):
+            sc["media"] = [dict(m, query=m.get("query") or sc.get("anchorText", "")) for m in e["media"] if isinstance(m, dict)]
+            pinned += 1 if any(m.get("url") for m in sc["media"]) else 0
+        if isinstance(e.get("extra"), list):
+            sc["_extra"] = [m for m in e["extra"] if isinstance(m, dict)]
+        ed = e.get("edit") or {}
+        for k in EDIT_SCENE_KEYS:
+            if k in ed:
+                sc[k] = ed[k]
+        sc["_edit"] = {k: ed[k] for k in ("motion", "transition", "fx", "startSec") if k in ed}
+    return pinned
 
 
 def media_items(name: str, i: int, reqs: list[dict[str, Any]]) -> tuple[list[str], list[dict[str, Any]], list[str]]:
@@ -352,6 +420,16 @@ def media_items(name: str, i: int, reqs: list[dict[str, Any]]) -> tuple[list[str
         if typ in ("photo", "news") and (typ == "news" or r.get("web") or subject_names(q)) and r.get("web") is not False:
             backup["webSearch"] = True
             backup["fairUse"] = {"purpose": f"news commentary: {expect}, discussed in our own Telugu narration", "credit": "auto"}
+        if r.get("url"):
+            items.append(pinned_item(r, base, backup))
+            out = items[-1]["out"]
+            paths.append(out)
+            if items[-1]["kind"] == "image_url":
+                photos.append(out)
+            else:
+                photos.append(backup["out"])
+                items.append(backup)  # a still of the same subject for still-only styles (searched)
+            continue
         photos.append(backup["out"])
         if typ == "photo":
             items.append(backup)
@@ -469,6 +547,15 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
     grade = str(sc.get("grade", "")).lower()
     if grade in {"danger", "tech", "warm", "proud", "none"}:
         scene["props"]["grade"] = grade
+    ed = sc.get("_edit") or {}
+    if ed.get("transition") and i > 0:
+        scene["transition"] = str(ed["transition"])
+    if ed.get("motion"):
+        scene["props"]["motion"] = str(ed["motion"])
+    if isinstance(ed.get("fx"), list):
+        scene["props"]["fx"] = [str(x) for x in ed["fx"]]
+    if ed.get("startSec") is not None:
+        scene["props"]["startSec"] = float(ed["startSec"])
     return scene, items
 
 
@@ -527,6 +614,7 @@ def main() -> int:
     ap.add_argument("--name", default="")
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--plan", default="", help="use this plan JSON instead of asking Gemini")
+    ap.add_argument("--media-list", default="", help="media_lists/NAME.json: hand-picked media + edit per scene (see docs/MAKE_VIDEO.md)")
     ap.add_argument("--voice-style", default="")
     ap.add_argument("--series", default="", help='e.g. "Part 3": small tag on the first scene')
     ap.add_argument("--improve", action="store_true", help="only write a stronger draft of your script (same facts) to videos/<name>/script_suggested.txt")
@@ -561,6 +649,9 @@ def main() -> int:
     else:
         plan = ask_gemini(script, n_scenes)
     (vdir / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    ml = args.media_list or (str(ROOT / "media_lists" / f"{name}.json") if (ROOT / "media_lists" / f"{name}.json").exists() else "")
+    if ml:
+        log(f"media list {ml}: hand-picked media pinned on {apply_media_list(plan, load_media_list(ml))} scene(s)")
 
     sb = build_storyboard(name, script, plan, args.voice_style)
     if args.series and sb["scenes"]:

@@ -211,6 +211,7 @@ def main() -> int:
     ap.add_argument("--storyboard", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--credits-out", default="out/credits.txt")
+    ap.add_argument("--publish", default="", help="publish.md to append the 'Fair use items' section to (if it exists)")
     args = ap.parse_args()
 
     sb_path = Path(args.storyboard)
@@ -338,15 +339,17 @@ def main() -> int:
     fair = [e for e in by_out.values() if e.get("usage") == "fair_use"]
     lic = [e for e in by_out.values() if e.get("usage") != "fair_use"]
     seen: set[str] = set()
+    fair_lines: list[str] = []
     if fair:
-        lines.append("Used under fair use for commentary / news reporting (short excerpts, transformed with commentary):")
+        fair_lines.append("Fair use items (short excerpts used for news commentary, discussed in our own narration):")
         for e in fair:
             key = str(e.get("sourceUrl"))
             if key in seen:
                 continue
             seen.add(key)
-            lines.append(f"- {short_credit(e)}: {e.get('sourceUrl', '')}")
-        lines.append("")
+            clip = f", {float(e['clipSec']):.1f} s clip" if e.get("clipSec") else ""
+            fair_lines.append(f"- {short_credit(e)}{clip}: {e.get('sourceUrl', '')}")
+        lines += fair_lines + [""]
     if lic:
         lines.append("Royalty-free / Creative Commons:")
         for e in lic:
@@ -357,6 +360,10 @@ def main() -> int:
             lines.append(f"- {short_credit(e)} ({e.get('license', '')}): {e.get('sourceUrl', '')}")
     Path(args.credits_out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.credits_out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    pub = Path(args.publish) if args.publish else None
+    if pub and pub.exists() and fair_lines:
+        text = pub.read_text(encoding="utf-8").split("\n## Fair use items")[0].rstrip()
+        pub.write_text(text + "\n\n## Fair use items\n\n" + "\n".join(fair_lines[1:]) + "\n", encoding="utf-8")
     print(f"[credits] on-screen credit added to {tagged} scene(s); {len(fair)} fair-use + {len(lic)} licensed item(s) -> {args.credits_out}")
     return 0
 
