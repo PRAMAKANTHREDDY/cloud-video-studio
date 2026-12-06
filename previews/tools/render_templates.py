@@ -373,8 +373,9 @@ def t_poll_ender():
     save(im, "08_poll_ender")
 
 
-ONLY = sys.argv[6:] or None
-for fn in [t_cold_open, t_proof_headline, t_atlas_zoom, t_stat_slam, t_then_now, t_marker_spotlight, t_archive_collage, t_poll_ender]:
+if __name__ == "__main__":
+  ONLY = sys.argv[6:] or None
+  for fn in [t_cold_open, t_proof_headline, t_atlas_zoom, t_stat_slam, t_then_now, t_marker_spotlight, t_archive_collage, t_poll_ender]:
     if ONLY and not any(o in fn.__name__ for o in ONLY):
         continue
     fn()
