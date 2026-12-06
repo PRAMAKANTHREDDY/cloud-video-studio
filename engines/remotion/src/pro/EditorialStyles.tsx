@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
 import { isVideo, resolveAsset, SmartMedia, Scrims, WholePicture } from "../core/Media";
@@ -361,7 +361,9 @@ export const ProPopout: React.FC<ProTemplateProps> = ({ props, theme, beats, deb
   const L = useLayout();
   const image = str(props, "image") || str(props, "media");
   const cutout = str(props, "cutout");
-  const hasCut = Boolean(cutout) && cutout !== image && /\.png$/i.test(cutout);
+  // a cut-out that fails to load (e.g. rembg output missing) is hidden; the photo gets a punch-in instead
+  const [cutFailed, setCutFailed] = useState(false);
+  const hasCut = !cutFailed && Boolean(cutout) && cutout !== image && /\.png$/i.test(cutout);
   const glow = str(props, "glow") || String(theme.accent ?? "#F5C518");
   const at = Math.round(num(props, "popAtSec", 0.45) * fps);
   const pop = spring({ frame: frame - at, fps, config: { damping: 12, mass: 0.8, stiffness: 140 } });
@@ -383,7 +385,7 @@ export const ProPopout: React.FC<ProTemplateProps> = ({ props, theme, beats, deb
             transform: `scale(${interpolate(pop, [0, 1], [1, 1.12])}) translateY(${interpolate(pop, [0, 1], [0, -14]) * L.u}px)`,
             filter: `drop-shadow(0 0 ${3 * L.u * pop}px #fff) drop-shadow(0 0 ${18 * L.u * pop}px ${glow}) drop-shadow(0 0 ${46 * L.u * pop}px ${glow})`,
           }}>
-            <Img src={cutUrl} style={fit} />
+            <Img src={cutUrl} style={fit} onError={() => setCutFailed(true)} />
           </AbsoluteFill>
         ) : null}
       </div>

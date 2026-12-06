@@ -294,6 +294,16 @@ def main() -> int:
                 scene["input"] = swap(scene["input"])
         print(f"[credits] using fallback media for {len(swaps)} failed download(s): {', '.join(swaps)}")
 
+    # a pop-out whose cut-out file is missing (rembg not run / artifact lost) zooms the photo instead
+    for scene in sb.get("scenes") or []:
+        props = scene.get("props") or {}
+        cut = str(props.get("cutout") or "").strip().replace("\\", "/")
+        if scene.get("type") == "pro_popout" and cut:
+            here = [Path(cut), Path("assets") / cut.removeprefix("assets/"), Path(cut.removeprefix("assets/"))]
+            if not any(p.is_file() for p in here):
+                props["cutout"] = ""
+                print(f"[credits] {scene.get('id')}: no cut-out file, pop-out uses a zoom instead")
+
     fill_blank_scenes(sb, by_out, failed)
 
     # cutouts inherit the credit of their source image
