@@ -453,7 +453,8 @@
         "optional": true,
         "fallback": [
           "assets/images/bg_dark.png"
-        ]
+        ],
+        "webSearch": true
       },
       {
         "kind": "video_search",
@@ -840,7 +841,8 @@
         ],
         "skip": 1
       }
-    ]
+    ],
+    "revision": 1
   },
   "scenes": [
     {
@@ -855,7 +857,8 @@
         "sticker": "సినిమాకి AI డేంజర్! ⚠️",
         "grade": "tech"
       },
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s01_fullbleed",
@@ -869,14 +872,15 @@
         "sticker": ""
       },
       "anchorText": "పెద్ద డేంజర్ వచ్చేసింది",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s02_popout",
       "engine": "remotion",
       "type": "pro_popout",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "image": "assets/fetched/ai_cinema/s02_0_photo.jpg",
         "cutout": "assets/cutouts/ai_cinema/s02.png",
@@ -886,7 +890,8 @@
         "grade": "tech"
       },
       "anchorText": "ఇది ఫ్యూచర్ కాదు,",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s03_window",
@@ -901,21 +906,23 @@
         "grade": "tech"
       },
       "anchorText": "ఇండియాలో ఫస్ట్ ఫుల్",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s04_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "whip",
       "props": {
         "media": "assets/fetched/ai_cinema/s04_0_photo.jpg",
         "kicker": "",
         "sticker": ""
       },
       "anchorText": "హనుమాన్: ది ఎటర్నల్'",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s05_stat",
@@ -931,24 +938,32 @@
         "suffix": "%",
         "label": "AI సినిమా",
         "from": "right",
-        "grade": "tech"
+        "grade": "tech",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "అంతేకాదు, ఈ డిసెంబర్",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s06_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "media": "assets/fetched/ai_cinema/s06_0_photo.jpg",
         "kicker": "",
-        "sticker": ""
+        "sticker": "",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "మైథాలజీ సినిమా డైరెక్ట్‌గా",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s07_mystery",
@@ -963,14 +978,15 @@
         "grade": "danger"
       },
       "anchorText": "అందులో ఒక్క మనిషి",
-      "mood": "heartbeat"
+      "mood": "heartbeat",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s08_montage",
       "engine": "remotion",
       "type": "pro_montage",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "whip",
       "props": {
         "media": [
           "assets/fetched/ai_cinema/s08_0_clip.mp4",
@@ -981,7 +997,8 @@
         "grade": "tech"
       },
       "anchorText": "ఇదంతా ఎంత",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s09_map",
@@ -1010,14 +1027,15 @@
         "grade": "warm"
       },
       "anchorText": "బెంగళూరు కుర్రాడు సుజల్",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s10_versus",
       "engine": "remotion",
       "type": "pro_versus",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "a": {
           "media": "assets/fetched/ai_cinema/s10_0_clip.mp4",
@@ -1031,7 +1049,8 @@
         "grade": "tech"
       },
       "anchorText": "హాలీవుడ్ సెటప్ లేకుండా",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s11_cards",
@@ -1050,14 +1069,15 @@
         "grade": "warm"
       },
       "anchorText": "AI తో 'దేశీ",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s12_typed",
       "engine": "remotion",
       "type": "pro_typed",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "whip",
       "props": {
         "media": "assets/fetched/ai_cinema/s12_0_photo.jpg",
         "text": "కోట్లమంది ఫిదా 😍",
@@ -1065,7 +1085,8 @@
         "grade": "warm"
       },
       "anchorText": "కోట్లమంది ఫిదా అయిపోయారు",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s13_window",
@@ -1080,14 +1101,15 @@
         "grade": "warm"
       },
       "anchorText": "ఇదే వేవ్ ఇప్పుడు",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s14_cards",
       "engine": "remotion",
       "type": "pro_cards",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "items": [
           {
@@ -1099,7 +1121,8 @@
         "grade": "tech"
       },
       "anchorText": "'అంబాస్ రివెంజ్' లాంటి ఫుల్",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s15_slider",
@@ -1116,24 +1139,32 @@
           "media": "assets/fetched/ai_cinema/s15_1_photo.jpg",
           "label": ""
         },
-        "grade": "tech"
+        "grade": "tech",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "ఇక్కడితో ఆగలేదు",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s16_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "flash",
       "props": {
         "media": "assets/fetched/ai_cinema/s16_0_photo.jpg",
         "kicker": "",
-        "sticker": ""
+        "sticker": "",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "ఎన్టీఆర్, సావిత్రి గార్లను",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s17_fullbleed",
@@ -1144,17 +1175,21 @@
       "props": {
         "media": "assets/fetched/ai_cinema/s17_0_photo.jpg",
         "kicker": "",
-        "sticker": ""
+        "sticker": "",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "మీద చూపిస్తే? గూస్‌బంప్స్",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s18_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "media": "assets/fetched/ai_cinema/s18_0_clip.mp4",
         "kicker": "",
@@ -1162,7 +1197,8 @@
         "grade": "danger"
       },
       "anchorText": "వినడానికి ఇది క్రేజీగా",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s19_fullbleed",
@@ -1176,14 +1212,15 @@
         "sticker": ""
       },
       "anchorText": "ఒక పెద్ద డార్క్",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s20_map",
       "engine": "remotion",
       "type": "pro_map",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "whip",
       "props": {
         "pins": [],
         "outlines": [
@@ -1214,7 +1251,8 @@
         "grade": "danger"
       },
       "anchorText": "ఇలాగే జరిగితే హైదరాబాద్",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s21_fullbleed",
@@ -1228,14 +1266,15 @@
         "sticker": ""
       },
       "anchorText": "వేలమంది జూనియర్ ఆర్టిస్ట్స్,",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s22_cards",
       "engine": "remotion",
       "type": "pro_cards",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "items": [
           {
@@ -1253,7 +1292,8 @@
         "grade": "danger"
       },
       "anchorText": "చిన్న VFX స్టూడియోల",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s23_montage",
@@ -1268,24 +1308,32 @@
           "assets/fetched/ai_cinema/s23_2_clip.mp4"
         ],
         "accelerate": true,
-        "grade": "warm"
+        "grade": "warm",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "నిజం ఏంటంటే",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s24_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "flash",
       "props": {
         "media": "assets/fetched/ai_cinema/s24_0_photo.jpg",
         "kicker": "",
-        "sticker": ""
+        "sticker": "",
+        "fx": [
+          "light_leak"
+        ]
       },
       "anchorText": "మారిపోతోంది. AI స్టార్",
-      "mood": "reveal"
+      "mood": "reveal",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s25_fullbleed",
@@ -1300,14 +1348,15 @@
         "grade": "danger"
       },
       "anchorText": "కథ లేకుండా కేవలం",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s26_stat",
       "engine": "remotion",
       "type": "pro_stat_card",
       "durationSec": 3.0,
-      "transition": "whip",
+      "transition": "cut",
       "props": {
         "media": "assets/fetched/ai_cinema/s26_0_clip.mp4",
         "kicker": "",
@@ -1319,7 +1368,8 @@
         "grade": "tech"
       },
       "anchorText": "అందుకే ఒకే ప్రశ్న",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s27_fullbleed",
@@ -1333,14 +1383,15 @@
         "sticker": ""
       },
       "anchorText": "AI సినిమాకి ₹300",
-      "mood": "tension"
+      "mood": "tension",
+      "transitionDurationSec": 0.2
     },
     {
       "id": "s28_fullbleed",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "swipe",
+      "transition": "whip",
       "props": {
         "media": "assets/fetched/ai_cinema/s00_0_clip.mp4",
         "kicker": "",
@@ -1348,7 +1399,8 @@
         "grade": "warm"
       },
       "anchorText": "'Yes' లేదా 'No'",
-      "mood": "drive"
+      "mood": "drive",
+      "transitionDurationSec": 0.2
     }
   ]
 }
