@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""
+Telugu captions from the SCRIPT, timed to the voice. No speech-recognition model.
+
+Why: Whisper "hears" Telugu speech and writes Hindi/Devanagari, so captions were switched off.
+We already know every word (meta.tts.script), so we only need timing:
+
+  1. ffmpeg `silencedetect` finds the pauses in the final voiceover.
+  2. Each word gets a weight = number of Telugu syllables (aksharas); numbers/English by length.
+  3. Words are laid out on "speech time" (audio minus pauses) proportionally to their weight,
+     then mapped back to real time, so pauses fall between words, and sentence ends snap onto
+     the nearest detected pause.
+  4. Words are grouped into short pages (2-3 words, never across a sentence end) and written as an
+     .ass subtitle in the trending Shorts style: big bold text, thick outline, the word being
+     spoken highlighted in the accent color with a small pop.
+
+Light enough to run anywhere (only ffmpeg + Python stdlib). Used by CI before stitching.
+
+Usage:
+  python3 scripts/script_captions.py --voice out/voiceover.wav --script-file script.txt \
+      --out out/captions.ass --width 1080 --height 1920 [--words-per-page 3] [--accent "#F5C518"]
+  python3 scripts/script_captions.py --voice out/voiceover.wav --storyboard storyboard.json --out out/captions.ass
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+TELUGU_BASE = re.compile(r"[అ-ఔక-హౘ-ౚౠౡ]")
+VIRAMA = "్"
+SENTENCE_END = re.compile(r"[.!?।]+[\"'”’)]*$|\.\.\.$|…$")
+CLAUSE_END = re.compile(r"[,;:—–-]+[\"'”’)]*$")
+
+
+def syllables(word: str) -> float:
+    """Approximate spoken length of a word in syllables."""
+    count = 0
+    chars = list(word)
+    for i, ch in enumerate(chars):
+        if TELUGU_BASE.match(ch):
+            # consonant after a virama forms a conjunct with the previous one -> same syllable
+            if i > 0 and chars[i - 1] == VIRAMA:
+                continue
+            count += 1
+    latin = re.sub(r"[^A-Za-z0-9]", "", word)
+    if latin:
+        count += max(1, round(len(latin) / 2.6)) if not latin.isdigit() else len(latin) * 1.2
+    return float(max(count, 1))
+
+
+def detect_pauses(voice: Path, noise_db: float, min_pause: float) -> tuple[list[tuple[float, float]], float]:
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(voice), "-af", f"silencedetect=noise={noise_db}dB:d={min_pause}", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
+    err = proc.stderr
+    dur_m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err)
+    total = int(dur_m.group(1)) * 3600 + int(dur_m.group(2)) * 60 + float(dur_m.group(3)) if dur_m else 0.0
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    pauses = []
+    for i, s in enumerate(starts):
+        e = ends[i] if i < len(ends) else total
+        pauses.append((max(0.0, s), min(total, e)))
+    return pauses, total
+
+
+def tokenize(script: str) -> list[str]:
+    text = re.sub(r"\s+", " ", script.replace("‌", "")).strip()
+    return [w for w in text.split(" ") if w and re.search(r"[\wఀ-౿]", w)]
+
+
+def align(words: list[str], pauses: list[tuple[float, float]], total: float) -> list[dict]:
+    # speech intervals = complement of pauses
+    speech: list[tuple[float, float]] = []
+    cur = 0.0
+    for s, e in pauses:
+        if s - cur > 0.03:
+            speech.append((cur, s))
+        cur = max(cur, e)
+    if total - cur > 0.03:
+        speech.append((cur, total))
+    if not speech:
+        speech = [(0.0, total)]
+    speech_total = sum(e - s for s, e in speech)
+
+    def speech_to_real(t: float) -> float:
+        acc = 0.0
+        for s, e in speech:
+            seg = e - s
+            if t <= acc + seg + 1e-9:
+                return s + (t - acc)
+            acc += seg
+        return speech[-1][1]
+
+    weights = [syllables(w) for w in words]
+    total_w = sum(weights) or 1.0
+    out = []
+    acc = 0.0
+    for w, wt in zip(words, weights):
+        a = acc / total_w * speech_total
+        acc += wt
+        b = acc / total_w * speech_total
+        out.append({"text": w, "start": speech_to_real(a), "end": speech_to_real(b - 1e-6)})
+
+    # snap sentence/clause ends onto nearby pauses (keeps captions from drifting across sentences)
+    pause_starts = [p[0] for p in pauses]
+    pause_ends = [p[1] for p in pauses]
+    for i, item in enumerate(out[:-1]):
+        if not (SENTENCE_END.search(item["text"]) or CLAUSE_END.search(item["text"])):
+            continue
+        near = min(range(len(pause_starts)), key=lambda k: abs(pause_starts[k] - item["end"]), default=None)
+        if near is None or abs(pause_starts[near] - item["end"]) > 0.6:
+            continue
+        item["end"] = pause_starts[near]
+        out[i + 1]["start"] = max(out[i + 1]["start"], pause_ends[near]) if out[i + 1]["start"] < pause_ends[near] + 0.6 else out[i + 1]["start"]
+    # keep monotonic and sane
+    for i in range(1, len(out)):
+        out[i]["start"] = max(out[i]["start"], out[i - 1]["start"] + 0.04)
+        out[i - 1]["end"] = max(out[i - 1]["start"] + 0.06, min(out[i - 1]["end"], out[i]["start"]))
+    return out
+
+
+def pages(words: list[dict], per_page: int, max_chars: int) -> list[list[dict]]:
+    result: list[list[dict]] = []
+    buf: list[dict] = []
+    for w in words:
+        if buf and (len(buf) >= per_page or sum(len(x["text"]) for x in buf) + len(w["text"]) > max_chars):
+            # never leave a number or a tiny word dangling at the end of a page ("కాల్ వస్తే 3 | సెకన్లు")
+            if len(buf) > 1 and (re.fullmatch(r"[\d.,%₹]+", buf[-1]["text"]) or len(buf[-1]["text"]) <= 2):
+                carry = [buf.pop()]
+            else:
+                carry = []
+            result.append(buf)
+            buf = carry
+        buf.append(w)
+        if SENTENCE_END.search(w["text"]) or CLAUSE_END.search(w["text"]):
+            result.append(buf)
+            buf = []
+    if buf:
+        result.append(buf)
+    return result
+
+
+def ass_time(t: float) -> str:
+    t = max(0.0, t)
+    h = int(t // 3600)
+    m = int((t % 3600) // 60)
+    s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def ass_color(hex_color: str) -> str:
+    h = hex_color.lstrip("#")
+    if len(h) != 6:
+        h = "F5C518"
+    r, g, b = h[0:2], h[2:4], h[4:6]
+    return f"&H00{b}{g}{r}".upper()
+
+
+def clean(word: str) -> str:
+    # drop trailing ellipses/commas on screen; keep ! and ?
+    w = re.sub(r"(\.\.\.|…|[,;:।.])+$", "", word)
+    return w.replace("{", "(").replace("}", ")")
+
+
+def write_ass(words: list[dict], out: Path, width: int, height: int, per_page: int, accent: str, font: str) -> int:
+    u = min(width, height) / 1080
+    vertical = height > width
+    size = round((92 if vertical else 66) * u)
+    outline = round((7 if vertical else 5) * u)
+    # sit inside the caption band used by the pro templates (above the Shorts UI)
+    margin_v = round((540 if vertical else 110) * u)
+    margin_lr = round((90 if vertical else 160) * u)
+    max_chars = 26 if vertical else 40
+    acc = ass_color(accent)
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {width}
+PlayResY: {height}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Pop,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,{outline},{round(3 * u)},2,{margin_lr},{margin_lr},{margin_v},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = []
+    pg = pages(words, per_page, max_chars)
+    for pi, page in enumerate(pg):
+        page_end = page[-1]["end"]
+        next_start = pg[pi + 1][0]["start"] if pi + 1 < len(pg) else page_end + 0.4
+        # hold the page through short gaps so captions don't flicker
+        hold_end = next_start if next_start - page_end < 0.35 else page_end + 0.15
+        for wi, w in enumerate(page):
+            start = w["start"]
+            end = page[wi + 1]["start"] if wi + 1 < len(page) else hold_end
+            parts = []
+            for k, x in enumerate(page):
+                t = clean(x["text"])
+                if k == wi:
+                    parts.append("{\\c" + acc + "&\\fscx108\\fscy108}" + t + "{\\c&H00FFFFFF&\\fscx100\\fscy100}")
+                else:
+                    parts.append(t)
+            text = " ".join(parts)
+            if wi == 0:
+                # page pop-in
+                text = "{\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)}" + text
+            lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(max(end, start + 0.05))},Pop,,0,0,0,,{text}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+    return len(lines)
+
+
+def load_script(args: argparse.Namespace) -> tuple[str, dict]:
+    meta: dict = {}
+    if args.storyboard:
+        sb = json.loads(Path(args.storyboard).read_text(encoding="utf-8"))
+        meta = sb.get("meta") or {}
+    if args.script_file:
+        return Path(args.script_file).read_text(encoding="utf-8"), meta
+    cap = meta.get("captions") or {}
+    script = cap.get("script") or (meta.get("tts") or {}).get("script") or ""
+    return str(script), meta
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--voice", required=True)
+    ap.add_argument("--storyboard", default="")
+    ap.add_argument("--script-file", default="")
+    ap.add_argument("--out", default="out/captions.ass")
+    ap.add_argument("--words-json", default="", help="optional: also write word timings as JSON")
+    ap.add_argument("--width", type=int, default=0)
+    ap.add_argument("--height", type=int, default=0)
+    ap.add_argument("--words-per-page", type=int, default=0)
+    ap.add_argument("--accent", default="")
+    ap.add_argument("--font", default="Noto Sans Telugu")
+    ap.add_argument("--noise-db", type=float, default=-34.0)
+    ap.add_argument("--min-pause", type=float, default=0.16)
+    args = ap.parse_args()
+
+    script, meta = load_script(args)
+    if not script.strip():
+        print("[captions] No script text found (meta.captions.script or meta.tts.script); skipping captions.", file=sys.stderr)
+        return 0
+    cap = meta.get("captions") or {}
+    width = args.width or int(meta.get("width", 1080))
+    height = args.height or int(meta.get("height", 1920))
+    per_page = args.words_per_page or int(cap.get("wordsPerPage", 3 if height > width else 5))
+    accent = args.accent or str(cap.get("accent") or (meta.get("theme") or {}).get("accent") or "#F5C518")
+
+    words = tokenize(script)
+    pauses, total = detect_pauses(Path(args.voice), args.noise_db, args.min_pause)
+    if total <= 0:
+        print(f"[captions] Could not read duration of {args.voice}", file=sys.stderr)
+        return 1
+    timed = align(words, pauses, total)
+    n = write_ass(timed, Path(args.out), width, height, per_page, accent, args.font)
+    if args.words_json:
+        Path(args.words_json).write_text(json.dumps(timed, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[captions] {len(words)} words, {len(pauses)} pauses, {total:.2f}s audio -> {n} caption events in {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

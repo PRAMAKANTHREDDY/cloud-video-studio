@@ -7,6 +7,37 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// Core templates built on engines/remotion/src/core. Everything else is "legacy".
+const PRO_TYPES = [
+  "pro_hook",
+  "pro_phone",
+  "pro_voiceclone",
+  "pro_payment",
+  "pro_codeword",
+  "pro_share",
+  "pro_cards",
+  "pro_window",
+  "pro_versus",
+  "pro_fullbleed",
+  "pro_stat_card",
+  "pro_broll",
+  "pro_cutout",
+  "pro_kinetic",
+  "pro_stat",
+  "pro_compare",
+  "pro_news",
+  "pro_quote",
+  "pro_timeline",
+  "pro_list",
+  "pro_chapter",
+  "pro_cta",
+  "pro_montage",
+  "pro_callout",
+  "pro_glitch",
+  "pro_split_reveal",
+  "pro_zoom_through",
+];
+const MULTI_BEAT_TYPES = new Set(["pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",
@@ -97,6 +128,8 @@ const VALID_REMOTION_TYPES = new Set([
   "ui_dark_phase_roadmap",
   "vox_cream_state_figures",
   "doc_web_footage_card",
+  // core "pro" set (shared type scale, safe areas, always-moving camera) — prefer these
+  ...PRO_TYPES,
 ]);
 const VALID_MEDIA_KINDS = new Set([
   "image_url",
@@ -123,7 +156,215 @@ const VALID_TRANSITIONS = new Set([
   "smoothleft",
   "zoomin",
   "dissolve",
+  "fadewhite",
+  "smoothright",
+  "smoothup",
+  "smoothdown",
+  "slideup",
+  "slidedown",
+  "hblur",
+  "circleopen",
+  "radial",
+  "pixelize",
+  "squeezeh",
+  // aliases
+  "whip",
+  "whip_left",
+  "whip_right",
+  "whip_up",
+  "flash",
+  "blur",
+  "zoom",
+  "glitch",
+  "slideright",
+  "swipe",
+  "swipe_right",
+  "swipe_up",
 ]);
+
+/**
+ * Guards against the recurring problems seen in past renders. Each rule names the problem it stops.
+ */
+
+// ---- Voice-timing estimate (same method as scripts/script_captions.py, no audio needed) ----
+const TELUGU_BASE_RE = /[\u0C05-\u0C14\u0C15-\u0C39\u0C58-\u0C5A\u0C60\u0C61]/;
+function syllables(word) {
+  let n = 0;
+  const ch = [...word];
+  ch.forEach((c, i) => {
+    if (TELUGU_BASE_RE.test(c) && !(i > 0 && ch[i - 1] === "\u0C4D")) n += 1;
+  });
+  const latin = word.replace(/[^A-Za-z0-9]/g, "");
+  if (latin) n += /^\d+$/.test(latin) ? latin.length * 1.2 : Math.max(1, Math.round(latin.length / 2.6));
+  return Math.max(1, n);
+}
+const normTok = (t) => t.toLowerCase().replace(/\u200c/g, "").replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+function estimateAnchors(sb) {
+  const script = (sb.meta?.captions?.script || sb.meta?.tts?.script || "").replace(/\u200c/g, "");
+  if (!script.trim()) return null;
+  const words = script.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+  const w = words.map(syllables);
+  const total = w.reduce((a, b) => a + b, 0);
+  const secPerSyl = Number(sb.meta?.captions?.secondsPerSyllable) || 0.119 / (Number(sb.meta?.voiceSpeed) || 1);
+  const starts = [];
+  let acc = 0;
+  for (const x of w) {
+    starts.push(acc * secPerSyl);
+    acc += x;
+  }
+  const norm = words.map(normTok);
+  const res = [];
+  let from = 0;
+  for (const [i, sc] of (sb.scenes || []).entries()) {
+    if (i === 0) { res.push({ i, t: 0, found: true }); continue; }
+    if (!sc.anchorText) { res.push({ i, t: null, found: null }); continue; }
+    const toks = sc.anchorText.split(/\s+/).map(normTok).filter(Boolean);
+    let pos = -1;
+    for (let p = from; p <= norm.length - toks.length; p += 1) {
+      if (toks.every((t, j) => norm[p + j] === t)) { pos = p; break; }
+    }
+    if (pos >= 0) from = pos + 1;
+    res.push({ i, t: pos >= 0 ? starts[pos] : null, found: pos >= 0 });
+  }
+  return { res, total: total * secPerSyl };
+}
+
+function lintQuality(sb, errors, warnings, plannedOutputs) {
+  const meta = sb.meta || {};
+  const vertical = Number(meta.height) > Number(meta.width);
+  const scenes = sb.scenes || [];
+  const total = scenes.reduce((a, s) => a + (Number(s.durationSec) || 0), 0);
+
+  // R1 stale/ambiguous voiceover (McAfee narration reused for the Zhuhai script)
+  const partsDir = meta.voicePartsDir || "assets/voice_parts";
+  const hasParts = fs.existsSync(partsDir) && fs.readdirSync(partsDir).some((f) => /\.(wav|mp3|m4a|flac)$/i.test(f));
+  const ttsReady = Boolean(meta.tts && meta.tts.enabled && meta.tts.script);
+  if (hasParts && ttsReady && !meta.voiceSource) {
+    errors.push(
+      `[R1 stale voice] ${partsDir} has audio files AND meta.tts has a script. Set meta.voiceSource to "tts" or "parts" (or move the old files) so an old voiceover can't replace the new script.`,
+    );
+  }
+  if (meta.voiceSource && !["tts", "parts", "file"].includes(meta.voiceSource)) {
+    errors.push('`meta.voiceSource` must be "tts", "parts" or "file".');
+  }
+
+  // R2 Telugu captions: never Whisper; use script-timed captions
+  if (meta.language === "te" && meta.burnCaptions === true && !(meta.captions && meta.captions.enabled)) {
+    errors.push('[R2 captions] burnCaptions uses Whisper, which writes Hindi for Telugu speech. Use "captions": { "enabled": true } (script-timed) instead.');
+  }
+  if (vertical && !(meta.captions && meta.captions.enabled)) {
+    warnings.push("[R2 captions] Shorts without captions lose viewers who watch muted. Add \"captions\": { \"enabled\": true }.");
+  }
+  if (meta.captions && meta.captions.enabled && !(meta.captions.script || (meta.tts && meta.tts.script))) {
+    errors.push("[R2 captions] captions.enabled needs the spoken text in meta.tts.script or meta.captions.script.");
+  }
+
+  // R3 pacing: frozen / slow scenes
+  if (vertical) {
+    if (total > 180) errors.push(`[R3 pacing] Shorts must be <= 180s; storyboard is ${total.toFixed(1)}s.`);
+    const first = scenes[0] || {};
+    if ((Number(first.durationSec) || 0) > 3.2) {
+      warnings.push(`[R3 hook] First scene is ${first.durationSec}s. Keep the hook under ~3s and change the picture fast.`);
+    }
+    scenes.forEach((s, i) => {
+      const d = Number(s.durationSec) || 0;
+      const limit = MULTI_BEAT_TYPES.has(s.type) ? 6 : 4;
+      if (d > limit) {
+        warnings.push(`[R3 pacing] scenes[${i}] (${s.id}) holds one picture for ${d}s. Shorts need a visual change every 1-3s; split it or use a multi-beat template.`);
+      }
+    });
+    const avg = total / Math.max(1, scenes.length);
+    // meta.pacing: "fast" (default, ~2s shots) or "calm" (~3-4s shots, easier to follow)
+    const avgLimit = meta.pacing === "calm" ? 4.2 : 3.2;
+    if (avg > avgLimit) warnings.push(`[R3 pacing] Average shot length is ${avg.toFixed(1)}s; ${meta.pacing === "calm" ? "even calm pacing should cut every ~3-4s" : "trending Shorts cut every ~1.5-2.5s (set meta.pacing: \"calm\" for a slower edit)"}.`);
+  }
+
+  // R11 audio/video sync: every anchorText must exist in the script, in order; estimate real scene lengths
+  const est = estimateAnchors(sb);
+  if (est) {
+    const showTiming = process.argv.includes("--timing");
+    const rows = [];
+    est.res.forEach((r, k) => {
+      const sc = scenes[r.i];
+      if (r.found === false) {
+        errors.push(`[R11 sync] scenes[${r.i}] (${sc.id}) anchorText '${sc.anchorText}' is not in the script (or is out of order). That scene would drift off the voice.`);
+      }
+      const next = est.res.slice(k + 1).find((x) => x.t !== null);
+      const len = r.t !== null ? (next ? next.t : est.total) - r.t : null;
+      rows.push({ id: sc.id, start: r.t, len });
+      if (vertical && len !== null && len > (MULTI_BEAT_TYPES.has(sc.type) ? 6.5 : 4.5)) {
+        warnings.push(`[R11 sync] scenes[${r.i}] (${sc.id}) will last ~${len.toFixed(1)}s once synced to the voice. Add another scene/anchor inside it.`);
+      }
+    });
+    const anchored = est.res.filter((r) => r.found).length;
+    if (scenes.length > 3 && anchored < scenes.length * 0.6) {
+      warnings.push(`[R11 sync] Only ${anchored}/${scenes.length} scenes have anchorText. Unanchored scenes are stretched evenly and drift from the voice.`);
+    }
+    if (showTiming) {
+      console.log(`Estimated voice length ~${est.total.toFixed(1)}s. Scene timing after sync (estimate):`);
+      for (const r of rows) console.log(`  ${r.start === null ? "  ?  " : r.start.toFixed(1).padStart(5)}s  ${r.len === null ? " ? " : r.len.toFixed(1).padStart(4)}s  ${r.id}`);
+    }
+  }
+
+  // R12 fair use: copyrighted footage only as short, credited, commentary clips
+  const fu = meta.fairUse || {};
+  const maxClip = Number(fu.maxClipSec) || 5;
+  const maxShare = Number(fu.maxSharePct) || 30;
+  let thirdSec = 0;
+  (meta.media || []).forEach((m, i) => {
+    const prov = String(m.provider || "auto").toLowerCase();
+    const third = m.kind === "video_url" || m.kind === "web_screenshot" || (m.kind === "image_url" && !m.license) || prov.includes("youtube");
+    if (!third) return;
+    const where = `meta.media[${i}] (${m.out})`;
+    if (!m.fairUse || !String(m.fairUse.purpose || "").trim()) {
+      errors.push(`[R12 fair use] ${where}: copyrighted source needs "fairUse": { "purpose": "commentary|news reporting", "credit": "Channel / Site" }.`);
+    }
+    if (m.kind === "video_url" || m.kind === "video_search") {
+      const d = Number(m.durationSec) || maxClip;
+      if (d > maxClip) errors.push(`[R12 fair use] ${where}: clip is ${d}s; keep third-party clips <= ${maxClip}s.`);
+      thirdSec += Math.min(d, maxClip);
+      if (m.keepAudio && !(m.fairUse && m.fairUse.allowAudio)) warnings.push(`[R12 fair use] ${where}: keepAudio uses the owner's audio; the narration should carry the video.`);
+    }
+    if (!m.fallback) warnings.push(`[R12 fair use] ${where}: add "optional": true and a "fallback" image/clip so the render still works if the site blocks the download.`);
+  });
+  if (total > 0 && (thirdSec / total) * 100 > maxShare) {
+    warnings.push(`[R12 fair use] Third-party footage is ~${Math.round((thirdSec / total) * 100)}% of the video (limit ${maxShare}%). Use more original graphics/commentary.`);
+  }
+
+  // R4 legacy templates (hard-coded small text, freeze after intro)
+  const legacy = scenes.filter((s) => s.engine === "remotion" && s.type && !PRO_TYPES.includes(s.type));
+  if (legacy.length) {
+    warnings.push(`[R4 legacy] ${legacy.length} scene(s) use legacy templates (${[...new Set(legacy.map((s) => s.type))].slice(0, 5).join(", ")}). These have tiny fixed text sizes and freeze after the intro; prefer pro_* templates.`);
+  }
+
+  // R5 text length that cannot fit a phone screen
+  scenes.forEach((s, i) => {
+    if (!String(s.type || "").startsWith("pro_")) return;
+    const p = s.props || {};
+    for (const k of ["title", "headline", "question", "label"]) {
+      const v = typeof p[k] === "string" ? p[k] : "";
+      const max = vertical ? (k === "label" ? 60 : 48) : 80;
+      if (v.length > max) warnings.push(`[R5 text] scenes[${i}] (${s.id}) props.${k} is ${v.length} characters; keep it under ${max} so it stays big on a phone.`);
+    }
+  });
+
+  // R6 missing pictures (scene would render empty)
+  const assetOk = (v) => {
+    if (typeof v !== "string" || !v.trim() || /^https?:\/\//i.test(v)) return true;
+    const n = v.trim().replace(/\\/g, "/");
+    if (!/\.(png|jpe?g|webp|gif|mp4|mov|webm|m4v)$/i.test(n)) return true;
+    return fs.existsSync(n) || plannedOutputs.has(n);
+  };
+  const walk = (v, where) => {
+    if (typeof v === "string") {
+      if (!assetOk(v)) errors.push(`[R6 missing media] ${where}: '${v}' does not exist and is not produced by meta.media or meta.cutouts.`);
+    } else if (Array.isArray(v)) v.forEach((x, j) => walk(x, `${where}[${j}]`));
+    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, `${where}.${k}`));
+  };
+  scenes.forEach((s, i) => {
+    if (s.engine === "remotion" && String(s.type || "").startsWith("pro_")) walk(s.props || {}, `scenes[${i}] (${s.id}).props`);
+  });
+}
 
 function main() {
   const target = process.argv[2] || "storyboard.json";
@@ -331,6 +572,8 @@ function main() {
         warnings.push(`${prefix}: sfx file '${s.sfx}' does not exist locally.`);
       }
     });
+
+    lintQuality(sb, errors, warnings, plannedOutputs);
 
     if (errors.length === 0) {
       const counts = sb.scenes.reduce((acc, s) => {

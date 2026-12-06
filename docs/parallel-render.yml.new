@@ -1,0 +1,600 @@
+name: Parallel Clip Render & Stitch
+
+on:
+  workflow_dispatch:
+    inputs:
+      aspect:
+        description: "Output aspect ratio(s)"
+        type: choice
+        default: auto
+        options:
+          - auto
+          - vertical
+          - landscape
+          - both
+      generate_captions:
+        description: "Auto-generate Whisper .ass captions (disabled by default for Telugu to prevent hallucinations)"
+        type: boolean
+        default: false
+      render_thumbnails:
+        description: "Render 2 high-CTR thumbnail variants in parallel"
+        type: boolean
+        default: true
+      clip_slice:
+        description: "Optional scene index range for multi-repo fan-out (e.g. 0-9)"
+        type: string
+        default: ""
+      preview_only:
+        description: "Cheap preview only: 3 low-res stills per scene + contact sheet (no full render)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "storyboard.json"
+      - "assets/**"
+      - "engines/**"
+      - "scripts/**"
+      - ".github/workflows/parallel-render.yml"
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Validate storyboard, optionally synthesize TTS + captions, build matrix
+  # ---------------------------------------------------------------------------
+  plan-clips:
+    runs-on: ubuntu-latest
+    outputs:
+      main_matrix: ${{ steps.make_matrix.outputs.main_matrix }}
+      manim_matrix: ${{ steps.make_matrix.outputs.manim_matrix }}
+      has_main: ${{ steps.make_matrix.outputs.has_main }}
+      has_manim: ${{ steps.make_matrix.outputs.has_manim }}
+      aspects_matrix: ${{ steps.make_matrix.outputs.aspects_matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate storyboard.json
+        run: node scripts/validate_storyboard.mjs
+
+      - name: Check voiceover, captions, internet media, and rembg cutout needs
+        id: voice_check
+        run: |
+          node -e '
+            const fs = require("fs");
+            const sb = JSON.parse(fs.readFileSync("storyboard.json", "utf8"));
+            const meta = sb.meta || {};
+            const hasVoiceFile = Boolean(meta.voiceover && fs.existsSync(meta.voiceover));
+            const partsDir = meta.voicePartsDir || "assets/voice_parts";
+            const hasPartsDir = fs.existsSync(partsDir) && fs.readdirSync(partsDir).some((f) => /\.(wav|mp3|m4a|flac)$/i.test(f));
+            const hasPartsList = Array.isArray(meta.voiceParts) && meta.voiceParts.some((p) => fs.existsSync(p));
+            const hasTts = Boolean(meta.tts && meta.tts.enabled && meta.tts.script);
+            const needed = hasVoiceFile || hasPartsDir || hasPartsList || hasTts;
+            const hasCutouts = Array.isArray(meta.cutouts) && meta.cutouts.length > 0;
+            const mediaList = Array.isArray(meta.media) ? meta.media : [];
+            const hasMedia = mediaList.length > 0;
+            const needMediaVideo = mediaList.some((m) => m && (m.kind === "video_url" || m.kind === "video_search"));
+            const needMediaBrowser = mediaList.some((m) => m && m.kind === "web_screenshot");
+            const scriptCaptions = Boolean(meta.captions && meta.captions.enabled && (meta.captions.mode || "script") === "script");
+            const needWhisper = !scriptCaptions && (Boolean(meta.burnCaptions === true) || (sb.scenes || []).slice(1).some((s) => s.anchorText && typeof s.startSec !== "number"));
+            fs.appendFileSync(
+              process.env.GITHUB_OUTPUT,
+              `needed=${needed}\nhas_cutouts=${hasCutouts}\nhas_media=${hasMedia}\nneed_media_video=${needMediaVideo}\nneed_media_browser=${needMediaBrowser}\nneed_whisper=${needWhisper}\n`,
+            );
+          '
+
+      - if: steps.voice_check.outputs.needed == 'true' || steps.voice_check.outputs.has_cutouts == 'true' || steps.voice_check.outputs.has_media == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - if: steps.voice_check.outputs.has_media == 'true'
+        name: Cache fetched internet media & footage
+        id: media_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            assets/fetched
+            out/media_manifest.json
+          key: fetched-media-v2-${{ hashFiles('storyboard.json', 'scripts/fetch_media.py') }}
+
+      - if: steps.voice_check.outputs.need_media_browser == 'true' && steps.media_cache.outputs.cache-hit != 'true'
+        name: Cache Playwright Chromium for website captures
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-media-${{ runner.os }}-py311
+
+      - if: steps.voice_check.outputs.has_media == 'true' && steps.media_cache.outputs.cache-hit != 'true'
+        name: Fetch internet images, footage & website screenshots
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          pip install --quiet requests pillow
+          if [ "${{ steps.voice_check.outputs.need_media_video }}" = "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+            pip install --quiet yt-dlp
+          fi
+          if [ "${{ steps.voice_check.outputs.need_media_browser }}" = "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
+            pip install --quiet playwright
+            python3 -m playwright install chromium
+          fi
+          python3 scripts/fetch_media.py --storyboard storyboard.json --manifest out/media_manifest.json
+
+      - if: steps.voice_check.outputs.has_cutouts == 'true'
+        name: Cache rembg transparent subject cutouts
+        id: cutouts_cache
+        uses: actions/cache@v4
+        with:
+          path: assets/cutouts
+          key: cutouts-v2-${{ hashFiles('storyboard.json', 'assets/images/**', 'assets/fetched/**', 'scripts/prepare_cutouts.py') }}
+
+      - if: steps.voice_check.outputs.has_cutouts == 'true' && steps.cutouts_cache.outputs.cache-hit != 'true'
+        name: Generate transparent PNG / white-sticker cutouts via rembg
+        run: |
+          pip install --quiet "rembg[cpu]" pillow onnxruntime
+          python3 scripts/prepare_cutouts.py --storyboard storyboard.json
+
+      - if: steps.voice_check.outputs.needed == 'true'
+        name: Process Telangana Telugu voiceover (Step 5 RMS match, zero pitch-shift)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          if [ "${{ steps.voice_check.outputs.need_whisper }}" = "true" ]; then
+            pip install --quiet google-genai edge-tts faster-whisper pysubs2
+          else
+            pip install --quiet google-genai edge-tts
+          fi
+          python3 scripts/generate_voice_and_captions.py \
+            --storyboard storyboard.json \
+            --out-storyboard out/storyboard.resolved.json \
+            --out-voiceover out/voiceover.wav \
+            --out-captions out/captions.ass \
+            --generate-captions "${{ inputs.generate_captions == true }}"
+
+      - if: steps.voice_check.outputs.needed != 'true'
+        name: Copy storyboard as resolved plan
+        run: |
+          mkdir -p out
+          cp storyboard.json out/storyboard.resolved.json
+
+      - name: Add on-screen source credits + credits list (fair-use safeguard)
+        run: python3 scripts/apply_credits.py --storyboard out/storyboard.resolved.json --manifest out/media_manifest.json --credits-out out/credits.txt
+
+      - id: make_matrix
+        name: Build dynamic clip matrix with SHA256 cache keys
+        run: |
+          node scripts/plan_matrix.mjs \
+            --storyboard out/storyboard.resolved.json \
+            --aspect "${{ inputs.aspect || 'auto' }}" \
+            --clip-slice "${{ inputs.clip_slice || '' }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-plan
+          path: |
+            out/storyboard.resolved.json
+            out/voiceover.wav
+            out/captions.ass
+            out/captions.words.json
+            out/media_manifest.json
+            out/credits.txt
+          if-no-files-found: ignore
+
+      - if: steps.voice_check.outputs.has_media == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fetched-media
+          path: assets/fetched
+          if-no-files-found: ignore
+
+      - if: steps.voice_check.outputs.has_cutouts == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-cutouts
+          path: assets/cutouts/*.png
+          if-no-files-found: ignore
+
+  # ---------------------------------------------------------------------------
+  # 2A. Parallel Remotion, MapLibre 3D Map, and Batched FFmpeg Clips
+  #     Tip: After running "Build Render Docker Image" once, you can uncomment
+  #          `container: ghcr.io/${{ github.repository }}-render:latest`
+  #          to drop runner setup time down to ~15 seconds.
+  # ---------------------------------------------------------------------------
+  render-clip:
+    needs: plan-clips
+    if: needs.plan-clips.outputs.has_main == 'true' && inputs.preview_only != true
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan-clips.outputs.main_matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-plan
+          path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
+
+      - name: Download fetched internet media (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fetched-media
+          path: assets/fetched
+
+      - name: Restore cached clip (skips render if scene & assets unchanged)
+        id: clip_cache
+        uses: actions/cache@v4
+        with:
+          path: out/clips
+          key: clip-v1-${{ matrix.cacheKey }}
+
+      - if: steps.clip_cache.outputs.cache-hit != 'true'
+        name: Prepare clip metadata
+        run: |
+          mkdir -p out/clips
+          node -e '
+            const fs = require("fs");
+            const sb = JSON.parse(fs.readFileSync("out/storyboard.resolved.json", "utf8"));
+            sb.meta = { ...sb.meta, width: ${{ matrix.width }}, height: ${{ matrix.height }} };
+            fs.writeFileSync("out/storyboard.aspect.json", JSON.stringify(sb));
+            const rawIdx = parseInt("${{ matrix.rawIndex }}", 10);
+            if (rawIdx >= 0) {
+              const scene = sb.scenes[rawIdx];
+              fs.writeFileSync("out/current_clip.json", JSON.stringify({ meta: sb.meta, scene }));
+            }
+          '
+
+      # --- Remotion branch ---
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'remotion'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: engines/remotion/package-lock.json
+
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'remotion'
+        name: Cache Remotion Chromium binary
+        uses: actions/cache@v4
+        with:
+          path: engines/remotion/node_modules/.remotion
+          key: remotion-chromium-${{ runner.os }}-${{ hashFiles('engines/remotion/package.json') }}
+
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'remotion'
+        name: Install Noto fonts (Latin, Telugu, Devanagari) & render Remotion clip
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
+          cd engines/remotion
+          npm install --no-audit --no-fund
+          npx remotion render SceneRouter "../../out/clips/${{ matrix.index }}_${{ matrix.id }}.mp4" \
+            --props="../../out/current_clip.json" \
+            --concurrency=2 \
+            --image-format=jpeg \
+            --jpeg-quality=85
+
+      # --- MapLibre 3D Map branch ---
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'map'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'map'
+        name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('engines/map/package.json') }}
+
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'map'
+        name: Render 3D MapLibre flyover clip
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          cd engines/map
+          npm install --no-audit --no-fund
+          npx playwright install chromium
+          cd ../..
+          node engines/map/render_map.mjs \
+            --props out/current_clip.json \
+            --out "out/clips/${{ matrix.index }}_${{ matrix.id }}.mp4"
+
+      # --- Batched FFmpeg branch (raw_clip / photo_pan / color_card) ---
+      - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'ffmpeg-batch'
+        name: Render batched FFmpeg clips
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          python3 engines/ffmpeg/render_single_clip.py \
+            --storyboard out/storyboard.aspect.json \
+            --indices "${{ matrix.indices }}" \
+            --out-dir out/clips
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ matrix.aspect }}-${{ matrix.index }}-${{ matrix.id }}
+          path: out/clips/*.mp4
+
+  # ---------------------------------------------------------------------------
+  # 2B. Parallel Manim Clips (runs inside official pre-baked Docker container!)
+  # ---------------------------------------------------------------------------
+  render-manim:
+    needs: plan-clips
+    if: needs.plan-clips.outputs.has_manim == 'true' && inputs.preview_only != true
+    runs-on: ubuntu-latest
+    container:
+      image: manimcommunity/manim:stable
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan-clips.outputs.manim_matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-plan
+          path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
+
+      - name: Download fetched internet media (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fetched-media
+          path: assets/fetched
+
+      - name: Restore cached Manim clip
+        id: clip_cache
+        uses: actions/cache@v4
+        with:
+          path: out/clips
+          key: clip-v1-${{ matrix.cacheKey }}
+
+      - if: steps.clip_cache.outputs.cache-hit != 'true'
+        name: Render Manim scene inside pre-baked container
+        run: |
+          apt-get update -qq && apt-get install -y -qq fonts-noto-core >/dev/null
+          mkdir -p out/clips out/manim_tmp
+          eval "$(python3 -c '
+          import json, shlex
+          sb = json.load(open("out/storyboard.resolved.json"))
+          idx = int("${{ matrix.rawIndex }}", 10)
+          scene = sb["scenes"][idx]
+          fps = int(sb["meta"].get("fps", 30))
+          print("FPS=" + str(fps))
+          print("SCENE_DURATION=" + str(scene.get("durationSec", 5)))
+          print("SCENE_PROPS=" + shlex.quote(json.dumps(scene.get("props") or {})))
+          ')"
+          export SCENE_PROPS SCENE_DURATION
+          manim render \
+            -r "${{ matrix.width }},${{ matrix.height }}" \
+            --fps "${FPS}" \
+            --output_file "${{ matrix.index }}_${{ matrix.id }}.mp4" \
+            --media_dir out/manim_tmp \
+            engines/manim/scenes.py "${{ matrix.sceneClass }}"
+          find out/manim_tmp -name "${{ matrix.index }}_${{ matrix.id }}.mp4" \
+            ! -path "*/partial_movie_files/*" \
+            -exec cp {} "out/clips/${{ matrix.index }}_${{ matrix.id }}.mp4" \;
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ matrix.aspect }}-${{ matrix.index }}-${{ matrix.id }}
+          path: out/clips/${{ matrix.index }}_${{ matrix.id }}.mp4
+
+  # ---------------------------------------------------------------------------
+  # 2C. Parallel Thumbnail Generator (2 high-CTR variants)
+  # ---------------------------------------------------------------------------
+  render-thumbnails:
+    needs: plan-clips
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.render_thumbnails != false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
+
+      - name: Download fetched internet media (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fetched-media
+          path: assets/fetched
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('engines/map/package.json') }}
+
+      - name: Render 2 A/B Thumbnail PNGs
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core >/dev/null
+          cd engines/map && npm install --no-audit --no-fund && npx playwright install chromium
+          cd ../..
+          NODE_PATH=engines/map/node_modules node scripts/render_thumbnails.mjs storyboard.json out/thumbnails
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thumbnails
+          path: out/thumbnails/*.png
+
+  # ---------------------------------------------------------------------------
+  # 2D. Cheap visual preview (runs on every push; ~1-3 min). Catch layout problems
+  #     on a contact sheet before paying for a full render.
+  # ---------------------------------------------------------------------------
+  preview-stills:
+    needs: plan-clips
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-plan
+          path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
+
+      - name: Download fetched internet media (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fetched-media
+          path: assets/fetched
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: engines/remotion/package-lock.json
+
+      - name: Cache Remotion Chromium binary
+        uses: actions/cache@v4
+        with:
+          path: engines/remotion/node_modules/.remotion
+          key: remotion-chromium-${{ runner.os }}-${{ hashFiles('engines/remotion/package.json') }}
+
+      - name: Render low-res stills + safe-area overlay
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          cd engines/remotion && npm install --no-audit --no-fund && cd ../..
+          node scripts/preview_stills.mjs --storyboard out/storyboard.resolved.json --out out/preview --scale 0.5 --safe-areas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-sheet
+          path: |
+            out/preview/preview_sheet.jpg
+            out/preview/*.jpg
+
+  # ---------------------------------------------------------------------------
+  # 3. Stitch clips in strict index order, mix mastered audio, burn captions & QA
+  # ---------------------------------------------------------------------------
+  stitch-video:
+    needs: [plan-clips, render-clip, render-manim]
+    if: ${{ !failure() && !cancelled() && inputs.preview_only != true }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan-clips.outputs.aspects_matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-plan
+          path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
+
+      - name: Download fetched internet media (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fetched-media
+          path: assets/fetched
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clip-${{ matrix.aspect }}-*
+          path: out/downloaded_clips
+          merge-multiple: true
+
+      - name: Install FFmpeg & Noto fonts for subtitle burn-in & stitch final mastered video
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra >/dev/null
+          python3 -c '
+          import json, os, subprocess
+          sb = json.load(open("out/storyboard.resolved.json"))
+          meta = sb["meta"]
+          meta["width"] = ${{ matrix.width }}
+          meta["height"] = ${{ matrix.height }}
+          if meta.get("autoDarkBgm") and not meta.get("sound") and not (meta.get("bgMusic") and os.path.exists(meta["bgMusic"])):
+              subprocess.run(["python3", "scripts/generate_free_sfx.py", "--bgm-out", "out/auto_bgm.wav", "--whoosh-out", "out/auto_whoosh.wav"], check=True)
+              meta["bgMusic"] = "out/auto_bgm.wav"
+              if not (meta.get("transitionSfx") and os.path.exists(meta["transitionSfx"])):
+                  meta["transitionSfx"] = "out/auto_whoosh.wav"
+          json.dump(sb, open("out/storyboard.stitch.json", "w"), indent=2, ensure_ascii=False)
+          '
+          python3 engines/ffmpeg/stitch_final.py \
+            --storyboard out/storyboard.stitch.json \
+            --clips-dir out/downloaded_clips \
+            --captions out/captions.ass \
+            --voiceover out/voiceover.wav \
+            --out "out/final_video_${{ matrix.aspect }}.mp4" \
+            --contact-sheet "out/contact_sheet_${{ matrix.aspect }}.jpg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ matrix.aspect }}
+          path: out/final_video_${{ matrix.aspect }}.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-contact-sheet-${{ matrix.aspect }}
+          path: |
+            out/contact_sheet_${{ matrix.aspect }}.jpg
+            out/qa_frames/*.jpg
+
+      - name: Automatic video QA (black gaps, frozen frames, empty frames, loudness, captions)
+        if: always()
+        run: |
+          python3 scripts/qa_video.py \
+            --video "out/final_video_${{ matrix.aspect }}.mp4" \
+            --storyboard out/storyboard.stitch.json \
+            --captions out/captions.ass \
+            --report "out/qa_report_${{ matrix.aspect }}.json" | tee "out/qa_report_${{ matrix.aspect }}.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report-${{ matrix.aspect }}
+          path: |
+            out/qa_report_${{ matrix.aspect }}.json
+            out/qa_report_${{ matrix.aspect }}.txt
+            out/final_video_${{ matrix.aspect }}.timeline.json
+          if-no-files-found: ignore
+
+      - name: Fail the run if QA found errors (artifacts above are already saved)
+        if: always()
+        run: |
+          python3 -c "import json,sys; r=json.load(open('out/qa_report_${{ matrix.aspect }}.json')); sys.exit(1 if r['errors'] else 0)"

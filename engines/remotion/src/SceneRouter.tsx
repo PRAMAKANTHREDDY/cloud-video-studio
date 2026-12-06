@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
+import { PRO_TEMPLATES, ProRouter } from "./pro";
 import { ArcadeGamingHud } from "./templates/ArcadeGamingHud";
 import { BlueHubVerifiedNodes } from "./templates/BlueHubVerifiedNodes";
 import { CardDeck3D } from "./templates/CardDeck3D";
@@ -107,6 +108,26 @@ const FilmGrainOverlay: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   );
 };
 
+/** Mood colour grade: a light tint over the whole scene (danger = red, tech = blue, warm = family,
+ * proud = saffron glow). Subtle on purpose: it sets the feeling without hiding the picture. */
+const GRADE_FOR_MOOD: Record<string, string> = { tension: "danger", heartbeat: "danger", calm: "warm", proud: "proud" };
+const GRADES: Record<string, { tint: string; edge: string; blend: React.CSSProperties["mixBlendMode"] }> = {
+  danger: { tint: "rgba(220,38,38,0.16)", edge: "rgba(120,0,0,0.45)", blend: "soft-light" },
+  tech: { tint: "rgba(37,99,235,0.18)", edge: "rgba(8,20,60,0.45)", blend: "soft-light" },
+  warm: { tint: "rgba(251,146,60,0.14)", edge: "rgba(60,25,0,0.35)", blend: "soft-light" },
+  proud: { tint: "rgba(255,153,51,0.16)", edge: "rgba(19,136,8,0.22)", blend: "soft-light" },
+};
+const MoodGrade: React.FC<{ grade: string }> = ({ grade }) => {
+  const g = GRADES[grade];
+  if (!g) return null;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: g.tint, mixBlendMode: g.blend }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, ${g.edge} 100%)` }} />
+    </AbsoluteFill>
+  );
+};
+
 export const SceneRouter: React.FC<ClipInputProps> = (input) => {
   const { width, height } = useVideoConfig();
   const meta = input?.meta ?? DEFAULT_CLIP_PROPS.meta;
@@ -118,6 +139,25 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
   const isVertical = height > width;
   const sceneType = scene.type || "hook_title";
   const props = scene.props ?? {};
+
+  if (PRO_TEMPLATES[sceneType]) {
+    const m = meta as unknown as Record<string, unknown>;
+    const preview = (m.preview ?? {}) as Record<string, unknown>;
+    const sc = scene as unknown as Record<string, unknown>;
+    const grade = String((props as Record<string, unknown>).grade ?? sc.grade ?? GRADE_FOR_MOOD[String(sc.mood ?? "")] ?? "");
+    return (
+      <AbsoluteFill>
+        <ProRouter
+          type={sceneType}
+          props={props}
+          theme={theme as Record<string, unknown>}
+          sceneBeats={sc.beats}
+          debugSafe={Boolean(preview.safeAreas)}
+        />
+        <MoodGrade grade={grade} />
+      </AbsoluteFill>
+    );
+  }
 
   let content: React.ReactNode;
   switch (sceneType) {

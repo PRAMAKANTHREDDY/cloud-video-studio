@@ -1,0 +1,403 @@
+{
+  "$schema": "./storyboard.schema.json",
+  "meta": {
+    "title": "చైనా మిలిటరీ హ్యూమనాయిడ్ రోబో & రోబో తోడేళ్లు — Zhuhai Airshow 2026",
+    "language": "te",
+    "burnCaptions": false,
+    "captionFont": "Noto Sans Telugu",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "voiceover": "",
+    "voicePartsDir": "assets/voice_parts",
+    "voiceTrimSilence": false,
+    "voiceSpeed": 1.0,
+    "voiceTargetRmsDb": -16.0,
+    "voiceMaxSilenceSec": 0.4,
+    "bgMusic": "",
+    "bgMusicDb": -23.0,
+    "autoDarkBgm": true,
+    "transitionSfx": "",
+    "transitionSfxVolume": 0.34,
+    "media": [
+      {
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/20241207_Venue_for_China_International_Aviation_%26_Aerospace_Exhibition.jpg",
+        "maxSize": 1800,
+        "credit": "Zhuhai Airshow Venue / Wikimedia Commons",
+        "out": "assets/fetched/zhuhai_venue.jpg"
+      },
+      {
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/HQ-19_launcher_in_Zhuhai_airshow_2024.jpg",
+        "maxSize": 1800,
+        "credit": "Zhuhai Airshow / Wikimedia Commons",
+        "out": "assets/fetched/zhuhai_pla_launcher.jpg"
+      },
+      {
+        "kind": "image_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Unitree_G1.jpg",
+        "maxSize": 1800,
+        "credit": "Unitree Robotics / Wikimedia Commons",
+        "out": "assets/fetched/unitree_g1.jpg"
+      },
+      {
+        "kind": "video_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Robot_package_handling.webm",
+        "startSec": 1,
+        "durationSec": 5,
+        "keepAudio": false,
+        "credit": "Humanoid Robotics Demo / Wikimedia",
+        "out": "assets/fetched/humanoid_action.mp4"
+      },
+      {
+        "kind": "video_url",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/349764-LS3_in_action_along_side_3-3_Marines.webm",
+        "startSec": 4,
+        "durationSec": 5,
+        "keepAudio": false,
+        "credit": "Military Quadruped Field Trial / Public Domain",
+        "out": "assets/fetched/quadruped_marines.mp4"
+      }
+    ],
+    "cutouts": [
+      {
+        "src": "assets/fetched/unitree_g1.jpg",
+        "cropBox": [0.12, 0.05, 0.88, 0.94],
+        "out": "assets/cutouts/unitree_bw.png",
+        "grayscale": false,
+        "stickerBorder": 0
+      },
+      {
+        "src": "assets/fetched/unitree_g1.jpg",
+        "cropBox": [0.12, 0.05, 0.88, 0.94],
+        "out": "assets/cutouts/unitree_sticker.png",
+        "grayscale": false,
+        "stickerBorder": 14
+      }
+    ],
+    "tts": {
+      "enabled": true,
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Charon",
+      "temperature": 1.12,
+      "style": "Speak crisply, clearly, and engagingly like a sharp 28-year-old Telangana / Hyderabadi tech & defense YouTube creator explaining breaking futuristic military tech to a friend — natural conversational pace (not rushed), strong curiosity and awe on twists, clean pauses between sentences, ZERO stiff news-anchor or robotic narrator tone:",
+      "whisperModel": "small",
+      "script": "సినిమాల్లో చూసిన రోబో సోల్జర్లు... ఇప్పుడు నిజంగానే యుద్ధ భూమిలోకి దిగుతున్నాయా? జుహాయ్ ఎయిర్ షో కంటే ముందే... చైనా మొట్టమొదటిసారి మనిషి సైజులో ఉండే మిలిటరీ హ్యూమనాయిడ్ రోబోను బయటపెట్టి ప్రపంచానికి షాక్ ఇచ్చింది! చైనా ప్రభుత్వ డిఫెన్స్ కంపెనీ నొరింకో తయారు చేసిన ఈ రోబోకు... హెల్మెట్, బుల్లెట్ ప్రూఫ్ ఆర్మర్ తొడిగి టెస్ట్ గ్రౌండ్ లోకి దింపిండ్రు! అచ్చం సైనికుడిలాగే నేల మీద పాకుతూ వెళ్లడం, గోడల వెనుక కవర్ తీసుకోవడం, ఇంకా బాంబులు అమర్చడం లాంటి డేంజరస్ పనులు చేసి చూపించింది! కానీ, ఇక్కడే అసలు మైండ్ బ్లోయింగ్ ట్విస్ట్! ఈ రోబో ఒంటరిగా రాదు... తనతో పాటు నాలుగు కాళ్ల రోబో తోడేళ్ల గుంపును కూడా నడిపిస్తది! ముందు దారి సేఫ్ గా ఉందని చేత్తో సిగ్నల్ ఇస్తూ, ఆ రోబో తోడేళ్లను ముందుకు పంపిస్తది! మరి దీన్ని ఎవరు కంట్రోల్ చేస్తారో తెలుసా? దూరంగా సేఫ్ బంకర్ లో కూర్చున్న సైనికుడు... ఒక స్పెషల్ మోషన్ సూట్ వేసుకుని కదిలితే చాలు, యుద్ధ భూమిలో ఈ రోబో అచ్చం అలాగే కదులుతది! కెమికల్ దాడులు, బాంబుల మధ్య మనుషుల ప్రాణాలు పోకుండా ఈ రోబో సైన్యాన్ని వాడబోతున్నట్టు చైనా చెప్తున్నది! రాబోయే యుద్ధాలు ఇక మనుషుల మధ్య కాదా, రోబోల మధ్యా? మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!"
+    },
+    "thumbnail": {
+      "badge": "REUTERS • CHINA ROBOT ARMY",
+      "headline": "యుద్ధ భూమిలోకి చైనా హ్యూమనాయిడ్ రోబో సోల్జర్!",
+      "stat": "NORINCO • ROBOT WOLVES • ZHUHAI",
+      "image": "assets/images/zhuhai_humanoid_proving_ground.jpg"
+    },
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#F5C518",
+      "accentSecondary": "#DC2626",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#CBD5E1",
+      "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
+      "filmGrain": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook_humanoid_squad",
+      "engine": "remotion",
+      "type": "vox_fast_flash",
+      "durationSec": 3.8,
+      "transition": "cut",
+      "props": {
+        "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+        "badge": "BREAKING • ZHUHAI AIRSHOW",
+        "title": "యుద్ధ భూమిలోకి చైనా రోబో సోల్జర్!",
+        "motion": "punch_in"
+      }
+    },
+    {
+      "id": "reuters_dispatch_card",
+      "engine": "remotion",
+      "type": "doc_dark_news_quote_inset",
+      "anchorText": "జుహాయ్ ఎయిర్ షో",
+      "durationSec": 4.2,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "publication": "REUTERS • DEC 2026",
+        "headline": "మొదటి మిలిటరీ హ్యూమనాయిడ్ రోబో!",
+        "date": "ZHUHAI AIRSHOW • CHINA",
+        "quoteText": "China unveils life-size helmeted humanoid military robot ahead of the 16th Zhuhai Airshow.",
+        "highlightPhrase": "life-size helmeted humanoid military robot",
+        "insetImage": "assets/fetched/zhuhai_venue.jpg"
+      }
+    },
+    {
+      "id": "map_china_zhuhai",
+      "engine": "map",
+      "type": "flyover",
+      "anchorText": "నొరింకో",
+      "durationSec": 4.0,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "style": "voyager",
+        "accent": "#DC2626",
+        "title": "బీజింగ్ → జుహాయ్ ఎయిర్ షో",
+        "subtitle": "చైనా ప్రభుత్వ డిఫెన్స్ సంస్థ నొరింకో ఆవిష్కరణ",
+        "from": [112.0, 31.0, 4.0],
+        "to": [113.38, 22.01, 6.8],
+        "fromPitch": 15,
+        "toPitch": 38,
+        "fromBearing": 0,
+        "toBearing": 0,
+        "route": [
+          [116.4074, 39.9042],
+          [114.5, 30.5],
+          [113.38, 22.01]
+        ],
+        "markers": [
+          { "lng": 116.4074, "lat": 39.9042, "label": "బీజింగ్ (నొరింకో)" },
+          { "lng": 113.38, "lat": 22.01, "label": "జుహాయ్ ఎయిర్ షో" }
+        ]
+      }
+    },
+    {
+      "id": "humanoid_video_footage",
+      "engine": "ffmpeg",
+      "type": "raw_clip",
+      "input": "assets/fetched/humanoid_action.mp4",
+      "anchorText": "హెల్మెట్",
+      "durationSec": 3.8,
+      "transition": "cut",
+      "props": {
+        "fit": "blur_pad",
+        "vignette": true,
+        "filmGrain": true,
+        "sourceCredit": "Footage: Bipedal Robotics Demo"
+      }
+    },
+    {
+      "id": "combat_crawl_demolition",
+      "engine": "remotion",
+      "type": "spotlight_evidence",
+      "anchorText": "నేల మీద పాకుతూ",
+      "durationSec": 4.2,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "image": "assets/images/zhuhai_demolition_crawl.jpg",
+        "badge": "CCTV COMBAT TEST",
+        "title": "నేల మీద పాకుతూ బాంబులు అమర్చింది!",
+        "matchLabel": "CRAWL • COVER • DEMOLITION",
+        "subtitle": "సైనికుడిలాగే కవర్ తీసుకుంటూ డేంజరస్ ఆపరేషన్స్",
+        "focusX": 50,
+        "focusY": 58,
+        "accent": "#DC2626",
+        "highlight": "#F5C518"
+      }
+    },
+    {
+      "id": "zhuhai_hardware_band",
+      "engine": "remotion",
+      "type": "vox_color_band",
+      "anchorText": "మైండ్ బ్లోయింగ్",
+      "durationSec": 3.6,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "kicker": "NETWORKED WARFARE",
+        "headline": "ఒంటరిగా రాదు... రోబో తోడేళ్ల గుంపుతో వస్తది!",
+        "bandColor": "#F5C518",
+        "bandSkew": -3,
+        "bgImage": "assets/fetched/zhuhai_pla_launcher.jpg",
+        "fgCutout": "assets/cutouts/unitree_bw.png",
+        "fgDirection": "rise"
+      }
+    },
+    {
+      "id": "robot_wolf_pack_board",
+      "engine": "remotion",
+      "type": "vox_detective_board",
+      "anchorText": "రోబో తోడేళ్ల",
+      "durationSec": 4.2,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "title": "హ్యూమనాయిడ్ + రోబో తోడేళ్ల టీమ్!",
+        "backgroundImage": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+        "nodes": [
+          {
+            "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+            "label": "హ్యూమనాయిడ్ లీడర్",
+            "sublabel": "కమాండ్ & కమ్యూనికేషన్ నోడ్"
+          },
+          {
+            "image": "assets/fetched/unitree_g1.jpg",
+            "label": "రోబో తోడేళ్ల గుంపు",
+            "sublabel": "రెక్కీ & అసాల్ట్ సపోర్ట్"
+          },
+          {
+            "image": "assets/images/zhuhai_demolition_crawl.jpg",
+            "label": "మినీ బాంబ్ రోబో",
+            "sublabel": "పేలుడు పదార్థాల రవాణా"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quadruped_military_video",
+      "engine": "ffmpeg",
+      "type": "raw_clip",
+      "input": "assets/fetched/quadruped_marines.mp4",
+      "anchorText": "చేత్తో సిగ్నల్",
+      "durationSec": 4.0,
+      "transition": "cut",
+      "props": {
+        "fit": "blur_pad",
+        "vignette": true,
+        "filmGrain": true,
+        "sourceCredit": "Footage: Quadruped Military Field Test"
+      }
+    },
+    {
+      "id": "hand_signal_hud",
+      "engine": "remotion",
+      "type": "cctv_target_hud",
+      "anchorText": "ముందుకు పంపిస్తది",
+      "durationSec": 3.6,
+      "transition": "fadeblack",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+        "timestamp": "CCTV // TEST RANGE",
+        "matchLabel": "ROUTE CLEAR • ADVANCE",
+        "caption": "మోకరిల్లి చేత్తో సిగ్నల్ ఇస్తూ తోడేళ్లను పంపిస్తది!"
+      }
+    },
+    {
+      "id": "teleop_suit_reveal",
+      "engine": "remotion",
+      "type": "vox_fast_flash",
+      "anchorText": "ఎవరు కంట్రోల్",
+      "durationSec": 3.8,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "image": "assets/images/zhuhai_teleop_center.jpg",
+        "badge": "MOTION-SUIT TELEOPERATION",
+        "title": "సేఫ్ బంకర్ నుంచే రిమోట్ కంట్రోల్!",
+        "motion": "zoom_out"
+      }
+    },
+    {
+      "id": "teleop_phone_link",
+      "engine": "remotion",
+      "type": "ui_kinetic_phone",
+      "anchorText": "మోషన్ సూట్",
+      "durationSec": 4.2,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "breakingTag": "1:1 MOTION TELEOPERATION",
+        "breakingTitle": "సైనికుడు కదిలితే... రోబో అలాగే కదులుతది!",
+        "screenImage": "assets/images/zhuhai_teleop_center.jpg",
+        "exifLines": [
+          "CONTROL: FULL-BODY MOTION SUIT",
+          "OPERATOR: SAFE REMOTE BUNKER",
+          "MISSION: RECON / DEMOLITION / CBRN",
+          "HUMAN CASUALTY RISK: 0%"
+        ],
+        "quoteHighlight": "మనిషి రిస్క్ లేకుండా డేంజరస్ ఆపరేషన్స్!",
+        "accentColor": "#38BDF8"
+      }
+    },
+    {
+      "id": "cbrn_dossier_file",
+      "engine": "remotion",
+      "type": "doc_classified_dossier",
+      "anchorText": "కెమికల్ దాడులు",
+      "durationSec": 4.0,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "evidenceImage": "assets/images/zhuhai_demolition_crawl.jpg",
+        "evidenceCaption": "NORINCO // UNMANNED COMBAT PROTOTYPE",
+        "caseCode": "PLA R&D // ZHUHAI 2026",
+        "stampText": "UNVEILED",
+        "lensTarget": "CBRN OPS",
+        "footerStatus": "ACTIVE DEPLOYMENT: UNCONFIRMED BY PLA",
+        "lines": [
+          { "text": "DEVELOPER: NORINCO DEFENSE GROUP", "redacted": false },
+          { "text": "ROLE: URBAN RECON & EXPLOSIVE BREACHING", "highlight": true },
+          { "text": "HAZARD ZONES: CHEMICAL / NUCLEAR (CBRN)", "redacted": false }
+        ]
+      }
+    },
+    {
+      "id": "unitree_sticker_showcase",
+      "engine": "remotion",
+      "type": "vox_grid_portrait",
+      "anchorText": "రోబో సైన్యాన్ని",
+      "durationSec": 3.8,
+      "transition": "wipeleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "cutoutImage": "assets/cutouts/unitree_sticker.png",
+        "medallionImage": "assets/fetched/zhuhai_venue.jpg",
+        "ribbonText": "మనుషుల ప్రాణాలు పోకుండా రోబో ఆర్మీ!",
+        "yearText": "2026",
+        "subtitle": "గ్లోబల్ మిలిటరీ రోబోటిక్స్ రేసులో చైనా పెద్ద అడుగు",
+        "shadowColor": "#DC2626",
+        "ribbonColor": "#F5C518"
+      }
+    },
+    {
+      "id": "global_robotics_timeline",
+      "engine": "remotion",
+      "type": "vox_timeline_scroll",
+      "anchorText": "రాబోయే యుద్ధాలు",
+      "durationSec": 3.8,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.25,
+      "props": {
+        "title": "ఆధునిక యుద్ధాల పరిణామం",
+        "items": [
+          {
+            "year": "STAGE 1",
+            "label": "మిలిటరీ డ్రోన్లు & మిస్సైల్ సిస్టమ్స్",
+            "image": "assets/fetched/zhuhai_pla_launcher.jpg"
+          },
+          {
+            "year": "STAGE 2",
+            "label": "నాలుగు కాళ్ల రోబో తోడేళ్ల స్క్వాడ్స్",
+            "image": "assets/fetched/unitree_g1.jpg"
+          },
+          {
+            "year": "2026",
+            "label": "జుహాయ్ ఎయిర్ షో — హ్యూమనాయిడ్ రోబో సోల్జర్!",
+            "image": "assets/images/zhuhai_humanoid_proving_ground.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ending_future_war_cta",
+      "engine": "remotion",
+      "type": "parallax_showcase",
+      "anchorText": "కామెంట్ లో",
+      "durationSec": 4.2,
+      "transition": "dissolve",
+      "transitionDurationSec": 0.3,
+      "props": {
+        "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+        "badge": "ZHUHAI AIRSHOW • 2026",
+        "title": "రాబోయే యుద్ధాలు రోబోల మధ్యా?",
+        "caption": "మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!",
+        "accent": "#F5C518"
+      }
+    }
+  ]
+}

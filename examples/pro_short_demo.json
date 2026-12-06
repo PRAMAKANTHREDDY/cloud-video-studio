@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "PRO template demo — Zhuhai robots (9:16 Short)",
+    "language": "te",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#F5C518",
+      "accentSecondary": "#DC2626",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#CBD5E1",
+      "filmGrain": true
+    },
+    "captions": {
+      "enabled": false,
+      "wordsPerPage": 3
+    },
+    "progressBar": true,
+    "_note": "Template demo without voice. Real videos: set meta.tts.script and captions.enabled=true."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "engine": "remotion",
+      "type": "pro_hook",
+      "durationSec": 2.6,
+      "props": {
+        "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+        "kicker": "BREAKING • ZHUHAI 2026",
+        "title": "యుద్ధ భూమిలోకి చైనా రోబో సోల్జర్!",
+        "highlight": [
+          "రోబో"
+        ],
+        "stat": "1st",
+        "statLabel": "మిలిటరీ హ్యూమనాయిడ్"
+      }
+    },
+    {
+      "id": "broll_teleop",
+      "engine": "remotion",
+      "type": "pro_broll",
+      "durationSec": 2.2,
+      "props": {
+        "image": "assets/images/zhuhai_teleop_center.jpg",
+        "kicker": "NORINCO",
+        "motion": "pan_left"
+      }
+    },
+    {
+      "id": "kinetic_twist",
+      "engine": "remotion",
+      "type": "pro_kinetic",
+      "durationSec": 2.8,
+      "transition": "fadewhite",
+      "transitionDurationSec": 0.12,
+      "props": {
+        "lines": [
+          "కానీ ఇక్కడే...",
+          "అసలు ట్విస్ట్!"
+        ],
+        "highlight": [
+          "ట్విస్ట్!"
+        ]
+      }
+    },
+    {
+      "id": "stat_wolves",
+      "engine": "remotion",
+      "type": "pro_stat",
+      "durationSec": 2.8,
+      "props": {
+        "kicker": "ROBOT WOLVES",
+        "label": "ఒక్క రోబో నడిపించే తోడేళ్లు",
+        "value": 6,
+        "suffix": "+",
+        "barPercent": 80,
+        "context": "నాలుగు కాళ్ల రోబో గుంపు",
+        "bgImage": "assets/images/zhuhai_demolition_crawl.jpg"
+      }
+    },
+    {
+      "id": "compare",
+      "engine": "remotion",
+      "type": "pro_compare",
+      "durationSec": 3.0,
+      "transition": "smoothleft",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "title": "మనిషి సైనికుడు vs రోబో",
+        "highlight": [
+          "రోబో"
+        ],
+        "left": {
+          "image": "assets/images/zhuhai_teleop_center.jpg",
+          "label": "మనిషి",
+          "value": "8 గంటలు"
+        },
+        "right": {
+          "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+          "label": "రోబో",
+          "value": "24/7"
+        }
+      }
+    },
+    {
+      "id": "news_quote",
+      "engine": "remotion",
+      "type": "pro_news",
+      "durationSec": 3.2,
+      "props": {
+        "publication": "REUTERS • DEC 2026",
+        "headline": "మొదటి మిలిటరీ హ్యూమనాయిడ్!",
+        "date": "ZHUHAI AIRSHOW • CHINA",
+        "quoteText": "China unveils life-size helmeted humanoid military robot ahead of the 16th Zhuhai Airshow.",
+        "highlightPhrase": "life-size helmeted humanoid military robot"
+      }
+    },
+    {
+      "id": "cutout",
+      "engine": "remotion",
+      "type": "pro_cutout",
+      "durationSec": 2.6,
+      "props": {
+        "cutout": "assets/images/mcafee_retro_antivirus.jpg",
+        "bigText": "ROBOT",
+        "title": "ఇది సినిమా కాదు!",
+        "kicker": "REAL"
+      }
+    },
+    {
+      "id": "timeline",
+      "engine": "remotion",
+      "type": "pro_timeline",
+      "durationSec": 4.5,
+      "props": {
+        "title": "రోబో సైన్యం టైమ్‌లైన్",
+        "items": [
+          {
+            "year": "2015",
+            "text": "మొదటి రోబో డాగ్ టెస్ట్",
+            "image": "assets/images/zhuhai_demolition_crawl.jpg"
+          },
+          {
+            "year": "2024",
+            "text": "రైఫిల్ తో రోబో తోడేళ్లు",
+            "image": "assets/images/zhuhai_teleop_center.jpg"
+          },
+          {
+            "year": "2026",
+            "text": "హ్యూమనాయిడ్ సోల్జర్ బయటికి!",
+            "image": "assets/images/zhuhai_humanoid_proving_ground.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "engine": "remotion",
+      "type": "pro_list",
+      "durationSec": 4.2,
+      "props": {
+        "title": "ఈ రోబో చేసే 3 పనులు",
+        "items": [
+          "నేల మీద పాకుతది",
+          "కవర్ తీసుకుంటది",
+          "బాంబులు అమర్చుతది"
+        ]
+      }
+    },
+    {
+      "id": "quote",
+      "engine": "remotion",
+      "type": "pro_quote",
+      "durationSec": 3.0,
+      "props": {
+        "image": "assets/images/mcafee_retro_antivirus.jpg",
+        "quote": "యుద్ధం రూపమే మారిపోతుంది",
+        "name": "Defense analyst",
+        "highlight": [
+          "మారిపోతుంది"
+        ]
+      }
+    },
+    {
+      "id": "chapter",
+      "engine": "remotion",
+      "type": "pro_chapter",
+      "durationSec": 2.2,
+      "props": {
+        "number": "02",
+        "title": "భారత్ ఏం చేస్తుంది?",
+        "subtitle": "DRDO రోబో ప్రాజెక్టులు",
+        "image": "assets/images/zhuhai_teleop_center.jpg"
+      }
+    },
+    {
+      "id": "cta",
+      "engine": "remotion",
+      "type": "pro_cta",
+      "durationSec": 3.0,
+      "props": {
+        "question": "రోబో సైన్యం మంచిదా? ప్రమాదమా?",
+        "highlight": [
+          "ప్రమాదమా?"
+        ],
+        "image": "assets/images/zhuhai_humanoid_proving_ground.jpg",
+        "subscribeText": "SUBSCRIBE"
+      }
+    }
+  ]
+}

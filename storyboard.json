@@ -1,117 +1,289 @@
 {
-  "$schema": "./storyboard.schema.json",
   "meta": {
-    "title": "హార్ట్ అటాక్ డ్రామా చేసి పారిపోయి... ఒక్క ఫోటోతో దొరికిన బిలియనీర్ — John McAfee (v2 Verified)",
+    "title": "చైనా రోబో సైన్యం vs ఇండియా డ్రోన్ సైన్యం — రేపటి యుద్ధం ఎవరిది?",
     "language": "te",
-    "burnCaptions": false,
-    "captionFont": "Noto Sans Telugu",
     "width": 1080,
     "height": 1920,
     "fps": 30,
+    "voiceSource": "tts",
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": false,
+    "voiceTrimSilence": true,
     "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.4,
+    "voiceMaxSilenceSec": 0.35,
     "bgMusic": "",
-    "bgMusicDb": -23.0,
-    "autoDarkBgm": true,
+    "bgMusicDb": -24.0,
+    "autoDarkBgm": false,
     "transitionSfx": "",
-    "transitionSfxVolume": 0.34,
+    "transitionSfxVolume": 0.3,
+    "captions": {
+      "enabled": true,
+      "mode": "script",
+      "wordsPerPage": 3,
+      "burn": false
+    },
+    "progressBar": true,
+    "burnCaptions": false,
     "media": [
       {
-        "kind": "image_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/John_McAfee_%2827920583266%29.jpg",
-        "maxSize": 1800,
-        "credit": "Gage Skidmore / Wikimedia Commons (CC BY-SA 2.0)",
-        "out": "assets/fetched/mcafee_full_shoulders.jpg"
+        "kind": "video_search",
+        "query": "Spot robot",
+        "out": "assets/fetched/v_robot_dog.mp4",
+        "provider": "wikimedia",
+        "durationSec": 5,
+        "maxHeight": 1080
       },
       {
-        "kind": "image_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/John_McAfee_%2827675686180%29.jpg",
-        "maxSize": 1800,
-        "credit": "Gage Skidmore / Wikimedia Commons (CC BY-SA 2.0)",
-        "out": "assets/fetched/mcafee_serious.jpg"
+        "kind": "image_search",
+        "query": "UCAV 2025 V-J Parade",
+        "out": "assets/fetched/military_drone.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "expect": "Chinese military drone at a parade"
       },
       {
-        "kind": "image_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/John_McAfee_Def_Con_%2814902350795%29.jpg",
-        "maxSize": 1800,
-        "credit": "DEF CON / Wikimedia Commons",
-        "out": "assets/fetched/mcafee_defcon.jpg"
+        "kind": "image_search",
+        "query": "Wing Loong drone",
+        "out": "assets/fetched/big_uav.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "expect": "Chinese Wing Loong military drone"
       },
       {
-        "kind": "image_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Police_in_Guatemala_City_Streets.jpg",
-        "maxSize": 1800,
-        "credit": "Wikimedia Commons",
-        "out": "assets/fetched/guatemala_police.jpg"
+        "kind": "image_search",
+        "query": "Indian Army soldiers Republic Day parade contingent",
+        "out": "assets/fetched/indian_army.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "expect": "Indian Army soldiers in Indian uniforms",
+        "avoid": [
+          "Yudh Abhyas"
+        ],
+        "optional": true,
+        "fallback": [
+          "assets/fetched/india_parade.jpg",
+          "assets/fetched/akash_launcher.jpg"
+        ]
       },
       {
-        "kind": "image_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Rio_Dulce%2C_Guatemala_2008.jpg",
-        "maxSize": 1600,
-        "credit": "Wikimedia Commons",
-        "out": "assets/fetched/rio_dulce_guatemala.jpg"
+        "kind": "image_search",
+        "query": "Indian Army drone",
+        "out": "assets/fetched/soldier_drone.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "expect": "Indian Army soldier or Indian military drone",
+        "optional": true,
+        "fallback": [
+          "assets/fetched/india_parade.jpg",
+          "assets/fetched/akash_launcher.jpg"
+        ]
       },
       {
-        "kind": "image_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Centre_Penitenciari_d%27Homes_de_Barcelona_%28la_Model%29%2C_situat_a_l%27Esquerra_de_l%27Eixample.jpg",
-        "maxSize": 1800,
-        "credit": "Barcelona Prison Archive / Wikimedia Commons",
-        "out": "assets/fetched/barcelona_prison.jpg"
+        "kind": "image_search",
+        "query": "Flag of India",
+        "out": "assets/fetched/flag_india.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "expect": "flag of India"
       },
       {
-        "kind": "web_screenshot",
-        "url": "https://en.wikipedia.org/wiki/John_McAfee",
-        "width": 660,
-        "height": 740,
-        "scrollToText": "Vice magazine",
-        "highlightText": ["Vice magazine", "Guatemala", "metadata", "arrested"],
-        "out": "assets/fetched/mcafee_wiki_vice.png"
+        "kind": "image_search",
+        "query": "Akash missile launcher Republic Day",
+        "out": "assets/fetched/akash_launcher.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": "assets/fetched/air_defence.jpg",
+        "expect": "Indian Akash missile launcher"
+      },
+      {
+        "kind": "image_search",
+        "query": "Zhuhai Airshow 2024 robot dog",
+        "out": "assets/fetched/pla_robot_dog.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/wolves_search.mp4",
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "Chinese military robot dog"
+      },
+      {
+        "kind": "image_search",
+        "query": "Indian Army Republic Day parade",
+        "out": "assets/fetched/india_parade.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/akash_launcher.jpg"
+        ],
+        "expect": "Indian Army soldiers marching"
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "China PLA robot dog rifle military exercise",
+        "out": "assets/fetched/wolves_search.mp4",
+        "expect": "Chinese military robot dog (robot wolf), ideally carrying a rifle",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/news2_robot_wolves.mp4",
+          "assets/fetched/news_robot_wolves.mp4",
+          "assets/fetched/pla_robot_dog.jpg",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: PLA robot-wolf exercise, discussed in our own narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Norinco humanoid robot soldier China",
+        "out": "assets/fetched/humanoid_search.mp4",
+        "expect": "Chinese humanoid (two-legged) robot soldier",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/news2_fuxi.mp4",
+          "assets/fetched/news_fuxi.mp4",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: China's humanoid robot soldier, discussed in our own narration",
+          "credit": "auto"
+        }
       },
       {
         "kind": "video_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Typing_example.ogv",
-        "startSec": 1,
-        "durationSec": 4.5,
-        "keepAudio": false,
-        "credit": "Wikimedia Commons",
-        "out": "assets/fetched/typing_cyber_clip.mp4"
-      }
-    ],
-    "cutouts": [
-      {
-        "src": "assets/fetched/mcafee_full_shoulders.jpg",
-        "cropBox": [0.16, 0.02, 0.90, 0.88],
-        "out": "assets/cutouts/mcafee_bw.png",
-        "grayscale": true,
-        "stickerBorder": 0
+        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+        "out": "assets/fetched/news2_fuxi.mp4",
+        "startSec": 0,
+        "durationSec": 6,
+        "pickBest": true,
+        "searchSec": 45,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/news_fuxi.mp4",
+          "assets/fetched/humanoid_search.mp4",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: China's humanoid robot soldier drill, discussed in our own narration",
+          "credit": "auto"
+        },
+        "expect": "Chinese humanoid robot soldier"
       },
       {
-        "src": "assets/fetched/mcafee_full_shoulders.jpg",
-        "cropBox": [0.16, 0.02, 0.90, 0.88],
-        "out": "assets/cutouts/mcafee_sticker.png",
-        "grayscale": true,
-        "stickerBorder": 14
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=-XYGbqnrTZw",
+        "out": "assets/fetched/news2_robot_wolves.mp4",
+        "startSec": 0,
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 90,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/wolves_search.mp4",
+          "assets/fetched/news_robot_wolves.mp4",
+          "assets/fetched/pla_robot_dog.jpg",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: PLA robot-wolf exercise, discussed in our own narration",
+          "credit": "auto"
+        },
+        "expect": "Chinese military robot dogs (robot wolves)"
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=htVdj6OBADk",
+        "out": "assets/fetched/news2_jiutian.mp4",
+        "startSec": 0,
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 45,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/news_jiutian.mp4",
+          "assets/images/bg_dark.png"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: Jiutian drone mothership first flight, discussed in our own narration",
+          "credit": "auto"
+        },
+        "expect": "Chinese Jiutian drone mothership aircraft"
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=yuADZrN8LAQ",
+        "out": "assets/fetched/news2_ashni.mp4",
+        "startSec": 0,
+        "durationSec": 6,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/news_ashni.mp4",
+          "assets/fetched/india_parade.jpg"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: Indian Army Ashni drone platoons, discussed in our own narration",
+          "credit": "auto"
+        },
+        "expect": "Indian Army soldiers flying small drones"
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=W1aZD4QgHZw",
+        "out": "assets/fetched/news2_sindoor.mp4",
+        "startSec": 0,
+        "durationSec": 6,
+        "pickBest": true,
+        "searchSec": 120,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/news_air_defence.mp4",
+          "assets/fetched/akash_launcher.jpg"
+        ],
+        "fairUse": {
+          "purpose": "news commentary: Operation Sindoor air defence, discussed in our own narration",
+          "credit": "auto"
+        },
+        "expect": "Indian air defence missile system"
       }
     ],
+    "cutouts": [],
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
-      "temperature": 1.15,
-      "style": "Speak fast, punchy, and gripping like a top Telangana / Hyderabadi YouTube Shorts storyteller dropping an unbelievable cyber-thriller twist to a friend — zero slow pauses, sharp hook energy from the first word, expressive human pitch variation, rising tension on the disguise escape and chilling final twist, ZERO news-anchor or robotic narrator tone:",
-      "whisperModel": "small",
-      "script": "ఒక దేశపు పోలీసుల కళ్లలో కారం కొట్టి, హార్ట్ అటాక్ నాటకం ఆడి పారిపోయిన ఒక బిలియనీర్... చివరికి ఒకే ఒక్క సెల్ఫీ ఫోటో వల్ల ఎలా దొరికిపోయిండో తెలుసా? ఆయనెవరో కాదు... మన కంప్యూటర్లను హ్యాకర్ల నుంచి కాపాడే ప్రపంచంలోనే మొదటి యాంటీవైరస్ కనిపెట్టిన జాన్ మెకాఫీ! వందల కోట్లు సంపాదించి, అమెరికా వదిలి బెలీజ్ అడవుల్లో సాయుధ బాడీగార్డులతో ఒక డాన్ లాగా బతికిండు! కానీ ఒక రోజు, తన పక్కింటి వ్యక్తి శవమై కనిపించగానే... పోలీసుల గన్ గురి మెకాఫీ వైపు తిరిగింది! అక్కడే సినిమాను మించిన ట్విస్ట్! జుట్టుకు రంగు వేసుకుని, దవడలో గమ్ పెట్టుకుని, కళ్ళముందే ఫేక్ హార్ట్ అటాక్ డ్రామా ఆడి... బోర్డర్ దాటి గ్వాటెమాలా పారిపోయిండు! పోలీసులు కూడా ఆయన్ని పట్టుకోలేకపోయిండ్రు... కానీ, అక్కడే ఒక చిన్న తప్పు! పరారీలో ఉండి ఒక రిపోర్టర్ కు సీక్రెట్ ఇంటర్వ్యూ ఇచ్చిండు. ఆ రిపోర్టర్ మెకాఫీతో దిగిన ఫోటోను ఆన్‌లైన్ లో పెట్టేసిండు... కానీ అందులోని జీపీఎస్ లొకేషన్ డిలీట్ చేయడం మర్చిపోయిండు! ప్రపంచానికే సైబర్ సెక్యూరిటీ నేర్పిన గాడ్ ఫాదర్... ఒకే ఒక్క ఫోటోలోని సీక్రెట్ డేటా వల్ల నిమిషాల్లో అరెస్ట్ అయిండు! తర్వాత స్పెయిన్ జైల్లో ఆయన అనుమానాస్పదంగా చనిపోయిండు... కానీ చనిపోయే ముందే ఆయన పెట్టిన ఒక్క పోస్ట్ చూస్తే మీకు మైండ్ బ్లాక్ అవుతది... నన్ను జైల్లో చంపేస్తే దాన్ని ఆత్మహత్య అనుకోకండి అని రాసిండు! ఇంతకీ అది ఆత్మహత్యా లేక మర్డరా? మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!"
+      "temperature": 1.1,
+      "style": "Speak like a calm, confident 28-year-old Telangana / Hyderabadi defence & tech YouTube creator telling a friend something surprising: clear and unhurried, natural pauses between ideas, a little punch on the twists, never rushed, never a stiff news-anchor or robotic tone:",
+      "script": "ఒక వైపు మనిషిలా నడిచే రోబో సైనికులు... ఇంకో వైపు ఆకాశం నిండా డ్రోన్లు! చైనా వర్సెస్ ఇండియా... రేపటి యుద్ధం ఎవరిది? చివరి వరకు చూడండ్రి... ఒక్క విషయంలో ఇండియా చాలా ముందుంది!\n\nముందు చైనా. నొరింకో కంపెనీ ఫూషీ అనే హ్యూమనాయిడ్ రోబోను బయటపెట్టింది. దూరంగా కూర్చున్న ఆపరేటర్ కదిలితే... రోబో అచ్చం అలాగే కదుల్తది!\n\nదానికంటే ముందే రోబో తోడేళ్లు వచ్చినయ్. డెబ్బై కిలోలు, వీపు మీద రైఫిల్!\n\nఆకాశంలో జియుటియన్ డ్రోన్ మదర్‌షిప్... ఆరు టన్నుల బరువు, డ్రోన్ల గుంపును ఒకేసారి వదుల్తది.\n\nసరే, మరి ఇండియా? ఇక్కడే ట్విస్ట్! ఇండియా రోబోలను కాదు... ప్రతి సైనికుడినే డ్రోన్ పైలట్ గా మారుస్తుంది! ప్రతి ఇన్‌ఫాంట్రీ బెటాలియన్ లో ఒక అశ్ని డ్రోన్ ప్లటూన్. రెండు వేల ఇరవై ఏడు కల్లా ప్రతి జవాన్ డ్రోన్ పైలటే. ఇంకా మన సొంత కామికాజీ డ్రోన్... నాగాస్త్ర!\n\nఇప్పుడు అసలు పాయింట్. చైనా రోబోలు ఇప్పటిదాకా డ్రిల్స్ లోనే. కానీ ఇండియా ఆపరేషన్ సిందూర్ లో నిజమైన డ్రోన్ యుద్ధమే చేసింది! పాకిస్తాన్ ఒక్క రాత్రిలో మూడు నాలుగు వందల డ్రోన్లు పంపితే... మన ఎయిర్ డిఫెన్స్ గాల్లోనే కూల్చేసింది.\n\nమరి మీ ఉద్దేశంలో... రేపటి యుద్ధం గెలిచేది రోబో సైన్యమా? డ్రోన్ సైన్యమా? కామెంట్ లో చెప్పండ్రి!"
     },
     "thumbnail": {
-      "badge": "CYBER KING • CAUGHT BY 1 PHOTO",
-      "headline": "యాంటీవైరస్ కనిపెట్టి... ఒక్క ఫోటోతో దొరికిపోయాడు!",
-      "stat": "FAKE HEART ATTACK → EXIF GPS → SPAIN",
-      "image": "assets/fetched/mcafee_serious.jpg"
+      "badge": "CHINA vs INDIA",
+      "headline": "రోబో సైన్యం vs డ్రోన్ సైన్యం!",
+      "stat": "ROBOT WOLVES • ASHNI DRONES",
+      "image": "assets/images/zhuhai_humanoid_proving_ground.jpg"
     },
     "theme": {
       "background": "#0B0E14",
@@ -122,325 +294,394 @@
       "textMuted": "#CBD5E1",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
       "filmGrain": true
-    }
+    },
+    "sources": {
+      "facts": [
+        "Fuxi humanoid (NORINCO, Aug 2026): https://en.people.cn/n3/2026/0819/c90000-20490139.html",
+        "Robot wolves in PLA drill (~70 kg, QBZ-191 rifle, Jul 2025): https://en.people.cn/n3/2025/0716/c90000-20340789.html",
+        "Jiutian first flight 11 Dec 2025, 25 m wingspan, 6 t payload: https://theaviationist.com/2025/12/11/china-jiutian-drone-mothership/",
+        "Ashni platoon in every infantry battalion; 100% infantry drone-proficient by 2027: https://ianslive.in/indian-army-raises-drone-warriors-in-a-year-every-formation-now-has-ashni-platoon--20260505201810",
+        "Nagastra-1 indigenous loitering munition (Solar Industries): https://theprint.in/world/indian-army-inducts-indigenous-nagastra-1-kamikaze-drones-from-solar-industries/2132156",
+        "Pakistan used 300-400 drones at 36 locations (MEA briefing, 9 May 2025): https://www.business-standard.com/external-affairs-defence-security/news/pakistan-drone-attack-attempt-turkey-drones-civilian-sirspace-mea-brief-125050900142_1.html"
+      ],
+      "media": "Fetched in CI from Wikimedia Commons / Openverse / Pexels / Pixabay only (no YouTube). Each file's source URL, author and license are written to out/media_manifest.json. assets/images/zhuhai_* are the channel's own images."
+    },
+    "sound": {
+      "music": "auto",
+      "musicDb": -15,
+      "sfx": true
+    },
+    "fairUse": {
+      "maxClipSec": 6,
+      "maxSharePct": 50,
+      "note": "News excerpts: each on screen for 4s or less at a time, muted, resized into frames/cards under our own Telugu commentary, on-screen 'Source:' credit, credits.txt in the description. Clip windows are auto-picked to skip channel title cards."
+    },
+    "pacing": "calm"
   },
   "scenes": [
     {
-      "id": "hook_kinetic_wall",
+      "id": "hook",
       "engine": "remotion",
-      "type": "kinetic_text_wall_cutout",
-      "durationSec": 3.6,
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "repeatPhrase": "FAKE HEART ATTACK // EXIF GPS",
-        "highlightPhrase": "ఒక్క సెల్ఫీతో దొరికిన బిలియనీర్!",
-        "bottomSubtitle": "పోలీసులను బురిడీ కొట్టి... ఒక్క ఫోటో వల్ల దొరికిండు!",
-        "subjectCutout": "assets/cutouts/mcafee_bw.png",
-        "bgTint": "#881313",
-        "highlightColor": "#FACC15"
-      }
+        "media": "assets/fetched/news2_fuxi.mp4",
+        "focusX": 35,
+        "kicker": "CHINA 🇨🇳",
+        "sticker": "రోబో సైనికులు 🤖",
+        "grade": "tech"
+      },
+      "mood": "tension"
     },
     {
-      "id": "antivirus_origin_retro",
+      "id": "drones_sky",
       "engine": "remotion",
-      "type": "vox_fast_flash",
-      "anchorText": "జాన్ మెకాఫీ",
-      "durationSec": 3.8,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
       "props": {
-        "image": "assets/images/mcafee_retro_antivirus.jpg",
-        "badge": "1987 • FIRST ANTIVIRUS",
-        "title": "యాంటీవైరస్ కనిపెట్టిన జాన్ మెకాఫీ!",
-        "motion": "punch_in"
-      }
-    },
-    {
-      "id": "map_usa_to_belize",
-      "engine": "map",
-      "type": "flyover",
-      "anchorText": "బెలీజ్ అడవుల్లో",
-      "durationSec": 3.8,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "style": "voyager",
-        "accent": "#DC2626",
-        "title": "అమెరికా → బెలీజ్ అడవులు",
-        "subtitle": "వందల కోట్లు సంపాదించి అడవిలోకి",
-        "from": [-88.0, 24.5, 4.3],
-        "to": [-88.6, 17.4, 6.2],
-        "fromPitch": 15,
-        "toPitch": 36,
-        "fromBearing": 0,
-        "toBearing": 0,
-        "route": [
-          [-80.1918, 25.7617],
-          [-85.2, 21.6],
-          [-88.4976, 17.1899]
-        ],
-        "markers": [
-          { "lng": -80.1918, "lat": 25.7617, "label": "అమెరికా" },
-          { "lng": -88.4976, "lat": 17.1899, "label": "బెలీజ్ అడవులు" }
-        ]
-      }
-    },
-    {
-      "id": "belize_compound_band",
-      "engine": "remotion",
-      "type": "vox_color_band",
-      "anchorText": "సాయుధ బాడీగార్డులతో",
-      "durationSec": 3.8,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "kicker": "BELIZE JUNGLE COMPOUND",
-        "headline": "సాయుధ గార్డులతో ఒక డాన్ లాగా బతికిండు!",
-        "bandColor": "#F5C518",
-        "bandSkew": -3,
-        "bgImage": "assets/images/mcafee_belize_compound.jpg",
-        "fgCutout": "assets/cutouts/mcafee_bw.png",
-        "fgDirection": "rise"
-      }
-    },
-    {
-      "id": "belize_murder_dossier",
-      "engine": "remotion",
-      "type": "doc_classified_dossier",
-      "anchorText": "పక్కింటి వ్యక్తి",
-      "durationSec": 3.8,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "evidenceImage": "assets/images/mcafee_belize_compound.jpg",
-        "evidenceCaption": "AMBERGRIS CAYE, BELIZE • NOV 2012",
-        "caseCode": "CASE FILE // BELIZE 2012",
-        "stampText": "WANTED",
-        "lensTarget": "NOV 2012",
-        "footerStatus": "NEIGHBOR MURDER INVESTIGATION",
-        "lines": [
-          { "text": "SCENE: AMBERGRIS CAYE BEACH VILLA", "redacted": false },
-          { "text": "INCIDENT: NEIGHBOR FOUND SHOT DEAD", "redacted": true, "peel": true },
-          { "text": "POLICE TARGET: JOHN MCAFEE MANHUNT", "highlight": true }
-        ]
-      }
-    },
-    {
-      "id": "disguise_escape_board",
-      "engine": "remotion",
-      "type": "vox_detective_board",
-      "anchorText": "సినిమాను మించిన",
-      "durationSec": 4.2,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "title": "సినిమాను మించిన ఎస్కేప్ ప్లాన్!",
-        "backgroundImage": "assets/images/mcafee_belize_compound.jpg",
-        "nodes": [
-          {
-            "image": "assets/fetched/mcafee_defcon.jpg",
-            "label": "వేషం మార్చిండు",
-            "sublabel": "జుట్టుకు రంగు & దవడలో గమ్"
-          },
-          {
-            "image": "assets/fetched/guatemala_police.jpg",
-            "label": "ఫేక్ హార్ట్ అటాక్",
-            "sublabel": "పోలీసుల కళ్లముందే డ్రామా"
-          },
-          {
-            "image": "assets/fetched/rio_dulce_guatemala.jpg",
-            "label": "బోర్డర్ క్రాస్!",
-            "sublabel": "గ్వాటెమాలాలోకి పలాయనం"
-          }
-        ]
-      }
-    },
-    {
-      "id": "cctv_guatemala_patrol",
-      "engine": "remotion",
-      "type": "cctv_target_hud",
-      "anchorText": "గ్వాటెమాలా పారిపోయిండు",
-      "durationSec": 3.4,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "image": "assets/fetched/guatemala_police.jpg",
-        "timestamp": "23:41:09 • BORDER CAM",
-        "matchLabel": "BORDER CROSSED",
-        "caption": "పోలీసుల కళ్లముందే గ్వాటెమాలా పారిపోయిండు!"
-      }
-    },
-    {
-      "id": "rio_dulce_hideout_flash",
-      "engine": "remotion",
-      "type": "vox_fast_flash",
-      "anchorText": "చిన్న తప్పు",
-      "durationSec": 3.4,
-      "transition": "cut",
-      "props": {
-        "image": "assets/fetched/rio_dulce_guatemala.jpg",
-        "badge": "RIO DULCE • GUATEMALA",
-        "title": "కానీ... అక్కడే ఒక చిన్న తప్పు!",
-        "motion": "pan_right"
-      }
-    },
-    {
-      "id": "wiki_vice_interview",
-      "engine": "remotion",
-      "type": "doc_web_footage_card",
-      "anchorText": "సీక్రెట్ ఇంటర్వ్యూ",
-      "durationSec": 3.8,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "image": "assets/fetched/mcafee_wiki_vice.png",
-        "imageFit": "contain",
-        "pageBg": "#FFFFFF",
-        "urlLabel": "en.wikipedia.org/wiki/John_McAfee",
-        "badge": "VICE INTERVIEW",
-        "headline": "పరారీలో ఉండి రిపోర్టర్ కు ఇంటర్వ్యూ!",
-        "subtext": "ఆ ఒక్క సెల్ఫీ ఫోటోనే మొత్తం ప్లాన్ ను కూల్చేసింది",
-        "credit": "Source: Wikipedia"
-      }
-    },
-    {
-      "id": "exif_gps_phone_leak",
-      "engine": "remotion",
-      "type": "ui_kinetic_phone",
-      "anchorText": "జీపీఎస్ లొకేషన్",
-      "durationSec": 4.2,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "breakingTag": "EXIF METADATA LEAKED",
-        "breakingTitle": "ఫోటోలో జీపీఎస్ లొకేషన్ బయటపడింది!",
-        "screenImage": "assets/images/mcafee_exif_trace.jpg",
-        "exifLines": [
-          "CAMERA: iPhone 4S // VICE PHOTO",
-          "GPS LAT: 15° 39' 29.4\" N",
-          "GPS LON: 88° 59' 31.8\" W",
-          "TARGET: RIO DULCE, GUATEMALA"
-        ],
-        "quoteHighlight": "GPS: 15.658° N, 88.994° W — CAUGHT!",
-        "accentColor": "#38BDF8"
-      }
-    },
-    {
-      "id": "cyber_typing_footage",
-      "engine": "ffmpeg",
-      "type": "raw_clip",
-      "input": "assets/fetched/typing_cyber_clip.mp4",
-      "anchorText": "సైబర్ సెక్యూరిటీ",
-      "durationSec": 3.2,
-      "transition": "cut",
-      "props": {
-        "fit": "cover",
-        "vignette": true,
-        "filmGrain": true,
-        "sourceCredit": "Source: Wikimedia Commons"
-      }
-    },
-    {
-      "id": "arrested_red_circle",
-      "engine": "remotion",
-      "type": "vox_red_circle_news",
-      "anchorText": "నిమిషాల్లో అరెస్ట్",
-      "durationSec": 4.0,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "topBanner": "DEC 2012 • ARRESTED",
-        "masthead": "GLOBAL CYBER ARCHIVE",
-        "date": "GUATEMALA CITY • DEC 5, 2012",
-        "subjectCutout": "assets/cutouts/mcafee_bw.png",
-        "insetPhoto": "assets/fetched/rio_dulce_guatemala.jpg",
-        "headline": "ఒక్క ఫోటో మెటాడేటాతో అరెస్ట్!",
-        "highlightedText": "ఒక్క ఫోటో మెటాడేటాతో అరెస్ట్",
-        "subcopy": "యాంటీవైరస్ గాడ్ ఫాదర్ ను నిమిషాల్లో ట్రాక్ చేసిన గ్వాటెమాలా పోలీసులు.",
-        "circleColor": "#B91C1C"
-      }
-    },
-    {
-      "id": "spain_prison_quote",
-      "engine": "remotion",
-      "type": "doc_dark_news_quote_inset",
-      "anchorText": "స్పెయిన్ జైల్లో",
-      "durationSec": 4.0,
-      "transition": "fade",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "publication": "BARCELONA PRISON • 2021",
-        "headline": "స్పెయిన్ జైల్లో అనుమానాస్పద మరణం!",
-        "date": "JUNE 23, 2021",
-        "quoteText": "Getting subtle messages from U.S. officials... If I suicide myself, I didn't. I was whackd.",
-        "highlightPhrase": "If I suicide myself, I didn't.",
-        "insetImage": "assets/fetched/barcelona_prison.jpg"
-      }
-    },
-    {
-      "id": "whackd_warning_spotlight",
-      "engine": "remotion",
-      "type": "spotlight_evidence",
-      "anchorText": "చనిపోయే ముందే",
-      "durationSec": 4.0,
-      "transition": "smoothleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "image": "assets/fetched/mcafee_serious.jpg",
-        "badge": "CHILLING TWEET • 2019",
-        "title": "చనిపోయే ముందే సీక్రెట్ వార్నింగ్!",
-        "matchLabel": "ఆత్మహత్య అనుకోకండి — $WHACKD",
-        "subtitle": "నన్ను జైల్లో చంపేస్తే దాన్ని ఆత్మహత్య అనుకోకండి అని ముందే రాసిండు!",
-        "focusX": 50,
-        "focusY": 42,
-        "accent": "#DC2626",
-        "highlight": "#F5C518"
-      }
-    },
-    {
-      "id": "mcafee_timeline",
-      "engine": "remotion",
-      "type": "vox_timeline_scroll",
-      "anchorText": "ఆత్మహత్యా లేక",
-      "durationSec": 3.8,
-      "transition": "wipeleft",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "title": "జాన్ మెకాఫీ — వైల్డ్ టైమ్‌లైన్",
         "items": [
           {
-            "year": "1987",
-            "label": "ప్రపంచంలోనే మొదటి యాంటీవైరస్ — బిలియనీర్ రైజ్",
-            "image": "assets/images/mcafee_retro_antivirus.jpg"
+            "media": "assets/fetched/news2_jiutian.mp4",
+            "from": "left",
+            "label": "ఆకాశంలో"
           },
           {
-            "year": "2012",
-            "label": "హార్ట్ అటాక్ ఎస్కేప్ & EXIF ఫోటోతో అరెస్ట్",
-            "image": "assets/images/mcafee_exif_trace.jpg"
-          },
-          {
-            "year": "2021",
-            "label": "స్పెయిన్ జైల్లో మిస్టరీ మరణం — వార్నింగ్ పోస్ట్",
-            "image": "assets/fetched/barcelona_prison.jpg"
+            "media": "assets/fetched/soldier_drone.jpg",
+            "from": "right",
+            "label": "డ్రోన్లు 🚁",
+            "atSec": 0.7
           }
-        ]
-      }
+        ],
+        "grade": "tech"
+      },
+      "anchorText": "ఇంకో వైపు"
     },
     {
-      "id": "ending_mystery_cta",
+      "id": "versus",
       "engine": "remotion",
-      "type": "parallax_showcase",
-      "anchorText": "కామెంట్ లో",
-      "durationSec": 4.2,
-      "transition": "dissolve",
-      "transitionDurationSec": 0.3,
+      "type": "pro_versus",
+      "durationSec": 3.0,
+      "transition": "cut",
       "props": {
-        "image": "assets/fetched/mcafee_defcon.jpg",
-        "badge": "MYSTERY UNSOLVED",
-        "title": "ఇది ఆత్మహత్యా లేక మర్డరా?",
-        "caption": "మీరేమనుకుంటుండ్రో కామెంట్ లో చెప్పండ్రి!",
-        "accent": "#DC2626"
-      }
+        "a": {
+          "media": "assets/fetched/military_drone.jpg",
+          "label": "CHINA 🇨🇳"
+        },
+        "b": {
+          "media": "assets/fetched/indian_army.jpg",
+          "label": "INDIA 🇮🇳"
+        },
+        "prompt": "రేపటి యుద్ధం ఎవరిది?"
+      },
+      "anchorText": "చైనా వర్సెస్",
+      "mood": "tension"
+    },
+    {
+      "id": "teaser",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "title": "చివరి వరకు చూడండ్రి 👀",
+        "items": [
+          {
+            "media": "assets/fetched/big_uav.jpg",
+            "from": "left"
+          },
+          {
+            "media": "assets/fetched/news2_robot_wolves.mp4",
+            "from": "right",
+            "aspect": 0.9
+          },
+          {
+            "media": "assets/fetched/india_parade.jpg",
+            "from": "left",
+            "label": "ఇండియా ముందు!"
+          }
+        ]
+      },
+      "anchorText": "చివరి వరకు"
+    },
+    {
+      "id": "fuxi",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/fetched/news2_fuxi.mp4",
+        "kicker": "CHINA • NORINCO • AUG 2026",
+        "label": "'ఫూషీ' హ్యూమనాయిడ్ రోబో",
+        "grade": "tech"
+      },
+      "anchorText": "ముందు చైనా.",
+      "mood": "tension"
+    },
+    {
+      "id": "fuxi_avatar",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/news2_fuxi.mp4",
+        "startSec": 3,
+        "focusX": 40,
+        "speed": 0.85,
+        "kicker": "AVATAR MODE 🎮",
+        "sticker": "ఆపరేటర్ = రోబో",
+        "grade": "tech"
+      },
+      "anchorText": "దూరంగా కూర్చున్న"
+    },
+    {
+      "id": "robot_wolves",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/fetched/news2_robot_wolves.mp4",
+        "focusY": 60,
+        "sticker": "రోబో తోడేళ్లు 🐺",
+        "grade": "tech"
+      },
+      "anchorText": "దానికంటే ముందే"
+    },
+    {
+      "id": "wolf_weight",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/wolves_search.mp4",
+        "kicker": "ROBOT WOLF",
+        "value": 70,
+        "suffix": "kg",
+        "label": "వీపు మీద రైఫిల్!",
+        "from": "right",
+        "grade": "tech"
+      },
+      "anchorText": "డెబ్బై"
+    },
+    {
+      "id": "jiutian",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/fetched/news2_jiutian.mp4",
+        "kicker": "CHINA • FIRST FLIGHT • DEC 2025",
+        "label": "జియుటియన్ డ్రోన్ మదర్‌షిప్",
+        "grade": "tech"
+      },
+      "anchorText": "ఆకాశంలో జియుటియన్"
+    },
+    {
+      "id": "jiutian_payload",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/big_uav.jpg",
+        "kicker": "JIUTIAN",
+        "value": 6,
+        "suffix": "టన్నులు",
+        "label": "డ్రోన్ల గుంపు ఒకేసారి",
+        "from": "left",
+        "grade": "tech"
+      },
+      "anchorText": "ఆరు టన్నుల"
+    },
+    {
+      "id": "twist",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/india_parade.jpg",
+        "kicker": "INDIA 🇮🇳",
+        "sticker": "ఇక్కడే ట్విస్ట్ 🔥",
+        "fx": [
+          "rgb_pulse"
+        ],
+        "grade": "proud"
+      },
+      "anchorText": "సరే, మరి",
+      "mood": "reveal"
+    },
+    {
+      "id": "soldier_pilot",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "items": [
+          {
+            "media": "assets/fetched/indian_army.jpg",
+            "from": "left",
+            "label": "సైనికుడు"
+          },
+          {
+            "media": "assets/fetched/soldier_drone.jpg",
+            "from": "right",
+            "label": "= డ్రోన్ పైలట్ 🎯",
+            "atSec": 1.0
+          }
+        ],
+        "grade": "proud"
+      },
+      "anchorText": "ఇండియా రోబోలను",
+      "mood": "drive"
+    },
+    {
+      "id": "ashni_platoon",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/news2_ashni.mp4",
+        "kicker": "INDIA • ASHNI PLATOON",
+        "label": "ప్రతి బెటాలియన్ లో డ్రోన్ ప్లటూన్",
+        "grade": "proud"
+      },
+      "anchorText": "ప్రతి ఇన్ఫాంట్రీ బెటాలియన్"
+    },
+    {
+      "id": "target_2027",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/news2_ashni.mp4",
+        "startSec": 3,
+        "kicker": "TARGET 2027",
+        "value": 100,
+        "suffix": "%",
+        "label": "ప్రతి జవాన్ డ్రోన్ పైలట్",
+        "from": "left",
+        "grade": "proud"
+      },
+      "anchorText": "రెండు వేల ఇరవై"
+    },
+    {
+      "id": "nagastra",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "bg": "assets/fetched/flag_india.jpg",
+        "items": [
+          {
+            "media": "assets/fetched/soldier_drone.jpg",
+            "from": "bottom",
+            "label": "నాగాస్త్ర 🇮🇳 మేడ్ ఇన్ ఇండియా",
+            "focusX": 45
+          }
+        ],
+        "grade": "proud"
+      },
+      "anchorText": "ఇంకా మన సొంత"
+    },
+    {
+      "id": "real_point",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "a": {
+          "media": "assets/fetched/news2_robot_wolves.mp4",
+          "label": "చైనా: డ్రిల్స్ లోనే"
+        },
+        "b": {
+          "media": "assets/fetched/news2_sindoor.mp4",
+          "label": "ఇండియా: నిజమైన యుద్ధం",
+          "zoom": 1.15
+        }
+      },
+      "anchorText": "ఇప్పుడు అసలు పాయింట్"
+    },
+    {
+      "id": "sindoor",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/news2_sindoor.mp4",
+        "kicker": "OPERATION SINDOOR • MAY 2025",
+        "label": "నిజమైన డ్రోన్ యుద్ధం",
+        "grade": "danger"
+      },
+      "anchorText": "కానీ ఇండియా ఆపరేషన్",
+      "mood": "drive"
+    },
+    {
+      "id": "pak_drones",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/news2_sindoor.mp4",
+        "startSec": 3,
+        "kicker": "MEA BRIEFING • 9 MAY 2025",
+        "prefix": "300-",
+        "value": 400,
+        "label": "ఒక్క రాత్రిలో డ్రోన్లు",
+        "from": "right",
+        "grade": "danger"
+      },
+      "anchorText": "పాకిస్తాన్ ఒక్క రాత్రిలో"
+    },
+    {
+      "id": "shot_down",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/fetched/akash_launcher.jpg",
+        "kicker": "AIR DEFENCE",
+        "sticker": "గాల్లోనే కూల్చేసింది 💥",
+        "motion": "handheld",
+        "grade": "proud"
+      },
+      "anchorText": "మన ఎయిర్ డిఫెన్స్",
+      "mood": "proud"
+    },
+    {
+      "id": "cta",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "a": {
+          "media": "assets/fetched/military_drone.jpg",
+          "label": "రోబో సైన్యమా? 🤖"
+        },
+        "b": {
+          "media": "assets/fetched/soldier_drone.jpg",
+          "label": "డ్రోన్ సైన్యమా? 🚁"
+        },
+        "prompt": "కామెంట్ లో చెప్పండి 👇",
+        "promptAtSec": 1.5
+      },
+      "anchorText": "మరి మీ ఉద్దేశంలో",
+      "mood": "calm"
     }
   ]
 }

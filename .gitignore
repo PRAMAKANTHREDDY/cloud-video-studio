@@ -22,3 +22,6 @@ assets/fetched/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local secrets for render_local.py (never commit)
+.env

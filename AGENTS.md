@@ -2,6 +2,15 @@
 
 This repository renders multi-engine videos **100% in GitHub Actions** using **clip-level matrix parallelism** (`plan-clips` → parallel `render-clip` / `render-manim` → `stitch-video`). It is specifically designed for an **8 GB non-GPU laptop** where local rendering is strictly forbidden.
 
+## 0. Pro templates + QA (read first — `docs/PRO_TEMPLATES.md`)
+
+- New scenes MUST use the `pro_*` templates (built on `engines/remotion/src/core`). Legacy templates trigger validator warning R4.
+- New templates MUST take sizes from `useLayout()` and motion from `core/motion.ts`; never hard-code px font sizes.
+- Telugu captions: `meta.captions = { enabled: true, mode: "script" }` (script-timed, no Whisper).
+- Always set `meta.voiceSource` ("tts" | "parts" | "file") when voice parts exist.
+- Shorts pacing: a visual change every 1-3 s; hook <= 3 s; end on a comment-driving question (`pro_cta`).
+- After a render, read `qa-report-*` (black gaps, frozen frames, empty frames, loudness, captions).
+
 ---
 
 ## 1. Golden Rules (Zero Heavy Load on Local Laptop)

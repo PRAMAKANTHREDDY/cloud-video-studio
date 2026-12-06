@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "title": "AI వాయిస్ క్లోన్ స్కామ్: 3 సెకన్లు చాలు!",
+    "language": "te",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "voiceSource": "tts",
+    "voiceover": "",
+    "voicePartsDir": "assets/voice_parts",
+    "voiceTrimSilence": true,
+    "voiceSpeed": 1.0,
+    "voiceTargetRmsDb": -16.0,
+    "voiceMaxSilenceSec": 0.35,
+    "bgMusic": "",
+    "bgMusicDb": -24.0,
+    "autoDarkBgm": false,
+    "transitionSfx": "",
+    "transitionSfxVolume": 0.3,
+    "captions": {
+      "enabled": true,
+      "mode": "script",
+      "wordsPerPage": 3
+    },
+    "progressBar": true,
+    "burnCaptions": false,
+    "media": [
+      {
+        "kind": "image_search",
+        "query": "woman talking on mobile phone",
+        "out": "assets/fetched/phone_woman.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "man using smartphone night",
+        "out": "assets/fetched/man_phone.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "old woman phone call",
+        "out": "assets/fetched/mother_phone.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "Indian family together home",
+        "out": "assets/fetched/family.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "laptop computer dark room",
+        "out": "assets/fetched/laptop.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "elderly couple India",
+        "out": "assets/fetched/parents.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "hacker hoodie laptop",
+        "out": "assets/fetched/hacker.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "Indian rupee banknotes",
+        "out": "assets/fetched/rupees.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      },
+      {
+        "kind": "image_search",
+        "query": "smartphone in hand",
+        "out": "assets/fetched/phone_hand.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png"
+      }
+    ],
+    "cutouts": [],
+    "tts": {
+      "enabled": true,
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Charon",
+      "temperature": 1.1,
+      "style": "Speak like an urgent but caring 28-year-old Hyderabadi / Telangana urban creator warning their own family: conversational, clear, a little tense and worried on the scam part, calm and reassuring on the fix, natural pauses, natural and human, like talking to your own family:",
+      "script": "అన్నోన్ నంబర్ నుండి కాల్ వస్తే 3 సెకన్లు మాట్లాడినా చాలు... మీ గొంతుతోనే మీ అమ్మనాన్నలని మోసం చేయొచ్చు!\n\nఇది ఎట్ల జరుగుతదంటే... మీకు ఒక కొత్త నంబర్ నుండి కాల్ వస్తది. మీరు లిఫ్ట్ చేసి 'హలో... ఎవరు మాట్లాడుతుండ్రు?' అని అంటారు. అటు నుండి ఏం సౌండ్ రాదు, కాల్ కట్ అయిపోతది. మీరు రాంగ్ నంబర్ అనుకుని వదిలేస్తరు.\n\nకానీ ఆ 3 సెకన్ల మీ వాయిస్ని స్కామర్లు రికార్డ్ చేసి, AI లో వేస్తరు. అంతే! ఆ AI అచ్చం మీ గొంతులాగే మాట్లాడటం మొదలుపెడతది. ఇక వాళ్లు మీ అమ్మకో, నాన్నకో కాల్ చేసి... మీ గొంతుతోనే ఏడుస్తూ 'అమ్మా నాకు యాక్సిడెంట్ అయింది, అర్జెంట్గా ఇరవై వేలు పంపు' అని అడుగుతరు. సొంత బిడ్డ గొంతు వినగానే ఎవరైనా కంగారు పడి డబ్బులు పంపేస్తరు!\n\nదీని నుండి తప్పించుకోవాలంటే ఒక చిన్న పని చేయండి. ఇవాళే మీ ఇంట్లో వాళ్లతో ఒక 'సీక్రెట్ కోడ్ వర్డ్' ఫిక్స్ చేసుకోండి. ఎవరైనా ఇట్లా ఫోన్ చేసి అర్జెంట్గా డబ్బులు అడిగితే, ఆ కోడ్ వర్డ్ అడగాలి. లేదంటే వెంటనే కాల్ కట్ చేసి, వాళ్ల ఒరిజినల్ నంబర్కి తిరిగి కాల్ చేసి కన్ఫర్మ్ చేసుకోవాలి.\n\nఈ మధ్య ఈ మోసాలు మస్తు పెరిగిపోయినయి. జర జాగ్రత్త! ఈ వీడియోని ఇప్పుడే మీ ఫ్యామిలీ వాట్సాప్ గ్రూప్లో షేర్ చేయండి."
+    },
+    "thumbnail": {
+      "badge": "CHINA vs INDIA",
+      "headline": "రోబో సైన్యం vs డ్రోన్ సైన్యం!",
+      "stat": "ROBOT WOLVES • ASHNI DRONES",
+      "image": "assets/images/zhuhai_humanoid_proving_ground.jpg"
+    },
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#F5C518",
+      "accentSecondary": "#DC2626",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#CBD5E1",
+      "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
+      "filmGrain": true
+    },
+    "sources": {
+      "facts": [
+        "AI voice-cloning scams need only seconds of audio (McAfee 'Beware the Artificial Impostor' report, 2023): https://www.mcafee.com/ai/news/ai-voice-scam/"
+      ]
+    },
+    "sound": {
+      "music": "auto",
+      "musicDb": -15,
+      "sfx": true
+    },
+    "pacing": "calm"
+  },
+  "scenes": [
+    {
+      "id": "hook_ring",
+      "engine": "remotion",
+      "type": "pro_phone",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "caller": "Unknown Number",
+        "number": "+91 7••••• ••412",
+        "bg": "assets/fetched/phone_woman.jpg",
+        "silent": "1"
+      },
+      "mood": "tension"
+    },
+    {
+      "id": "hook_3sec",
+      "engine": "remotion",
+      "type": "pro_voiceclone",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "mode": "record",
+        "redAtSec": 0.3,
+        "sticker": "3 సెకన్ల వాయిస్ 🎙️",
+        "bg": "assets/fetched/phone_woman.jpg"
+      },
+      "anchorText": "3 సెకన్లు మాట్లాడినా"
+    },
+    {
+      "id": "hook_parents",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "items": [
+          {
+            "media": "assets/fetched/parents.jpg",
+            "from": "right",
+            "label": "మీ అమ్మనాన్నలు 😟"
+          }
+        ]
+      },
+      "anchorText": "మీ గొంతుతోనే మీ అమ్మనాన్నలని"
+    },
+    {
+      "id": "trap_ring",
+      "engine": "remotion",
+      "type": "pro_phone",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "caller": "Unknown Number",
+        "number": "+91 9••••• ••087",
+        "bg": "assets/fetched/man_phone.jpg",
+        "sticker": "కొత్త నంబర్ 📞",
+        "stickerAtSec": 1.2
+      },
+      "anchorText": "ఇది ఎట్ల జరుగుతదంటే",
+      "mood": "tension"
+    },
+    {
+      "id": "trap_hello",
+      "engine": "remotion",
+      "type": "pro_phone",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "caller": "Unknown Number",
+        "number": "+91 9••••• ••087",
+        "bg": "assets/fetched/man_phone.jpg",
+        "answerAtSec": 0,
+        "silent": "1",
+        "bubble": "హలో... ఎవరు మాట్లాడుతుండ్రు? 🤔",
+        "bubbleAtSec": 0.4,
+        "ring": false
+      },
+      "anchorText": "మీరు లిఫ్ట్ చేసి"
+    },
+    {
+      "id": "trap_cut",
+      "engine": "remotion",
+      "type": "pro_phone",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "caller": "Unknown Number",
+        "number": "+91 9••••• ••087",
+        "bg": "assets/fetched/man_phone.jpg",
+        "answerAtSec": 0,
+        "silent": "1",
+        "hangupAtSec": 1.6,
+        "ring": false
+      },
+      "anchorText": "అటు నుండి ఏం సౌండ్ రాదు"
+    },
+    {
+      "id": "trap_wrong",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/man_phone.jpg",
+        "sticker": "రాంగ్ నంబర్ అనుకుంటే... ❌",
+        "motion": "push_in"
+      },
+      "anchorText": "మీరు రాంగ్ నంబర్ అనుకుని"
+    },
+    {
+      "id": "clone_record",
+      "engine": "remotion",
+      "type": "pro_voiceclone",
+      "durationSec": 3.0,
+      "transition": "glitch",
+      "props": {
+        "mode": "clone",
+        "labelIn": "మీ 3 సెకన్ల వాయిస్",
+        "labelOut": "AI గొంతు = మీ గొంతు",
+        "sticker": "AI స్కామ్ 🤖",
+        "stickerAtSec": 1.6,
+        "bg": "assets/fetched/hacker.jpg"
+      },
+      "anchorText": "కానీ ఆ 3 సెకన్ల",
+      "mood": "heartbeat"
+    },
+    {
+      "id": "clone_same",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "anchorText": "అంతే!",
+      "mood": "heartbeat",
+      "props": {
+        "media": "assets/fetched/hacker.jpg",
+        "kicker": "AI VOICE CLONE",
+        "sticker": "అచ్చం మీ గొంతులాగే 😱",
+        "fx": [
+          "rgb_pulse"
+        ]
+      }
+    },
+    {
+      "id": "clone_call",
+      "engine": "remotion",
+      "type": "pro_phone",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "caller": "Unknown Number",
+        "number": "+91 8••••• ••930",
+        "bg": "assets/fetched/mother_phone.jpg",
+        "answerAtSec": 1.0,
+        "bubble": "😭 అమ్మా నాకు యాక్సిడెంట్ అయింది!",
+        "bubbleAtSec": 1.3,
+        "bubbleSide": "right",
+        "tint": "#2A0A0E"
+      },
+      "anchorText": "ఇక వాళ్లు మీ అమ్మకో",
+      "mood": "heartbeat"
+    },
+    {
+      "id": "clone_pay",
+      "engine": "remotion",
+      "type": "pro_payment",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "amount": 20000,
+        "bg": "assets/fetched/rupees.jpg",
+        "warnAtSec": 2.0
+      },
+      "anchorText": "అర్జెంట్గా ఇరవై వేలు",
+      "mood": "heartbeat"
+    },
+    {
+      "id": "clone_panic",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "items": [
+          {
+            "media": "assets/fetched/mother_phone.jpg",
+            "from": "left",
+            "label": "సొంత బిడ్డ గొంతు 😢"
+          },
+          {
+            "media": "assets/fetched/rupees.jpg",
+            "from": "right",
+            "label": "కంగారులో డబ్బులు పంపేస్తరు 💸",
+            "atSec": 1.0
+          }
+        ]
+      },
+      "anchorText": "సొంత బిడ్డ గొంతు",
+      "mood": "heartbeat"
+    },
+    {
+      "id": "fix_code",
+      "engine": "remotion",
+      "type": "pro_codeword",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "title": "సీక్రెట్ కోడ్ వర్డ్ 🔐",
+        "bg": "assets/fetched/family.jpg",
+        "steps": [
+          "ఇంట్లో వాళ్లతో ఒక కోడ్ వర్డ్ ఫిక్స్ చేసుకోండి"
+        ],
+        "stepTimes": [
+          1.6
+        ]
+      },
+      "anchorText": "దీని నుండి తప్పించుకోవాలంటే",
+      "mood": "calm"
+    },
+    {
+      "id": "fix_steps",
+      "engine": "remotion",
+      "type": "pro_codeword",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "title": "సీక్రెట్ కోడ్ వర్డ్ 🔐",
+        "bg": "assets/fetched/family.jpg",
+        "steps": [
+          "డబ్బులు అడిగితే → కోడ్ వర్డ్ అడగండి"
+        ],
+        "stepTimes": [
+          0.3
+        ]
+      },
+      "anchorText": "ఎవరైనా ఇట్లా ఫోన్ చేసి"
+    },
+    {
+      "id": "fix_redial",
+      "engine": "remotion",
+      "type": "pro_phone",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "caller": "Unknown Number",
+        "bg": "assets/fetched/phone_hand.jpg",
+        "answerAtSec": 0,
+        "silent": "1",
+        "hangupAtSec": 0.6,
+        "redialAtSec": 1.7,
+        "redialName": "అమ్మ ❤️",
+        "confirmText": "✅ ఒరిజినల్ నంబర్ - కన్ఫర్మ్",
+        "ring": false
+      },
+      "anchorText": "లేదంటే వెంటనే కాల్ కట్ చేసి",
+      "mood": "calm"
+    },
+    {
+      "id": "cta_warn",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/fetched/parents.jpg",
+        "kicker": "⚠️ ALERT",
+        "sticker": "జర జాగ్రత్త! ⚠️"
+      },
+      "anchorText": "ఈ మధ్య ఈ మోసాలు",
+      "mood": "drive"
+    },
+    {
+      "id": "cta_share",
+      "engine": "remotion",
+      "type": "pro_share",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "group": "ఫ్యామిలీ ❤️",
+        "sticker": "ఫ్యామిలీ గ్రూప్ లో షేర్ చేయండి 📲",
+        "bg": "assets/fetched/family.jpg"
+      },
+      "anchorText": "ఈ వీడియోని ఇప్పుడే",
+      "mood": "drive"
+    }
+  ]
+}

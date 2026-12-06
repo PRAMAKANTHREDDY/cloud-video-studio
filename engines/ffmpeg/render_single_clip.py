@@ -85,7 +85,8 @@ def render_raw_clip(meta: dict[str, Any], scene: dict[str, Any], out_path: Path)
     duration = max(0.2, float(scene.get("durationSec", 4.0)))
     start_time = max(0.0, float(scene.get("startTime", 0.0)))
     props = scene.get("props") or {}
-    fit_mode = str(props.get("fit", "cover")).lower()
+    # Default: wide footage in a vertical frame is shown whole over a blurred fill (never cropped text).
+    fit_mode = str(props.get("fit", "blur_pad" if height > width else "cover")).lower()
 
     look_filters = build_look_filters(meta, props)
     credit_filter = build_credit_drawtext(props, width, height)

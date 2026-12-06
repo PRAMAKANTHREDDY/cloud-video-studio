@@ -631,6 +631,27 @@ def main() -> int:
     manual_parts = resolve_voice_parts(meta)
     tts_cfg = meta.get("tts") or {}
 
+    # Guard against the "stale voiceover" bug: old .wav parts silently overriding a NEW script.
+    # meta.voiceSource makes the choice explicit: "tts" | "parts" | "file".
+    voice_source = str(meta.get("voiceSource", "")).lower().strip()
+    tts_ready = bool(tts_cfg.get("enabled") and tts_cfg.get("script"))
+    if not voice_source:
+        if manual_parts and tts_ready:
+            raise RuntimeError(
+                "AMBIGUOUS VOICE: assets/voice_parts has .wav files AND meta.tts has an enabled script. "
+                "Old parts would silently replace the new script's voice. Set meta.voiceSource to "
+                "\"tts\" (generate from script) or \"parts\" (use the .wav files), or move the old parts away."
+            )
+        voice_source = "parts" if manual_parts else ("file" if voice_path and voice_path.exists() else "tts")
+    if voice_source == "tts":
+        manual_parts = []
+        voice_path = None
+    elif voice_source == "parts" and not manual_parts:
+        raise RuntimeError("meta.voiceSource is \"parts\" but no .wav/.mp3 parts were found in assets/voice_parts/.")
+    elif voice_source == "file":
+        manual_parts = []
+    print(f"Voice source: {voice_source}")
+
     if manual_parts:
         print(
             f"Found {len(manual_parts)} manual AI Studio voice part(s); applying Step 5 post-processing "
@@ -681,10 +702,38 @@ def main() -> int:
         for s in scenes[1:]
     )
 
+    cap_cfg = meta.get("captions") or {}
+    caption_mode = str(cap_cfg.get("mode", "script")).lower()
+    script_captions = bool(cap_cfg.get("enabled")) and caption_mode == "script"
+    if script_captions and voice_path and voice_path.exists():
+        # Telugu-safe captions: exact script text, timed to the voice (no Whisper transcription).
+        cmd = [
+            sys.executable,
+            str(Path(__file__).with_name("script_captions.py")),
+            "--voice", str(voice_path),
+            "--storyboard", str(args.storyboard),
+            "--out", str(args.out_captions),
+            "--words-json", str(Path(args.out_captions).with_suffix(".words.json")),
+        ]
+        subprocess.run(cmd, check=True)
+        want_captions = False  # already written; don't let Whisper overwrite them
+
+    script_words: list[dict[str, Any]] = []
+    words_json = Path(args.out_captions).with_suffix(".words.json")
+    if script_captions and words_json.exists():
+        script_words = [
+            {"word": w["text"], "start": float(w["start"]), "end": float(w["end"])}
+            for w in json.loads(words_json.read_text(encoding="utf-8"))
+        ]
+
     if voice_path and voice_path.exists():
         total_dur = probe_audio_duration(voice_path)
         words: list[dict[str, Any]] = []
-        if want_captions or needs_whisper_anchors:
+        if script_words:
+            # Scene anchors (anchorText) sync to the script-timed words: no Whisper needed for Telugu.
+            words = script_words
+            print(f"Using {len(words)} script-timed words for anchorText scene sync.")
+        elif want_captions or needs_whisper_anchors:
             whisper_model = str(tts_cfg.get("whisperModel", "small" if language == "te" else "base"))
             print(f"Extracting word timestamps (faster-whisper model={whisper_model}, lang={language}) ...")
             words, w_dur = extract_words(voice_path, language=language, model_size=whisper_model)

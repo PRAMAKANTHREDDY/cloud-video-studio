@@ -33,6 +33,33 @@ VALID_XFADES = {
     "smoothleft",
     "zoomin",
     "dissolve",
+    # trending fast-cut transitions (use 0.1-0.25s)
+    "fadewhite",
+    "smoothright",
+    "smoothup",
+    "smoothdown",
+    "slideup",
+    "slidedown",
+    "hblur",
+    "circleopen",
+    "radial",
+    "pixelize",
+    "squeezeh",
+}
+
+# Friendly aliases used in storyboards -> real ffmpeg xfade names
+TRANSITION_ALIASES = {
+    "whip": "smoothleft",
+    "whip_left": "smoothleft",
+    "whip_right": "smoothright",
+    "whip_up": "smoothup",
+    "flash": "fadewhite",
+    "blur": "hblur",
+    "zoom": "zoomin",
+    "glitch": "pixelize",
+    "swipe": "slideleft",
+    "swipe_right": "slideright",
+    "swipe_up": "slideup",
 }
 
 
@@ -40,6 +67,7 @@ def run_cmd(cmd: list[str], capture: bool = False) -> str:
     print("Running:", " ".join(cmd), flush=True)
     proc = subprocess.run(
         cmd,
+        stdin=subprocess.DEVNULL,
         check=False,
         stdout=subprocess.PIPE if capture else None,
         stderr=subprocess.PIPE if capture else None,
@@ -126,6 +154,7 @@ def build_video_track(
     scenes_meta: list[dict[str, Any]],
     captions_path: Path | None,
     out_video: Path,
+    progress_bar: dict[str, Any] | None = None,
 ) -> tuple[list[float], list[float], float]:
     """
     Stitches normalized clips into `out_video` (video-only H.264) and returns:
@@ -143,9 +172,27 @@ def build_video_track(
     for clip in norm_clips:
         cmd.extend(["-i", str(clip)])
 
+    # Transitions must NOT eat into the timeline, or every crossfade pulls later scenes earlier and the
+    # pictures drift ahead of the voice (8 transitions x 0.35s = ~3s drift). So each crossfade is centred
+    # on the scene boundary: the outgoing clip is extended by td/2 (last frame held) and the incoming clip
+    # gets td/2 of its first frame in front. Every scene's real content starts exactly at its planned time.
+    tds: list[float] = [0.0] * n  # td of the transition INTO scene i
+    for i in range(1, n):
+        scene = scenes_meta[i] if i < len(scenes_meta) else {}
+        tr_name = str(scene.get("transition", "cut") or "cut").lower()
+        tr_name = TRANSITION_ALIASES.get(tr_name, tr_name)
+        raw_td = float(scene.get("transitionDurationSec", 0.35 if tr_name in VALID_XFADES else 0.0))
+        if tr_name in VALID_XFADES and raw_td > 0.05:
+            tds[i] = min(raw_td, durations[i - 1] * 0.35, durations[i] * 0.35)
+
     filter_parts: list[str] = []
     for i in range(n):
-        filter_parts.append(f"[{i}:v]setpts=PTS-STARTPTS,settb=AVTB[v{i}]")
+        pre = tds[i] / 2
+        post = tds[i + 1] / 2 if i + 1 < n else 0.0
+        pad = ""
+        if pre > 0 or post > 0:
+            pad = f",tpad=start_mode=clone:start_duration={pre:.3f}:stop_mode=clone:stop_duration={post:.3f}"
+        filter_parts.append(f"[{i}:v]setpts=PTS-STARTPTS{pad},settb=AVTB[v{i}]")
 
     if n == 1:
         last_label = "[v0]"
@@ -156,18 +203,18 @@ def build_video_track(
         for i in range(1, n):
             scene = scenes_meta[i] if i < len(scenes_meta) else {}
             tr_name = str(scene.get("transition", "cut") or "cut").lower()
-            raw_td = float(scene.get("transitionDurationSec", 0.35 if tr_name in VALID_XFADES else 0.0))
-
-            if tr_name in VALID_XFADES and raw_td > 0.05:
-                td = min(raw_td, current_duration * 0.35, durations[i] * 0.35)
-                offset = max(0.0, current_duration - td)
+            tr_name = TRANSITION_ALIASES.get(tr_name, tr_name)
+            td = tds[i]
+            if td > 0:
+                # current_duration = planned end of the previous scene (its stream runs td/2 longer)
+                offset = max(0.0, current_duration - td / 2)
                 out_label = f"[vx{i}]"
                 filter_parts.append(
                     f"{current_label}[v{i}]xfade=transition={tr_name}:duration={td:.3f}:offset={offset:.3f}{out_label}"
                 )
-                scene_starts.append(offset)
+                scene_starts.append(current_duration)
                 transition_times.append(offset)
-                current_duration = offset + durations[i]
+                current_duration = current_duration + durations[i]
                 current_label = out_label
             else:
                 out_label = f"[vx{i}]"
@@ -178,6 +225,18 @@ def build_video_track(
 
         last_label = current_label
         total_duration = current_duration
+
+    if progress_bar:
+        # Thin retention progress bar at the top edge (bottom edge is covered by Shorts UI).
+        bar_h = max(6, int(progress_bar.get("height", 10)))
+        color = str(progress_bar.get("color", "#F5C518")).lstrip("#")
+        idx_bar = len(norm_clips)
+        cmd.extend(["-f", "lavfi", "-i", f"color=c=0x{color}:s=4096x{bar_h}:r=30"])
+        # bar is 4096px wide; slide it so its right edge sits at W*t/D (visible length grows with time)
+        filter_parts.append(
+            f"{last_label}[{idx_bar}:v]overlay=x='W*t/{max(total_duration, 0.1):.3f}-w':y=0:shortest=1[vbar]"
+        )
+        last_label = "[vbar]"
 
     if captions_path and captions_path.exists():
         esc = escape_filter_path(captions_path)
@@ -218,6 +277,7 @@ def build_mastered_audio(
     total_duration: float,
     voiceover_override: Path | None,
     out_audio: Path,
+    extra_sfx: list[tuple[Path, float, float]] | None = None,
 ) -> None:
     """Mixes voiceover + sidechain-ducked bgMusic + per-scene SFX + transition SFX -> -14 LUFS AAC."""
     voice_path = voiceover_override or (Path(meta["voiceover"]) if meta.get("voiceover") else None)
@@ -250,6 +310,9 @@ def build_mastered_audio(
             p = Path(str(sfx_raw))
             if p.exists() and idx < len(scene_starts):
                 sfx_events.append((p, scene_starts[idx], float(scene.get("sfxVolume", 0.65))))
+
+    if extra_sfx:
+        sfx_events.extend(extra_sfx)
 
     if transition_sfx:
         for t in transition_times:
@@ -308,7 +371,7 @@ def build_mastered_audio(
         if voice_path:
             # Sidechain auto-ducking: music dips cleanly when narration is active
             filter_parts.append(
-                "[music_base][voice_sc]sidechaincompress=threshold=0.02:ratio=6:attack=35:release=320[music_ducked]"
+                "[music_base][voice_sc]sidechaincompress=threshold=0.02:ratio=7:attack=30:release=450:makeup=1[music_ducked]"
             )
             mix_labels.append("[music_ducked]")
         else:
@@ -495,6 +558,20 @@ def main() -> int:
 
     clips_dir = Path(args.clips_dir)
     indexed_clips = find_sorted_clips(clips_dir)
+    # Only use the clip that belongs to each scene of THIS storyboard (<index>_<id>.mp4). Old clips left
+    # in the folder by an earlier version of the video must never be stitched in (that doubled a video once).
+    if scenes and all(s.get("id") for s in scenes):
+        by_name = {p.name: (i, p) for i, p in indexed_clips}
+        exact = [by_name.get(f"{i:03d}_{s['id']}.mp4") for i, s in enumerate(scenes)]
+        if all(exact):
+            ignored = len(indexed_clips) - len(exact)
+            if ignored:
+                print(f"[stitch] ignoring {ignored} stale clip(s) that are not in this storyboard")
+            indexed_clips = [e for e in exact if e]
+        else:
+            missing = [f"{i:03d}_{s['id']}.mp4" for i, s in enumerate(scenes) if not exact[i]]
+            if len(indexed_clips) != len(scenes):
+                raise FileNotFoundError(f"Clips missing for this storyboard: {', '.join(missing[:6])}")
     if not indexed_clips:
         raise FileNotFoundError(f"No `<index>_*.mp4` clips found under {clips_dir}")
 
@@ -527,12 +604,40 @@ def main() -> int:
         scenes_meta=ordered_scenes,
         captions_path=captions_path,
         out_video=stitched_video,
+        progress_bar=(
+            {"color": (meta.get("theme") or {}).get("accent", "#F5C518"), **(meta["progressBar"] if isinstance(meta.get("progressBar"), dict) else {})}
+            if meta.get("progressBar")
+            else None
+        ),
     )
+
+    # Scene timeline for the QA step (scripts/qa_video.py)
+    timeline = [
+        {"index": i, "id": str(sc.get("id", i)), "type": sc.get("type", sc.get("engine")), "start": round(st, 3), "duration": round(du, 3)}
+        for i, (sc, st, du) in enumerate(zip(ordered_scenes, scene_starts, durations))
+    ]
+    (out_path.parent / (out_path.stem + ".timeline.json")).write_text(json.dumps(timeline, indent=1, ensure_ascii=False), encoding="utf-8")
 
     voice_dur = probe_duration(voice_override) if voice_override else (
         probe_duration(Path(meta["voiceover"])) if meta.get("voiceover") and Path(meta["voiceover"]).exists() else 0.0
     )
     master_duration = max(total_duration, voice_dur + 0.4)
+
+    extra_sfx: list[tuple[Path, float, float]] = []
+    if isinstance(meta.get("sound"), dict) and meta["sound"].get("enabled", True):
+        # Situation-aware music bed + sound effects (scripts/sound_design.py)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+        import sound_design  # noqa: E402
+
+        sd = sound_design.design(meta, ordered_scenes, scene_starts, durations, max(total_duration, voice_dur + 0.4), out_path.parent / "_sound")
+        if sd.get("music"):
+            meta["bgMusic"] = str(sd["music"])
+            meta["bgMusicDb"] = sd["musicDb"]
+        elif meta["sound"].get("music") == "none":
+            meta["bgMusic"] = ""
+        meta["transitionSfx"] = ""  # the designer places whooshes itself
+        if sd.get("sfx"):
+            extra_sfx.append((Path(sd["sfx"]), 0.0, 1.0))
 
     build_mastered_audio(
         meta=meta,
@@ -542,6 +647,7 @@ def main() -> int:
         total_duration=master_duration,
         voiceover_override=voice_override,
         out_audio=mastered_audio,
+        extra_sfx=extra_sfx,
     )
 
     # Never chop off voiceover! If audio is slightly longer than video, freeze-hold the final frame cleanly.
@@ -600,15 +706,24 @@ def main() -> int:
         )
 
     if args.contact_sheet:
-        generate_contact_sheet(
-            norm_clips=norm_clips,
-            durations=durations,
-            scenes_meta=ordered_scenes,
-            final_video=out_path,
-            out_sheet=Path(args.contact_sheet),
-            width=width,
-            height=height,
-        )
+        try:
+            generate_contact_sheet(
+                norm_clips=norm_clips,
+                durations=durations,
+                scenes_meta=ordered_scenes,
+                final_video=out_path,
+                out_sheet=Path(args.contact_sheet),
+                width=width,
+                height=height,
+            )
+        except Exception as exc:  # noqa: BLE001 - QA aid only; never fail the finished video
+            print(f"[warn] labeled contact sheet failed ({exc}); writing a plain frame grid instead", flush=True)
+            try:
+                run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(out_path), "-vf",
+                         f"fps=20/{max(total_duration, 1):.2f},scale=270:-2,tile=5x4",
+                         "-frames:v", "1", str(args.contact_sheet)])
+            except Exception as exc2:  # noqa: BLE001
+                print(f"[warn] plain contact sheet also failed: {exc2}", flush=True)
 
     print(f"Final mastered video written to: {out_path} ({total_duration:.2f}s)")
     return 0

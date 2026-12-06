@@ -35,6 +35,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote, unquote, urlparse
 
+import sys as _sys
+
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from media_guard import GUARD_VERSION, burned_text_frames, has_burned_text, metadata_conflict, vision_check  # noqa: E402
+
 USER_AGENT = "CloudVideoStudio/1.0 (+https://github.com/PRAMAKANTHREDDY/cloud-video-studio)"
 FETCHED_ROOT = Path("assets/fetched").resolve()
 MAX_IMAGE_BYTES = 25 * 1024 * 1024
@@ -211,7 +216,11 @@ def pick_and_download_image(
     min_width: int,
     max_size: int,
     orientation: str,
+    item: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
+    item = item or {}
+    query = str(item.get("expect") or item.get("query") or "")
+    avoid = [str(a) for a in (item.get("avoid") or [])]
     valid_mimes = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
     filtered = [
         c
@@ -222,8 +231,15 @@ def pick_and_download_image(
     ]
     preferred = [c for c in filtered if matches_orientation(c.get("width", 0), c.get("height", 0), orientation)]
     ordered = preferred if preferred else filtered
+    skip = int(item.get("skip", 0) or 0)  # same query used again in one video -> take a different picture
+    if 0 < skip < len(ordered):
+        ordered = ordered[skip:] + ordered[:skip]
 
     for cand in ordered:
+        why = metadata_conflict(query, " ".join([str(cand.get("meta", "")), unquote(str(cand.get("pageUrl", "")))]), avoid)
+        if why:
+            print(f"[guard] skip image {unquote(str(cand.get('pageUrl', '')))[-90:]}: {why}", flush=True)
+            continue
         try:
             raw, ctype = download_binary_capped(cand["url"], MAX_IMAGE_BYTES, IMAGE_TIMEOUT_SEC)
             if ctype and not ctype.startswith("image/") and ctype != "application/octet-stream":
@@ -232,7 +248,14 @@ def pick_and_download_image(
             if w < min(320, min_width):
                 out_path.unlink(missing_ok=True)
                 continue
+            vc = vision_check(out_path, query) if query else None
+            if vc is not None and not vc["ok"]:
+                print(f"[guard] skip image {cand.get('pageUrl')}: vision check: {vc['why']}", flush=True)
+                out_path.unlink(missing_ok=True)
+                continue
             return {
+                "guard": GUARD_VERSION,
+                "vision": vc,
                 "provider": cand.get("provider", "web"),
                 "sourceUrl": cand.get("pageUrl") or cand["url"],
                 "downloadUrl": cand["url"],
@@ -275,9 +298,14 @@ def search_wikimedia_images(query: str, max_size: int) -> list[dict[str, Any]]:
         img_url = info.get("thumburl") or info.get("url")
         if not img_url:
             continue
+        meta_text = " ".join(
+            [str(page.get("title", ""))]
+            + [strip_html(str((extmeta.get(k) or {}).get("value", ""))) for k in ("ImageDescription", "ObjectName", "Categories")]
+        )
         out.append(
             {
                 "provider": "wikimedia",
+                "meta": meta_text,
                 "url": img_url,
                 "pageUrl": info.get("descriptionurl") or img_url,
                 "mime": info.get("mime", ""),
@@ -314,6 +342,7 @@ def search_wikipedia_images(query: str, max_size: int) -> list[dict[str, Any]]:
         out.append(
             {
                 "provider": "wikipedia",
+                "meta": str(page.get("title", "")),
                 "url": src,
                 "pageUrl": page.get("fullurl") or src,
                 "mime": "",
@@ -338,6 +367,7 @@ def search_openverse_images(query: str) -> list[dict[str, Any]]:
         out.append(
             {
                 "provider": "openverse",
+                "meta": " ".join([str(res.get("title") or "")] + [str(t.get("name", "")) for t in (res.get("tags") or []) if isinstance(t, dict)]),
                 "url": img_url,
                 "pageUrl": res.get("foreign_landing_url") or img_url,
                 "mime": "",
@@ -371,6 +401,7 @@ def search_pexels_images(query: str, orientation: str) -> list[dict[str, Any]]:
         out.append(
             {
                 "provider": "pexels",
+                "meta": str(p.get("alt") or ""),
                 "url": src,
                 "pageUrl": p.get("url") or src,
                 "mime": "image/jpeg",
@@ -401,6 +432,7 @@ def search_pixabay_images(query: str, orientation: str) -> list[dict[str, Any]]:
         out.append(
             {
                 "provider": "pixabay",
+                "meta": str(hit.get("tags") or ""),
                 "url": src,
                 "pageUrl": hit.get("pageURL") or src,
                 "mime": "",
@@ -445,7 +477,7 @@ def fetch_image_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     order = (
         ["wikimedia", "wikipedia", "openverse", "pexels", "pixabay"]
         if provider == "auto"
-        else [provider]
+        else [p.strip() for p in provider.split(",") if p.strip()]
     )
 
     for prov in order:
@@ -467,7 +499,7 @@ def fetch_image_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
             continue
 
         if cands:
-            picked = pick_and_download_image(cands, out_path, min_width, max_size, orientation)
+            picked = pick_and_download_image(cands, out_path, min_width, max_size, orientation, item)
             if picked:
                 return picked
 
@@ -637,6 +669,90 @@ def download_and_normalize_video(
         )
 
 
+def lookup_channel_name(url: str) -> str:
+    """Real channel / uploader name for an on-screen credit (credit: "auto")."""
+    res = run_cmd(["yt-dlp", "--no-playlist", "--skip-download", "--no-warnings", "--print", "%(channel)s|%(uploader)s", url])
+    if res.returncode != 0:
+        return ""
+    for part in (res.stdout or "").strip().splitlines()[-1:][0].split("|") if (res.stdout or "").strip() else []:
+        if part and part not in {"NA", "None"}:
+            part = part.strip()
+            try:  # Windows decodes yt-dlp's UTF-8 output as cp1252: undo the mojibake
+                part = part.encode("cp1252").decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                pass
+            return part
+    return ""
+
+
+def pick_best_window(video: Path, length: float, fps: float = 2.0, text_flags: list[bool] | None = None) -> tuple[float, str]:
+    """Score every `length`-second window of `video`: lots of motion and detail is good; big flat
+    colour areas (title cards, slates, lower-third banners filling the frame) and black frames are bad."""
+    w, h = 64, 36
+    res = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"fps={fps},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        capture_output=True,
+    )
+    raw = res.stdout
+    size = w * h * 3
+    frames = [raw[i:i + size] for i in range(0, len(raw) - size + 1, size)]
+    if len(frames) < 2:
+        return 0.0, "too short to analyse"
+    flat, dark, motion = [], [], [0.0]
+    for k, fr in enumerate(frames):
+        bins: dict[int, int] = {}
+        lum = 0
+        for i in range(0, size, 3):
+            r, g, b = fr[i], fr[i + 1], fr[i + 2]
+            key = (r >> 5) << 6 | (g >> 5) << 3 | (b >> 5)
+            bins[key] = bins.get(key, 0) + 1
+            lum += r + g + b
+        flat.append(max(bins.values()) / (w * h))
+        dark.append(lum / (w * h * 3) < 22)
+        if k:
+            prev = frames[k - 1]
+            motion.append(sum(abs(fr[i] - prev[i]) for i in range(0, size, 9)) / (size / 9) / 255)
+    n = max(1, int(round(length * fps)))
+    best_i, best_score = 0, -1e9
+    text_flags = text_flags or []
+    any_clean = False
+    for i in range(0, max(1, len(frames) - n + 1)):
+        seg = range(i, min(len(frames), i + n))
+        # never pick a window with subtitles / tickers / title text baked into the picture
+        if any(text_flags[j] for j in range(max(0, i - 1), min(len(text_flags), i + n + 1))):
+            continue
+        any_clean = True
+        m = sum(motion[j] for j in seg) / len(seg)
+        f = sum(1 for j in seg if flat[j] > 0.38) / len(seg)
+        d = sum(1 for j in seg if dark[j]) / len(seg)
+        score = m * 4 - f * 2.5 - d * 3
+        if score > best_score:
+            best_i, best_score = i, score
+    if text_flags and not any_clean:
+        return 0.0, "text everywhere"
+    return best_i / fps, f"score {best_score:.2f}"
+
+
+def guard_video_or_raise(item: dict[str, Any], path: Path) -> dict[str, Any] | None:
+    """Rejects a downloaded clip with baked-in text or the wrong subject. Never crops to hide it."""
+    if not item.get("allowText") and has_burned_text(path):
+        _set_aside(path)
+        raise RuntimeError("clip has subtitles / tickers / title text baked into the picture")
+    expect = str(item.get("expect") or "")
+    vc = vision_check(path, expect) if expect else None
+    if vc is not None and not vc["ok"]:
+        _set_aside(path)
+        raise RuntimeError(f"vision check failed: {vc['why']}")
+    return vc
+
+
+def _set_aside(path: Path) -> None:
+    if path.exists():
+        dst = path.with_name(path.name + ".rejected")
+        dst.unlink(missing_ok=True)
+        path.rename(dst)
+
+
 def fetch_video_url(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     url = str(item.get("url", "")).strip()
     if not url:
@@ -647,19 +763,40 @@ def fetch_video_url(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     max_height = int(item.get("maxHeight", 1080) or 1080)
     keep_audio = bool(item.get("keepAudio", False))
 
-    download_and_normalize_video(
-        url,
-        out_path,
-        start_sec=start_sec,
-        duration_sec=duration_sec,
-        max_height=max_height,
-        keep_audio=keep_audio,
-    )
+    if item.get("pickBest") and duration_sec:
+        # Download a longer window, then keep the best `duration_sec` of it: real moving footage,
+        # not the channel's title cards / "BREAKING NEWS" slates / black frames.
+        search = max(duration_sec + 2, float(item.get("searchSec", 40) or 40))
+        with tempfile.TemporaryDirectory(prefix="cvs_pick_") as tmp:
+            window = Path(tmp) / "window.mp4"
+            download_and_normalize_video(url, window, start_sec=start_sec, duration_sec=search, max_height=max_height, keep_audio=keep_audio)
+            flags = [] if item.get("allowText") else burned_text_frames(window)
+            best, why = pick_best_window(window, duration_sec, text_flags=flags)
+            if why == "text everywhere":
+                raise RuntimeError(f"every part of the first {search:.0f}s has subtitles / tickers / title text baked in; fallback will be used")
+            if float(why.split()[-1]) < float(item.get("minScore", 0.12)) if why.startswith("score") else False:
+                raise RuntimeError(f"no usable footage in the first {search:.0f}s (only title cards / static slates); fallback will be used")
+            print(f"[pickBest] {out_path.name}: using {start_sec + best:.1f}s-{start_sec + best + duration_sec:.1f}s of the source ({why})", flush=True)
+            normalize_video_file(window, out_path, start_sec=best, duration_sec=duration_sec, max_height=max_height, keep_audio=keep_audio)
+        item["startSec"] = round(start_sec + best, 2)
+    else:
+        download_and_normalize_video(
+            url,
+            out_path,
+            start_sec=start_sec,
+            duration_sec=duration_sec,
+            max_height=max_height,
+            keep_audio=keep_audio,
+        )
+    guard_video_or_raise(item, out_path)
+    credit = str(item.get("credit", "")).strip()
+    if (not credit or credit.lower() == "auto") and not is_direct_video_url(url):
+        credit = lookup_channel_name(url) or credit
     return {
         "provider": "direct_url" if is_direct_video_url(url) else "yt-dlp",
         "sourceUrl": url,
         "downloadUrl": url,
-        "credit": str(item.get("credit", "")),
+        "credit": "" if credit.lower() == "auto" else credit,
         "license": str(item.get("license", "")),
     }
 
@@ -850,6 +987,10 @@ def search_youtube_video(
             max_height=max_height,
             keep_audio=keep_audio,
         )
+        if has_burned_text(out_path):
+            print(f"[guard] skip {webpage_url}: subtitles / tickers baked into the picture", flush=True)
+            _set_aside(out_path)
+            continue
         return {
             "provider": "youtube",
             "sourceUrl": webpage_url,
@@ -858,6 +999,25 @@ def search_youtube_video(
             "license": "YouTube Public Video",
         }
     return None
+
+
+def youtube_search_urls(query: str, max_source_duration: int, n: int = 5) -> list[str]:
+    res = run_cmd(["yt-dlp", "--flat-playlist", "--print", "%(webpage_url)s\t%(duration)s", f"ytsearch{n * 2}:{query}"])
+    urls = []
+    for line in res.stdout.splitlines():
+        parts = line.strip().split("\t")
+        if not parts or not parts[0].startswith("http"):
+            continue
+        try:
+            dur = float(parts[1]) if len(parts) > 1 and parts[1] not in ("NA", "None", "") else 0
+        except ValueError:
+            dur = 0
+        if dur and (dur > max_source_duration or dur < 8):
+            continue
+        urls.append(parts[0])
+        if len(urls) >= n:
+            break
+    return urls
 
 
 def fetch_video_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
@@ -874,11 +1034,19 @@ def fetch_video_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     order = (
         ["pexels", "pixabay", "wikimedia", "archive", "youtube"]
         if provider == "auto"
-        else [provider]
+        else [p.strip() for p in provider.split(",") if p.strip()]
     )
 
     for prov in order:
         try:
+            if prov == "youtube" and item.get("pickBest"):
+                # news search: try the top results; each goes through pickBest + the text/subject guards
+                for url in youtube_search_urls(query, max_src_dur, int(item.get("searchResults", 5) or 5)):
+                    try:
+                        return fetch_video_url({**item, "url": url}, out_path)
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"[warn] youtube result {url} not usable: {exc}", flush=True)
+                continue
             if prov == "youtube":
                 res = search_youtube_video(
                     query,
@@ -917,6 +1085,7 @@ def fetch_video_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
                     max_height=max_height,
                     keep_audio=keep_audio,
                 )
+                guard_video_or_raise(item, out_path)
                 return {
                     "provider": cand["provider"],
                     "sourceUrl": cand["pageUrl"],
@@ -1076,11 +1245,36 @@ def fetch_web_screenshot(item: dict[str, Any], out_path: Path) -> dict[str, Any]
     }
 
 
-def process_media_item(item: dict[str, Any], force: bool) -> dict[str, Any]:
+def cached_media_problem(item: dict[str, Any], out_path: Path, prev: dict[str, Any] | None) -> str:
+    """Re-checks a file fetched by an older run (before these guards existed)."""
+    kind = str(item.get("kind", ""))
+    if prev and int(prev.get("guard", 0) or 0) >= GUARD_VERSION:
+        return ""
+    if kind in {"video_url", "video_search"} and not item.get("allowText") and has_burned_text(out_path):
+        return "subtitles / tickers baked into the picture"
+    expect = str(item.get("expect") or "")
+    if expect and kind in {"image_search", "image_url", "video_url", "video_search"}:
+        vc = vision_check(out_path, expect)
+        if vc is not None and not vc["ok"]:
+            return f"does not show '{expect}' ({vc['why']})"
+    if kind == "image_search" and prev:
+        why = metadata_conflict(str(item.get("expect") or item.get("query") or ""), unquote(str(prev.get("sourceUrl", ""))), [str(a) for a in (item.get("avoid") or [])])
+        if why:
+            return why
+    return ""
+
+
+def process_media_item(item: dict[str, Any], force: bool, prev: dict[str, Any] | None = None) -> dict[str, Any]:
     out_path = validate_out_path(item.get("out"))
     kind = str(item.get("kind", "")).strip()
 
     if out_path.exists() and out_path.stat().st_size > 1024 and not force:
+        problem = cached_media_problem(item, out_path, prev)
+        if problem:
+            print(f"[guard] cached {out_path.name} rejected ({problem}); fetching again", flush=True)
+            _set_aside(out_path)
+            return process_media_item(item, force=True, prev=None)
+
         print(f"[cache] media exists: {out_path}", flush=True)
         return {
             "out": out_path.as_posix(),
@@ -1092,6 +1286,7 @@ def process_media_item(item: dict[str, Any], force: bool) -> dict[str, Any]:
             "license": str(item.get("license", "")),
             "bytes": out_path.stat().st_size,
             "sha256": sha256_file(out_path),
+            "guard": GUARD_VERSION,
         }
 
     if kind == "image_url":
@@ -1117,6 +1312,61 @@ def process_media_item(item: dict[str, Any], force: bool) -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# Fair-use / licensing guard
+#   "licensed"  = royalty-free or Creative Commons sources (Pexels, Pixabay, Wikimedia, Openverse, Archive)
+#   "fair_use"  = copyrighted third-party material (YouTube, news sites, direct URLs, web screenshots).
+#                 Allowed only as SHORT clips used for commentary / news reporting, always credited,
+#                 never with the original audio unless explicitly allowed, and never bulk-downloaded.
+# ---------------------------------------------------------------------------
+FAIR_USE_PROVIDERS = {"youtube", "yt-dlp", "direct_url", "web", "web_screenshot"}
+DEFAULT_MAX_CLIP_SEC = 5.0
+
+
+def enforce_fair_use_request(item: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any]:
+    """Validates/clamps a media request BEFORE anything is downloaded. Returns the (possibly clamped) item."""
+    item = dict(item)
+    kind = str(item.get("kind", ""))
+    provider = str(item.get("provider", "auto")).lower()
+    may_be_third_party = kind in {"video_url", "web_screenshot"} or (kind == "image_url" and not item.get("license")) or "youtube" in provider or (kind == "video_search" and provider == "auto")
+    if kind == "video_search" and provider == "auto":
+        # never let an "auto" search silently fall through to YouTube without fair-use details
+        if not item.get("fairUse"):
+            item["provider"] = "pexels,pixabay,wikimedia,archive"
+            may_be_third_party = False
+    if not may_be_third_party:
+        return item
+    fu = item.get("fairUse") or {}
+    if not isinstance(fu, dict) or not str(fu.get("purpose", "")).strip():
+        raise ValueError(
+            f"{item.get('out')}: copyrighted source ({kind}/{provider}) needs \"fairUse\": {{\"purpose\": \"commentary|news reporting|criticism\", \"credit\": \"Channel / Site\"}}"
+        )
+    max_clip = float(policy.get("maxClipSec", DEFAULT_MAX_CLIP_SEC))
+    if kind in {"video_url", "video_search"}:
+        dur = float(item.get("durationSec") or max_clip)
+        if dur > max_clip:
+            print(f"[fair-use] {item.get('out')}: clip clamped {dur:.1f}s -> {max_clip:.1f}s", flush=True)
+        item["durationSec"] = min(dur, max_clip)
+        if not fu.get("allowAudio"):
+            item["keepAudio"] = False
+    if fu.get("credit") and not item.get("credit"):
+        item["credit"] = str(fu["credit"])  # "auto" = look up the real channel name at download time
+    return item
+
+
+def classify_usage(entry: dict[str, Any], item: dict[str, Any]) -> dict[str, Any]:
+    prov = str(entry.get("provider", "")).lower()
+    third = prov in FAIR_USE_PROVIDERS or item.get("kind") == "web_screenshot"
+    entry["usage"] = "fair_use" if third else "licensed"
+    if third:
+        fu = item.get("fairUse") or {}
+        entry["fairUsePurpose"] = str(fu.get("purpose", ""))
+        fu_credit = str(fu.get("credit", ""))
+        entry["credit"] = entry.get("credit") or ("" if fu_credit.lower() == "auto" else fu_credit) or ("YouTube" if prov in {"youtube", "yt-dlp"} else prov)
+        entry["clipSec"] = item.get("durationSec")
+    return entry
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch internet images, footage, and web screenshots for Cloud Video Studio")
     parser.add_argument("--storyboard", default="storyboard.json", help="Path to storyboard JSON")
@@ -1128,12 +1378,27 @@ def main() -> int:
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
     media_list = (sb.get("meta") or {}).get("media") or []
 
+    policy = (sb.get("meta") or {}).get("fairUse") or {}
+    # keep provenance of files restored from cache
+    previous: dict[str, dict[str, Any]] = {}
+    if args.manifest and Path(args.manifest).exists():
+        try:
+            for e in json.loads(Path(args.manifest).read_text(encoding="utf-8")).get("items", []):
+                if e.get("status") != "failed":
+                    previous[str(e.get("out"))] = e
+        except Exception:  # noqa: BLE001
+            previous = {}
+
     manifest_entries: list[dict[str, Any]] = []
     for idx, item in enumerate(media_list):
         if not isinstance(item, dict):
             raise ValueError(f"meta.media[{idx}] must be an object")
         try:
-            entry = process_media_item(item, force=args.force)
+            item = enforce_fair_use_request(item, policy)
+            entry = process_media_item(item, force=args.force, prev=previous.get(validate_out_path(item.get("out")).as_posix()) or previous.get(str(item.get("out"))))
+            if entry.get("status") == "cached" and entry["out"] in previous:
+                entry = {**previous[entry["out"]], "status": "cached", "guard": GUARD_VERSION}
+            entry = classify_usage(entry, item)
             manifest_entries.append(entry)
             print(f"[ok] {entry['kind']} -> {entry['out']} ({entry['status']}, {entry['bytes']:,} bytes)", flush=True)
         except Exception as exc:  # noqa: BLE001
