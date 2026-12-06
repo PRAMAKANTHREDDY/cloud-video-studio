@@ -571,7 +571,24 @@ def main() -> int:
         else:
             missing = [f"{i:03d}_{s['id']}.mp4" for i, s in enumerate(scenes) if not exact[i]]
             if len(indexed_clips) != len(scenes):
-                raise FileNotFoundError(f"Clips missing for this storyboard: {', '.join(missing[:6])}")
+                if not any(exact):
+                    raise FileNotFoundError(f"Clips missing for this storyboard: {', '.join(missing[:6])}")
+                # fail soft: a scene whose clip failed to render gets its neighbour's clip for the same length
+                sub_dir = Path(args.out).parent / "_substitutes"
+                sub_dir.mkdir(parents=True, exist_ok=True)
+                fixed: list[tuple[int, Path]] = []
+                for i, s in enumerate(scenes):
+                    if exact[i]:
+                        fixed.append(exact[i])
+                        continue
+                    near = next((exact[j] for j in range(i - 1, -1, -1) if exact[j]), None) or next(exact[j] for j in range(i + 1, len(scenes)) if exact[j])
+                    dur = float(s.get("durationSec") or 0) or probe_duration(near[1])
+                    dst = sub_dir / f"{i:03d}_{s['id']}.mp4"
+                    run_cmd(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(near[1]), "-t", f"{dur:.3f}", "-an",
+                             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "18", str(dst)])
+                    print(f"[stitch] WARNING: {i:03d}_{s['id']}.mp4 is missing; using {near[1].name} for {dur:.2f}s in its place")
+                    fixed.append((i, dst))
+                indexed_clips = fixed
     if not indexed_clips:
         raise FileNotFoundError(f"No `<index>_*.mp4` clips found under {clips_dir}")
 

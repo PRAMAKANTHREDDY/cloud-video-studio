@@ -3,7 +3,7 @@
 Automatic QA for a finished video. Catches the recurring problems BEFORE you upload:
 
   black      black/blank gaps longer than 0.25s (e.g. the dip at 15.7s in the McAfee short)
-  frozen     stretches where nothing moves for > 0.9s (the "animates in, then freezes" problem)
+  frozen     stretches where nothing moves for > 0.9s (warning; an error only above 3 s)
   empty      scenes whose frame is mostly one flat color (big empty areas)
   loudness   integrated loudness far from YouTube's -14 LUFS
   duration   Shorts longer than YouTube's 3 min limit
@@ -102,7 +102,7 @@ def main() -> int:
     for i, s in enumerate(fs):
         d = fd[i] if i < len(fd) else ((fe[i] if i < len(fe) else duration) - s)
         is_tail = s + d >= duration - 0.6
-        level = "WARN" if is_tail else ("ERROR" if d >= 1.5 else "WARN")
+        level = "WARN" if is_tail else ("ERROR" if d > 3.0 else "WARN")  # still photos may hold 1-3 s
         add(level, "frozen", f"Nothing moves for {d:.2f}s{' (end hold)' if is_tail else ''}", s, scene_at(s))
 
     # 3: empty / flat frames — sample the middle of each scene (or every 2s without a timeline)

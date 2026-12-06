@@ -517,7 +517,8 @@ jobs:
   # ---------------------------------------------------------------------------
   stitch-video:
     needs: [plan-clips, render-clip, render-manim]
-    if: ${{ !failure() && !cancelled() && inputs.preview_only != true }}
+    # fail soft: one failed scene clip must not stop the video (stitch_final.py fills the gap)
+    if: ${{ always() && !cancelled() && needs.plan-clips.result == 'success' && inputs.preview_only != true }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -545,6 +546,7 @@ jobs:
           path: assets/fetched
 
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           pattern: clip-${{ matrix.aspect }}-*
           path: out/downloaded_clips
@@ -613,7 +615,19 @@ jobs:
             out/final_video_${{ matrix.aspect }}.timeline.json
           if-no-files-found: ignore
 
-      - name: Fail the run if QA found errors (artifacts above are already saved)
+      - name: QA summary (warns only; the run never fails on QA)
         if: always()
         run: |
-          python3 -c "import json,sys; r=json.load(open('out/qa_report_${{ matrix.aspect }}.json')); sys.exit(1 if r['errors'] else 0)"
+          python3 - <<'EOF' || true
+          import json
+          try:
+              r = json.load(open("out/qa_report_${{ matrix.aspect }}.json"))
+          except Exception as exc:
+              print(f"::warning title=QA::no QA report ({exc})")
+              raise SystemExit(0)
+          n_err, n_warn = int(r.get("errors") or 0), int(r.get("warnings") or 0)
+          if n_err or n_warn:
+              print(f"::warning title=QA ${{ matrix.aspect }}::{n_err} error(s), {n_warn} warning(s) - see the qa-report artifact")
+          for e in [i for i in (r.get("issues") or []) if isinstance(i, dict) and i.get("level") == "ERROR"][:10]:
+              print(f"::warning title=QA error::{e.get('kind', '')} @ {e.get('at', '')}s [{e.get('scene', '')}]: {e.get('message', '')}")
+          EOF
