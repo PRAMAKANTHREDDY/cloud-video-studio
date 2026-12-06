@@ -211,19 +211,89 @@ def vision_check(path: Path, expect: str, model: str | None = None) -> dict[str,
     except Exception:  # noqa: BLE001
         return None
     try:
-        client = genai.Client()
+        client = gemini_client()
         parts = [types.Part.from_bytes(data=b, mime_type="image/jpeg" if not path.suffix.lower() == ".png" else "image/png")
                  for b in _frames_for_vision(path)]
         if not parts:
             return None
-        resp = client.models.generate_content(
-            model=model or os.environ.get("CVS_VISION_MODEL", "gemini-flash-latest"),
-            contents=[*parts, VISION_PROMPT.format(expect=expect)],
-            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
-        )
+        resp = gemini_generate(client, "flash", log=lambda *_: None, contents=[*parts, VISION_PROMPT.format(expect=expect)],
+                               config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0))
         data = json.loads(resp.text or "{}")
         ok = bool(data.get("matches", True)) and not bool(data.get("burned_text", False))
         return {"ok": ok, "why": str(data.get("why", ""))[:200], "matches": data.get("matches"), "burned_text": data.get("burned_text")}
     except Exception as exc:  # noqa: BLE001
         print(f"[vision] check skipped for {path.name}: {exc}", flush=True)
         return None
+
+
+# ---- Gemini model choice -------------------------------------------------------------------
+# Older google-genai versions talk to API "v1", where the "-latest" aliases do not exist (404).
+# So always use v1beta, and if a name is still unknown, ask the API which models this key has.
+_MODEL_CACHE: dict[str, list[str]] = {}
+
+
+def gemini_client():
+    from google import genai  # type: ignore
+    return genai.Client(http_options={"api_version": "v1beta"})
+
+
+def gemini_models(client, tier: str = "pro") -> list[str]:
+    """Model names to try, best first. "pro" also falls back to flash models (free keys often have
+    a zero Pro quota). Env override first, then -latest aliases, then what ListModels offers."""
+    env = os.environ.get("CVS_PLAN_MODEL" if tier == "pro" else "CVS_VISION_MODEL")
+    if "all" not in _MODEL_CACHE:
+        found: list[str] = []
+        try:
+            for m in client.models.list():
+                n = str(getattr(m, "name", "")).removeprefix("models/")
+                acts = getattr(m, "supported_actions", None) or []
+                if not n.startswith("gemini") or (acts and "generateContent" not in acts):
+                    continue
+                if re.search(r"tts|image|embed|live|audio|lite|exp|customtools|robotics|computer|-\d{2}-\d{2}", n):
+                    continue
+                found.append(n)
+        except Exception:  # noqa: BLE001
+            pass
+
+        def ver(n: str) -> float:
+            v = re.findall(r"gemini-(\d+(?:\.\d+)?)", n)
+            return float(v[0]) if v else 0.0
+        _MODEL_CACHE["all"] = sorted(found, key=lambda n: (-ver(n), "preview" in n, len(n)))
+    listed = _MODEL_CACHE["all"]
+    pro = ["gemini-pro-latest", *[n for n in listed if "pro" in n][:2]]
+    flash = ["gemini-flash-latest", *[n for n in listed if "flash" in n][:3]]
+    order = (pro + flash) if tier == "pro" else flash
+    return list(dict.fromkeys([m for m in [env, *order] if m]))
+
+
+def gemini_generate(client, tier: str, log=print, **kwargs):
+    """generate_content over gemini_models(), handling the usual free-key failures:
+    404 (model gone) -> next model; 429 with a zero quota -> skip that whole family (pro/flash);
+    503 busy -> wait and retry the same model twice."""
+    import time
+    dead: set[str] = set()
+    last: Exception | None = None
+    for model in gemini_models(client, tier):
+        fam = "pro" if "pro" in model else "flash"
+        if fam in dead:
+            continue
+        for attempt in range(3):
+            try:
+                resp = client.models.generate_content(model=model, **kwargs)
+                if attempt or model != gemini_models(client, tier)[0]:
+                    log(f"(Gemini model used: {model})")
+                return resp
+            except Exception as exc:  # noqa: BLE001
+                last, msg = exc, str(exc)
+                if "503" in msg or "UNAVAILABLE" in msg or "overloaded" in msg.lower():
+                    if attempt < 2:
+                        log(f"{model} is busy, retrying in {15 * (attempt + 1)} s ...")
+                        time.sleep(15 * (attempt + 1))
+                        continue
+                elif "429" in msg and re.search(r"limit: ?0\b", msg):
+                    log(f"{model}: this key has no quota for {fam} models, skipping them")
+                    dead.add(fam)
+                else:
+                    log(f"{model} failed: {msg[:160]}")
+                break
+    raise RuntimeError(f"Gemini failed: {last}")

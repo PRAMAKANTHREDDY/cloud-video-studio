@@ -32,7 +32,11 @@
         "out": "assets/fetched/v_robot_dog.mp4",
         "provider": "wikimedia",
         "durationSec": 5,
-        "maxHeight": 1080
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/images/zhuhai_demolition_crawl.jpg"
+        ]
       },
       {
         "kind": "image_search",
@@ -40,6 +44,10 @@
         "out": "assets/fetched/military_drone.jpg",
         "provider": "wikimedia,openverse,pexels,pixabay",
         "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/zhuhai_humanoid_proving_ground.jpg"
+        ],
         "expect": "Chinese military drone at a parade"
       },
       {
@@ -48,6 +56,11 @@
         "out": "assets/fetched/big_uav.jpg",
         "provider": "wikimedia,openverse,pexels,pixabay",
         "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/military_drone.jpg",
+          "assets/images/zhuhai_humanoid_proving_ground.jpg"
+        ],
         "expect": "Chinese Wing Loong military drone"
       },
       {
@@ -94,7 +107,10 @@
         "provider": "wikimedia,openverse,pexels,pixabay",
         "minWidth": 1000,
         "optional": true,
-        "fallback": "assets/fetched/air_defence.jpg",
+        "fallback": [
+          "assets/fetched/india_parade.jpg",
+          "assets/fetched/flag_india.jpg"
+        ],
         "expect": "Indian Akash missile launcher"
       },
       {
@@ -105,8 +121,8 @@
         "minWidth": 1000,
         "optional": true,
         "fallback": [
-          "assets/fetched/wolves_search.mp4",
-          "assets/images/bg_dark.png"
+          "assets/fetched/v_robot_dog.mp4",
+          "assets/images/zhuhai_demolition_crawl.jpg"
         ],
         "expect": "Chinese military robot dog"
       },
@@ -118,67 +134,23 @@
         "minWidth": 1000,
         "optional": true,
         "fallback": [
-          "assets/fetched/akash_launcher.jpg"
+          "assets/fetched/flag_india.jpg"
         ],
         "expect": "Indian Army soldiers marching"
-      },
-      {
-        "kind": "video_search",
-        "provider": "youtube",
-        "query": "China PLA robot dog rifle military exercise",
-        "out": "assets/fetched/wolves_search.mp4",
-        "expect": "Chinese military robot dog (robot wolf), ideally carrying a rifle",
-        "durationSec": 4,
-        "pickBest": true,
-        "searchSec": 60,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/news2_robot_wolves.mp4",
-          "assets/fetched/news_robot_wolves.mp4",
-          "assets/fetched/pla_robot_dog.jpg",
-          "assets/images/bg_dark.png"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: PLA robot-wolf exercise, discussed in our own narration",
-          "credit": "auto"
-        }
-      },
-      {
-        "kind": "video_search",
-        "provider": "youtube",
-        "query": "Norinco humanoid robot soldier China",
-        "out": "assets/fetched/humanoid_search.mp4",
-        "expect": "Chinese humanoid (two-legged) robot soldier",
-        "durationSec": 4,
-        "pickBest": true,
-        "searchSec": 60,
-        "maxHeight": 1080,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/news2_fuxi.mp4",
-          "assets/fetched/news_fuxi.mp4",
-          "assets/images/bg_dark.png"
-        ],
-        "fairUse": {
-          "purpose": "news commentary: China's humanoid robot soldier, discussed in our own narration",
-          "credit": "auto"
-        }
       },
       {
         "kind": "video_url",
         "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
         "out": "assets/fetched/news2_fuxi.mp4",
         "startSec": 0,
-        "durationSec": 6,
+        "durationSec": 5,
         "pickBest": true,
         "searchSec": 45,
         "maxHeight": 1080,
         "optional": true,
         "fallback": [
-          "assets/fetched/news_fuxi.mp4",
-          "assets/fetched/humanoid_search.mp4",
-          "assets/images/bg_dark.png"
+          "assets/images/zhuhai_humanoid_proving_ground.jpg",
+          "assets/images/zhuhai_teleop_center.jpg"
         ],
         "fairUse": {
           "purpose": "news commentary: China's humanoid robot soldier drill, discussed in our own narration",
@@ -197,10 +169,9 @@
         "maxHeight": 1080,
         "optional": true,
         "fallback": [
-          "assets/fetched/wolves_search.mp4",
-          "assets/fetched/news_robot_wolves.mp4",
           "assets/fetched/pla_robot_dog.jpg",
-          "assets/images/bg_dark.png"
+          "assets/fetched/v_robot_dog.mp4",
+          "assets/images/zhuhai_demolition_crawl.jpg"
         ],
         "fairUse": {
           "purpose": "news commentary: PLA robot-wolf exercise, discussed in our own narration",
@@ -219,8 +190,8 @@
         "maxHeight": 1080,
         "optional": true,
         "fallback": [
-          "assets/fetched/news_jiutian.mp4",
-          "assets/images/bg_dark.png"
+          "assets/fetched/big_uav.jpg",
+          "assets/fetched/military_drone.jpg"
         ],
         "fairUse": {
           "purpose": "news commentary: Jiutian drone mothership first flight, discussed in our own narration",
@@ -233,13 +204,13 @@
         "url": "https://www.youtube.com/watch?v=yuADZrN8LAQ",
         "out": "assets/fetched/news2_ashni.mp4",
         "startSec": 0,
-        "durationSec": 6,
+        "durationSec": 5,
         "pickBest": true,
         "searchSec": 60,
         "maxHeight": 1080,
         "optional": true,
         "fallback": [
-          "assets/fetched/news_ashni.mp4",
+          "assets/fetched/soldier_drone.jpg",
           "assets/fetched/india_parade.jpg"
         ],
         "fairUse": {
@@ -253,14 +224,14 @@
         "url": "https://www.youtube.com/watch?v=W1aZD4QgHZw",
         "out": "assets/fetched/news2_sindoor.mp4",
         "startSec": 0,
-        "durationSec": 6,
+        "durationSec": 5,
         "pickBest": true,
         "searchSec": 120,
         "maxHeight": 1080,
         "optional": true,
         "fallback": [
-          "assets/fetched/news_air_defence.mp4",
-          "assets/fetched/akash_launcher.jpg"
+          "assets/fetched/akash_launcher.jpg",
+          "assets/fetched/india_parade.jpg"
         ],
         "fairUse": {
           "purpose": "news commentary: Operation Sindoor air defence, discussed in our own narration",
@@ -427,10 +398,8 @@
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/news2_fuxi.mp4",
-        "startSec": 3,
-        "focusX": 40,
-        "speed": 0.85,
+        "media": "assets/images/zhuhai_teleop_center.jpg",
+        "focusX": 50,
         "kicker": "AVATAR MODE 🎮",
         "sticker": "ఆపరేటర్ = రోబో",
         "grade": "tech"
@@ -458,7 +427,7 @@
       "durationSec": 3.0,
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/wolves_search.mp4",
+        "media": "assets/fetched/v_robot_dog.mp4",
         "kicker": "ROBOT WOLF",
         "value": 70,
         "suffix": "kg",
@@ -564,7 +533,7 @@
       "transition": "cut",
       "props": {
         "media": "assets/fetched/news2_ashni.mp4",
-        "startSec": 3,
+        "startSec": 2,
         "kicker": "TARGET 2027",
         "value": 100,
         "suffix": "%",
@@ -636,7 +605,7 @@
       "transition": "cut",
       "props": {
         "media": "assets/fetched/news2_sindoor.mp4",
-        "startSec": 3,
+        "startSec": 2,
         "kicker": "MEA BRIEFING • 9 MAY 2025",
         "prefix": "300-",
         "value": 400,

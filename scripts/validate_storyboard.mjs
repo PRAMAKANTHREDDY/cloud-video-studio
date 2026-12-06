@@ -19,6 +19,13 @@ const PRO_TYPES = [
   "pro_window",
   "pro_versus",
   "pro_fullbleed",
+  "pro_popout",
+  "pro_mystery",
+  "pro_rank",
+  "pro_slider",
+  "pro_ticker",
+  "pro_typed",
+  "pro_map",
   "pro_stat_card",
   "pro_broll",
   "pro_cutout",
@@ -37,7 +44,7 @@ const PRO_TYPES = [
   "pro_split_reveal",
   "pro_zoom_through",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through"]);
+const MULTI_BEAT_TYPES = new Set(["pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",
@@ -202,7 +209,7 @@ const normTok = (t) => t.toLowerCase().replace(/\u200c/g, "").replace(/[^\p{L}\p
 function estimateAnchors(sb) {
   const script = (sb.meta?.captions?.script || sb.meta?.tts?.script || "").replace(/\u200c/g, "");
   if (!script.trim()) return null;
-  const words = script.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+  const words = script.split(/[\s—–…]+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
   const w = words.map(syllables);
   const total = w.reduce((a, b) => a + b, 0);
   const secPerSyl = Number(sb.meta?.captions?.secondsPerSyllable) || 0.119 / (Number(sb.meta?.voiceSpeed) || 1);
@@ -218,7 +225,7 @@ function estimateAnchors(sb) {
   for (const [i, sc] of (sb.scenes || []).entries()) {
     if (i === 0) { res.push({ i, t: 0, found: true }); continue; }
     if (!sc.anchorText) { res.push({ i, t: null, found: null }); continue; }
-    const toks = sc.anchorText.split(/\s+/).map(normTok).filter(Boolean);
+    const toks = sc.anchorText.split(/[\s—–…]+/).map(normTok).filter(Boolean);
     let pos = -1;
     for (let p = from; p <= norm.length - toks.length; p += 1) {
       if (toks.every((t, j) => norm[p + j] === t)) { pos = p; break; }

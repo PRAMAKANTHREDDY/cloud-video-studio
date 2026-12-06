@@ -25,3 +25,9 @@ Thumbs.db
 
 # Local secrets for render_local.py (never commit)
 .env
+
+# OpenStreetMap outline lookups & local caches/outputs
+assets/maps/osm/
+.remotion/
+videos/
+assets/voice_parts_archive/

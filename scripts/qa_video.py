@@ -6,7 +6,7 @@ Automatic QA for a finished video. Catches the recurring problems BEFORE you upl
   frozen     stretches where nothing moves for > 0.9s (the "animates in, then freezes" problem)
   empty      scenes whose frame is mostly one flat color (big empty areas)
   loudness   integrated loudness far from YouTube's -14 LUFS
-  duration   Shorts longer than 60s / 3 min limit warnings
+  duration   Shorts longer than YouTube's 3 min limit
   captions   captions were enabled but no caption file was burned
 
 Only needs ffmpeg + Python stdlib. Writes a JSON report and a readable summary; exits 1 with
@@ -138,8 +138,6 @@ def main() -> int:
     # 5: duration
     if vertical and duration > 180.5:
         add("ERROR", "duration", f"Vertical video is {duration:.1f}s; Shorts must be <= 3 minutes")
-    elif vertical and duration > 60.5:
-        add("WARN", "duration", f"Vertical video is {duration:.1f}s (over 60s)")
 
     # 6: captions
     if args.storyboard and Path(args.storyboard).exists():

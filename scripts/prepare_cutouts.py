@@ -2,7 +2,7 @@
 """
 Headless CI Automatic Subject Cutout Generator (rembg u2net + PIL + Island Cleanup).
 
-Runs ONLY in GitHub Actions (never on the 8 GB laptop).
+Runs in GitHub Actions or on the laptop via render_local.py (CPU only, a few seconds per picture).
 Reads `meta.cutouts` from storyboard.json and generates clean transparent RGBA PNG cutouts
 into `assets/cutouts/` with:
   - optional pre-crop (`cropBox`: [leftPct, topPct, rightPct, bottomPct] in 0..1)
@@ -126,11 +126,13 @@ def process_cutout(item: dict[str, Any], session: Any) -> None:
     # Strip disconnected background speckles/islands
     img = remove_disconnected_alpha_islands(img)
 
-    # Tightly crop transparent margins so Remotion positioning aligns cleanly to baseline
-    alpha_thresh = img.getchannel("A").point(lambda p: 255 if p > 24 else 0)
-    bbox = alpha_thresh.getbbox()
-    if bbox:
-        img = img.crop(bbox)
+    keep_frame = bool(item.get("keepFrame"))  # pro_popout: same size as the photo so it lines up exactly
+    if not keep_frame:
+        # Tightly crop transparent margins so Remotion positioning aligns cleanly to baseline
+        alpha_thresh = img.getchannel("A").point(lambda p: 255 if p > 24 else 0)
+        bbox = alpha_thresh.getbbox()
+        if bbox:
+            img = img.crop(bbox)
 
     if item.get("grayscale", False):
         alpha = img.getchannel("A")
@@ -142,7 +144,8 @@ def process_cutout(item: dict[str, Any], session: Any) -> None:
     if border_px > 0:
         img = add_white_sticker_border(img, border_px)
 
-    img.thumbnail((1500, 1500), Image.Resampling.LANCZOS)
+    if not keep_frame:
+        img.thumbnail((1500, 1500), Image.Resampling.LANCZOS)
     img.save(out, format="PNG", optimize=True)
     print(f"Generated cutout: {out} ({img.width}x{img.height}, {out.stat().st_size:,} bytes)")
 
@@ -161,7 +164,8 @@ def main() -> int:
     from rembg import new_session
 
     # Full u2net delivers clean portrait shoulders & hair without gouging
-    session = new_session("u2net")
+    # u2net runs on the CPU (no graphics card needed, ~1 GB RAM, a few seconds per picture)
+    session = new_session(str((sb.get("meta") or {}).get("cutoutModel", "u2net")))
     for item in cutouts:
         process_cutout(item, session)
     return 0

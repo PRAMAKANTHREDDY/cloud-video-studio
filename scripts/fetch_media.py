@@ -9,7 +9,8 @@ and records provenance/attribution metadata in `out/media_manifest.json`.
 
 Supported `kind` values:
   - image_url:      Direct image download (verified & resized via Pillow)
-  - image_search:   Keyless Wikimedia Commons / Wikipedia / Openverse (+ optional Pexels/Pixabay keys)
+  - image_search:   Keyless Wikimedia Commons / Wikipedia / Openverse (+ optional Pexels/Pixabay/Unsplash/Flickr keys;
+                    "webSearch": true adds a no-key DuckDuckGo image search for named films / people)
   - video_url:      Direct MP4/WebM or public YouTube / web / news video trimmed via yt-dlp + ffmpeg
   - video_search:   Keyless Pexels/Pixabay (when keyed), Wikimedia Commons, Internet Archive, or YouTube search
   - web_screenshot: Headless Playwright Chromium capture of live news articles / websites / documents
@@ -235,7 +236,13 @@ def pick_and_download_image(
     if 0 < skip < len(ordered):
         ordered = ordered[skip:] + ordered[:skip]
 
+    names = subject_names(str(item.get("query") or query))
     for cand in ordered:
+        if blocked_source(cand.get("url"), cand.get("pageUrl")):
+            continue
+        if license_blocked(cand.get("license")):
+            print(f"[guard] skip image {unquote(str(cand.get('pageUrl', '')))[-90:]}: licence {cand.get('license')} is NC/ND", flush=True)
+            continue
         why = metadata_conflict(query, " ".join([str(cand.get("meta", "")), unquote(str(cand.get("pageUrl", "")))]), avoid)
         if why:
             print(f"[guard] skip image {unquote(str(cand.get('pageUrl', '')))[-90:]}: {why}", flush=True)
@@ -253,6 +260,18 @@ def pick_and_download_image(
                 print(f"[guard] skip image {cand.get('pageUrl')}: vision check: {vc['why']}", flush=True)
                 out_path.unlink(missing_ok=True)
                 continue
+            if vc is None and cand.get("provider") == "web":
+                # no vision check possible: a web picture must at least name the subject in its page title / address
+                text = str(cand.get("subjectText", "")).lower().replace("’", "'")
+                if not names or not all(n in text for n in names):
+                    print(f"[guard] skip web image {str(cand.get('pageUrl'))[:90]}: cannot confirm it shows {' '.join(names) or query}", flush=True)
+                    out_path.unlink(missing_ok=True)
+                    continue
+            if cand.get("trackUrl"):
+                try:  # Unsplash: report the download, as their API guidelines require
+                    request_with_retry("GET", cand["trackUrl"], headers=cand.get("trackHeaders"), timeout=10)
+                except Exception:  # noqa: BLE001
+                    pass
             return {
                 "guard": GUARD_VERSION,
                 "vision": vc,
@@ -355,10 +374,41 @@ def search_wikipedia_images(query: str, max_size: int) -> list[dict[str, Any]]:
     return out
 
 
+_OPENVERSE_TOKEN: dict[str, Any] = {}
+
+
+def openverse_headers() -> dict[str, str]:
+    """Bearer token from OPENVERSE_CLIENT_ID / OPENVERSE_CLIENT_SECRET (higher rate limits).
+    Without them, or if the token request fails, Openverse is used anonymously as before."""
+    cid = os.environ.get("OPENVERSE_CLIENT_ID", "").strip()
+    secret = os.environ.get("OPENVERSE_CLIENT_SECRET", "").strip()
+    if not cid or not secret:
+        return {}
+    if _OPENVERSE_TOKEN.get("token") and _OPENVERSE_TOKEN.get("until", 0) > time.time() + 60:
+        return {"Authorization": f"Bearer {_OPENVERSE_TOKEN['token']}"}
+    if _OPENVERSE_TOKEN.get("failed"):
+        return {}
+    try:
+        resp = get_requests().post(
+            "https://api.openverse.org/v1/auth_tokens/token/",
+            data={"grant_type": "client_credentials", "client_id": cid, "client_secret": secret},
+            headers={"User-Agent": USER_AGENT},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        _OPENVERSE_TOKEN.update(token=data["access_token"], until=time.time() + float(data.get("expires_in", 3600)))
+        return {"Authorization": f"Bearer {_OPENVERSE_TOKEN['token']}"}
+    except Exception as exc:  # noqa: BLE001
+        _OPENVERSE_TOKEN["failed"] = True
+        print(f"[warn] Openverse token request failed ({type(exc).__name__}); using Openverse without it", flush=True)
+        return {}
+
+
 def search_openverse_images(query: str) -> list[dict[str, Any]]:
     url = "https://api.openverse.org/v1/images/"
     params = {"q": query, "page_size": "10"}
-    data = request_with_retry("GET", url, params=params).json()
+    data = request_with_retry("GET", url, params=params, headers=openverse_headers()).json()
     out: list[dict[str, Any]] = []
     for res in data.get("results") or []:
         img_url = res.get("url")
@@ -445,6 +495,178 @@ def search_pixabay_images(query: str, orientation: str) -> list[dict[str, Any]]:
     return out
 
 
+MEDIA_BLOCKLIST = Path("assets/media_blocklist.txt")
+
+
+def blocked_source(*urls: Any) -> bool:
+    """Source / page URLs listed in assets/media_blocklist.txt (one per line, # comments) are never used."""
+    if not MEDIA_BLOCKLIST.exists():
+        return False
+    bad = {ln.strip() for ln in MEDIA_BLOCKLIST.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")}
+    return any(str(u or "").strip() in bad for u in urls)
+
+
+def license_blocked(lic: Any) -> bool:
+    """True for non-commercial (NC) or no-derivatives (ND) licences. The channel is monetised."""
+    return bool(re.search(r"(^|[^A-Z])(NC|ND)([^A-Z]|$)", str(lic or "").upper()))
+
+
+def search_unsplash_images(query: str, orientation: str) -> list[dict[str, Any]]:
+    """Optional: only when UNSPLASH_ACCESS_KEY is set. Unsplash License allows commercial use."""
+    api_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    if not api_key:
+        return []
+    params: dict[str, Any] = {"query": query, "per_page": "8", "content_filter": "high"}
+    if orientation in ("landscape", "portrait"):
+        params["orientation"] = orientation
+    headers = {"Authorization": f"Client-ID {api_key}", "Accept-Version": "v1"}
+    data = request_with_retry("GET", "https://api.unsplash.com/search/photos", params=params, headers=headers).json()
+    out: list[dict[str, Any]] = []
+    for p in data.get("results") or []:
+        urls, links, user = p.get("urls") or {}, p.get("links") or {}, p.get("user") or {}
+        src = urls.get("regular") or urls.get("full")
+        if not src:
+            continue
+        name = str(user.get("name") or user.get("username") or "Unsplash")
+        out.append(
+            {
+                "provider": "unsplash",
+                "meta": " ".join(str(x or "") for x in (p.get("alt_description"), p.get("description"))),
+                "url": src,
+                "pageUrl": links.get("html") or src,
+                "mime": "image/jpeg",
+                "width": int(p.get("width") or 0),
+                "height": int(p.get("height") or 0),
+                "author": f"Photo by {name} on Unsplash",
+                "license": "Unsplash License",
+                # Unsplash API guidelines: report each photo that is actually used
+                "trackUrl": links.get("download_location") or "",
+                "trackHeaders": headers,
+            }
+        )
+    return out
+
+
+FLICKR_LICENSES = {"4": "CC BY 2.0", "5": "CC BY-SA 2.0", "9": "CC0 1.0", "10": "Public Domain Mark 1.0"}
+
+
+def search_flickr_images(query: str) -> list[dict[str, Any]]:
+    """Optional: only when FLICKR_API_KEY is set. Commercial-safe licences only (no NC / ND)."""
+    api_key = os.environ.get("FLICKR_API_KEY", "").strip()
+    if not api_key:
+        return []
+    params = {
+        "method": "flickr.photos.search", "api_key": api_key, "text": query, "license": ",".join(FLICKR_LICENSES),
+        "sort": "relevance", "content_type": "1", "media": "photos", "safe_search": "1", "per_page": "10",
+        "extras": "owner_name,license,url_l,tags", "format": "json", "nojsoncallback": "1",
+    }
+    data = request_with_retry("GET", "https://api.flickr.com/services/rest/", params=params).json()
+    out: list[dict[str, Any]] = []
+    for p in (data.get("photos") or {}).get("photo") or []:
+        lic = FLICKR_LICENSES.get(str(p.get("license")))
+        src = p.get("url_l")
+        if not lic or not src:
+            continue
+        out.append(
+            {
+                "provider": "flickr",
+                "meta": " ".join([str(p.get("title") or ""), str(p.get("tags") or "")]),
+                "url": src,
+                "pageUrl": f"https://www.flickr.com/photos/{p.get('owner')}/{p.get('id')}",
+                "mime": "",
+                "width": int(p.get("width_l") or 0),
+                "height": int(p.get("height_l") or 0),
+                "author": str(p.get("ownername") or "Flickr"),
+                "license": lic,
+            }
+        )
+    return out
+
+
+# ---- no-key web image search (DuckDuckGo), only for named films / people / events -------------
+WEB_BLOCKED_DOMAINS = ("pinterest.", "pinimg.com", "shutterstock.", "alamy.", "gettyimages.", "istockphoto.",
+                       "istock.", "dreamstime.", "123rf.", "depositphotos.", "vectorstock.", "freepik.")
+WEB_MIN_SHORT_SIDE = 720
+_last_web_request = [0.0]
+
+
+def _web_get(url: str, params: dict[str, Any], headers: dict[str, str] | None = None) -> Any:
+    """At most one request per second, short timeout, no retries (a failure just skips the source)."""
+    wait = 1.0 - (time.time() - _last_web_request[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last_web_request[0] = time.time()
+    h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept-Language": "en-US,en;q=0.8"}
+    h.update(headers or {})
+    resp = get_requests().get(url, params=params, headers=h, timeout=10)
+    resp.raise_for_status()
+    return resp
+
+
+def search_web_images(query: str) -> list[dict[str, Any]]:
+    try:
+        page = _web_get("https://duckduckgo.com/", {"q": query, "iax": "images", "ia": "images"}).text
+        if any(sig in page.lower() for sig in BLOCK_SIGNATURES):
+            return []  # never try to get past an anti-bot page
+        m = re.search(r"vqd=[\"']?([\d-]+)[\"']?", page)
+        if not m:
+            return []
+        data = _web_get(
+            "https://duckduckgo.com/i.js",
+            {"l": "wt-wt", "o": "json", "q": query, "vqd": m.group(1), "p": "1", "f": ",,,"},
+            {"Referer": "https://duckduckgo.com/", "Accept": "application/json"},
+        ).json()
+    except Exception:  # noqa: BLE001
+        return []
+    out: list[dict[str, Any]] = []
+    for r in data.get("results") or []:
+        img, page_url = str(r.get("image") or ""), str(r.get("url") or "")
+        w, h = int(r.get("width") or 0), int(r.get("height") or 0)
+        hosts = (urlparse(img).netloc + " " + urlparse(page_url).netloc).lower()
+        if not img.startswith("http") or any(d in hosts for d in WEB_BLOCKED_DOMAINS):
+            continue
+        if w and h and min(w, h) < WEB_MIN_SHORT_SIDE:
+            continue
+        domain = urlparse(page_url).netloc.lower().removeprefix("www.")
+        title = strip_html(str(r.get("title") or ""))
+        out.append(
+            {
+                "provider": "web",
+                "meta": f"{title} {domain}",
+                "url": img,
+                "pageUrl": page_url or img,
+                "mime": "",
+                "width": w,
+                "height": h,
+                "author": f"{title[:60]} / {domain}" if title else domain,
+                "license": "Web image (fair-use editorial reference)",
+                "subjectText": f"{title} {domain} {unquote(page_url)}",
+            }
+        )
+    return out
+
+
+_GENERIC_WORDS = {"film", "films", "movie", "poster", "teaser", "trailer", "news", "photo", "image", "official",
+                  "first", "look", "release", "actor", "actress", "the", "and", "india", "indian", "telugu"}
+
+
+def subject_names(query: str) -> list[str]:
+    """Proper names in a query ('Avira AI film poster' -> ['avira']), used when no vision check can run."""
+    names = []
+    for tok in re.findall(r"[A-Za-z][A-Za-z'’.]+", query):
+        t = tok.strip(".'’").split("'")[0].split("’")[0]
+        if len(t) >= 3 and t[0].isupper() and not t.isupper() and t.lower() not in _GENERIC_WORDS:
+            names.append(t.lower())
+    return names
+
+
+def wants_web_search(item: dict[str, Any]) -> bool:
+    """Web search only for photo/news items about a specific named subject."""
+    if "webSearch" in item:
+        return bool(item.get("webSearch"))
+    return False
+
+
 def fetch_image_url(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
     url = str(item.get("url", "")).strip()
     if not url:
@@ -480,6 +702,13 @@ def fetch_image_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
         else [p.strip() for p in provider.split(",") if p.strip()]
     )
 
+    # optional keyed sources (silently skipped without a key), then the web search for named subjects
+    for extra in ("unsplash", "flickr"):
+        if extra not in order:
+            order.append(extra)
+    if wants_web_search(item) and "web" not in order:
+        order.append("web")
+
     for prov in order:
         try:
             if prov == "wikimedia":
@@ -492,6 +721,19 @@ def fetch_image_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
                 cands = search_pexels_images(query, orientation)
             elif prov == "pixabay":
                 cands = search_pixabay_images(query, orientation)
+            elif prov == "unsplash":
+                cands = search_unsplash_images(query, orientation)
+            elif prov == "flickr":
+                cands = search_flickr_images(query)
+            elif prov == "web":
+                cands = search_web_images(query)
+                if not cands:
+                    continue
+                print(f"[web] {len(cands)} web image candidate(s) for '{query}'", flush=True)
+                picked = pick_and_download_image(cands, out_path, min_width, max_size, orientation, item)
+                if picked:
+                    return picked
+                continue
             else:
                 raise ValueError(f"Unknown image provider: {prov}")
         except Exception as exc:  # noqa: BLE001
@@ -1076,6 +1318,12 @@ def fetch_video_search(item: dict[str, Any], out_path: Path) -> dict[str, Any]:
             continue
 
         for cand in cands:
+            if blocked_source(cand.get("url"), cand.get("pageUrl")):
+                print(f"[guard] skip video {cand.get('pageUrl')}: on assets/media_blocklist.txt", flush=True)
+                continue
+            if license_blocked(cand.get("license")):
+                print(f"[guard] skip video {cand.get('pageUrl')}: licence {cand.get('license')} is NC/ND", flush=True)
+                continue
             try:
                 download_and_normalize_video(
                     cand["url"],

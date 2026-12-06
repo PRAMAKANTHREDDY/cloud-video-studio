@@ -156,7 +156,7 @@ def main() -> int:
     t0 = time.time()
 
     nm = ROOT / "engines/remotion/node_modules"
-    if not all((nm / p).exists() for p in ["@remotion/renderer", "@remotion/bundler", "@remotion/layout-utils", "@fontsource/noto-sans-telugu"]):
+    if not all((nm / p).exists() for p in ["@remotion/renderer", "@remotion/bundler", "@remotion/layout-utils", "@fontsource/noto-sans-telugu", "d3-geo", "topojson-client", "world-atlas"]):
         log("Installing Remotion packages (first run only)")
         run(["npm", "install", "--no-audit", "--no-fund"], env, cwd=ROOT / "engines/remotion")
 
@@ -213,6 +213,10 @@ def main() -> int:
 
     log("5/8 On-screen source credits + credits.txt")
     run([PY, "scripts/apply_credits.py", "--storyboard", str(resolved), "--manifest", str(OUT / "media_manifest.json"), "--credits-out", str(OUT / "credits.txt")], env)
+
+    if any(sc.get("type") == "pro_map" for sc in json.loads(resolved.read_text(encoding="utf-8")).get("scenes", [])):
+        print("map outlines: official India data bundled; cities/areas from OpenStreetMap (cached)")
+        run([PY, "scripts/resolve_outlines.py", "--storyboard", str(resolved), "--credits", str(OUT / "credits.txt")], env, check=False)
 
     log(f"6/8 Render scenes on this computer ({args.threads} thread{'s' if args.threads > 1 else ''}, low priority)")
     cmd = ["node", "scripts/render_clips_local.mjs", "--storyboard", str(resolved), "--out", str(OUT / "clips"), "--concurrency", str(args.threads)]

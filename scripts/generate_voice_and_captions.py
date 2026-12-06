@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import base64
+import hashlib
 import json
 import os
 import re
@@ -673,11 +674,30 @@ def main() -> int:
             voice_path = postprocess_and_join_parts(raw_parts, out_voice, target_rms, max_silence, True, voice_speed)
             meta["voiceover"] = voice_path.as_posix()
         elif provider == "gemini" and not api_key:
-            raise RuntimeError(
-                "REFUSING robotic fallback: meta.tts.provider is 'gemini' (Gemini 3.8 Flash TTS / Charon), "
-                "but neither GEMINI_API_KEY secret nor manual AI Studio .wav files in assets/voice_parts/ were found. "
-                "Drop your Charon .wav in assets/voice_parts/part1.wav or add GEMINI_API_KEY to GitHub Secrets."
-            )
+            fallback_parts = resolve_voice_parts(meta)
+            parts_dir = Path(str(meta.get("voicePartsDir", "assets/voice_parts")))
+            stamp_file = parts_dir / "script.sha256"
+            want_sha = hashlib.sha256(script.strip().encode("utf-8")).hexdigest()
+            if fallback_parts and stamp_file.exists() and stamp_file.read_text(encoding="utf-8").strip() != want_sha:
+                raise RuntimeError(
+                    "STALE VOICE PART: assets/voice_parts/script.sha256 does not match current meta.tts.script, "
+                    "and GEMINI_API_KEY is not set to regenerate Charon TTS."
+                )
+            if fallback_parts:
+                print(
+                    f"GEMINI_API_KEY not set; using {len(fallback_parts)} pre-generated Charon voice part(s) "
+                    f"from {parts_dir} (Step 5 post-processing, speed={voice_speed:.2f}x, ZERO pitch shift) ..."
+                )
+                voice_path = postprocess_and_join_parts(
+                    fallback_parts, out_voice, target_rms, max_silence, trim_silence, voice_speed
+                )
+                meta["voiceover"] = voice_path.as_posix()
+            else:
+                raise RuntimeError(
+                    "REFUSING robotic fallback: meta.tts.provider is 'gemini' (Gemini 3.8 Flash TTS / Charon), "
+                    "but neither GEMINI_API_KEY secret nor manual AI Studio .wav files in assets/voice_parts/ were found. "
+                    "Drop your Charon .wav in assets/voice_parts/part1.wav or add GEMINI_API_KEY to GitHub Secrets."
+                )
         else:
             fallback_voice = str(tts_cfg.get("fallbackEdgeVoice", "te-IN-MohanNeural"))
             fallback_rate = str(tts_cfg.get("rate", "+2%"))

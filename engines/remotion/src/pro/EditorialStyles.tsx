@@ -20,7 +20,7 @@ const springIn = (frame: number, fps: number, at: number, soft = false) =>
   spring({ frame: frame - at, fps, config: soft ? { damping: 18, mass: 0.9, stiffness: 120 } : { damping: 13, mass: 0.7, stiffness: 150 } });
 
 /** Fills its box with a photo or (muted) video, with a slow push so it is never static. */
-const Fill: React.FC<{ src: string; focusX?: number; focusY?: number; speed?: number; push?: number; startSec?: number; zoom?: number }> = ({ src, focusX = 50, focusY = 50, speed = 1, push = 0.06, startSec = 0, zoom = 1 }) => {
+export const Fill: React.FC<{ src: string; focusX?: number; focusY?: number; speed?: number; push?: number; startSec?: number; zoom?: number }> = ({ src, focusX = 50, focusY = 50, speed = 1, push = 0.06, startSec = 0, zoom = 1 }) => {
   const frame = useCurrentFrame();
   const L = useLayout();
   const url = resolveAsset(src);
@@ -73,7 +73,7 @@ export const Sticker: React.FC<{ text: string; bg?: string; color?: string; at?:
 };
 
 /** Blurred, darkened copy of the media behind cards/windows, plus a faint dot grid. */
-const Bed: React.FC<{ src: string; tint?: string }> = ({ src, tint = "rgba(8,10,16,0.55)" }) => {
+export const Bed: React.FC<{ src: string; tint?: string }> = ({ src, tint = "rgba(8,10,16,0.55)" }) => {
   const frame = useCurrentFrame();
   const L = useLayout();
   const drift = interpolate(frame, [0, L.durationInFrames], [1.25, 1.35]);
@@ -348,3 +348,51 @@ export const ProStatCard: React.FC<ProTemplateProps> = ({ props, theme, beats, d
 
 
 
+
+/**
+ * pro_popout — the subject pops OUT of its own photo: the photo dims and softens, the cut-out
+ * subject (same framing, from meta.cutouts with keepFrame) grows forward with a coloured glow.
+ * props: image, cutout, sticker?, kicker?, glow? (css colour), popAtSec? (default 0.45)
+ * If the cut-out is missing (rembg not installed), it falls back to a clean punch-in on the photo.
+ */
+export const ProPopout: React.FC<ProTemplateProps> = ({ props, theme, beats, debugSafe }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const L = useLayout();
+  const image = str(props, "image") || str(props, "media");
+  const cutout = str(props, "cutout");
+  const hasCut = Boolean(cutout) && cutout !== image && /\.png$/i.test(cutout);
+  const glow = str(props, "glow") || String(theme.accent ?? "#F5C518");
+  const at = Math.round(num(props, "popAtSec", 0.45) * fps);
+  const pop = spring({ frame: frame - at, fps, config: { damping: 12, mass: 0.8, stiffness: 140 } });
+  const push = interpolate(frame, [0, L.durationInFrames], [1, 1.05]);
+  const imgUrl = resolveAsset(image);
+  const cutUrl = hasCut ? resolveAsset(cutout) : "";
+  const box: React.CSSProperties = { position: "absolute", left: 0, right: 0, top: L.safe.top + 40 * L.u, bottom: L.height - L.captionBand.top + 40 * L.u };
+  const fit: React.CSSProperties = { width: "100%", height: "100%", objectFit: "contain" };
+  return (
+    <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe} background={<Bed src={image} />}>
+      <div style={{ ...box, transform: `scale(${push})` }}>
+        {/* the photo itself, whole; it dims and softens as the subject pops */}
+        <AbsoluteFill style={{ filter: hasCut ? `brightness(${interpolate(pop, [0, 1], [1, 0.42])}) blur(${interpolate(pop, [0, 1], [0, 5]) * L.u}px)` : undefined,
+          transform: hasCut ? undefined : `scale(${interpolate(pop, [0, 1], [1, 1.06])})` }}>
+          {imgUrl ? <Img src={imgUrl} style={fit} /> : null}
+        </AbsoluteFill>
+        {hasCut ? (
+          <AbsoluteFill style={{
+            transform: `scale(${interpolate(pop, [0, 1], [1, 1.12])}) translateY(${interpolate(pop, [0, 1], [0, -14]) * L.u}px)`,
+            filter: `drop-shadow(0 0 ${3 * L.u * pop}px #fff) drop-shadow(0 0 ${18 * L.u * pop}px ${glow}) drop-shadow(0 0 ${46 * L.u * pop}px ${glow})`,
+          }}>
+            <Img src={cutUrl} style={fit} />
+          </AbsoluteFill>
+        ) : null}
+      </div>
+      <div style={{ position: "absolute", left: L.safe.left, top: L.safe.top - 10 * L.u }}>
+        <Sticker text={str(props, "kicker")} bg={theme.accent2} color="#fff" at={2} rotate={0} size={L.type.label} />
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: L.captionBand.top - 150 * L.u, textAlign: "center" }}>
+        <Sticker text={str(props, "sticker")} at={at + 4} rotate={-2} />
+      </div>
+    </ProScene>
+  );
+};

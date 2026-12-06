@@ -595,7 +595,13 @@ def main() -> int:
 
     stitched_video = out_path.parent / "_video_only.mp4"
     mastered_audio = out_path.parent / "_audio_master.m4a"
-    captions_path = Path(args.captions) if args.captions and Path(args.captions).exists() else None
+    cap_cfg = meta.get("captions") or {}
+    burn_enabled = cap_cfg.get("burn") if "burn" in cap_cfg else meta.get("burnCaptions", True)
+    captions_path = (
+        Path(args.captions)
+        if burn_enabled is not False and args.captions and Path(args.captions).exists()
+        else None
+    )
     voice_override = Path(args.voiceover) if args.voiceover and Path(args.voiceover).exists() else None
 
     scene_starts, transition_times, total_duration = build_video_track(

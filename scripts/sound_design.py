@@ -168,6 +168,13 @@ TYPE_MOOD = {
     "pro_versus": "drive",
     "pro_stat_card": "drive",
     "pro_fullbleed": "drive",
+    "pro_popout": "reveal",
+    "pro_mystery": "tension",
+    "pro_rank": "drive",
+    "pro_slider": "drive",
+    "pro_ticker": "tension",
+    "pro_typed": "tension",
+    "pro_map": "calm",
     "pro_stat": "drive",
     "pro_compare": "drive",
     "pro_news": "tension",
@@ -319,6 +326,34 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
                 add("tick", t0 + 0.25 + k * 0.25, 0.7)
             add("ding", t0 + 1.1)
             add("hit", t0 + 1.1, 0.6)  # the number lands with a punch
+        elif typ == "pro_map":
+            add("whoosh", t0 + 0.1, 0.6)
+            for k, pn in enumerate(props.get("pins") or []):
+                if isinstance(pn, dict):
+                    add("pop", t0 + float(pn.get("atSec", 0.9 + k * 0.35)), 0.7)
+            for r in props.get("rings") or []:
+                if isinstance(r, dict):
+                    add("hit", t0 + float(r.get("atSec", 0.8)), 0.6)
+        elif typ == "pro_mystery":
+            add("riser", t0 + 0.1, 0.6)
+            if props.get("revealAtSec") is not None:
+                add("hit", t0 + float(props["revealAtSec"]), 1.0)
+        elif typ == "pro_rank":
+            add("boom", t0 + 0.03, 0.8)
+            add("whoosh", t0 + 0.2, 0.7)
+        elif typ == "pro_slider":
+            add("whoosh", t0 + 0.3, 0.8)
+        elif typ == "pro_ticker":
+            for k in range(int(min(d, 4.0) / 0.4)):
+                add("tick", t0 + 0.15 + k * 0.4, 0.7)
+        elif typ == "pro_typed":
+            for k in range(int(min(d, 3.0) / 0.36)):
+                add("tick", t0 + 0.2 + k * 0.36, 0.5)
+            add("glitch", t0 + min(d - 0.4, 0.2 + len(str(props.get("text", ""))) * 2.2 / fps), 0.7)
+        elif typ == "pro_popout":
+            pa = float(props.get("popAtSec", 0.45))
+            add("whoosh", t0 + pa - 0.15, 0.7)
+            add("boom", t0 + pa + 0.05, 0.75)
         elif typ == "pro_fullbleed":
             add("pop", t0 + 8 / fps, 0.6)
         elif typ == "pro_phone":

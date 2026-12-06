@@ -19,13 +19,21 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
   const media = list(props, "media");
   const words = list(props, "words");
   const n = Math.max(1, media.length);
+  // accelerate: each shot is shorter than the one before (rhythm speeds up into the climax)
+  const ratio = props.accelerate ? 0.72 : 1;
+  const weights = media.map((_, i) => Math.pow(ratio, i));
+  const total = weights.reduce((x, y) => x + y, 0) || 1;
+  const bounds: number[] = [0];
+  weights.forEach((wt) => bounds.push(bounds[bounds.length - 1] + (wt / total) * durationInFrames));
+  let idx = 0;
+  while (idx < n - 1 && frame >= bounds[idx + 1]) idx++;
   const per = durationInFrames / n;
-  const idx = Math.min(n - 1, Math.floor(frame / per));
-  const local = frame - idx * per;
-  const kick = interpolate(local, [0, 5], [1.18, 1.04], { extrapolateRight: "clamp", easing: EASE_OUT });
+  const local = frame - bounds[idx];
+  const kick = interpolate(local, [0, 5], [1.06, 1], { extrapolateRight: "clamp", easing: EASE_OUT });
   const flash = interpolate(local, [0, 2.5], [0.45, 0], { extrapolateRight: "clamp" });
   const tilt = (idx % 2 ? 1 : -1) * interpolate(local, [0, 6], [2.2, 0], { extrapolateRight: "clamp" });
-  const starts = media.map((_, i) => Math.round(i * per));
+  const starts = media.map((_, i) => Math.round(bounds[i]));
+  void per;
   return (
     <ProScene
       theme={theme}
@@ -45,7 +53,7 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
       </Zone>
       {words[idx] ? (
         <Zone top={L.height * 0.4} bottom={L.captionBand.top - 20 * L.u} align="center">
-          <Headline key={idx} text={words[idx]} size="mega" maxLines={2} highlight={[words[idx]]} accent={theme.accent} stagger={0} delay={Math.round(idx * per)} />
+          <Headline key={idx} text={words[idx]} size="mega" maxLines={2} highlight={[words[idx]]} accent={theme.accent} stagger={0} delay={Math.round(bounds[idx])} />
         </Zone>
       ) : null}
       <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />

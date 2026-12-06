@@ -10,7 +10,8 @@ What it does
      style it uses (cards, window, versus, full-bleed, stat card, phone ...), the short Telugu
      sticker, and what real pictures / footage / news clips each scene needs.
   3. Turns that plan into a storyboard (videos/<name>/storyboard.json) with real media requests:
-       photos  -> Wikimedia / Openverse (+ Pexels / Pixabay if you add their keys to .env)
+       photos  -> Wikimedia / Openverse (+ Pexels / Pixabay / Unsplash / Flickr if you add their keys to .env),
+                  then a no-key web image search for named films / people
        footage -> Pexels / Pixabay / Wikimedia / Internet Archive
        news    -> a short muted YouTube news clip (fair use: max 4 s, credited, under your narration)
      Every item has backups, and every download goes through the media guards (no subtitles or
@@ -37,6 +38,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch_media import subject_names  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 
@@ -49,6 +53,14 @@ STYLES = {
     "phone": "a phone ringing / in a call / call ended. Only for scripts about calls.",
     "payment": "a payment screen with an amount and a SCAM stamp. Only for money-transfer scams.",
     "share": "family chat with the video being shared. Good for the last 'share this' line.",
+    "mystery": "OPEN LOOP: the picture is hidden behind blur and a big '?'. Use early, then pay it off later with a scene that has \"sameAs\" pointing to this scene.",
+    "rank": "countdown item '#3', '#2', '#1' with one picture and a label. Only when the script lists ranked/numbered items (one scene per item, set \"rank\").",
+    "slider": "before/after or A-vs-B: a divider sweeps across one frame from picture A to B (exactly 2 media). For changes over time or two-country comparisons.",
+    "ticker": "a live counter that keeps climbing (money lost, people affected) over a picture. Only for a running total said in the script (set \"ticker\").",
+    "typed": "a short line types itself out in a small message/search card over a picture (set \"text\": max 8 words, a quote or message from the script).",
+    "montage": "3-5 very fast cuts that speed up toward the climax (3-5 media). For lists of examples or the build-up before a reveal.",
+    "map": "paper-look animated map: flies from the globe into the place, the real outline of the country/state/district/city draws itself in and glows while everything else dims, plus pins, glowing routes/arrows and range circles (set \"map\"). For any place, distance, route or range in the script. No media needed.",
+    "popout": "the subject pops out of its photo with a glow (1 photo with ONE clear subject: a robot, a weapon, a person). Use it for the 1-2 strongest moments only.",
 }
 
 PLAN_PROMPT = """You are the editor of a Telugu YouTube Shorts channel (spoken Telangana Telugu, vertical 9:16).
@@ -75,7 +87,17 @@ Return ONLY JSON in this shape:
       "media": [ {{ "type": "news" | "footage" | "photo", "query": "English search words", "expect": "what the picture must clearly show, incl. country/organisation" }} ],
       "stat": {{ "value": 70, "prefix": "", "suffix": "kg", "label": "Telugu label" }},
       "versus": {{ "a": "label A", "b": "label B", "prompt": "Telugu question" }},
-      "amount": 20000
+      "amount": 20000,
+      "rank": 3,
+      "ticker": {{ "from": 0, "to": 500000, "prefix": "₹", "suffix": "", "label": "Telugu label" }},
+      "text": "short typed line",
+      "sameAs": 1,
+      "revealAtSec": 1.2,
+      "map": {{ "camera": [{{"lon": 60, "lat": 20, "zoom": 1, "atSec": 0}}, {{"lon": 78.5, "lat": 17.4, "zoom": 5, "atSec": 2}}],
+               "pins": [{{"lon": 78.47, "lat": 17.38, "label": "హైదరాబాద్"}}], "routes": [{{"from": [lon, lat], "to": [lon, lat]}}],
+               "rings": [{{"lon": 0, "lat": 0, "km": 450, "label": "450 km"}}],
+               "outlines": [{{"name": "Telangana", "kind": "state", "label": "తెలంగాణ", "atSec": 0.8}},
+                            {{"name": "Hyderabad", "kind": "district", "state": "Telangana", "label": "హైదరాబాద్", "atSec": 2.4}}] }}
     }}
   ]
 }}
@@ -85,7 +107,7 @@ Rules:
   The first scene's anchorText is the first words of the script. Each anchorText must appear in the script exactly once and after the previous one.
 - Styles: {style_help}
   Never make a scene that is only big text. Every scene shows a real picture, footage or a UI (phone/payment/share). Vary the styles; no style more than 3 times in a row.
-- Media: every non-UI scene needs 1 media item ("cards" 1-3, "versus" exactly 2, others 1).
+- Media: every non-UI scene needs 1 media item ("cards" 1-3, "versus"/"slider" exactly 2, "montage" 3-5, others 1). A scene with "sameAs" needs no media.
   Use "news" for specific real events, products, people, weapons, launches, incidents (a short news clip will be found on YouTube).
   Use "footage" for general moving b-roll (city, phone use, money, crowd, nature...). Use "photo" for specific things where a still is fine.
   Aim for at least 40% news or footage when the topic is about real events. Queries in English, concrete, 3-7 words.
@@ -101,6 +123,19 @@ Rules:
 - Emotion: at emotional beats (fear, worry, relief, pride) ask for a real human face showing that emotion
   ("worried Indian mother on phone", "relieved Indian family"), never a generic object.
 - Numbers said in the script deserve a "stat" scene (the number counts up and lands with a punch).
+- Brain hooks (pick what fits the script, do not force them):
+  * Open loop: if the script holds back an answer, show it early as "mystery" and pay it off later with a scene whose
+    "sameAs" is the mystery scene's number (1-based); that scene reuses the same picture, now revealed.
+  * Countdown: ranked items -> "rank" scenes #N..#1. Comparisons -> "slider" or "versus". Running totals -> "ticker".
+  * Fake-out and flip: when the script says "but actually / కానీ అసలు", make that scene mood "reveal" (silence + hit).
+  * Build-up: a "montage" of 3-5 fast cuts right before the climax.
+  * Callback: the last scene uses "sameAs": 1 so the ending repeats the opening picture.
+  * Maps: whenever the script names a place, a distance, a route or a range, use a "map" scene. Real coordinates only;
+    zoom 1 = whole globe, 4-6 = a country, 10-20 = a city region. Distances/ranges ONLY as stated in the script.
+    When the script names a country, Indian state, district, city or area, add it to "outlines" (kind = country|state|
+    district|city|area, English name for lookup, Telugu label). Go from big to small (India -> state -> district), one
+    outline every 1.5-2.5 s; leave out "camera" and the camera flies to each outline by itself. India always uses its
+    official boundary. Never outline disputed areas on their own (PoK, Aksai Chin, Gilgit-Baltistan).
 - Retention (this channel is fact-based; never invent facts, numbers or claims that are not in the script):
   * Scene 1 is the hook: the single most striking real visual of the whole topic (news or footage), sticker = the boldest fact
     from the script in 2-4 words. No intro, no logo, no title card.
@@ -132,24 +167,25 @@ def ask_gemini(script: str, n_scenes: int) -> dict[str, Any]:
     from google import genai  # type: ignore
     from google.genai import types  # type: ignore
 
-    client = genai.Client()
+    from media_guard import gemini_client, gemini_generate
+
+    client = gemini_client()
     prompt = PLAN_PROMPT.format(script=script, styles=json.dumps(list(STYLES)), n_scenes=n_scenes,
                                 style_help=" ".join(f'"{k}" = {v}' for k, v in STYLES.items()))
-    models = [m for m in [os.environ.get("CVS_PLAN_MODEL"), "gemini-pro-latest", "gemini-flash-latest"] if m]
     last: Exception | None = None
-    for model in models:
+    log("planning the edit with Gemini ...")
+    for _ in range(2):  # a second try if the answer was not usable JSON
         try:
-            log(f"planning the edit with {model} ...")
-            resp = client.models.generate_content(
-                model=model, contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.6),
-            )
+            resp = gemini_generate(client, "pro", log=log, contents=prompt,
+                                   config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.6))
             plan = json.loads(resp.text or "{}")
             if plan.get("scenes"):
                 return plan
-        except Exception as exc:  # noqa: BLE001
+            last = RuntimeError("plan had no scenes")
+        except (ValueError, RuntimeError) as exc:
             last = exc
-            log(f"{model} failed: {exc}")
+            if "Gemini failed" in str(exc):
+                break
     sys.exit(f"Could not get a plan from Gemini: {last}")
 
 
@@ -203,18 +239,14 @@ def gemini_text(prompt: str, search: bool = False) -> str:
     from google import genai  # type: ignore
     from google.genai import types  # type: ignore
 
-    client = genai.Client()
+    from media_guard import gemini_client, gemini_generate
+
+    client = gemini_client()
     cfg = types.GenerateContentConfig(temperature=0.5, tools=[types.Tool(google_search=types.GoogleSearch())] if search else None)
-    last: Exception | None = None
-    for model in [m for m in [os.environ.get("CVS_PLAN_MODEL"), "gemini-pro-latest", "gemini-flash-latest"] if m]:
-        try:
-            resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
-            if resp.text:
-                return resp.text
-        except Exception as exc:  # noqa: BLE001
-            last = exc
-            log(f"{model} failed: {exc}")
-    raise RuntimeError(f"Gemini failed: {last}")
+    resp = gemini_generate(client, "pro", log=log, contents=prompt, config=cfg)
+    if not resp.text:
+        raise RuntimeError("Gemini gave an empty answer")
+    return resp.text
 
 
 def write_publish_kit(vdir: Path, script: str, credits: str) -> None:
@@ -308,14 +340,18 @@ def split_long(script: str, scenes: list[dict[str, Any]]) -> list[dict[str, Any]
 def media_items(name: str, i: int, reqs: list[dict[str, Any]]) -> tuple[list[str], list[dict[str, Any]], list[str]]:
     """Returns (paths used by the scene, meta.media entries, photo paths) with backups for every request."""
     paths, items, photos = [], [], []
-    for k, r in enumerate(reqs[:3]):
+    for k, r in enumerate(reqs[:5]):
         typ = str(r.get("type", "photo")).lower()
         q = norm(str(r.get("query", "")))[:80] or "city skyline india"
         expect = norm(str(r.get("expect", ""))) or q
         base = f"assets/fetched/{name}/s{i:02d}_{k}"
         backup = {"kind": "image_search", "query": q, "expect": expect, "out": f"{base}_photo.jpg",
-                  "provider": "wikimedia,openverse,pexels,pixabay", "minWidth": 900, "optional": True,
+                  "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr", "minWidth": 900, "optional": True,
                   "fallback": ["assets/images/bg_dark.png"]}
+        # no-key web image search only for a named film / person / event (news items, or photos of a named subject)
+        if typ in ("photo", "news") and (typ == "news" or r.get("web") or subject_names(q)) and r.get("web") is not False:
+            backup["webSearch"] = True
+            backup["fairUse"] = {"purpose": f"news commentary: {expect}, discussed in our own Telugu narration", "credit": "auto"}
         photos.append(backup["out"])
         if typ == "photo":
             items.append(backup)
@@ -340,9 +376,13 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
     if style not in STYLES:
         style = "fullbleed"
     reqs = [r for r in (sc.get("media") or []) if isinstance(r, dict)]
-    paths, items, photos = media_items(name, i, reqs)
+    paths, items, photos = media_items(name, i, reqs[:5] if style == "montage" else reqs)
+    if sc.get("_same"):
+        # pay-off / callback: reuse the earlier scene's pictures (no new download)
+        paths, photos, items = list(sc["_same"][0]), list(sc["_same"][1]), []
     m0 = paths[0] if paths else "assets/images/bg_dark.png"
     p0 = photos[0] if photos else "assets/images/bg_dark.png"  # UI styles draw their background as a still
+    sc["_paths"] = (paths, photos)
     sticker = norm(str(sc.get("sticker", "")))[:40]
     label = norm(str(sc.get("label", "")))[:40] or sticker
     kicker = norm(str(sc.get("kicker", "")))[:28]
@@ -375,6 +415,42 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
         except (TypeError, ValueError):
             amt = 10000
         typ, props = "pro_payment", {"amount": amt, "bg": p0, "warnAtSec": 2.0}
+    elif style == "mystery":
+        typ, props = "pro_mystery", {"media": p0, "sticker": sticker or "ఇది ఏంటో తెలుసా? 🤔", "kicker": kicker}
+        if sc.get("revealAtSec") is not None:
+            props["revealAtSec"] = float(sc["revealAtSec"])
+    elif style == "rank":
+        typ, props = "pro_rank", {"rank": int(sc.get("rank") or 1), "media": m0, "label": label, "kicker": kicker}
+    elif style == "slider":
+        b = paths[1] if len(paths) > 1 else m0
+        v = sc.get("versus") or {}
+        typ, props = "pro_slider", {"a": {"media": m0, "label": str(v.get("a", ""))[:24]}, "b": {"media": b, "label": str(v.get("b", ""))[:24]}}
+    elif style == "ticker":
+        tk = sc.get("ticker") or {}
+        try:
+            fr, to = float(tk.get("from", 0)), float(tk.get("to", 0))
+        except (TypeError, ValueError):
+            fr, to = 0.0, 0.0
+        typ, props = "pro_ticker", {"media": p0, "from": fr, "to": to or 100000, "prefix": str(tk.get("prefix", "")), "suffix": str(tk.get("suffix", "")), "label": str(tk.get("label", label))[:40], "kicker": kicker or "LIVE"}
+    elif style == "typed":
+        typ, props = "pro_typed", {"media": p0, "text": norm(str(sc.get("text", sticker)))[:60], "kicker": kicker}
+    elif style == "map":
+        mp = sc.get("map") if isinstance(sc.get("map"), dict) else {}
+        typ = "pro_map"
+        props = {k: mp[k] for k in ("camera", "pins", "routes", "rings", "highlight", "outlines") if isinstance(mp.get(k), list)}
+        if props.get("outlines") and "camera" in props and not any(o.get("fit") is False for o in props["outlines"] if isinstance(o, dict)):
+            props.pop("camera")  # outlines frame themselves
+        props.update({"kicker": kicker, "sticker": sticker})
+        for it in items:  # a map needs no downloads
+            it["_drop"] = True
+    elif style == "montage":
+        typ, props = "pro_montage", {"media": paths or [m0], "accelerate": True}
+    elif style == "popout":
+        typ = "pro_popout"
+        cut = f"assets/cutouts/{name}/s{i:02d}.png"
+        glow = {"danger": "#EF4444", "tech": "#38BDF8", "proud": "#FF9933", "warm": "#FDBA74"}.get(str(sc.get("grade", "")).lower(), "#F5C518")
+        props = {"image": p0, "cutout": cut, "sticker": sticker, "kicker": kicker, "glow": glow}
+        sc["_cutout"] = {"src": p0, "out": cut, "keepFrame": True, "fallback": p0}
     elif style == "share":
         typ, props = "pro_share", {"group": "ఫ్యామిలీ ❤️", "sticker": sticker, "bg": p0}
     else:
@@ -402,10 +478,31 @@ def build_storyboard(name: str, script: str, plan: dict[str, Any], voice_style: 
                        "note": "News excerpts: max 4 s each, muted, shown inside frames under our own Telugu commentary, on-screen Source credit, credits.txt in the description."}
     meta["cutouts"] = []
     scenes, media, seen = [], [], set()
+    cutouts: list[dict[str, Any]] = []
+    scene_media: list[tuple[list[str], list[str]]] = []
+    popouts = 0
     qcount: dict[str, int] = {}
-    for i, sc in enumerate(split_long(script, fix_anchors(script, list(plan.get("scenes") or [])))):
+    raw = [dict(x, _orig=k) for k, x in enumerate(plan.get("scenes") or []) if isinstance(x, dict)]
+    orig_map: dict[int, int] = {}
+    for i, sc in enumerate(split_long(script, fix_anchors(script, raw))):
+        if str(sc.get("style", "")).lower() == "popout":
+            popouts += 1
+            if popouts > 2:  # keep it special (and light on the laptop)
+                sc["style"] = "fullbleed"
+        try:
+            ref = int(sc.get("sameAs") or 0)
+        except (TypeError, ValueError):
+            ref = 0
+        if ref > 0 and (ref - 1) in orig_map:
+            sc["_same"] = scene_media[orig_map[ref - 1]]
         scene, items = build_scene(name, i, sc)
+        if sc.get("_orig") is not None and sc["_orig"] not in orig_map:
+            orig_map[sc["_orig"]] = len(scene_media)
+        scene_media.append(sc.get("_paths") or ([], []))
+        if sc.get("_cutout"):
+            cutouts.append(sc.pop("_cutout"))
         scenes.append(scene)
+        items = [it for it in items if not it.pop("_drop", False)]
         for it in items:
             if it["kind"] == "image_search":
                 key = it["query"].lower().replace(" close up", "")
@@ -416,6 +513,7 @@ def build_storyboard(name: str, script: str, plan: dict[str, Any], voice_style: 
                 seen.add(it["out"])
                 media.append(it)
     meta["media"] = media
+    meta["cutouts"] = cutouts
     return {"meta": meta, "scenes": scenes}
 
 
@@ -435,6 +533,8 @@ def main() -> int:
     load_dotenv()
     script_path = Path(args.script)
     script = script_path.read_text(encoding="utf-8-sig").strip()
+    script = re.sub(r"[ \t]*([—–]|…)[ \t]*", r" \1 ", script.replace("**", ""))
+    script = re.sub(r"[ \t]{2,}", " ", script)
     if len(script) < 20:
         sys.exit("The script file is empty or too short.")
     name = re.sub(r"[^A-Za-z0-9_-]+", "_", args.name or script_path.stem).strip("_").lower() or "video"

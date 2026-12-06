@@ -10,7 +10,9 @@ import { ProCompare, ProNews, ProQuote } from "./CompareNewsQuote";
 import { ProChapter, ProCta, ProList, ProTimeline } from "./SequenceTemplates";
 import { ProCallout, ProGlitch, ProMontage, ProSplitReveal, ProZoomThrough } from "./SharpStyles";
 import { FxLayer } from "../core/Fx";
-import { ProCards, ProFullbleed, ProStatCard, ProVersus, ProWindow } from "./EditorialStyles";
+import { ProCards, ProFullbleed, ProPopout, ProStatCard, ProVersus, ProWindow } from "./EditorialStyles";
+import { ProMap } from "./MapStyles";
+import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHooks";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
 
 /**
@@ -41,6 +43,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_window: ProWindow,
   pro_versus: ProVersus,
   pro_fullbleed: ProFullbleed,
+  pro_popout: ProPopout,
   pro_stat_card: ProStatCard,
   // phone / scam-awareness styles
   pro_phone: ProPhone,
@@ -48,6 +51,13 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_payment: ProPayment,
   pro_codeword: ProCodeWord,
   pro_share: ProShare,
+  // brain-hook styles
+  pro_mystery: ProMystery,
+  pro_rank: ProRank,
+  pro_slider: ProSlider,
+  pro_ticker: ProTicker,
+  pro_typed: ProTyped,
+  pro_map: ProMap,
 };
 
 export const ProRouter: React.FC<{

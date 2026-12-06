@@ -24,6 +24,10 @@ on:
         description: "Optional scene index range for multi-repo fan-out (e.g. 0-9)"
         type: string
         default: ""
+      preview_only:
+        description: "Cheap preview only: 3 low-res stills per scene + contact sheet (no full render)"
+        type: boolean
+        default: false
   push:
     paths:
       - "storyboard.json"
@@ -38,7 +42,7 @@ concurrency:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # 1. Validate storyboard, optionally synthesize TTS + captions, build matrix
+  # 1. Validate storyboard, fetch media, synthesize/process voice, build matrix
   # ---------------------------------------------------------------------------
   plan-clips:
     runs-on: ubuntu-latest
@@ -58,7 +62,7 @@ jobs:
       - name: Validate storyboard.json
         run: node scripts/validate_storyboard.mjs
 
-      - name: Check voiceover, captions, internet media, and rembg cutout needs
+      - name: Check voiceover, captions, internet media, map outlines, and rembg cutout needs
         id: voice_check
         run: |
           node -e '
@@ -76,18 +80,22 @@ jobs:
             const hasMedia = mediaList.length > 0;
             const needMediaVideo = mediaList.some((m) => m && (m.kind === "video_url" || m.kind === "video_search"));
             const needMediaBrowser = mediaList.some((m) => m && m.kind === "web_screenshot");
-            const needWhisper = Boolean(meta.burnCaptions === true) || (sb.scenes || []).slice(1).some((s) => s.anchorText && typeof s.startSec !== "number");
+            const scriptCaptions = Boolean(meta.captions && meta.captions.enabled && (meta.captions.mode || "script") === "script");
+            const needWhisper = !scriptCaptions && (Boolean(meta.burnCaptions === true) || (sb.scenes || []).slice(1).some((s) => s.anchorText && typeof s.startSec !== "number"));
+            const hasProMap = (sb.scenes || []).some((s) => s && s.type === "pro_map");
             fs.appendFileSync(
               process.env.GITHUB_OUTPUT,
-              `needed=${needed}\nhas_cutouts=${hasCutouts}\nhas_media=${hasMedia}\nneed_media_video=${needMediaVideo}\nneed_media_browser=${needMediaBrowser}\nneed_whisper=${needWhisper}\n`,
+              `needed=${needed}\nhas_cutouts=${hasCutouts}\nhas_media=${hasMedia}\nneed_media_video=${needMediaVideo}\nneed_media_browser=${needMediaBrowser}\nneed_whisper=${needWhisper}\nhas_pro_map=${hasProMap}\n`,
             );
           '
 
-      - if: steps.voice_check.outputs.needed == 'true' || steps.voice_check.outputs.has_cutouts == 'true' || steps.voice_check.outputs.has_media == 'true'
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
+
+      - name: Install FFmpeg for media guard, voice processing & fair-use frame checks
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
 
       - if: steps.voice_check.outputs.has_media == 'true'
         name: Cache fetched internet media & footage
@@ -97,7 +105,7 @@ jobs:
           path: |
             assets/fetched
             out/media_manifest.json
-          key: fetched-media-v2-${{ hashFiles('storyboard.json', 'scripts/fetch_media.py') }}
+          key: fetched-media-v3-${{ hashFiles('storyboard.json', 'scripts/fetch_media.py', 'scripts/media_guard.py') }}
 
       - if: steps.voice_check.outputs.need_media_browser == 'true' && steps.media_cache.outputs.cache-hit != 'true'
         name: Cache Playwright Chromium for website captures
@@ -109,17 +117,20 @@ jobs:
       - if: steps.voice_check.outputs.has_media == 'true' && steps.media_cache.outputs.cache-hit != 'true'
         name: Fetch internet images, footage & website screenshots
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          FLICKR_API_KEY: ${{ secrets.FLICKR_API_KEY }}
         run: |
-          pip install --quiet requests pillow
+          pip install --quiet requests pillow numpy google-genai
           if [ "${{ steps.voice_check.outputs.need_media_video }}" = "true" ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
             pip install --quiet yt-dlp
           fi
           if [ "${{ steps.voice_check.outputs.need_media_browser }}" = "true" ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
+            sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
             pip install --quiet playwright
+            sudo env "PATH=$PATH" python3 -m playwright install-deps chromium
             python3 -m playwright install chromium
           fi
           python3 scripts/fetch_media.py --storyboard storyboard.json --manifest out/media_manifest.json
@@ -143,7 +154,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           if [ "${{ steps.voice_check.outputs.need_whisper }}" = "true" ]; then
             pip install --quiet google-genai edge-tts faster-whisper pysubs2
           else
@@ -162,6 +172,15 @@ jobs:
           mkdir -p out
           cp storyboard.json out/storyboard.resolved.json
 
+      - name: Add on-screen source credits + credits list (fair-use safeguard)
+        run: |
+          pip install --quiet pillow numpy
+          python3 scripts/apply_credits.py --storyboard out/storyboard.resolved.json --manifest out/media_manifest.json --credits-out out/credits.txt
+
+      - if: steps.voice_check.outputs.has_pro_map == 'true'
+        name: Resolve pro_map boundary outlines (official India + OSM cache)
+        run: python3 scripts/resolve_outlines.py --storyboard out/storyboard.resolved.json --credits out/credits.txt || true
+
       - id: make_matrix
         name: Build dynamic clip matrix with SHA256 cache keys
         run: |
@@ -177,7 +196,9 @@ jobs:
             out/storyboard.resolved.json
             out/voiceover.wav
             out/captions.ass
+            out/captions.words.json
             out/media_manifest.json
+            out/credits.txt
           if-no-files-found: ignore
 
       - if: steps.voice_check.outputs.has_media == 'true'
@@ -196,13 +217,10 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # 2A. Parallel Remotion, MapLibre 3D Map, and Batched FFmpeg Clips
-  #     Tip: After running "Build Render Docker Image" once, you can uncomment
-  #          `container: ghcr.io/${{ github.repository }}-render:latest`
-  #          to drop runner setup time down to ~15 seconds.
   # ---------------------------------------------------------------------------
   render-clip:
     needs: plan-clips
-    if: needs.plan-clips.outputs.has_main == 'true'
+    if: needs.plan-clips.outputs.has_main == 'true' && inputs.preview_only != true
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -295,10 +313,10 @@ jobs:
       - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'map'
         name: Render 3D MapLibre flyover clip
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra >/dev/null
           cd engines/map
           npm install --no-audit --no-fund
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
           cd ../..
           node engines/map/render_map.mjs \
             --props out/current_clip.json \
@@ -308,7 +326,7 @@ jobs:
       - if: steps.clip_cache.outputs.cache-hit != 'true' && matrix.engine == 'ffmpeg-batch'
         name: Render batched FFmpeg clips
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra >/dev/null
           python3 engines/ffmpeg/render_single_clip.py \
             --storyboard out/storyboard.aspect.json \
             --indices "${{ matrix.indices }}" \
@@ -324,7 +342,7 @@ jobs:
   # ---------------------------------------------------------------------------
   render-manim:
     needs: plan-clips
-    if: needs.plan-clips.outputs.has_manim == 'true'
+    if: needs.plan-clips.outputs.has_manim == 'true' && inputs.preview_only != true
     runs-on: ubuntu-latest
     container:
       image: manimcommunity/manim:stable
@@ -364,7 +382,7 @@ jobs:
       - if: steps.clip_cache.outputs.cache-hit != 'true'
         name: Render Manim scene inside pre-baked container
         run: |
-          apt-get update -qq && apt-get install -y -qq fonts-noto-core >/dev/null
+          apt-get update -qq && apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
           mkdir -p out/clips out/manim_tmp
           eval "$(python3 -c '
           import json, shlex
@@ -427,8 +445,8 @@ jobs:
 
       - name: Render 2 A/B Thumbnail PNGs
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core >/dev/null
-          cd engines/map && npm install --no-audit --no-fund && npx playwright install chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra >/dev/null
+          cd engines/map && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
           cd ../..
           NODE_PATH=engines/map/node_modules node scripts/render_thumbnails.mjs storyboard.json out/thumbnails
 
@@ -438,11 +456,65 @@ jobs:
           path: out/thumbnails/*.png
 
   # ---------------------------------------------------------------------------
+  # 2D. Cheap visual preview (runs on every push; ~1-3 min). Catch layout problems
+  #     on a contact sheet before paying for a full render.
+  # ---------------------------------------------------------------------------
+  preview-stills:
+    needs: plan-clips
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-plan
+          path: out
+
+      - name: Download generated rembg cutouts (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: generated-cutouts
+          path: assets/cutouts
+
+      - name: Download fetched internet media (if any)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: fetched-media
+          path: assets/fetched
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: engines/remotion/package-lock.json
+
+      - name: Cache Remotion Chromium binary
+        uses: actions/cache@v4
+        with:
+          path: engines/remotion/node_modules/.remotion
+          key: remotion-chromium-${{ runner.os }}-${{ hashFiles('engines/remotion/package.json') }}
+
+      - name: Render low-res stills + safe-area overlay
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra >/dev/null
+          cd engines/remotion && npm install --no-audit --no-fund && cd ../..
+          node scripts/preview_stills.mjs --storyboard out/storyboard.resolved.json --out out/preview --scale 0.5 --safe-areas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-sheet
+          path: |
+            out/preview/preview_sheet.jpg
+            out/preview/*.jpg
+
+  # ---------------------------------------------------------------------------
   # 3. Stitch clips in strict index order, mix mastered audio, burn captions & QA
   # ---------------------------------------------------------------------------
   stitch-video:
     needs: [plan-clips, render-clip, render-manim]
-    if: ${{ !failure() && !cancelled() }}
+    if: ${{ !failure() && !cancelled() && inputs.preview_only != true }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -484,17 +556,21 @@ jobs:
           meta = sb["meta"]
           meta["width"] = ${{ matrix.width }}
           meta["height"] = ${{ matrix.height }}
-          if meta.get("autoDarkBgm") and not (meta.get("bgMusic") and os.path.exists(meta["bgMusic"])):
+          if meta.get("autoDarkBgm") and not meta.get("sound") and not (meta.get("bgMusic") and os.path.exists(meta["bgMusic"])):
               subprocess.run(["python3", "scripts/generate_free_sfx.py", "--bgm-out", "out/auto_bgm.wav", "--whoosh-out", "out/auto_whoosh.wav"], check=True)
               meta["bgMusic"] = "out/auto_bgm.wav"
               if not (meta.get("transitionSfx") and os.path.exists(meta["transitionSfx"])):
                   meta["transitionSfx"] = "out/auto_whoosh.wav"
           json.dump(sb, open("out/storyboard.stitch.json", "w"), indent=2, ensure_ascii=False)
           '
+          CAP_ARG=""
+          if python3 -c 'import json,sys; m=json.load(open("out/storyboard.stitch.json"))["meta"]; c=m.get("captions") or {}; b=c.get("burn") if "burn" in c else m.get("burnCaptions", False); sys.exit(0 if b else 1)'; then
+            CAP_ARG="out/captions.ass"
+          fi
           python3 engines/ffmpeg/stitch_final.py \
             --storyboard out/storyboard.stitch.json \
             --clips-dir out/downloaded_clips \
-            --captions out/captions.ass \
+            --captions "${CAP_ARG}" \
             --voiceover out/voiceover.wav \
             --out "out/final_video_${{ matrix.aspect }}.mp4" \
             --contact-sheet "out/contact_sheet_${{ matrix.aspect }}.jpg"
@@ -510,3 +586,31 @@ jobs:
           path: |
             out/contact_sheet_${{ matrix.aspect }}.jpg
             out/qa_frames/*.jpg
+
+      - name: Automatic video QA (black gaps, frozen frames, empty frames, loudness, captions)
+        if: always()
+        run: |
+          CAP_ARG=""
+          if python3 -c 'import json,sys; m=json.load(open("out/storyboard.stitch.json"))["meta"]; c=m.get("captions") or {}; b=c.get("burn") if "burn" in c else m.get("burnCaptions", False); sys.exit(0 if b else 1)'; then
+            CAP_ARG="out/captions.ass"
+          fi
+          python3 scripts/qa_video.py \
+            --video "out/final_video_${{ matrix.aspect }}.mp4" \
+            --storyboard out/storyboard.stitch.json \
+            --captions "${CAP_ARG}" \
+            --report "out/qa_report_${{ matrix.aspect }}.json" | tee "out/qa_report_${{ matrix.aspect }}.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report-${{ matrix.aspect }}
+          path: |
+            out/qa_report_${{ matrix.aspect }}.json
+            out/qa_report_${{ matrix.aspect }}.txt
+            out/final_video_${{ matrix.aspect }}.timeline.json
+          if-no-files-found: ignore
+
+      - name: Fail the run if QA found errors (artifacts above are already saved)
+        if: always()
+        run: |
+          python3 -c "import json,sys; r=json.load(open('out/qa_report_${{ matrix.aspect }}.json')); sys.exit(1 if r['errors'] else 0)"

@@ -1,0 +1,7 @@
+# Source / page URLs that must never be used again (one per line).
+# Andy Griffith Show intro (archive.org "sharware"), picked for a film-set shot without a vision check
+https://archive.org/details/sharware
+https://archive.org/download/sharware/chestnut/movies/post.mp4
+# CC BY-NC-SA (non-commercial) Flickr photo
+https://www.flickr.com/photos/55455788@N00/3947999540
+https://live.staticflickr.com/3452/3947999540_b6f6baa511_b.jpg
