@@ -1,0 +1,440 @@
+{
+ "meta": {
+  "title": "Creator-style templates demo — AI cinema (9:16 Short)",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#0B0E14",
+   "surface": "#151B26",
+   "accent": "#FFD600",
+   "accentSecondary": "#E62429",
+   "textPrimary": "#F8FAFC",
+   "textMuted": "#CBD5E1",
+   "filmGrain": true
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "_note": "Demo of the 12 creator-style templates (docs/CREATOR_TEMPLATES.md). No voice; media are CC images from Wikimedia Commons fetched in CI.",
+  "media": [
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Senior_Vice-Minister_of_Tourism%2C_Japan%2C_Mr._Hiroshi_Kajiyama_calls_on_the_Minister_of_State_%28Independent_Charge%29_for_Tourism%2C_Dr._K._Chiranjeevi%2C_in_New_Delhi_on_February_12%2C_2013_%28cropped%29.jpg?width=1600",
+    "out": "assets/fetched/demo/chiranjeevi_0.jpg",
+    "license": "GODL-India",
+    "credit": "Ministry of Tourism / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Konark_Theatre.jpg?width=1600",
+    "out": "assets/fetched/demo/theatre_facade_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Adbh266 / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Auditorium_at_Maxim_in_May_2024.jpg?width=1600",
+    "out": "assets/fetched/demo/single_screen_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "JIP / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shooting_Shot_Of_Jalachhayam-2.jpg?width=1600",
+    "out": "assets/fetched/demo/film_shoot_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Smart Phone Films / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/DALL%C2%B7E_2025-01-31_21.58.22_-_A_realistic_image_of_the_interior_of_a_modern_data_center._The_scene_features_long_rows_of_tall%2C_sleek_server_racks_filled_with_blinking_LED_lights._T.webp?width=1600",
+    "out": "assets/fetched/demo/servers_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Cbrasil0 / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Arri_Cameras_at_the_2025_New_Jersey_Film_Exposition.png?width=1600",
+    "out": "assets/fetched/demo/film_camera_0.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Demetri Andriani / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NT_Rama_Rao_2000_stamp_of_India.jpg?width=1600",
+    "out": "assets/fetched/demo/ntr_sr_0.jpg",
+    "license": "GODL-India",
+    "credit": "India Post, Government of India / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinemeccanoica_35mm_film_projector_-_Victoria_5.jpg?width=1600",
+    "out": "assets/fetched/demo/projector_0.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "YellowFratello / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Humanoider-Roboter-DASA.JPG?width=1600",
+    "out": "assets/fetched/demo/robot_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Sven Volkens / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Miraz_cinemas_01.jpg?width=1600",
+    "out": "assets/fetched/demo/theatre_facade_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Rajasekhar1961 / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Strood_510_seat_Queens_Cinema_auditorium_and_proscenium_arch_5708.jpg?width=1600",
+    "out": "assets/fetched/demo/single_screen_0.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "ClemRutter / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prabhas_by_Gage_Skidmore.jpg?width=1600",
+    "out": "assets/fetched/demo/prabhas_0.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Gage Skidmore / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Strong_Highlight_II_35mm_Film_Projectors_20250624_02.jpg?width=1600",
+    "out": "assets/fetched/demo/projector_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Steven Sun / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/N._T._Rama_Rao_Jr._in_2021.jpg?width=1600",
+    "out": "assets/fetched/demo/ntr_sr_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Dani Charles Silverscreen Media Inc. (ht / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Halodi_Robotics%27_Perception_Engineer_With_a_Humanoid_Collaborative_Robot.jpg?width=1600",
+    "out": "assets/fetched/demo/robot_0.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Nicholas-halodi / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Titi_Savitri%2C_Tina_Melinda%2C_and_Nurnaningsih_Dunia_Film_15_May_1954_p16.jpg?width=1600",
+    "out": "assets/fetched/demo/savitri_2.jpg",
+    "license": "Public domain",
+    "credit": "Uncredited; likely a studio photographer / Wikimedia Commons"
+   },
+   {
+    "kind": "image_url",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Actor_Maulik_Chauhan_During_short_film_shooting_of_%C2%B4Hausla_Aur_Raste%C2%B4_on_the_set.jpg?width=1600",
+    "out": "assets/fetched/demo/film_shoot_1.jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Envision Studio / Wikimedia Commons"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "cold_open",
+   "type": "pro_cold_open",
+   "durationSec": 2.6,
+   "props": {
+    "image": "assets/fetched/demo/chiranjeevi_0.jpg",
+    "title": "హీరో లేని",
+    "title2": "సినిమా?",
+    "tag": "DEC 24 · PVR",
+    "focusY": 15,
+    "credit": "Ministry of Tourism / GODL-India / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "proof",
+   "type": "pro_proof_headline",
+   "durationSec": 3.2,
+   "props": {
+    "image": "assets/fetched/demo/theatre_facade_1.jpg",
+    "kicker": "నిజం. ఇది న్యూస్.",
+    "section": "ENTERTAINMENT · DECEMBER 2026",
+    "headline": "India's first fully AI film hits theatres on December 24",
+    "highlight": "fully AI film",
+    "circle": "December 24",
+    "body": "Not a single human actor appears on screen, the makers say.",
+    "note": "SAMPLE HEADLINE",
+    "credit": "Adbh266 / CC BY-SA 4.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "atlas",
+   "type": "pro_atlas_zoom",
+   "durationSec": 3.4,
+   "props": {
+    "states": [
+     "Telangana",
+     "Andhra Pradesh"
+    ],
+    "focus": [
+     "Telangana",
+     "Andhra Pradesh"
+    ],
+    "pin": {
+     "lon": 78.48,
+     "lat": 17.38,
+     "label": "HYDERABAD",
+     "sub": "17.38°N  78.48°E"
+    },
+    "labels": [
+     {
+      "name": "TELANGANA",
+      "lon": 79.4,
+      "lat": 18.75,
+      "color": "#FFF5E6"
+     },
+     {
+      "name": "ANDHRA PRADESH",
+      "lon": 80.2,
+      "lat": 15.0
+     },
+     {
+      "name": "MAHARASHTRA",
+      "lon": 76.9,
+      "lat": 19.6
+     },
+     {
+      "name": "KARNATAKA",
+      "lon": 76.4,
+      "lat": 14.6
+     },
+     {
+      "name": "ODISHA",
+      "lon": 83.0,
+      "lat": 19.8
+     }
+    ],
+    "title": "ఫిల్మ్ నగర్",
+    "subtitle": "వేలమంది బతుకు ఇక్కడే"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "stat",
+   "type": "pro_stat_slam",
+   "durationSec": 2.8,
+   "props": {
+    "image": "assets/fetched/demo/single_screen_2.jpg",
+    "value": 100,
+    "suffix": "%",
+    "label": "AI సినిమా",
+    "sub": "ఒక్క మనిషి కూడా నటించలేదు",
+    "credit": "JIP / CC BY-SA 4.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "then_now",
+   "type": "pro_then_now",
+   "durationSec": 3.0,
+   "props": {
+    "then": {
+     "image": "assets/fetched/demo/film_shoot_2.jpg",
+     "label": "THEN",
+     "sub": "నటుడు, కెమెరా, సెట్"
+    },
+    "now": {
+     "image": "assets/fetched/demo/servers_2.jpg",
+     "label": "NOW",
+     "sub": "ఒక GPU, ఒక ప్రాంప్ట్"
+    },
+    "vs": "VS",
+    "credit": "Smart Phone Films / CC BY-SA 4.0 / Wikimedia Commons, Cbrasil0 / CC BY-SA 4.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "spotlight",
+   "type": "pro_marker_spotlight",
+   "durationSec": 3.0,
+   "props": {
+    "image": "assets/fetched/demo/film_camera_0.jpg",
+    "focusX": 42,
+    "spot": {
+     "x": 52,
+     "y": 43,
+     "r": 28
+    },
+    "label": "REAL CAMERA",
+    "labelTe": "ఇక అవసరం లేదా?",
+    "credit": "Demetri Andriani / CC BY 4.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "collage",
+   "type": "pro_archive_collage",
+   "durationSec": 3.2,
+   "props": {
+    "items": [
+     {
+      "image": "assets/fetched/demo/ntr_sr_0.jpg",
+      "mono": true,
+      "label": "EXHIBIT A — LEGEND"
+     },
+     {
+      "image": "assets/fetched/demo/projector_0.jpg"
+     },
+     {
+      "image": "assets/fetched/demo/robot_2.jpg",
+      "focusY": 30
+     }
+    ],
+    "mark": "?",
+    "title": "సీనియర్ NTR మళ్ళీ 4K లో?"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "freeze",
+   "type": "pro_freeze_intro",
+   "durationSec": 3.0,
+   "props": {
+    "image": "assets/fetched/demo/prabhas_0.jpg",
+    "focusY": 25,
+    "subject": {
+     "x": 45,
+     "y": 30,
+     "r": 48
+    },
+    "name": "PRABHAS",
+    "role": "పాన్-ఇండియా స్టార్",
+    "line": "ఆయన ప్లేస్ AI తీసుకుంటదా?",
+    "credit": "Gage Skidmore / CC BY-SA 3.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "timeline",
+   "type": "pro_timeline_scrub",
+   "durationSec": 3.4,
+   "props": {
+    "image": "assets/fetched/demo/projector_1.jpg",
+    "from": 1925,
+    "to": 2030,
+    "marks": [
+     {
+      "year": 1931,
+      "text": "1931: మొదటి తెలుగు టాకీ",
+      "atSec": 0.6
+     },
+     {
+      "year": 2026,
+      "text": "2026: మొదటి AI సినిమా",
+      "atSec": 1.8
+     }
+    ],
+    "credit": "Steven Sun / CC BY-SA 4.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "redacted",
+   "type": "pro_redacted",
+   "durationSec": 3.4,
+   "props": {
+    "heading": "INTERNAL NOTE — FILM PRODUCTION",
+    "rows": [
+     {
+      "key": "Lead actor:",
+      "value": "NOT REQUIRED"
+     },
+     {
+      "key": "Dubbing:",
+      "value": "NOT REQUIRED"
+     },
+     {
+      "key": "Shoot days:",
+      "value": "0"
+     },
+     {
+      "key": "Made with:",
+      "value": "AI",
+      "revealSec": 1.3
+     },
+     {
+      "key": "Release:",
+      "value": "THEATRES",
+      "revealSec": 1.9
+     }
+    ],
+    "stamp": "CONFIRMED",
+    "stampSec": 2.3,
+    "title": "ఒక్క మనిషి కూడా లేడు",
+    "note": "SAMPLE DOCUMENT"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "grid",
+   "type": "pro_grid_pick",
+   "durationSec": 2.8,
+   "props": {
+    "images": [
+     "assets/fetched/demo/chiranjeevi_0.jpg",
+     "assets/fetched/demo/prabhas_0.jpg",
+     "assets/fetched/demo/ntr_sr_1.jpg",
+     "assets/fetched/demo/robot_0.jpg",
+     "assets/fetched/demo/robot_2.jpg",
+     "assets/fetched/demo/savitri_2.jpg",
+     "assets/fetched/demo/film_shoot_1.jpg",
+     "assets/fetched/demo/servers_2.jpg",
+     "assets/fetched/demo/theatre_facade_1.jpg"
+    ],
+    "pick": 4,
+    "pickSec": 1.0,
+    "title": "ఇది నటుడు కాదు",
+    "label": "100% AI"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  },
+  {
+   "id": "poll",
+   "type": "pro_poll_ender",
+   "durationSec": 3.2,
+   "props": {
+    "question": "₹300 పెట్టి",
+    "question2": "వెళ్తారా?",
+    "yes": {
+     "image": "assets/fetched/demo/theatre_facade_2.jpg",
+     "label": "YES"
+    },
+    "no": {
+     "image": "assets/fetched/demo/single_screen_0.jpg",
+     "label": "NO"
+    },
+    "prompt": "కామెంట్ చేయండి",
+    "credit": "Rajasekhar1961 / CC BY-SA 4.0 / Wikimedia Commons, ClemRutter / CC BY-SA 4.0 / Wikimedia Commons"
+   },
+   "engine": "remotion",
+   "transition": "cut"
+  }
+ ]
+}

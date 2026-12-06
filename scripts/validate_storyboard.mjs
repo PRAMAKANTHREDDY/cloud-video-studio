@@ -26,6 +26,18 @@ const PRO_TYPES = [
   "pro_ticker",
   "pro_typed",
   "pro_map",
+  "pro_cold_open",
+  "pro_proof_headline",
+  "pro_atlas_zoom",
+  "pro_stat_slam",
+  "pro_then_now",
+  "pro_marker_spotlight",
+  "pro_archive_collage",
+  "pro_poll_ender",
+  "pro_freeze_intro",
+  "pro_timeline_scrub",
+  "pro_redacted",
+  "pro_grid_pick",
   "pro_stat_card",
   "pro_broll",
   "pro_cutout",
@@ -44,7 +56,7 @@ const PRO_TYPES = [
   "pro_split_reveal",
   "pro_zoom_through",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through"]);
+const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",
