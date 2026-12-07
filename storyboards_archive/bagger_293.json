@@ -1,0 +1,600 @@
+{
+  "meta": {
+    "title": "బ్యాగర్ 293 — స్టాట్యూ ఆఫ్ లిబర్టీ కంటే ఎత్తైన నడిచే స్టీల్ రాక్షసుడు!",
+    "language": "te",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "voiceSource": "parts",
+    "voiceover": "",
+    "voicePartsDir": "assets/voice_parts",
+    "voiceTrimSilence": true,
+    "voiceSpeed": 1.0,
+    "voiceTargetRmsDb": -16.0,
+    "voiceMaxSilenceSec": 0.35,
+    "bgMusic": "",
+    "bgMusicDb": -24.0,
+    "autoDarkBgm": false,
+    "transitionSfx": "",
+    "transitionSfxVolume": 0.3,
+    "captions": {
+      "enabled": true,
+      "mode": "script",
+      "wordsPerPage": 3,
+      "burn": false
+    },
+    "progressBar": true,
+    "burnCaptions": false,
+    "media": [
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Bagger 293 Hambach bucket wheel excavator drone",
+        "out": "assets/fetched/yt_bagger293_real.mp4",
+        "expect": "huge German bucket-wheel excavator Bagger 293 in open-pit coal mine",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/videos/real_bagger_digging_1.mp4",
+          "assets/images/bagger_real_293_hambach.jpg"
+        ],
+        "fairUse": {
+          "purpose": "educational commentary: real Bagger 293 scale and movement in Hambach mine under original Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Bagger 288 highway move Autobahn 2001",
+        "out": "assets/fetched/yt_bagger288_move.mp4",
+        "expect": "giant German bucket-wheel excavator crossing road or countryside during relocation",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 90,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/videos/flow_bagger_highway_move.mp4",
+          "assets/images/bagger_nb_highway_vans.jpg"
+        ],
+        "fairUse": {
+          "purpose": "historical documentary commentary: 2001 cross-highway relocation on cushioned earth under original Telugu narration",
+          "credit": "auto"
+        }
+      }
+    ],
+    "cutouts": [],
+    "tts": {
+      "enabled": true,
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Charon",
+      "temperature": 1.0,
+      "style": "Speak like a calm, confident, fascinated 28-year-old Telangana / Hyderabadi engineering & facts YouTube creator telling a friend an unbelievable true story: clear natural pace, unhurried pauses between sentences, genuine awe on the giant numbers, swallowed villages, and bulldozer accident, warm conversational energy, never rushed or robotic:",
+      "script": "ఇది ఏ సై-ఫై సినిమా గ్రాఫిక్స్ కాదు... స్టాట్యూ ఆఫ్ లిబర్టీ కంటే ఎత్తైన ఒక రియల్ మెషిన్, పైగా ఇది నడుస్తుంది!\n\nదీని పేరు బ్యాగర్ రెండు వందల తొంభై మూడు. మనుషులు తయారు చేసిన అతిపెద్ద ల్యాండ్ వెహికల్ ఇదే. రెండు ఫుట్‌బాల్ గ్రౌండ్ల పొడవు, ఏకంగా పద్నాలుగు వేల రెండు వందల టన్నుల బరువు ఉంటుంది.\n\nదీని డెబ్బై అడుగుల చక్రం ఒక్క రోజులో చేసే తవ్వకం చేయాలంటే నలభై వేల మంది మనుషులు రోజంతా ఆగకుండా తవ్వాలి... రోజుకు రెండు వేల నాలుగు వందల రైల్వే వ్యాగన్లు నింపేస్తుంది! కానీ దీన్ని నడపడానికి కేవలం ఐదుగురు చాలు... లోపలే కిచెన్, టాయిలెట్స్ కూడా ఉంటాయి!\n\nఇలాంటి క్రేజీ ఫ్యాక్ట్స్ మిస్ అవ్వకుండా ఇప్పుడే సబ్‌స్క్రైబ్ చేసుకోండి!\n\nఒకసారి పొరపాటున నలభై ఐదు టన్నుల బుల్డోజర్ దీని చక్రంలో చిక్కుకుంటే... ఒక ఆటబొమ్మలా గాల్లోకి ఎత్తేసి నలిపేసింది!\n\nదీని దారిలో అడ్డొచ్చిన జర్మన్ గ్రామాలను, చర్చిలను పూర్తిగా ఖాళీ చేయించి కూల్చేశారు... ఇది తవ్విన గొయ్యి అంతరిక్షం నుండి కూడా కనిపిస్తుంది!\n\nదీన్ని విడదీసి మళ్లీ బిగించాలంటే ఐదేళ్లు పడుతుంది. అందుకే వంద కోట్లు ఖర్చుపెట్టి హైవేలు, నదులు, రైల్వే ట్రాకుల మీద మట్టి పోసి మూడు వారాల పాటు నడిపించారు!\n\nదీనికి డీజిల్ ట్యాంక్ ఉండదు... ఒక చిన్న ఊరికి సరిపడా పదహారున్నర మెగావాట్ల కరెంట్ తాగుతుంది. ఛాన్స్ ఇస్తే దీని డ్రైవర్ సీట్‌లో కూర్చుంటారా? యెస్ లేదా నో కామెంట్ చేయండి!"
+    },
+    "thumbnail": {
+      "badge": "14,200 TONNES",
+      "headline": "నడిచే స్టీల్ రాక్షసుడు!",
+      "stat": "BAGGER 293 • 96m TALL",
+      "image": "assets/images/bagger_nb_bulldozer.jpg"
+    },
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#FACC15",
+      "accentSecondary": "#DC2626",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#CBD5E1",
+      "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
+      "filmGrain": true
+    },
+    "sources": {
+      "facts": [
+        "TAKRAF Bagger 293 dimensions & Guinness World Record (96 m height, 225 m length, 14,200 t weight, 21.3 m / 70 ft wheel, 5 operators, 16.56 MW external power, 240,000 m³/day output): https://en.wikipedia.org/wiki/Bagger_293",
+        "Bagger 288 22 km highway/river/rail relocation (Feb 2001, ~DM 15M / ~$8-10M, 3 weeks at ~0.5 mph on sand & grass) & bulldozer incident: https://en.wikipedia.org/wiki/Bagger_288",
+        "Hambach & Garzweiler village/church demolitions (Immerather Dom, Jan 2018) & NASA ISS view (ISS059-E-27466): https://commons.wikimedia.org/wiki/File:ISS059-E-27466_-_View_of_Germany.jpg"
+      ],
+      "media": "Real Wikimedia Commons CC/PD media: File:Braunkohlenbagger im Tagebau Hambach.jpg (CC BY 3.0), File:Bagger 293 Tagebau Hambach DE 2017.jpg (CC BY-SA 2.0), File:Bagger 288 2012.jpg (CC BY-SA 3.0), File:Bagger 288 Tagebau Garzweiler DE 2017 A.jpg (CC BY-SA 2.0), File:Bucket-wheel excavator @ Terra Nova.jpg (CC BY-SA 4.0), File:Abbau von Braunkohle im Tagebau Garzweiler b.webm (CC BY-SA 3.0), File:New York City, Statue of Liberty -- 2012 -- 6673.jpg (CC BY-SA 4.0), File:Abriss Immerather Dom, St. Lambertus-7116.jpg (CC BY-SA 4.0), File:Demolition of Immerather Dom, St. Lambertus 2.jpg (CC BY-SA 3.0 de), File:ISS059-E-27466 - View of Germany.jpg (NASA Public Domain). Custom 9:16 Nano Banana & Google Flow Veo 3.1 visuals created for this studio."
+    },
+    "sound": {
+      "music": "auto",
+      "musicDb": -15,
+      "sfx": true
+    },
+    "fairUse": {
+      "maxClipSec": 5,
+      "maxSharePct": 30,
+      "note": "Brief muted 4s documentary excerpts (<12% total runtime) framed under original Telugu engineering commentary with on-screen credits."
+    },
+    "pacing": "calm"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook_not_scifi",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/flow_bagger_golden_dig.mp4",
+        "focusX": 45,
+        "kicker": "NOT SCI-FI CGI",
+        "sticker": "రియల్ మెషిన్!",
+        "grade": "warm"
+      },
+      "mood": "tension"
+    },
+    {
+      "id": "s02_liberty_vs",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 2.1,
+      "transition": "swipe",
+      "props": {
+        "a": {
+          "media": "assets/images/bagger_real_293_hambach.jpg",
+          "label": "BAGGER 293: 96m",
+          "credit": "Wikimedia / CC BY 3.0"
+        },
+        "b": {
+          "media": "assets/images/bagger_real_statue_liberty.jpg",
+          "label": "LIBERTY: 93m"
+        }
+      },
+      "anchorText": "స్టాట్యూ ఆఫ్ లిబర్టీ"
+    },
+    {
+      "id": "s03_it_walks",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/yt_bagger293_real.mp4",
+        "kicker": "GERMANY • HAMBACH MINE",
+        "label": "పైగా ఇది నడుస్తుంది!",
+        "credit": "Wikimedia / CC BY-SA 3.0"
+      },
+      "anchorText": "రియల్ మెషిన్,"
+    },
+    {
+      "id": "s04_name_293",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 2.5,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/bagger_real_293_sign.jpg",
+        "kicker": "MAN TAKRAF • 1995",
+        "label": "బ్యాగర్ 293",
+        "credit": "Photo: Wikimedia / CC BY-SA 2.0"
+      },
+      "anchorText": "దీని పేరు బ్యాగర్",
+      "mood": "reveal"
+    },
+    {
+      "id": "s05_biggest_vehicle",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_hero_scale.jpg",
+        "kicker": "GUINNESS WORLD RECORD",
+        "sticker": "అతిపెద్ద ల్యాండ్ వెహికల్",
+        "motion": "push_in"
+      },
+      "anchorText": "మనుషులు తయారు చేసిన"
+    },
+    {
+      "id": "s06_two_football",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 2.5,
+      "transition": "swipe",
+      "props": {
+        "items": [
+          {
+            "media": "assets/images/bagger_real_288_wide.jpg",
+            "from": "left",
+            "label": "2 ఫుట్‌బాల్ గ్రౌండ్ల పొడవు"
+          },
+          {
+            "media": "assets/images/bagger_real_288_tower.jpg",
+            "from": "right",
+            "label": "225 మీటర్లు!",
+            "atSec": 0.9
+          }
+        ],
+        "credit": "Photo: Wikimedia / CC BY-SA"
+      },
+      "anchorText": "రెండు ఫుట్‌బాల్"
+    },
+    {
+      "id": "s07_weight_14200",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/flow_bagger_golden_dig.mp4",
+        "startSec": 3,
+        "kicker": "HEAVIEST ON LAND",
+        "value": 14200,
+        "suffix": "టన్నులు",
+        "label": "స్టీల్ రాక్షసుడి బరువు",
+        "from": "left"
+      },
+      "anchorText": "ఏకంగా పద్నాలుగు వేల"
+    },
+    {
+      "id": "s08_wheel_70ft",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/videos/real_bagger_digging_2.mp4",
+        "kicker": "18 GIANT BUCKETS",
+        "label": "70 అడుగుల రాక్షస చక్రం",
+        "inset": {
+          "media": "assets/images/bagger_real_wheel_buckets.jpg",
+          "label": "70 ft",
+          "atSec": 1.0
+        },
+        "credit": "Wikimedia / CC BY-SA 3.0"
+      },
+      "anchorText": "దీని డెబ్బై అడుగుల",
+      "mood": "drive"
+    },
+    {
+      "id": "s09_40000_workers",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_golden_pit.jpg",
+        "kicker": "1 DAY DIGGING = ",
+        "value": 40000,
+        "suffix": "మంది",
+        "label": "మనుషులు రోజంతా తవ్వినంత!",
+        "from": "right"
+      },
+      "anchorText": "నలభై వేల మంది"
+    },
+    {
+      "id": "s10_2400_wagons",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/videos/flow_bagger_coal_wagons.mp4",
+        "kicker": "2,40,000 m³ / DAY",
+        "value": 2400,
+        "suffix": "వ్యాగన్లు",
+        "label": "రోజుకు నింపే రైల్వే వ్యాగన్లు!",
+        "from": "left"
+      },
+      "anchorText": "రోజుకు రెండు వేల"
+    },
+    {
+      "id": "s11_five_crew",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.7,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_cabin_crew.jpg",
+        "kicker": "CREW NEEDED",
+        "value": 5,
+        "suffix": "మంది చాలు!",
+        "label": "ఇంత పెద్ద మెషిన్‌కి ఐదుగురే",
+        "from": "right"
+      },
+      "anchorText": "కానీ దీన్ని నడపడానికి",
+      "mood": "reveal"
+    },
+    {
+      "id": "s12_kitchen_toilet",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.7,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_cabin_crew.jpg",
+        "focusX": 25,
+        "kicker": "INSIDE BAGGER 293",
+        "sticker": "లోపలే కిచెన్ & టాయిలెట్స్",
+        "motion": "push_in"
+      },
+      "anchorText": "లోపలే కిచెన్,"
+    },
+    {
+      "id": "s13_subscribe_mid",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.0,
+      "transition": "swipe",
+      "props": {
+        "title": "సబ్‌స్క్రైబ్ చేసుకోండి",
+        "items": [
+          {
+            "media": "assets/images/bagger_real_293_hambach.jpg",
+            "from": "left",
+            "label": "క్రేజీ ఫ్యాక్ట్స్"
+          },
+          {
+            "media": "assets/images/bagger_nb_coal_wagons.jpg",
+            "from": "right",
+            "label": "ఇప్పుడే సబ్‌స్క్రైబ్!",
+            "atSec": 0.9
+          }
+        ]
+      },
+      "anchorText": "ఇలాంటి క్రేజీ ఫ్యాక్ట్స్"
+    },
+    {
+      "id": "s14_bulldozer_caught",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.5,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/bagger_nb_bulldozer.jpg",
+        "kicker": "REAL MINE ACCIDENT",
+        "value": 45,
+        "suffix": "టన్నుల",
+        "label": "బుల్డోజర్ చక్రంలో చిక్కుకుంది!",
+        "from": "left",
+        "grade": "danger"
+      },
+      "anchorText": "ఒకసారి పొరపాటున",
+      "mood": "tension"
+    },
+    {
+      "id": "s15_bulldozer_crushed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.2,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/flow_bagger_bulldozer.mp4",
+        "kicker": "CRUSHED LIKE A TOY",
+        "sticker": "గాల్లోకి ఎత్తేసింది!",
+        "grade": "danger"
+      },
+      "anchorText": "ఒక ఆటబొమ్మలా"
+    },
+    {
+      "id": "s16_villages_demolished",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 3.5,
+      "transition": "swipe",
+      "props": {
+        "items": [
+          {
+            "media": "assets/images/bagger_real_church_demolition.jpg",
+            "from": "left",
+            "label": "చర్చిలు కూల్చివేత"
+          },
+          {
+            "media": "assets/images/bagger_real_village_demolition.jpg",
+            "from": "right",
+            "label": "గ్రామాలు ఖాళీ!",
+            "atSec": 1.1
+          }
+        ],
+        "credit": "Immerather Dom / Wikimedia CC BY-SA"
+      },
+      "anchorText": "దీని దారిలో అడ్డొచ్చిన",
+      "mood": "tension"
+    },
+    {
+      "id": "s17_cliff_ghost_town",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.3,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_ghost_village.jpg",
+        "kicker": "SWALLOWED VILLAGES",
+        "sticker": "ఊళ్లకు ఊళ్లే మాయం!",
+        "motion": "push_in"
+      },
+      "anchorText": "పూర్తిగా ఖాళీ చేయించి"
+    },
+    {
+      "id": "s18_visible_from_space",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/bagger_real_iss_space.jpg",
+        "focusX": 78,
+        "kicker": "NASA ISS ORBIT PHOTO",
+        "label": "అంతరిక్షం నుండి కనిపించే గొయ్యి!",
+        "credit": "Photo: NASA ISS059-E-27466 (Public Domain)"
+      },
+      "anchorText": "ఇది తవ్విన గొయ్యి",
+      "mood": "reveal"
+    },
+    {
+      "id": "s19_five_years_rebuild",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.9,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_real_288_tower.jpg",
+        "kicker": "DISMANTLE & REBUILD",
+        "value": 5,
+        "suffix": "ఏళ్లు!",
+        "label": "విడదీసి మళ్లీ బిగించాలంటే",
+        "from": "left",
+        "credit": "Wikimedia / CC BY-SA 2.0"
+      },
+      "anchorText": "దీన్ని విడదీసి మళ్లీ"
+    },
+    {
+      "id": "s20_move_100_crore_map",
+      "engine": "remotion",
+      "type": "pro_map",
+      "durationSec": 2.8,
+      "transition": "swipe",
+      "props": {
+        "look": "paper",
+        "kicker": "₹100 కోట్లు • 22 KM MOVE",
+        "sticker": "హైవేలు దాటిన ప్రయాణం",
+        "camera": [
+          {
+            "lon": 10.0,
+            "lat": 51.0,
+            "zoom": 4.8,
+            "atSec": 0
+          },
+          {
+            "lon": 6.5,
+            "lat": 50.98,
+            "zoom": 32,
+            "atSec": 1.5
+          }
+        ],
+        "outlines": [
+          {
+            "name": "Germany",
+            "kind": "country",
+            "label": "జర్మనీ",
+            "atSec": 0.2,
+            "fit": false
+          }
+        ],
+        "routes": [
+          {
+            "from": [
+              6.51,
+              50.91
+            ],
+            "to": [
+              6.5,
+              51.05
+            ],
+            "atSec": 1.0,
+            "durSec": 1.3,
+            "label": "22 km"
+          }
+        ],
+        "pins": [
+          {
+            "lon": 6.51,
+            "lat": 50.91,
+            "label": "Hambach",
+            "atSec": 0.8
+          },
+          {
+            "lon": 6.5,
+            "lat": 51.05,
+            "label": "Garzweiler",
+            "atSec": 1.6
+          }
+        ]
+      },
+      "anchorText": "అందుకే వంద కోట్లు",
+      "mood": "drive"
+    },
+    {
+      "id": "s21_highway_rail_move",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/flow_bagger_highway_move.mp4",
+        "kicker": "HIGHWAYS • RIVERS • RAIL",
+        "sticker": "మట్టి & గడ్డి పోసి!"
+      },
+      "anchorText": "హైవేలు, నదులు,"
+    },
+    {
+      "id": "s22_three_weeks_walk",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 2.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/yt_bagger288_move.mp4",
+        "inset": {
+          "media": "assets/images/bagger_nb_highway_vans.jpg",
+          "label": "0.5 mph",
+          "atSec": 0.9
+        },
+        "kicker": "22 KM • 0.5 MPH",
+        "label": "మూడు వారాల పాటు నడిపించారు!"
+      },
+      "anchorText": "మూడు వారాల పాటు"
+    },
+    {
+      "id": "s23_no_diesel_electric",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/bagger_nb_power_reel.jpg",
+        "kicker": "ZERO DIESEL TANK",
+        "sticker": "డైరెక్ట్ హై-వోల్టేజ్ కరెంట్",
+        "grade": "tech",
+        "motion": "push_in"
+      },
+      "anchorText": "దీనికి డీజిల్ ట్యాంక్"
+    },
+    {
+      "id": "s24_power_16_5_mw",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_power_reel.jpg",
+        "focusY": 35,
+        "kicker": "1 SMALL TOWN'S POWER",
+        "value": 16.5,
+        "suffix": "MW",
+        "label": "ఒక చిన్న ఊరికి సరిపడా కరెంట్!",
+        "from": "right",
+        "grade": "tech"
+      },
+      "anchorText": "ఒక చిన్న ఊరికి"
+    },
+    {
+      "id": "s25_cta_driver_seat",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 3.8,
+      "transition": "swipe",
+      "props": {
+        "a": {
+          "media": "assets/images/bagger_nb_cabin_crew.jpg",
+          "label": "YES — కూర్చుంటా!"
+        },
+        "b": {
+          "media": "assets/videos/flow_bagger_bulldozer.mp4",
+          "startSec": 2,
+          "label": "NO — ఛాన్సే లేదు!"
+        },
+        "prompt": "కామెంట్ చేయండి",
+        "promptAtSec": 1.2
+      },
+      "anchorText": "ఛాన్స్ ఇస్తే దీని",
+      "mood": "calm"
+    }
+  ]
+}
