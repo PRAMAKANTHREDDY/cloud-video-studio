@@ -43,27 +43,41 @@
         },
         {
           "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Allu_Arjun_National_Award.jpg",
-          "license": "GODL-India",
-          "credit": "President's Secretariat / Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_Jr._in_2021.jpg",
+          "license": "CC BY-SA 3.0",
+          "credit": "Silverscreen Media / Wikimedia Commons",
           "usage": "licensed",
-          "query": "Allu Arjun",
-          "expect": "Allu Arjun"
+          "query": "Jr NTR",
+          "expect": "Jr NTR"
         }
       ],
       "extra": [
-        {
-          "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2024/04/20/208682_large.mp4",
-          "page": "https://pixabay.com/videos/id-208682/",
-          "license": "Pixabay Content License",
-          "credit": "NickyPe / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 2,
-          "durationSec": 4,
-          "query": "AI generated digital human face"
-        }
+        [
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2024/04/20/208682_large.mp4",
+            "page": "https://pixabay.com/videos/id-208682/",
+            "license": "Pixabay Content License",
+            "credit": "NickyPe / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 2,
+            "durationSec": 4,
+            "query": "AI generated digital human face"
+          },
+          {
+            "type": "footage",
+            "url": "https://cdn.pixabay.com/video/2024/05/20/212818_large.mp4",
+            "page": "https://pixabay.com/videos/id-212818/",
+            "license": "Pixabay Content License",
+            "credit": "NickyPe / Pixabay",
+            "provider": "pixabay",
+            "usage": "licensed",
+            "startSec": 2,
+            "durationSec": 4,
+            "query": "AI digital face"
+          }
+        ]
       ],
       "edit": {
         "style": "montage",
@@ -90,15 +104,15 @@
         },
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2023/11/21/189998-887067364_large.mp4",
-          "page": "https://pixabay.com/videos/id-189998/",
+          "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+          "page": "https://pixabay.com/videos/id-202987/",
           "license": "Pixabay Content License",
-          "credit": "ninosouza / Pixabay",
+          "credit": "Natures_Embrace / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
           "startSec": 1,
           "durationSec": 4,
-          "query": "video editing timeline"
+          "query": "watching phone"
         }
       ],
       "edit": {
@@ -128,21 +142,21 @@
         [
           {
             "type": "photo",
-            "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
-            "license": "CC BY 3.0",
-            "credit": "Bollywood Hungama / Wikimedia Commons",
-            "usage": "licensed",
-            "query": "Chiranjeevi",
-            "expect": "Chiranjeevi"
-          },
-          {
-            "type": "photo",
             "url": "https://commons.wikimedia.org/wiki/File:Hampi_-_Uddana_Veerabhadra_Temple_-_Hanuman_-_2.jpg",
             "license": "CC BY-SA 4.0",
             "credit": "Ingo Mehling / Wikimedia Commons",
             "usage": "licensed",
             "query": "Hanuman",
             "expect": "Hanuman"
+          },
+          {
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
+            "license": "CC BY 3.0",
+            "credit": "Bollywood Hungama / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Chiranjeevi",
+            "expect": "Chiranjeevi"
           }
         ]
       ],
@@ -181,15 +195,15 @@
           },
           {
             "type": "footage",
-            "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
-            "page": "https://pixabay.com/videos/id-80685/",
+            "url": "https://cdn.pixabay.com/video/2023/11/21/190117-887464159_large.mp4",
+            "page": "https://pixabay.com/videos/id-190117/",
             "license": "Pixabay Content License",
-            "credit": "Tolmachev_Alexander / Pixabay",
+            "credit": "u_dtemfv9uhm / Pixabay",
             "provider": "pixabay",
             "usage": "licensed",
-            "startSec": 4,
-            "durationSec": 5,
-            "query": "cinema screen red seats"
+            "startSec": 1,
+            "durationSec": 4,
+            "query": "couple watching a film in a cinema"
           }
         ]
       ],
@@ -225,18 +239,6 @@
       "media": [
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2023/11/21/189998-887067364_large.mp4",
-          "page": "https://pixabay.com/videos/id-189998/",
-          "license": "Pixabay Content License",
-          "credit": "ninosouza / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 1,
-          "durationSec": 4,
-          "query": "video editing timeline"
-        },
-        {
-          "type": "footage",
           "url": "https://cdn.pixabay.com/video/2025/02/22/260163_large.mp4",
           "page": "https://pixabay.com/videos/id-260163/",
           "license": "Pixabay Content License",
@@ -249,15 +251,27 @@
         },
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2016/05/12/3180-166339024_large.mp4",
-          "page": "https://pixabay.com/videos/id-3180/",
+          "url": "https://cdn.pixabay.com/video/2022/07/01/122748-726192594_large.mp4",
+          "page": "https://pixabay.com/videos/id-122748/",
           "license": "Pixabay Content License",
-          "credit": "Coverr-Free-Footage / Pixabay",
+          "credit": "blackmarketmusic / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
           "startSec": 1,
           "durationSec": 4,
-          "query": "scrolling videos on a phone"
+          "query": "sound studio artist at computer"
+        },
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2026/04/09/345611_large.mp4",
+          "page": "https://pixabay.com/videos/id-345611/",
+          "license": "Pixabay Content License",
+          "credit": "doktorkleinmusic / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 1,
+          "durationSec": 4,
+          "query": "young man working on laptop"
         }
       ],
       "edit": {
@@ -516,15 +530,15 @@
         },
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
-          "page": "https://pixabay.com/videos/id-80685/",
+          "url": "https://cdn.pixabay.com/video/2015/11/07/1275-145116912_medium.mp4",
+          "page": "https://pixabay.com/videos/id-1275/",
           "license": "Pixabay Content License",
-          "credit": "Tolmachev_Alexander / Pixabay",
+          "credit": "Vimeo-Free-Videos / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
-          "startSec": 4,
-          "durationSec": 5,
-          "query": "cinema screen red seats"
+          "startSec": 2,
+          "durationSec": 4,
+          "query": "cheering crowd"
         }
       ],
       "edit": {
@@ -538,18 +552,6 @@
       "media": [
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2026/10/22/384504_large.mp4",
-          "page": "https://pixabay.com/videos/id-384504/",
-          "license": "Pixabay Content License",
-          "credit": "MrWashingt0n / Pixabay",
-          "provider": "pixabay",
-          "usage": "licensed",
-          "startSec": 1,
-          "durationSec": 4,
-          "query": "silhouette in a dark corridor"
-        },
-        {
-          "type": "footage",
           "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4",
           "page": "https://pixabay.com/videos/id-20837/",
           "license": "Pixabay Content License",
@@ -559,6 +561,18 @@
           "startSec": 1,
           "durationSec": 4,
           "query": "dark corridor light"
+        },
+        {
+          "type": "footage",
+          "url": "https://cdn.pixabay.com/video/2026/04/09/345611_large.mp4",
+          "page": "https://pixabay.com/videos/id-345611/",
+          "license": "Pixabay Content License",
+          "credit": "doktorkleinmusic / Pixabay",
+          "provider": "pixabay",
+          "usage": "licensed",
+          "startSec": 1,
+          "durationSec": 4,
+          "query": "young man working on laptop"
         }
       ],
       "extra": [
@@ -577,15 +591,15 @@
           },
           {
             "type": "footage",
-            "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4",
-            "page": "https://pixabay.com/videos/id-20837/",
+            "url": "https://cdn.pixabay.com/video/2016/09/21/5618-183691573_large.mp4",
+            "page": "https://pixabay.com/videos/id-5618/",
             "license": "Pixabay Content License",
-            "credit": "harambewashere2016 / Pixabay",
+            "credit": "PIRO4D / Pixabay",
             "provider": "pixabay",
             "usage": "licensed",
-            "startSec": 1,
+            "startSec": 3,
             "durationSec": 4,
-            "query": "dark corridor light"
+            "query": "wall of screens VFX"
           }
         ]
       ],
@@ -686,24 +700,6 @@
       "anchor": "నిజం ఏంటంటే",
       "media": [
         {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_Jr._in_2021.jpg",
-          "license": "CC BY-SA 3.0",
-          "credit": "Silverscreen Media / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Jr NTR",
-          "expect": "Jr NTR"
-        },
-        {
-          "type": "photo",
-          "url": "https://commons.wikimedia.org/wiki/File:Allu_Arjun_National_Award.jpg",
-          "license": "GODL-India",
-          "credit": "President's Secretariat / Wikimedia Commons",
-          "usage": "licensed",
-          "query": "Allu Arjun",
-          "expect": "Allu Arjun"
-        },
-        {
           "type": "footage",
           "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
           "page": "https://pixabay.com/videos/id-1630/",
@@ -714,6 +710,15 @@
           "startSec": 2,
           "durationSec": 4,
           "query": "crowd cheering lights"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Ramoji_Film_City_(9).jpg",
+          "license": "CC BY-SA 4.0",
+          "credit": "Masum-al-Hasan Rocky / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Ramoji Film City",
+          "expect": "Ramoji Film City"
         },
         {
           "type": "footage",
@@ -732,6 +737,15 @@
         [
           {
             "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:Mahesh_Babu_at_Selvandhan_Audio_Launch.jpg",
+            "license": "CC BY-SA 3.0",
+            "credit": "Silverscreen / Wikimedia Commons",
+            "usage": "licensed",
+            "query": "Mahesh Babu",
+            "expect": "Mahesh Babu"
+          },
+          {
+            "type": "photo",
             "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
             "license": "CC BY-SA 3.0",
             "credit": "Gage Skidmore / Wikimedia Commons",
@@ -740,16 +754,13 @@
             "expect": "Prabhas"
           },
           {
-            "type": "footage",
-            "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
-            "page": "https://pixabay.com/videos/id-1630/",
-            "license": "Pixabay Content License",
-            "credit": "Coverr-Free-Footage / Pixabay",
-            "provider": "pixabay",
+            "type": "photo",
+            "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_Jr._in_2021.jpg",
+            "license": "CC BY-SA 3.0",
+            "credit": "Silverscreen Media / Wikimedia Commons",
             "usage": "licensed",
-            "startSec": 2,
-            "durationSec": 4,
-            "query": "crowd cheering lights"
+            "query": "Jr NTR",
+            "expect": "Jr NTR"
           }
         ]
       ],
@@ -778,15 +789,15 @@
         },
         {
           "type": "footage",
-          "url": "https://cdn.pixabay.com/video/2016/09/21/5618-183691573_large.mp4",
-          "page": "https://pixabay.com/videos/id-5618/",
+          "url": "https://cdn.pixabay.com/video/2024/02/25/201906-916894582_large.mp4",
+          "page": "https://pixabay.com/videos/id-201906/",
           "license": "Pixabay Content License",
-          "credit": "PIRO4D / Pixabay",
+          "credit": "David_SMC / Pixabay",
           "provider": "pixabay",
           "usage": "licensed",
-          "startSec": 3,
+          "startSec": 2,
           "durationSec": 4,
-          "query": "wall of screens VFX"
+          "query": "AI brain network"
         }
       ],
       "edit": {
@@ -814,15 +825,15 @@
           },
           {
             "type": "footage",
-            "url": "https://cdn.pixabay.com/video/2023/11/21/190117-887464159_large.mp4",
-            "page": "https://pixabay.com/videos/id-190117/",
+            "url": "https://cdn.pixabay.com/video/2026/07/26/366525_large.mp4",
+            "page": "https://pixabay.com/videos/id-366525/",
             "license": "Pixabay Content License",
-            "credit": "u_dtemfv9uhm / Pixabay",
+            "credit": "Openly / Pixabay",
             "provider": "pixabay",
             "usage": "licensed",
             "startSec": 1,
-            "durationSec": 4,
-            "query": "couple watching a film in a cinema"
+            "durationSec": 5,
+            "query": "empty cinema hall seats"
           }
         ]
       ],

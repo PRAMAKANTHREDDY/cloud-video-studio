@@ -47,10 +47,10 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
         <AbsoluteFill style={{ transform: `scale(${kick}) rotate(${tilt}deg)` }}>
           <Sequence key={idx} from={Math.round(bounds[idx])} layout="none">
             <AbsoluteFill>
-              <SmartMedia src={media[idx] ?? ""} move={idx % 2 ? "pan_left" : "push_in"} fit="cover" darken={0.2} beats={[]} shotFrames={Math.max(1, Math.round(bounds[idx + 1] - bounds[idx]))} />
+              <SmartMedia src={media[idx] ?? ""} move={idx % 2 ? "pan_left" : "push_in"} fit="cover" darken={0.04} beats={[]} shotFrames={Math.max(1, Math.round(bounds[idx + 1] - bounds[idx]))} />
             </AbsoluteFill>
           </Sequence>
-          <Scrims top={0.6} bottom={0.4} />
+          <Scrims top={0.3} bottom={0.55} />
         </AbsoluteFill>
       }
     >
@@ -64,7 +64,7 @@ export const ProMontage: React.FC<ProTemplateProps> = ({ props, theme, debugSafe
         </Zone>
       ) : null}
       <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />
-      <Pop text={str(props, "sticker")} at={Math.round(0.25 * fps)} accent={theme.accent} />
+      <Pop text={str(props, "sticker")} at={2} accent={theme.accent} />
     </ProScene>
   );
 };
@@ -263,7 +263,7 @@ export const ProZoomThrough: React.FC<ProTemplateProps> = ({ props, theme, debug
           <SmartMedia src={b} move="pull_out" fit="cover" darken={0.15} beats={[]} />
         </AbsoluteFill>
       ) : null}
-      <Scrims top={0.6} bottom={0.4} />
+      <Scrims top={0.3} bottom={0.55} />
       <Zone top={L.headlineZone.top}>
         <Headline text={frame < mid ? str(props, "title") : str(props, "label") || str(props, "title")} size="h1" maxLines={2} highlight={list(props, "highlight")} accent={theme.accent} key={frame < mid ? "a" : "b"} delay={frame < mid ? 0 : mid} />
       </Zone>

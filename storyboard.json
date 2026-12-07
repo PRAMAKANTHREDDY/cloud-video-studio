@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "టాలీవుడ్‌కి AI ముప్పు నిజమేనా?",
+    "title": "బ్యాగర్ 293 — స్టాట్యూ ఆఫ్ లిబర్టీ కంటే ఎత్తైన నడిచే స్టీల్ రాక్షసుడు!",
     "language": "te",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "voiceSource": "file",
-    "voiceover": "assets/voice/ai_cinema_voice.wav",
+    "voiceSource": "parts",
+    "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": false,
+    "voiceTrimSilence": true,
     "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35,
@@ -20,2324 +20,581 @@
     "captions": {
       "enabled": true,
       "mode": "script",
-      "wordsPerPage": 3
+      "wordsPerPage": 3,
+      "burn": false
     },
     "progressBar": true,
     "burnCaptions": false,
+    "media": [
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Bagger 293 Hambach bucket wheel excavator drone",
+        "out": "assets/fetched/yt_bagger293_real.mp4",
+        "expect": "huge German bucket-wheel excavator Bagger 293 in open-pit coal mine",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 60,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/videos/real_bagger_digging_1.mp4",
+          "assets/images/bagger_real_293_hambach.jpg"
+        ],
+        "fairUse": {
+          "purpose": "educational commentary: real Bagger 293 scale and movement in Hambach mine under original Telugu narration",
+          "credit": "auto"
+        }
+      },
+      {
+        "kind": "video_search",
+        "provider": "youtube",
+        "query": "Bagger 288 highway move Autobahn 2001",
+        "out": "assets/fetched/yt_bagger288_move.mp4",
+        "expect": "giant German bucket-wheel excavator crossing road or countryside during relocation",
+        "durationSec": 4,
+        "pickBest": true,
+        "searchSec": 90,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": [
+          "assets/videos/flow_bagger_highway_move.mp4",
+          "assets/images/bagger_nb_highway_vans.jpg"
+        ],
+        "fairUse": {
+          "purpose": "historical documentary commentary: 2001 cross-highway relocation on cushioned earth under original Telugu narration",
+          "credit": "auto"
+        }
+      }
+    ],
+    "cutouts": [],
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
-      "temperature": 1.1,
-      "style": "Speak like a friendly 28-year-old Hyderabadi / Telangana urban creator: Energetic, dramatic and inquisitive tone balancing cinematic excitement with genuine concern for film workers., natural and human:",
-      "script": "తెలుగు సినిమాకి, మన స్టార్ హీరోలకి ఒక పెద్ద డేంజర్ వచ్చేసింది … దాని పేరు AI! ఇది ఫ్యూచర్ కాదు, ఆల్రెడీ మొదలైపోయింది.\n\nఇండియాలో ఫస్ట్ ఫుల్ AI సినిమా 'చిరంజీవి హనుమాన్: ది ఎటర్నల్' ఆల్రెడీ అనౌన్స్ అయింది. అంతేకాదు, ఈ డిసెంబర్ 24న 'అవిరా' అనే 100% AI మైథాలజీ సినిమా డైరెక్ట్‌గా PVR థియేటర్లలోకే వస్తోంది — అందులో ఒక్క మనిషి కూడా నటించలేదు!\n\nఇదంతా ఎంత ఫాస్ట్‌గా మారుతుందో చూడండి — బెంగళూరు కుర్రాడు సుజల్ జైస్వార్ కోట్ల బడ్జెట్ లేకుండా, హాలీవుడ్ సెటప్ లేకుండా AI తో 'దేశీ బ్యాట్‌మాన్' వీడియోలు చేస్తే కోట్లమంది ఫిదా అయిపోయారు. ఇదే వేవ్ ఇప్పుడు మన టాలీవుడ్‌లోకి కూడా వచ్చేసింది. 'అంబాస్ రివెంజ్' లాంటి ఫుల్ AI సినిమాలు కూడా వస్తున్నాయి.\n\nఇక్కడితో ఆగలేదు — ఇదే టెక్నాలజీతో రేపు సీనియర్ ఎన్టీఆర్, సావిత్రి గార్లను మళ్ళీ 4Kలో స్క్రీన్ మీద చూపిస్తే? గూస్‌బంప్స్ వస్తాయా … లేక భయమేస్తుందా?\n\nవినడానికి ఇది క్రేజీగా ఉన్నా, దీని వెనుక ఒక పెద్ద డార్క్ సైడ్ ఉంది. ఇలాగే జరిగితే హైదరాబాద్ ఫిల్మ్ నగర్‌లో వేలమంది జూనియర్ ఆర్టిస్ట్స్, డబ్బింగ్ ఆర్టిస్ట్స్, చిన్న VFX స్టూడియోల బతుకు ఏమవుతుంది?\n\nనిజం ఏంటంటే — సినిమా ఇండస్ట్రీ పూర్తిగా మారిపోతోంది. AI స్టార్ హీరోలను ఆపలేదు కానీ, కథ లేకుండా కేవలం గ్రాఫిక్స్‌తో లాగేసే సినిమాలను మాత్రం ఖచ్చితంగా చంపేస్తుంది.\n\nఅందుకే ఒకే ప్రశ్న — హీరో లేని AI సినిమాకి ₹300 పెట్టి థియేటర్‌కి వెళ్తారా? 'Yes' లేదా 'No' కామెంట్ చేయండి!"
+      "temperature": 1.0,
+      "style": "Speak like a calm, confident, fascinated 28-year-old Telangana / Hyderabadi engineering & facts YouTube creator telling a friend an unbelievable true story: clear natural pace, unhurried pauses between sentences, genuine awe on the giant numbers, swallowed villages, and bulldozer accident, warm conversational energy, never rushed or robotic:",
+      "script": "ఇది ఏ సై-ఫై సినిమా గ్రాఫిక్స్ కాదు... స్టాట్యూ ఆఫ్ లిబర్టీ కంటే ఎత్తైన ఒక రియల్ మెషిన్, పైగా ఇది నడుస్తుంది!\n\nదీని పేరు బ్యాగర్ రెండు వందల తొంభై మూడు. మనుషులు తయారు చేసిన అతిపెద్ద ల్యాండ్ వెహికల్ ఇదే. రెండు ఫుట్‌బాల్ గ్రౌండ్ల పొడవు, ఏకంగా పద్నాలుగు వేల రెండు వందల టన్నుల బరువు ఉంటుంది.\n\nదీని డెబ్బై అడుగుల చక్రం ఒక్క రోజులో చేసే తవ్వకం చేయాలంటే నలభై వేల మంది మనుషులు రోజంతా ఆగకుండా తవ్వాలి... రోజుకు రెండు వేల నాలుగు వందల రైల్వే వ్యాగన్లు నింపేస్తుంది! కానీ దీన్ని నడపడానికి కేవలం ఐదుగురు చాలు... లోపలే కిచెన్, టాయిలెట్స్ కూడా ఉంటాయి!\n\nఇలాంటి క్రేజీ ఫ్యాక్ట్స్ మిస్ అవ్వకుండా ఇప్పుడే సబ్‌స్క్రైబ్ చేసుకోండి!\n\nఒకసారి పొరపాటున నలభై ఐదు టన్నుల బుల్డోజర్ దీని చక్రంలో చిక్కుకుంటే... ఒక ఆటబొమ్మలా గాల్లోకి ఎత్తేసి నలిపేసింది!\n\nదీని దారిలో అడ్డొచ్చిన జర్మన్ గ్రామాలను, చర్చిలను పూర్తిగా ఖాళీ చేయించి కూల్చేశారు... ఇది తవ్విన గొయ్యి అంతరిక్షం నుండి కూడా కనిపిస్తుంది!\n\nదీన్ని విడదీసి మళ్లీ బిగించాలంటే ఐదేళ్లు పడుతుంది. అందుకే వంద కోట్లు ఖర్చుపెట్టి హైవేలు, నదులు, రైల్వే ట్రాకుల మీద మట్టి పోసి మూడు వారాల పాటు నడిపించారు!\n\nదీనికి డీజిల్ ట్యాంక్ ఉండదు... ఒక చిన్న ఊరికి సరిపడా పదహారున్నర మెగావాట్ల కరెంట్ తాగుతుంది. ఛాన్స్ ఇస్తే దీని డ్రైవర్ సీట్‌లో కూర్చుంటారా? యెస్ లేదా నో కామెంట్ చేయండి!"
+    },
+    "thumbnail": {
+      "badge": "14,200 TONNES",
+      "headline": "నడిచే స్టీల్ రాక్షసుడు!",
+      "stat": "BAGGER 293 • 96m TALL",
+      "image": "assets/images/bagger_nb_bulldozer.jpg"
     },
     "theme": {
       "background": "#0B0E14",
       "surface": "#151B26",
-      "accent": "#F5C518",
+      "accent": "#FACC15",
       "accentSecondary": "#DC2626",
       "textPrimary": "#F8FAFC",
       "textMuted": "#CBD5E1",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
       "filmGrain": true
     },
+    "sources": {
+      "facts": [
+        "TAKRAF Bagger 293 dimensions & Guinness World Record (96 m height, 225 m length, 14,200 t weight, 21.3 m / 70 ft wheel, 5 operators, 16.56 MW external power, 240,000 m³/day output): https://en.wikipedia.org/wiki/Bagger_293",
+        "Bagger 288 22 km highway/river/rail relocation (Feb 2001, ~DM 15M / ~$8-10M, 3 weeks at ~0.5 mph on sand & grass) & bulldozer incident: https://en.wikipedia.org/wiki/Bagger_288",
+        "Hambach & Garzweiler village/church demolitions (Immerather Dom, Jan 2018) & NASA ISS view (ISS059-E-27466): https://commons.wikimedia.org/wiki/File:ISS059-E-27466_-_View_of_Germany.jpg"
+      ],
+      "media": "Real Wikimedia Commons CC/PD media: File:Braunkohlenbagger im Tagebau Hambach.jpg (CC BY 3.0), File:Bagger 293 Tagebau Hambach DE 2017.jpg (CC BY-SA 2.0), File:Bagger 288 2012.jpg (CC BY-SA 3.0), File:Bagger 288 Tagebau Garzweiler DE 2017 A.jpg (CC BY-SA 2.0), File:Bucket-wheel excavator @ Terra Nova.jpg (CC BY-SA 4.0), File:Abbau von Braunkohle im Tagebau Garzweiler b.webm (CC BY-SA 3.0), File:New York City, Statue of Liberty -- 2012 -- 6673.jpg (CC BY-SA 4.0), File:Abriss Immerather Dom, St. Lambertus-7116.jpg (CC BY-SA 4.0), File:Demolition of Immerather Dom, St. Lambertus 2.jpg (CC BY-SA 3.0 de), File:ISS059-E-27466 - View of Germany.jpg (NASA Public Domain). Custom 9:16 Nano Banana & Google Flow Veo 3.1 visuals created for this studio."
+    },
     "sound": {
       "music": "auto",
-      "musicDb": -13.0,
+      "musicDb": -15,
       "sfx": true
     },
-    "pacing": "calm",
     "fairUse": {
-      "maxClipSec": 4,
-      "maxSharePct": 50,
-      "note": "News excerpts: max 4 s each, muted, shown inside frames under our own Telugu commentary, on-screen Source credit, credits.txt in the description."
+      "maxClipSec": 5,
+      "maxSharePct": 30,
+      "note": "Brief muted 4s documentary excerpts (<12% total runtime) framed under original Telugu engineering commentary with on-screen credits."
     },
-    "cutouts": [],
-    "media": [
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
-        "out": "assets/fetched/ai_cinema/s00_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Bollywood Hungama / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Chiranjeevi",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Chiranjeevi",
-          "expect": "Chiranjeevi",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Chiranjeevi, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Mahesh_Babu_at_Selvandhan_Audio_Launch.jpg",
-        "out": "assets/fetched/ai_cinema/s00_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Silverscreen / Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Mahesh Babu",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Mahesh Babu",
-          "expect": "Mahesh Babu",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Mahesh Babu, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
-        "out": "assets/fetched/ai_cinema/s00_2_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Gage Skidmore / Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Prabhas",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Prabhas",
-          "expect": "Prabhas",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Prabhas, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Allu_Arjun_National_Award.jpg",
-        "out": "assets/fetched/ai_cinema/s00_3_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "President's Secretariat / Wikimedia Commons",
-        "license": "GODL-India",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Allu Arjun",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Allu Arjun",
-          "expect": "Allu Arjun",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Allu Arjun, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2024/04/20/208682_large.mp4",
-        "out": "assets/fetched/ai_cinema/s01_0_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "NickyPe / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-208682/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s01_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "AI generated digital human face",
-        "expect": "AI generated digital human face",
-        "out": "assets/fetched/ai_cinema/s01_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2025/03/14/264826_large.mp4",
-        "out": "assets/fetched/ai_cinema/s02_0_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "doktorkleinmusic / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-264826/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s02_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "humanoid robot",
-        "expect": "humanoid robot",
-        "out": "assets/fetched/ai_cinema/s02_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2023/11/21/189998-887067364_large.mp4",
-        "out": "assets/fetched/ai_cinema/s02_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "ninosouza / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-189998/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s02_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "video editing timeline",
-        "expect": "video editing timeline",
-        "out": "assets/fetched/ai_cinema/s02_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://d3pc1xvrcw35tl.cloudfront.net/ln/feedImages/1200x900/ANI-20251218142515_202512.jpg",
-        "out": "assets/fetched/ai_cinema/s03_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Lokmat Times (ANI)",
-        "license": "fair use",
-        "page": "https://www.lokmattimes.com/entertainment/first-look-of-chiranjeevi-hanuman-the-eternal-unveiled",
-        "provider": "news site",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "credit": "Lokmat Times (ANI)"
-        },
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Chiranjeevi Hanuman The Eternal first look",
-          "expect": "Chiranjeevi Hanuman The Eternal first look",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Chiranjeevi Hanuman The Eternal first look, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Chiranjeevi_at_ANR_Awards_2024.jpg",
-        "out": "assets/fetched/ai_cinema/s04_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Bollywood Hungama / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Chiranjeevi",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Chiranjeevi",
-          "expect": "Chiranjeevi",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Chiranjeevi, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Hampi_-_Uddana_Veerabhadra_Temple_-_Hanuman_-_2.jpg",
-        "out": "assets/fetched/ai_cinema/s04_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Ingo Mehling / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Hanuman",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Hanuman",
-          "expect": "Hanuman",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Hanuman, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Prasada_Imax,_Hyderabad.jpg",
-        "out": "assets/fetched/ai_cinema/s05_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "adbh266 / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Prasads IMAX Hyderabad",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Prasads IMAX Hyderabad",
-          "expect": "Prasads IMAX Hyderabad",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Prasads IMAX Hyderabad, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
-        "out": "assets/fetched/ai_cinema/s06_0_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "artista_sk / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-9597/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s06_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "film projector running",
-        "expect": "film projector running",
-        "out": "assets/fetched/ai_cinema/s06_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
-        "out": "assets/fetched/ai_cinema/s06_1_pin.mp4",
-        "startSec": 4.0,
-        "durationSec": 5.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Tolmachev_Alexander / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-80685/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s06_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "cinema screen red seats",
-        "expect": "cinema screen red seats",
-        "out": "assets/fetched/ai_cinema/s06_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2026/07/26/366525_large.mp4",
-        "out": "assets/fetched/ai_cinema/s07_0_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 5.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Openly / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-366525/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s07_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "empty cinema hall seats",
-        "expect": "empty cinema hall seats",
-        "out": "assets/fetched/ai_cinema/s07_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2023/11/21/189998-887067364_large.mp4",
-        "out": "assets/fetched/ai_cinema/s08_0_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "ninosouza / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-189998/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s08_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "video editing timeline",
-        "expect": "video editing timeline",
-        "out": "assets/fetched/ai_cinema/s08_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2025/02/22/260163_large.mp4",
-        "out": "assets/fetched/ai_cinema/s08_1_pin.mp4",
-        "startSec": 3.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "AdisResic / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-260163/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s08_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "AI neural network",
-        "expect": "AI neural network",
-        "out": "assets/fetched/ai_cinema/s08_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2016/05/12/3180-166339024_large.mp4",
-        "out": "assets/fetched/ai_cinema/s08_2_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Coverr-Free-Footage / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-3180/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s08_2_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "scrolling videos on a phone",
-        "expect": "scrolling videos on a phone",
-        "out": "assets/fetched/ai_cinema/s08_2_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Film_Shooting_From_a_Crane.jpg",
-        "out": "assets/fetched/ai_cinema/s10_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Vssun / Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "film shooting crane",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "film shooting crane",
-          "expect": "film shooting crane",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2026/04/09/345611_large.mp4",
-        "out": "assets/fetched/ai_cinema/s10_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "doktorkleinmusic / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-345611/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s10_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "young man working on laptop",
-        "expect": "young man working on laptop",
-        "out": "assets/fetched/ai_cinema/s10_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://imagesvs.oneindia.com/img/2026/11/sujal-jaiswar-batman-02-26771795160611.jpg",
-        "out": "assets/fetched/ai_cinema/s11_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "OneIndia",
-        "license": "fair use",
-        "page": "https://www.oneindia.com/india/meet-sujal-jaiswar-the-creator-bringing-batman-to-indias-streets-with-his-desi-batman-videos-8264959.html",
-        "provider": "news site",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "credit": "OneIndia"
-        },
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Desi Batman Sujal Jaiswar",
-          "expect": "Desi Batman Sujal Jaiswar",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Desi Batman Sujal Jaiswar, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://assets.thenodmag.com/website-assets/Artboard_1_4_72bf2bd829-zxbhtklgcwkryab-16x9.png",
-        "out": "assets/fetched/ai_cinema/s11_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "The Nod Mag",
-        "license": "fair use",
-        "page": "https://www.thenodmag.com/",
-        "provider": "news site",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "credit": "The Nod Mag"
-        },
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Desi Batman AI video",
-          "expect": "Desi Batman AI video",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Desi Batman AI video, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2015/09/09/736-138808023_large.mp4",
-        "out": "assets/fetched/ai_cinema/s12_0_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "elchao / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-736/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s12_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "hands holding a phone",
-        "expect": "hands holding a phone",
-        "out": "assets/fetched/ai_cinema/s12_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
-        "out": "assets/fetched/ai_cinema/s12_1_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Coverr-Free-Footage / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-1630/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s12_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "crowd cheering lights",
-        "expect": "crowd cheering lights",
-        "out": "assets/fetched/ai_cinema/s12_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
-        "out": "assets/fetched/ai_cinema/s12_2_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Natures_Embrace / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-202987/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s12_2_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "watching phone",
-        "expect": "watching phone",
-        "out": "assets/fetched/ai_cinema/s12_2_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2024/02/13/200435-912684337_large.mp4",
-        "out": "assets/fetched/ai_cinema/s13_0_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Hemanth28 / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-200435/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s13_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Hyderabad skyline aerial",
-        "expect": "Hyderabad skyline aerial",
-        "out": "assets/fetched/ai_cinema/s13_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Ramoji_Film_City_(9).jpg",
-        "out": "assets/fetched/ai_cinema/s13_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Masum-al-Hasan Rocky / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Ramoji Film City",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Ramoji Film City",
-          "expect": "Ramoji Film City",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Ramoji Film City, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Film_Nagar,_Hyderabad.jpg",
-        "out": "assets/fetched/ai_cinema/s13_2_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "iMahesh / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Film Nagar Hyderabad",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Film Nagar Hyderabad",
-          "expect": "Film Nagar Hyderabad",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Film Nagar Hyderabad, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://www.sakshipost.com/sites/default/files/article_images/2026/07/1/download%20%2846%29%20%281%29-1782897852.jpg",
-        "out": "assets/fetched/ai_cinema/s14_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Sakshi Post",
-        "license": "fair use",
-        "page": "https://www.sakshipost.com/news/entertainment/ambas-revenge-tollywoods-first-full-length-ai-feature-film-480772",
-        "provider": "news site",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary on this AI film, discussed in our own Telugu narration",
-          "credit": "Sakshi Post"
-        },
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Ambas Revenge AI film poster",
-          "expect": "Ambas Revenge AI film poster",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Ambas Revenge AI film poster, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Telugu_Film_Chamber.jpg",
-        "out": "assets/fetched/ai_cinema/s14_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "iMahesh / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Telugu Film Chamber",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Telugu Film Chamber",
-          "expect": "Telugu Film Chamber",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Telugu Film Chamber, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao,_1952.jpg",
-        "out": "assets/fetched/ai_cinema/s15_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Unknown author / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "N. T. Rama Rao",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "N. T. Rama Rao",
-          "expect": "N. T. Rama Rao",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: N. T. Rama Rao, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Savitri_2011_stamp_of_India.jpg",
-        "out": "assets/fetched/ai_cinema/s15_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "India Post / Wikimedia Commons",
-        "license": "GODL-India",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Savitri actress",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Savitri actress",
-          "expect": "Savitri actress",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Savitri actress, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_in_Shavukaru_(1950).jpg",
-        "out": "assets/fetched/ai_cinema/s16_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Vijaya Productions / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "N. T. Rama Rao Shavukaru",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "N. T. Rama Rao Shavukaru",
-          "expect": "N. T. Rama Rao Shavukaru",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: N. T. Rama Rao Shavukaru, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Santi_(1952_Film).jpg",
-        "out": "assets/fetched/ai_cinema/s16_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Andhrapatrika / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Santi 1952 Telugu film poster",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Santi 1952 Telugu film poster",
-          "expect": "Santi 1952 Telugu film poster",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Santi 1952 Telugu film poster, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2023/11/21/190117-887464159_large.mp4",
-        "out": "assets/fetched/ai_cinema/s17_0_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "u_dtemfv9uhm / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-190117/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s17_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "couple watching a film in a cinema",
-        "expect": "couple watching a film in a cinema",
-        "out": "assets/fetched/ai_cinema/s17_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2021/07/08/80685-573496118_large.mp4",
-        "out": "assets/fetched/ai_cinema/s17_1_pin.mp4",
-        "startSec": 4.0,
-        "durationSec": 5.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Tolmachev_Alexander / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-80685/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s17_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "cinema screen red seats",
-        "expect": "cinema screen red seats",
-        "out": "assets/fetched/ai_cinema/s17_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2026/10/22/384504_large.mp4",
-        "out": "assets/fetched/ai_cinema/s18_0_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "MrWashingt0n / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-384504/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s18_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "silhouette in a dark corridor",
-        "expect": "silhouette in a dark corridor",
-        "out": "assets/fetched/ai_cinema/s18_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4",
-        "out": "assets/fetched/ai_cinema/s18_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "harambewashere2016 / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-20837/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s18_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "dark corridor light",
-        "expect": "dark corridor light",
-        "out": "assets/fetched/ai_cinema/s18_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2022/06/20/121114-724685801_large.mp4",
-        "out": "assets/fetched/ai_cinema/s19_0_pin.mp4",
-        "startSec": 0.5,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "blackmarketmusic / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-121114/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s19_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "dark studio lights",
-        "expect": "dark studio lights",
-        "out": "assets/fetched/ai_cinema/s19_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4",
-        "out": "assets/fetched/ai_cinema/s19_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "harambewashere2016 / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-20837/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s19_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "dark corridor light",
-        "expect": "dark corridor light",
-        "out": "assets/fetched/ai_cinema/s19_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Film_Nagar,_Hyderabad.jpg",
-        "out": "assets/fetched/ai_cinema/s21_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "iMahesh / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Film Nagar Hyderabad",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Film Nagar Hyderabad",
-          "expect": "Film Nagar Hyderabad",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Film Nagar Hyderabad, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2022/07/01/122748-726192594_large.mp4",
-        "out": "assets/fetched/ai_cinema/s21_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "blackmarketmusic / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-122748/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s21_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "sound studio artist at computer",
-        "expect": "sound studio artist at computer",
-        "out": "assets/fetched/ai_cinema/s21_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Sala_de_doblaje.jpg",
-        "out": "assets/fetched/ai_cinema/s22_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Andres Moreno / Wikimedia Commons",
-        "license": "CC BY 2.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "dubbing studio",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "dubbing studio",
-          "expect": "dubbing studio",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2022/06/20/121113-724685797_large.mp4",
-        "out": "assets/fetched/ai_cinema/s22_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "blackmarketmusic / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-121113/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s22_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "dark studio lights",
-        "expect": "dark studio lights",
-        "out": "assets/fetched/ai_cinema/s22_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:N._T._Rama_Rao_Jr._in_2021.jpg",
-        "out": "assets/fetched/ai_cinema/s23_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Silverscreen Media / Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Jr NTR",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Jr NTR",
-          "expect": "Jr NTR",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Allu_Arjun_National_Award.jpg",
-        "out": "assets/fetched/ai_cinema/s23_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "President's Secretariat / Wikimedia Commons",
-        "license": "GODL-India",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Allu Arjun",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Allu Arjun",
-          "expect": "Allu Arjun",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Allu Arjun, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
-        "out": "assets/fetched/ai_cinema/s23_2_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Coverr-Free-Footage / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-1630/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s23_2_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "crowd cheering lights",
-        "expect": "crowd cheering lights",
-        "out": "assets/fetched/ai_cinema/s23_2_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2015/11/07/1275-145116912_medium.mp4",
-        "out": "assets/fetched/ai_cinema/s23_3_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Vimeo-Free-Videos / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-1275/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s23_3_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "cheering crowd",
-        "expect": "cheering crowd",
-        "out": "assets/fetched/ai_cinema/s23_3_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Prabhas_by_Gage_Skidmore.jpg",
-        "out": "assets/fetched/ai_cinema/s24_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Gage Skidmore / Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Prabhas",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Prabhas",
-          "expect": "Prabhas",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Prabhas, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2015/12/11/1630-148614385_large.mp4",
-        "out": "assets/fetched/ai_cinema/s24_1_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Coverr-Free-Footage / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-1630/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s24_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "crowd cheering lights",
-        "expect": "crowd cheering lights",
-        "out": "assets/fetched/ai_cinema/s24_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 2
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2019/10/09/27706-365890968_large.mp4",
-        "out": "assets/fetched/ai_cinema/s25_0_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Ceos_Stock / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-27706/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s25_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "digital glitch breakup",
-        "expect": "digital glitch breakup",
-        "out": "assets/fetched/ai_cinema/s25_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2016/09/21/5618-183691573_large.mp4",
-        "out": "assets/fetched/ai_cinema/s25_1_pin.mp4",
-        "startSec": 3.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "PIRO4D / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-5618/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s25_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "wall of screens VFX",
-        "expect": "wall of screens VFX",
-        "out": "assets/fetched/ai_cinema/s25_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2017/06/05/9597-220312405_large.mp4",
-        "out": "assets/fetched/ai_cinema/s27_0_pin.mp4",
-        "startSec": 2.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "artista_sk / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-9597/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s27_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "film projector running",
-        "expect": "film projector running",
-        "out": "assets/fetched/ai_cinema/s27_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "video_url",
-        "url": "https://cdn.pixabay.com/video/2023/11/21/190117-887464159_large.mp4",
-        "out": "assets/fetched/ai_cinema/s27_1_pin.mp4",
-        "startSec": 1.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "u_dtemfv9uhm / Pixabay",
-        "license": "Pixabay Content License",
-        "page": "https://pixabay.com/videos/id-190117/",
-        "provider": "pixabay",
-        "usage": "licensed",
-        "expect": "",
-        "fallback": [
-          "assets/fetched/ai_cinema/s27_1_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "couple watching a film in a cinema",
-        "expect": "couple watching a film in a cinema",
-        "out": "assets/fetched/ai_cinema/s27_1_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      }
-    ],
-    "revision": 3
+    "pacing": "calm"
   },
   "scenes": [
     {
-      "id": "s00_montage",
-      "engine": "remotion",
-      "type": "pro_montage",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": [
-          "assets/fetched/ai_cinema/s00_0_pin.jpg",
-          "assets/fetched/ai_cinema/s00_1_pin.jpg",
-          "assets/fetched/ai_cinema/s00_2_pin.jpg",
-          "assets/fetched/ai_cinema/s00_3_pin.jpg"
-        ],
-        "accelerate": true,
-        "sticker": "స్టార్ హీరోలకి డేంజర్!",
-        "grade": "tech",
-        "fx": []
-      },
-      "mood": "tension"
-    },
-    {
-      "id": "s01_fullbleed",
+      "id": "s01_hook_not_scifi",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "durationSec": 2.4,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s01_0_pin.mp4",
-        "kicker": "",
-        "sticker": "దాని పేరు AI!"
+        "media": "assets/videos/flow_bagger_golden_dig.mp4",
+        "focusX": 45,
+        "kicker": "NOT SCI-FI CGI",
+        "sticker": "రియల్ మెషిన్!",
+        "grade": "warm"
       },
-      "anchorText": "పెద్ద డేంజర్ వచ్చేసింది",
       "mood": "tension"
     },
     {
-      "id": "s02_fullbleed",
+      "id": "s02_liberty_vs",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 2.1,
+      "transition": "swipe",
+      "props": {
+        "a": {
+          "media": "assets/images/bagger_real_293_hambach.jpg",
+          "label": "BAGGER 293: 96m",
+          "credit": "Wikimedia / CC BY 3.0"
+        },
+        "b": {
+          "media": "assets/images/bagger_real_statue_liberty.jpg",
+          "label": "LIBERTY: 93m"
+        }
+      },
+      "anchorText": "స్టాట్యూ ఆఫ్ లిబర్టీ"
+    },
+    {
+      "id": "s03_it_walks",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/yt_bagger293_real.mp4",
+        "kicker": "GERMANY • HAMBACH MINE",
+        "label": "పైగా ఇది నడుస్తుంది!",
+        "credit": "Wikimedia / CC BY-SA 3.0"
+      },
+      "anchorText": "రియల్ మెషిన్,"
+    },
+    {
+      "id": "s04_name_293",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 2.5,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/bagger_real_293_sign.jpg",
+        "kicker": "MAN TAKRAF • 1995",
+        "label": "బ్యాగర్ 293",
+        "credit": "Photo: Wikimedia / CC BY-SA 2.0"
+      },
+      "anchorText": "దీని పేరు బ్యాగర్",
+      "mood": "reveal"
+    },
+    {
+      "id": "s05_biggest_vehicle",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "durationSec": 2.4,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s02_0_pin.mp4",
-        "kicker": "",
-        "sticker": "ఆల్రెడీ మొదలైంది",
-        "alts": [
-          "assets/fetched/ai_cinema/s02_1_pin.mp4"
-        ],
-        "grade": "tech",
-        "fx": []
+        "media": "assets/images/bagger_nb_hero_scale.jpg",
+        "kicker": "GUINNESS WORLD RECORD",
+        "sticker": "అతిపెద్ద ల్యాండ్ వెహికల్",
+        "motion": "push_in"
       },
-      "anchorText": "ఇది ఫ్యూచర్ కాదు,",
-      "mood": "tension"
+      "anchorText": "మనుషులు తయారు చేసిన"
     },
     {
-      "id": "s03_window",
+      "id": "s06_two_football",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 2.5,
+      "transition": "swipe",
+      "props": {
+        "items": [
+          {
+            "media": "assets/images/bagger_real_288_wide.jpg",
+            "from": "left",
+            "label": "2 ఫుట్‌బాల్ గ్రౌండ్ల పొడవు"
+          },
+          {
+            "media": "assets/images/bagger_real_288_tower.jpg",
+            "from": "right",
+            "label": "225 మీటర్లు!",
+            "atSec": 0.9
+          }
+        ],
+        "credit": "Photo: Wikimedia / CC BY-SA"
+      },
+      "anchorText": "రెండు ఫుట్‌బాల్"
+    },
+    {
+      "id": "s07_weight_14200",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/flow_bagger_golden_dig.mp4",
+        "startSec": 3,
+        "kicker": "HEAVIEST ON LAND",
+        "value": 14200,
+        "suffix": "టన్నులు",
+        "label": "స్టీల్ రాక్షసుడి బరువు",
+        "from": "left"
+      },
+      "anchorText": "ఏకంగా పద్నాలుగు వేల"
+    },
+    {
+      "id": "s08_wheel_70ft",
       "engine": "remotion",
       "type": "pro_window",
       "durationSec": 3.0,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
+      "transition": "whip",
       "props": {
-        "media": "assets/fetched/ai_cinema/s03_0_pin.jpg",
-        "kicker": "FIRST AI FILM",
-        "label": "చిరంజీవి హనుమాన్: ది ఎటర్నల్",
-        "grade": "tech",
-        "fx": []
+        "media": "assets/videos/real_bagger_digging_2.mp4",
+        "kicker": "18 GIANT BUCKETS",
+        "label": "70 అడుగుల రాక్షస చక్రం",
+        "inset": {
+          "media": "assets/images/bagger_real_wheel_buckets.jpg",
+          "label": "70 ft",
+          "atSec": 1.0
+        },
+        "credit": "Wikimedia / CC BY-SA 3.0"
       },
-      "anchorText": "ఇండియాలో ఫస్ట్ ఫుల్",
+      "anchorText": "దీని డెబ్బై అడుగుల",
       "mood": "drive"
     },
     {
-      "id": "s04_fullbleed",
+      "id": "s09_40000_workers",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "type": "pro_stat_card",
+      "durationSec": 3.4,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s04_0_pin.jpg",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s04_1_pin.jpg"
-        ]
+        "media": "assets/images/bagger_nb_golden_pit.jpg",
+        "kicker": "1 DAY DIGGING = ",
+        "value": 40000,
+        "suffix": "మంది",
+        "label": "మనుషులు రోజంతా తవ్వినంత!",
+        "from": "right"
       },
-      "anchorText": "హనుమాన్: ది ఎటర్నల్'",
-      "mood": "drive"
+      "anchorText": "నలభై వేల మంది"
     },
     {
-      "id": "s05_stat",
+      "id": "s10_2400_wagons",
       "engine": "remotion",
       "type": "pro_stat_card",
       "durationSec": 3.0,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.2,
+      "transition": "swipe",
       "props": {
-        "media": "assets/fetched/ai_cinema/s05_0_pin.jpg",
-        "kicker": "",
-        "value": 100,
-        "prefix": "",
-        "suffix": "%",
-        "label": "AI సినిమా",
-        "from": "right",
-        "fx": [],
-        "grade": "tech"
+        "media": "assets/videos/flow_bagger_coal_wagons.mp4",
+        "kicker": "2,40,000 m³ / DAY",
+        "value": 2400,
+        "suffix": "వ్యాగన్లు",
+        "label": "రోజుకు నింపే రైల్వే వ్యాగన్లు!",
+        "from": "left"
       },
-      "anchorText": "అంతేకాదు, ఈ డిసెంబర్",
+      "anchorText": "రోజుకు రెండు వేల"
+    },
+    {
+      "id": "s11_five_crew",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.7,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_cabin_crew.jpg",
+        "kicker": "CREW NEEDED",
+        "value": 5,
+        "suffix": "మంది చాలు!",
+        "label": "ఇంత పెద్ద మెషిన్‌కి ఐదుగురే",
+        "from": "right"
+      },
+      "anchorText": "కానీ దీన్ని నడపడానికి",
       "mood": "reveal"
     },
     {
-      "id": "s06_fullbleed",
+      "id": "s12_kitchen_toilet",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "durationSec": 2.7,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s06_0_pin.mp4",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s06_1_pin.mp4"
-        ]
+        "media": "assets/images/bagger_nb_cabin_crew.jpg",
+        "focusX": 25,
+        "kicker": "INSIDE BAGGER 293",
+        "sticker": "లోపలే కిచెన్ & టాయిలెట్స్",
+        "motion": "push_in"
       },
-      "anchorText": "మైథాలజీ సినిమా డైరెక్ట్‌గా",
-      "mood": "reveal"
+      "anchorText": "లోపలే కిచెన్,"
     },
     {
-      "id": "s07_mystery",
-      "engine": "remotion",
-      "type": "pro_mystery",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s07_0_photo.jpg",
-        "sticker": "ఒక్క నటుడు కూడా లేడు?",
-        "kicker": "",
-        "grade": "danger",
-        "fx": []
-      },
-      "anchorText": "అందులో ఒక్క మనిషి",
-      "mood": "heartbeat"
-    },
-    {
-      "id": "s08_montage",
-      "engine": "remotion",
-      "type": "pro_montage",
-      "durationSec": 3.0,
-      "transition": "whip",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": [
-          "assets/fetched/ai_cinema/s08_0_pin.mp4",
-          "assets/fetched/ai_cinema/s08_1_pin.mp4",
-          "assets/fetched/ai_cinema/s08_2_pin.mp4"
-        ],
-        "accelerate": true,
-        "sticker": "ఎంత ఫాస్ట్ అంటే…",
-        "grade": "tech",
-        "fx": []
-      },
-      "anchorText": "ఇదంతా ఎంత",
-      "mood": "drive"
-    },
-    {
-      "id": "s09_map",
-      "engine": "remotion",
-      "type": "pro_map",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "outlines": [
-          {
-            "name": "Karnataka",
-            "kind": "state",
-            "label": "కర్ణాటక",
-            "atSec": 0.2
-          },
-          {
-            "name": "Bengaluru",
-            "kind": "district",
-            "state": "Karnataka",
-            "label": "బెంగళూరు",
-            "atSec": 1.0
-          }
-        ],
-        "kicker": "",
-        "sticker": "బెంగళూరు కుర్రాడు 📍",
-        "grade": "warm"
-      },
-      "anchorText": "బెంగళూరు కుర్రాడు సుజల్",
-      "mood": "drive"
-    },
-    {
-      "id": "s10_versus",
-      "engine": "remotion",
-      "type": "pro_versus",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "a": {
-          "media": "assets/fetched/ai_cinema/s10_0_pin.jpg",
-          "label": "కోట్ల బడ్జెట్"
-        },
-        "b": {
-          "media": "assets/fetched/ai_cinema/s10_1_pin.mp4",
-          "label": "ఒక్క లాప్‌టాప్"
-        },
-        "prompt": "",
-        "grade": "tech",
-        "fx": []
-      },
-      "anchorText": "హాలీవుడ్ సెటప్ లేకుండా",
-      "mood": "drive"
-    },
-    {
-      "id": "s11_cards",
+      "id": "s13_subscribe_mid",
       "engine": "remotion",
       "type": "pro_cards",
       "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
+      "transition": "swipe",
       "props": {
+        "title": "సబ్‌స్క్రైబ్ చేసుకోండి",
         "items": [
           {
-            "media": "assets/fetched/ai_cinema/s11_0_pin.jpg",
+            "media": "assets/images/bagger_real_293_hambach.jpg",
             "from": "left",
-            "label": "దేశీ బ్యాట్మాన్ 🦇"
+            "label": "క్రేజీ ఫ్యాక్ట్స్"
           },
           {
-            "media": "assets/fetched/ai_cinema/s11_1_pin.jpg",
+            "media": "assets/images/bagger_nb_coal_wagons.jpg",
             "from": "right",
-            "label": "",
-            "atSec": 0.7
-          }
-        ],
-        "grade": "warm",
-        "fx": []
-      },
-      "anchorText": "AI తో 'దేశీ",
-      "mood": "drive"
-    },
-    {
-      "id": "s12_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s12_0_pin.mp4",
-        "kicker": "",
-        "sticker": "కోట్లమంది ఫిదా",
-        "alts": [
-          "assets/fetched/ai_cinema/s12_1_pin.mp4",
-          "assets/fetched/ai_cinema/s12_2_pin.mp4"
-        ],
-        "grade": "warm",
-        "fx": []
-      },
-      "anchorText": "కోట్లమంది ఫిదా అయిపోయారు",
-      "mood": "drive"
-    },
-    {
-      "id": "s13_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "zoom",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s13_0_pin.mp4",
-        "kicker": "TOLLYWOOD",
-        "sticker": "మన టాలీవుడ్‌లోకి",
-        "alts": [
-          "assets/fetched/ai_cinema/s13_1_pin.jpg",
-          "assets/fetched/ai_cinema/s13_2_pin.jpg"
-        ],
-        "grade": "warm",
-        "fx": []
-      },
-      "anchorText": "ఇదే వేవ్ ఇప్పుడు",
-      "mood": "drive"
-    },
-    {
-      "id": "s14_cards",
-      "engine": "remotion",
-      "type": "pro_cards",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "items": [
-          {
-            "media": "assets/fetched/ai_cinema/s14_0_pin.jpg",
-            "from": "left",
-            "label": "అంబాస్ రివెంజ్ ⚡"
-          },
-          {
-            "media": "assets/fetched/ai_cinema/s14_1_pin.jpg",
-            "from": "right",
-            "label": "",
-            "atSec": 0.7
-          }
-        ],
-        "grade": "tech",
-        "fx": []
-      },
-      "anchorText": "'అంబాస్ రివెంజ్' లాంటి ఫుల్",
-      "mood": "drive"
-    },
-    {
-      "id": "s15_slider",
-      "engine": "remotion",
-      "type": "pro_slider",
-      "durationSec": 3.0,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "a": {
-          "media": "assets/fetched/ai_cinema/s15_0_pin.jpg",
-          "label": ""
-        },
-        "b": {
-          "media": "assets/fetched/ai_cinema/s15_1_pin.jpg",
-          "label": ""
-        },
-        "fx": [
-          "light_leak"
-        ],
-        "grade": "tech"
-      },
-      "anchorText": "ఇక్కడితో ఆగలేదు",
-      "mood": "reveal"
-    },
-    {
-      "id": "s16_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s16_0_pin.jpg",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s16_1_pin.jpg"
-        ]
-      },
-      "anchorText": "సావిత్రి గార్లను మళ్ళీ",
-      "mood": "reveal"
-    },
-    {
-      "id": "s17_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s17_0_pin.mp4",
-        "kicker": "",
-        "sticker": "గూస్‌బంప్సా? భయమా?",
-        "alts": [
-          "assets/fetched/ai_cinema/s17_1_pin.mp4"
-        ],
-        "grade": "danger",
-        "fx": []
-      },
-      "anchorText": "గూస్‌బంప్స్ వస్తాయా",
-      "mood": "heartbeat"
-    },
-    {
-      "id": "s18_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s18_0_pin.mp4",
-        "kicker": "",
-        "sticker": "డార్క్ సైడ్",
-        "alts": [
-          "assets/fetched/ai_cinema/s18_1_pin.mp4"
-        ],
-        "grade": "danger",
-        "fx": []
-      },
-      "anchorText": "వినడానికి ఇది క్రేజీగా",
-      "mood": "tension"
-    },
-    {
-      "id": "s19_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s19_0_pin.mp4",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s19_1_pin.mp4"
-        ]
-      },
-      "anchorText": "ఒక పెద్ద డార్క్",
-      "mood": "tension"
-    },
-    {
-      "id": "s20_map",
-      "engine": "remotion",
-      "type": "pro_map",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "pins": [],
-        "outlines": [
-          {
-            "name": "Telangana",
-            "kind": "state",
-            "label": "తెలంగాణ",
-            "atSec": 0.2
-          },
-          {
-            "name": "Hyderabad",
-            "kind": "district",
-            "state": "Telangana",
-            "label": "హైదరాబాద్",
+            "label": "ఇప్పుడే సబ్‌స్క్రైబ్!",
             "atSec": 0.9
-          },
-          {
-            "name": "Film Nagar",
-            "kind": "area",
-            "near": "Hyderabad",
-            "state": "Telangana",
-            "label": "ఫిల్మ్ నగర్",
-            "atSec": 1.7
           }
-        ],
-        "kicker": "",
-        "sticker": "ఫిల్మ్ నగర్ బతుకు? 💔",
+        ]
+      },
+      "anchorText": "ఇలాంటి క్రేజీ ఫ్యాక్ట్స్"
+    },
+    {
+      "id": "s14_bulldozer_caught",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.5,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/bagger_nb_bulldozer.jpg",
+        "kicker": "REAL MINE ACCIDENT",
+        "value": 45,
+        "suffix": "టన్నుల",
+        "label": "బుల్డోజర్ చక్రంలో చిక్కుకుంది!",
+        "from": "left",
         "grade": "danger"
       },
-      "anchorText": "ఇలాగే జరిగితే హైదరాబాద్",
+      "anchorText": "ఒకసారి పొరపాటున",
       "mood": "tension"
     },
     {
-      "id": "s21_fullbleed",
+      "id": "s15_bulldozer_crushed",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "durationSec": 3.2,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s21_0_pin.jpg",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s21_1_pin.mp4"
-        ]
+        "media": "assets/videos/flow_bagger_bulldozer.mp4",
+        "kicker": "CRUSHED LIKE A TOY",
+        "sticker": "గాల్లోకి ఎత్తేసింది!",
+        "grade": "danger"
       },
-      "anchorText": "వేలమంది జూనియర్ ఆర్టిస్ట్స్,",
-      "mood": "tension"
+      "anchorText": "ఒక ఆటబొమ్మలా"
     },
     {
-      "id": "s22_cards",
+      "id": "s16_villages_demolished",
       "engine": "remotion",
       "type": "pro_cards",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
+      "durationSec": 3.5,
+      "transition": "swipe",
       "props": {
         "items": [
           {
-            "media": "assets/fetched/ai_cinema/s22_0_pin.jpg",
+            "media": "assets/images/bagger_real_church_demolition.jpg",
             "from": "left",
-            "label": "వేలమంది ఉద్యోగాలు? 😟"
+            "label": "చర్చిలు కూల్చివేత"
           },
           {
-            "media": "assets/fetched/ai_cinema/s22_1_pin.mp4",
+            "media": "assets/images/bagger_real_village_demolition.jpg",
             "from": "right",
-            "label": "",
-            "atSec": 0.7
+            "label": "గ్రామాలు ఖాళీ!",
+            "atSec": 1.1
           }
         ],
-        "grade": "danger",
-        "fx": []
+        "credit": "Immerather Dom / Wikimedia CC BY-SA"
       },
-      "anchorText": "చిన్న VFX స్టూడియోల",
+      "anchorText": "దీని దారిలో అడ్డొచ్చిన",
       "mood": "tension"
     },
     {
-      "id": "s23_montage",
-      "engine": "remotion",
-      "type": "pro_montage",
-      "durationSec": 3.0,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": [
-          "assets/fetched/ai_cinema/s23_0_pin.jpg",
-          "assets/fetched/ai_cinema/s23_1_pin.jpg",
-          "assets/fetched/ai_cinema/s23_2_pin.mp4",
-          "assets/fetched/ai_cinema/s23_3_pin.mp4"
-        ],
-        "accelerate": true,
-        "sticker": "ఇండస్ట్రీ మారిపోతోంది",
-        "grade": "warm",
-        "fx": [
-          "light_leak"
-        ]
-      },
-      "anchorText": "నిజం ఏంటంటే",
-      "mood": "proud"
-    },
-    {
-      "id": "s24_fullbleed",
+      "id": "s17_cliff_ghost_town",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "durationSec": 2.3,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s24_0_pin.jpg",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s24_1_pin.mp4"
-        ]
+        "media": "assets/images/bagger_nb_ghost_village.jpg",
+        "kicker": "SWALLOWED VILLAGES",
+        "sticker": "ఊళ్లకు ఊళ్లే మాయం!",
+        "motion": "push_in"
       },
-      "anchorText": "మారిపోతోంది. AI స్టార్",
-      "mood": "proud"
+      "anchorText": "పూర్తిగా ఖాళీ చేయించి"
     },
     {
-      "id": "s25_fullbleed",
+      "id": "s18_visible_from_space",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/ai_cinema/s25_0_pin.mp4",
-        "kicker": "",
-        "sticker": "కథ లేకుంటే ఖతమ్!",
-        "alts": [
-          "assets/fetched/ai_cinema/s25_1_pin.mp4"
-        ],
-        "grade": "danger",
-        "fx": []
-      },
-      "anchorText": "కథ లేకుండా కేవలం",
-      "mood": "tension"
-    },
-    {
-      "id": "s26_stat",
-      "engine": "remotion",
-      "type": "pro_stat_card",
+      "type": "pro_window",
       "durationSec": 3.0,
       "transition": "whip",
-      "transitionDurationSec": 0.25,
       "props": {
-        "media": "assets/fetched/ai_cinema/s07_0_pin.mp4",
-        "kicker": "",
-        "value": 300,
-        "prefix": "₹",
-        "suffix": "",
-        "label": "టికెట్",
-        "from": "left",
-        "grade": "tech"
+        "media": "assets/images/bagger_real_iss_space.jpg",
+        "focusX": 78,
+        "kicker": "NASA ISS ORBIT PHOTO",
+        "label": "అంతరిక్షం నుండి కనిపించే గొయ్యి!",
+        "credit": "Photo: NASA ISS059-E-27466 (Public Domain)"
       },
-      "anchorText": "అందుకే ఒకే ప్రశ్న",
-      "mood": "tension"
+      "anchorText": "ఇది తవ్విన గొయ్యి",
+      "mood": "reveal"
     },
     {
-      "id": "s27_fullbleed",
+      "id": "s19_five_years_rebuild",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "type": "pro_stat_card",
+      "durationSec": 2.9,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/ai_cinema/s27_0_pin.mp4",
-        "kicker": "",
-        "sticker": "",
-        "alts": [
-          "assets/fetched/ai_cinema/s27_1_pin.mp4"
+        "media": "assets/images/bagger_real_288_tower.jpg",
+        "kicker": "DISMANTLE & REBUILD",
+        "value": 5,
+        "suffix": "ఏళ్లు!",
+        "label": "విడదీసి మళ్లీ బిగించాలంటే",
+        "from": "left",
+        "credit": "Wikimedia / CC BY-SA 2.0"
+      },
+      "anchorText": "దీన్ని విడదీసి మళ్లీ"
+    },
+    {
+      "id": "s20_move_100_crore_map",
+      "engine": "remotion",
+      "type": "pro_map",
+      "durationSec": 2.8,
+      "transition": "swipe",
+      "props": {
+        "look": "paper",
+        "kicker": "₹100 కోట్లు • 22 KM MOVE",
+        "sticker": "హైవేలు దాటిన ప్రయాణం",
+        "camera": [
+          {
+            "lon": 10.0,
+            "lat": 51.0,
+            "zoom": 4.8,
+            "atSec": 0
+          },
+          {
+            "lon": 6.5,
+            "lat": 50.98,
+            "zoom": 32,
+            "atSec": 1.5
+          }
+        ],
+        "outlines": [
+          {
+            "name": "Germany",
+            "kind": "country",
+            "label": "జర్మనీ",
+            "atSec": 0.2,
+            "fit": false
+          }
+        ],
+        "routes": [
+          {
+            "from": [
+              6.51,
+              50.91
+            ],
+            "to": [
+              6.5,
+              51.05
+            ],
+            "atSec": 1.0,
+            "durSec": 1.3,
+            "label": "22 km"
+          }
+        ],
+        "pins": [
+          {
+            "lon": 6.51,
+            "lat": 50.91,
+            "label": "Hambach",
+            "atSec": 0.8
+          },
+          {
+            "lon": 6.5,
+            "lat": 51.05,
+            "label": "Garzweiler",
+            "atSec": 1.6
+          }
         ]
       },
-      "anchorText": "AI సినిమాకి ₹300",
-      "mood": "tension"
+      "anchorText": "అందుకే వంద కోట్లు",
+      "mood": "drive"
     },
     {
-      "id": "s28_fullbleed",
+      "id": "s21_highway_rail_move",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/flow_bagger_highway_move.mp4",
+        "kicker": "HIGHWAYS • RIVERS • RAIL",
+        "sticker": "మట్టి & గడ్డి పోసి!"
+      },
+      "anchorText": "హైవేలు, నదులు,"
+    },
+    {
+      "id": "s22_three_weeks_walk",
+      "engine": "remotion",
+      "type": "pro_window",
+      "durationSec": 2.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/yt_bagger288_move.mp4",
+        "inset": {
+          "media": "assets/images/bagger_nb_highway_vans.jpg",
+          "label": "0.5 mph",
+          "atSec": 0.9
+        },
+        "kicker": "22 KM • 0.5 MPH",
+        "label": "మూడు వారాల పాటు నడిపించారు!"
+      },
+      "anchorText": "మూడు వారాల పాటు"
+    },
+    {
+      "id": "s23_no_diesel_electric",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
+      "transition": "whip",
       "props": {
-        "media": "assets/fetched/ai_cinema/s00_1_pin.jpg",
-        "kicker": "",
-        "sticker": "YES or NO? కామెంట్ చేయండి",
-        "alts": [
-          "assets/fetched/ai_cinema/s00_2_pin.jpg",
-          "assets/fetched/ai_cinema/s00_3_pin.jpg",
-          "assets/fetched/ai_cinema/s00_0_pin.jpg"
-        ],
-        "grade": "warm"
+        "media": "assets/images/bagger_nb_power_reel.jpg",
+        "kicker": "ZERO DIESEL TANK",
+        "sticker": "డైరెక్ట్ హై-వోల్టేజ్ కరెంట్",
+        "grade": "tech",
+        "motion": "push_in"
       },
-      "anchorText": "'Yes' లేదా 'No'",
-      "mood": "drive"
+      "anchorText": "దీనికి డీజిల్ ట్యాంక్"
+    },
+    {
+      "id": "s24_power_16_5_mw",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/bagger_nb_power_reel.jpg",
+        "focusY": 35,
+        "kicker": "1 SMALL TOWN'S POWER",
+        "value": 16.5,
+        "suffix": "MW",
+        "label": "ఒక చిన్న ఊరికి సరిపడా కరెంట్!",
+        "from": "right",
+        "grade": "tech"
+      },
+      "anchorText": "ఒక చిన్న ఊరికి"
+    },
+    {
+      "id": "s25_cta_driver_seat",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 3.8,
+      "transition": "swipe",
+      "props": {
+        "a": {
+          "media": "assets/images/bagger_nb_cabin_crew.jpg",
+          "label": "YES — కూర్చుంటా!"
+        },
+        "b": {
+          "media": "assets/videos/flow_bagger_bulldozer.mp4",
+          "startSec": 2,
+          "label": "NO — ఛాన్సే లేదు!"
+        },
+        "prompt": "కామెంట్ చేయండి",
+        "promptAtSec": 1.2
+      },
+      "anchorText": "ఛాన్స్ ఇస్తే దీని",
+      "mood": "calm"
     }
   ]
 }

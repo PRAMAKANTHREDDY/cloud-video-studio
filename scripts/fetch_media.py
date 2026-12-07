@@ -1671,6 +1671,13 @@ def process_media_item(item: dict[str, Any], force: bool, prev: dict[str, Any] |
     out_path = validate_out_path(item.get("out"))
     kind = str(item.get("kind", "")).strip()
 
+    if out_path.exists() and out_path.stat().st_size > 1024 and not force and item.get("pinned"):
+        # a hand-picked link may change in the media list while the file name stays: re-download then
+        src = out_path.with_name(out_path.name + ".src")
+        if not src.exists() or src.read_text(encoding="utf-8").strip() != str(item.get("url", "")).strip():
+            print(f"[pinned] {out_path.name}: link changed (or unknown); downloading it again", flush=True)
+            _set_aside(out_path)
+            return process_media_item(item, force=True, prev=None)
     if out_path.exists() and out_path.stat().st_size > 1024 and not force:
         problem = cached_media_problem(item, out_path, prev)
         if problem:
@@ -1813,6 +1820,8 @@ def main() -> int:
             if entry.get("status") == "cached" and entry["out"] in previous:
                 entry = {**previous[entry["out"]], "status": "cached", "guard": GUARD_VERSION}
             entry = classify_usage(entry, item)
+            if item.get("pinned") and entry.get("status") != "cached" and not entry.get("pinnedFailed"):
+                Path(entry["out"]).with_name(Path(entry["out"]).name + ".src").write_text(str(item.get("url", "")).strip(), encoding="utf-8")
             manifest_entries.append(entry)
             print(f"[ok] {entry['kind']} -> {entry['out']} ({entry['status']}, {entry['bytes']:,} bytes)", flush=True)
         except Exception as exc:  # noqa: BLE001

@@ -47,6 +47,7 @@ export const Sticker: React.FC<{ text: string; bg?: string; color?: string; at?:
   const { fps } = useVideoConfig();
   const L = useLayout();
   useFontsReady();
+  text = (text || "").replace(EMOJI_RE, "").trim(); // clean labels, no emoji stickers
   if (!text) return null;
   const p = springIn(frame, fps, at);
   const fs = size ?? L.type.h2 * 0.72;
@@ -88,9 +89,9 @@ export const Pop: React.FC<{ text: string; at?: number; top?: number; accent?: s
   if (!clean || frame < at) return null;
   const p = interpolate(frame, [at, at + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
   const words = clean.split(" ");
-  const fs = size ?? Math.max(L.type.h2 * 0.95, Math.min(L.type.h1 * 1.1, (L.safe.right - L.safe.left) / Math.max(4, Math.min(12, clean.length * 0.5))));
+  const fs = size ?? Math.max(L.type.h2, Math.min(L.type.h1 * 1.35, (L.safe.right - L.safe.left) / Math.max(3.5, Math.min(11, clean.length * 0.4))));
   return (
-    <div style={{ position: "absolute", left: L.safe.left, right: L.width - L.safe.right, top: top ?? L.height * 0.34, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+    <div style={{ position: "absolute", left: L.safe.left, right: L.width - L.safe.right, top: top ?? L.height * 0.62, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
       <div style={{
         fontFamily: TELUGU_FONT_STACK, fontWeight: 900, fontSize: fs, lineHeight: 1.28, textAlign: "center", color: "#FFFFFF",
         WebkitTextStroke: `${Math.max(2, fs * 0.045)}px rgba(0,0,0,0.85)`, paintOrder: "stroke fill",
@@ -324,8 +325,10 @@ export const ProFullbleed: React.FC<ProTemplateProps> = ({ props, theme, beats, 
   const L = useLayout();
   const src = str(props, "media") || str(props, "video") || str(props, "image");
   // a long scene shows its next picture (props.alts) instead of holding one shot: ~1.2-2 s per shot
-  const shots = [src, ...list(props, "alts").filter((x) => x && x !== src)];
-  const n = Math.max(1, Math.min(shots.length, Math.floor(L.durationInFrames / (1.2 * L.fps))));
+  const all = [src, ...list(props, "alts").filter((x) => x && x !== src)];
+  const loopTo = str(props, "loopTo"); // loop ending: the last shot is the video's first picture
+  const n = Math.max(1, Math.min(all.length + (loopTo ? 1 : 0), Math.floor(L.durationInFrames / (1.2 * L.fps))));
+  const shots = loopTo ? [...all.filter((x) => x !== loopTo).slice(0, n - 1), loopTo] : all;
   const per = Math.ceil(L.durationInFrames / n);
   const motion = str(props, "motion") as "push_in";
   return (

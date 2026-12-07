@@ -506,7 +506,7 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
             amt = 10000
         typ, props = "pro_payment", {"amount": amt, "bg": p0, "warnAtSec": 2.0}
     elif style == "mystery":
-        typ, props = "pro_mystery", {"media": p0, "sticker": sticker or "ఇది ఏంటో తెలుసా? 🤔", "kicker": kicker}
+        typ, props = "pro_mystery", {"media": m0, "sticker": sticker or "ఇది ఏంటో తెలుసా? 🤔", "kicker": kicker}
         if sc.get("revealAtSec") is not None:
             props["revealAtSec"] = float(sc["revealAtSec"])
     elif style == "rank":
@@ -691,7 +691,8 @@ def main() -> int:
                 fm = [x for x in first_media if isinstance(x, str)]
                 last["props"]["media"] = fm[1 % len(fm)]
                 if last["type"] == "pro_fullbleed" and len(fm) > 1:
-                    last["props"]["alts"] = fm[2:] + fm[:1]
+                    last["props"]["alts"] = fm[2:]
+                    last["props"]["loopTo"] = fm[0]  # however long the scene is, it ends on the first frame
             else:
                 last["props"]["media"] = first_media
     sb_path = vdir / "storyboard.json"

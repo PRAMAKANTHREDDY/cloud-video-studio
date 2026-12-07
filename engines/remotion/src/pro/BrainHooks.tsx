@@ -19,7 +19,7 @@ const Frame: React.FC<{ src: string; w: number; h: number; y?: number; children?
   return (
     <div style={{ position: "absolute", left: (L.width - w) / 2, top, width: w, height: h, borderRadius: 18 * L.u, overflow: "hidden",
       border: `${4 * L.u}px solid rgba(255,255,255,0.85)`, boxShadow: `0 ${30 * L.u}px ${70 * L.u}px rgba(0,0,0,0.6)`, ...style }}>
-      <Fill src={src} />
+      <Fill src={src} boxAspect={w / Math.max(1, h)} />
       {children}
     </div>
   );

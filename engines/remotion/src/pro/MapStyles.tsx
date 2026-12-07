@@ -9,7 +9,7 @@ import neighboursTrimmed from "../data/neighbours_trimmed.json";
 import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
 import { ProScene } from "../core/ProScene";
 import { useFontsReady } from "../core/fonts";
-import { Sticker } from "./EditorialStyles";
+import { Pop, Sticker } from "./EditorialStyles";
 import { num, ProTemplateProps, str } from "./shared";
 
 /*
@@ -289,9 +289,7 @@ export const ProMap: React.FC<ProTemplateProps> = ({ props, theme, beats, debugS
       <div style={{ position: "absolute", left: L.safe.left, top: L.safe.top - 10 * L.u }}>
         <Sticker text={str(props, "kicker")} bg={red} color="#fff" at={2} rotate={0} size={L.type.label} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: L.captionBand.top - 150 * L.u, textAlign: "center" }}>
-        <Sticker text={str(props, "sticker")} at={Math.round(fps * 0.8)} rotate={-2} />
-      </div>
+      <Pop text={str(props, "sticker")} at={Math.round(fps * 0.6)} top={L.captionBand.top - 120 * L.u} accent={red} />
     </ProScene>
   );
 };
