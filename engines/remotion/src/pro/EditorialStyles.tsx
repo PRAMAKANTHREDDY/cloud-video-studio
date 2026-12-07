@@ -352,7 +352,8 @@ export const ProFullbleed: React.FC<ProTemplateProps> = ({ props, theme, beats, 
 
 /**
  * pro_stat_card — footage fills the screen, a glass card with a counting number slides in from the side.
- * props: media, value, prefix?, suffix?, label, kicker?, from?("left"|"right")
+ * props: media, value, prefix?, suffix?, label, kicker?, from?("left"|"right"), cardPos?("low"|"high"|"center")
+ * The card sits low (just above the caption band) by default so the footage behind it stays clear.
  */
 export const ProStatCard: React.FC<ProTemplateProps> = ({ props, theme, beats, debugSafe }) => {
   const frame = useCurrentFrame();
@@ -361,6 +362,7 @@ export const ProStatCard: React.FC<ProTemplateProps> = ({ props, theme, beats, d
   useFontsReady();
   const src = str(props, "media") || str(props, "image") || str(props, "bgImage");
   const from = str(props, "from") === "right" ? 1 : -1;
+  const pos = str(props, "cardPos") || "low";
   const p = springIn(frame, fps, 3);
   const value = num(props, "value", 0);
   const count = interpolate(frame, [6, 6 + fps * 0.9], [0, value], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
@@ -374,9 +376,10 @@ export const ProStatCard: React.FC<ProTemplateProps> = ({ props, theme, beats, d
   const shake = 0;
   return (
     <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe}
-      background={<><SmartMedia src={src} fit="cover" move="push_in" beats={beats} darken={0.25} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} startSec={num(props, "startSec", 0)} /><Scrims top={0.3} bottom={0.5} /></>}>
+      background={<><SmartMedia src={src} fit="cover" move="push_in" beats={beats} darken={0.1} focusX={num(props, "focusX", 50)} focusY={num(props, "focusY", 50)} startSec={num(props, "startSec", 0)} /><Scrims top={pos === "high" ? 0.4 : 0.15} bottom={pos === "low" ? 0.6 : 0.4} /></>}>
       <div style={{
-        position: "absolute", left: (L.width - w) / 2, top: L.height * 0.3, width: w, padding: `${34 * L.u}px ${40 * L.u}px`, boxSizing: "border-box",
+        position: "absolute", left: (L.width - w) / 2, width: w,
+        ...(pos === "high" ? { top: L.safe.top + 40 * L.u } : pos === "center" ? { top: L.height * 0.3 } : { bottom: L.height - L.captionBand.top + 30 * L.u }), padding: `${34 * L.u}px ${40 * L.u}px`, boxSizing: "border-box",
         background: "rgba(12,14,20,0.62)", backdropFilter: `blur(${18 * L.u}px)`, border: `${3 * L.u}px solid rgba(255,255,255,0.25)`, borderRadius: 26 * L.u,
         transform: `translateX(${interpolate(p, [0, 1], [from * L.width, 0]) + shake}px) rotate(${interpolate(p, [0, 1], [from * 8, from * -1.5])}deg) scale(${punch})`,
         boxShadow: `0 ${30 * L.u}px ${70 * L.u}px rgba(0,0,0,0.55)`,

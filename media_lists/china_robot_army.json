@@ -1,0 +1,356 @@
+{
+  "name": "china_robot_army",
+  "note": "Hand-picked real media: CCTV-7 footage (short muted fair-use clips), US DoD/DVIDS public domain, Indian MoD GODL, CC-licensed Wikimedia photos.",
+  "scenes": [
+    {
+      "anchor": "చైనా ఆర్మీ రోబో",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 34,
+          "endSec": 37.5,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "Chinese humanoid robot soldier"
+        },
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 4,
+          "endSec": 7,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "Chinese humanoid robot soldier"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "డిసెంబర్ థర్డ్‌న",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 12,
+          "endSec": 15.5,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "Chinese humanoid robot soldier"
+        }
+      ]
+    },
+    {
+      "anchor": "ఇది సొంతంగా",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 88,
+          "endSec": 90.8,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "operator in motion suit and robot walking"
+        },
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 76,
+          "endSec": 79,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "Chinese humanoid robot soldier"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed",
+        "sticker": "రిమోట్ కంట్రోల్ మనిషి! 😲"
+      }
+    },
+    {
+      "anchor": "ఏఐ ఇంకా",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 44,
+          "endSec": 47,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "Chinese humanoid robot soldier"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed",
+        "sticker": "AI ఇంకా రెడీ కాలేదు!"
+      }
+    },
+    {
+      "anchor": "సిగ్నల్ కట్ అయితే,",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://commons.wikimedia.org/wiki/File:Signals_Locked-_3ID’s_Electronic_Warfare_Fight_at_Combined_Resolve_25-02_(961535).webm",
+          "license": "Public domain",
+          "credit": "U.S. Army (DVIDS) / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "soldiers operating electronic warfare signal jammer",
+          "expect": "soldiers operating electronic warfare signal jammer"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "మెటల్ రోబోకు",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 20,
+          "endSec": 23.5,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "robot body armour vest close up"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "లోపల ఉన్న",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Unitree_Go2_of_Salvamont_close_up.jpg",
+          "license": "CC BY 3.0",
+          "credit": "Salvamont / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "robot sensors close up",
+          "expect": "robot sensors close up"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "వీడియోలో రోబో,",
+      "media": [
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
+          "startSec": 4,
+          "endSec": 7,
+          "license": "fair use",
+          "credit": "CCTV-7 via ShanghaiEye (YouTube)",
+          "usage": "fair_use",
+          "query": "humanoid robot with robot wolf"
+        }
+      ],
+      "edit": {
+        "sticker": "రోబో వోల్వ్స్‌కి చేతి సైగలు 🐺"
+      }
+    },
+    {
+      "anchor": "కానీ రోబోలు",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Unitree_robot_dog_-_Romanian_Land_Forces_Day_2023.jpg",
+          "license": "Public domain",
+          "credit": "U.S. Army / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "military robot dog",
+          "expect": "military robot dog"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "ఇప్పుడు చెప్పేదే",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Soldiers_of_the_Chinese_People's_Liberation_Army_-_2011.jpg",
+          "license": "Public domain",
+          "credit": "U.S. Department of Defense / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Chinese PLA soldiers",
+          "expect": "Chinese PLA soldiers"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "చైనా ఇప్పటివరకు",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:China's_People's_Liberation_Army_soldiers.JPG",
+          "license": "Public domain",
+          "credit": "U.S. Department of Defense / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Chinese PLA soldiers",
+          "expect": "Chinese PLA soldiers"
+        }
+      ]
+    },
+    {
+      "anchor": "రాయిటర్స్ హండ్రెడ్‌కి",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Honor_guard_of_the_People's_Liberation_Army.jpg",
+          "license": "Public domain",
+          "credit": "U.S. Department of Defense / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "PLA honor guard",
+          "expect": "PLA honor guard"
+        }
+      ]
+    },
+    {
+      "anchor": "బురదలో, కాల్పుల",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Chinese_honor_guard_in_column_070322-F-0193C-014.JPEG",
+          "license": "Public domain",
+          "credit": "U.S. Air Force / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "PLA soldiers column",
+          "expect": "PLA soldiers column"
+        }
+      ]
+    },
+    {
+      "anchor": "ఇది చైనా",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:THeMIS_5th_generation_UGV.jpg",
+          "license": "CC BY-SA 4.0",
+          "credit": "Milrem Robotics / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "THeMIS military robot vehicle",
+          "expect": "THeMIS military robot vehicle"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:THeMIS_tracked_unmanned_ground_vehicle_with_a_PIT-RADWAR_TUGA_4D_radar_at_MSPO_2026_in_Kielce.jpg",
+          "license": "CC BY 4.0",
+          "credit": "Wikimedia Commons contributor / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "THeMIS military robot vehicle",
+          "expect": "THeMIS military robot vehicle"
+        },
+        {
+          "type": "footage",
+          "url": "https://www.youtube.com/watch?v=RLU0w8DNo7M",
+          "startSec": 20,
+          "endSec": 23.5,
+          "license": "fair use",
+          "credit": "Milrem Robotics (YouTube)",
+          "usage": "fair_use",
+          "query": "THeMIS robot vehicle driving"
+        }
+      ]
+    },
+    {
+      "anchor": "మన డీఆర్‌డీఓ",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Daksh_-_Remotely_Operated_Vehicle_-_DRDO_-_Pride_of_India_-_Exhibition_-_100th_Indian_Science_Congress_-_Kolkata_2013-01-03_2570.JPG",
+          "license": "CC BY 3.0",
+          "credit": "Biswarup Ganguly / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "DRDO Daksh robot",
+          "expect": "DRDO Daksh robot"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Daksh.JPG",
+          "license": "CC BY 3.0",
+          "credit": "Wikimedia Commons contributor / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "DRDO Daksh robot",
+          "expect": "DRDO Daksh robot"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed",
+        "sticker": "మన DRDO కూడా రెడీ! 🇮🇳"
+      }
+    },
+    {
+      "anchor": "మన ఇండియన్",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Ladakh_Scouts_mountaineering.jpg",
+          "license": "GODL-India",
+          "credit": "Indian Army / ADGPI / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Indian Army soldiers mountains",
+          "expect": "Indian Army soldiers mountains"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Siachen_warriors.jpg",
+          "license": "CC BY-SA 4.0",
+          "credit": "Wikimedia Commons contributor / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Indian Army soldiers Siachen",
+          "expect": "Indian Army soldiers Siachen"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed"
+      }
+    },
+    {
+      "anchor": "టూ థౌజండ్",
+      "media": [
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Troops_of_the_Indian_Army_and_the_Australian_Army_exchanged_their_expertise_in_the_employment_of_cutting_edge_drone_technology_including_nanodrones_in_combat_during_AustraHind_2022_02.jpg",
+          "license": "GODL-India",
+          "credit": "Ministry of Defence (India) / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Indian Army soldiers with drones",
+          "expect": "Indian Army soldiers with drones"
+        },
+        {
+          "type": "photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Troops_of_the_Indian_Army_and_the_Australian_Army_exchanged_their_expertise_in_the_employment_of_cutting_edge_drone_technology_including_nanodrones_in_combat_during_AustraHind_2022_03.jpg",
+          "license": "GODL-India",
+          "credit": "Ministry of Defence (India) / Wikimedia Commons",
+          "usage": "licensed",
+          "query": "Indian Army soldiers with drones",
+          "expect": "Indian Army soldiers with drones"
+        }
+      ],
+      "edit": {
+        "style": "fullbleed",
+        "kicker": "ARMY GOAL • 2027"
+      }
+    }
+  ]
+}

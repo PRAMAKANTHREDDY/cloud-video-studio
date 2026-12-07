@@ -1,0 +1,337 @@
+{
+  "title": "చైనా రోబో ఆర్మీ వెనుక ఉన్న నిజం",
+  "voiceStyle": "An energetic, sharp investigative tone with serious military focus transitioning into proud confidence.",
+  "scenes": [
+    {
+      "anchorText": "చైనా ఆర్మీ రోబో",
+      "style": "fullbleed",
+      "mood": "tension",
+      "grade": "danger",
+      "kicker": "CHINA • MILITARY TECH",
+      "sticker": "చైనా రోబో సైన్యం నిజమేనా? 🤖",
+      "media": [
+        {
+          "type": "news",
+          "query": "Chinese military displaying humanoid combat robot video broadcast",
+          "expect": "Chinese state TV broadcast of combat humanoid robot in military vest"
+        }
+      ]
+    },
+    {
+      "anchorText": "డిసెంబర్ థర్డ్‌న",
+      "style": "window",
+      "mood": "tension",
+      "grade": "tech",
+      "kicker": "DEC 3 BROADCAST",
+      "sticker": "చైనా టీవీలో చూపించిన రోబో",
+      "label": "చైనా హ్యూమనాయిడ్ రోబో",
+      "media": [
+        {
+          "type": "news",
+          "query": "Chinese humanoid military robot wearing tactical armor helmet display",
+          "expect": "Humanoid robot wearing helmet and body armor in Chinese exhibition"
+        }
+      ]
+    },
+    {
+      "anchorText": "ఇది సొంతంగా",
+      "style": "slider",
+      "mood": "reveal",
+      "grade": "tech",
+      "kicker": "BEHIND THE SCENES",
+      "sticker": "రిమోట్ కంట్రోల్ మనిషి! 😲",
+      "media": [
+        {
+          "type": "news",
+          "query": "Chinese military humanoid robot standing in lab",
+          "expect": "Military humanoid robot standing idle"
+        },
+        {
+          "type": "photo",
+          "query": "Man wearing motion capture suit controlling humanoid robot remotely",
+          "expect": "Human operator in motion-capture suit steering the robot"
+        }
+      ]
+    },
+    {
+      "anchorText": "ఏఐ ఇంకా",
+      "style": "typed",
+      "mood": "calm",
+      "grade": "tech",
+      "sticker": "తయారు చేసినవాళ్లే ఒప్పుకున్నారు",
+      "text": "AI ఇంకా రెడీ కాలేదు",
+      "media": [
+        {
+          "type": "photo",
+          "query": "Robotics engineers working on military humanoid prototype lab",
+          "expect": "Engineers working on robot electronics in development lab"
+        }
+      ]
+    },
+    {
+      "anchorText": "సిగ్నల్ కట్ అయితే,",
+      "style": "popout",
+      "mood": "tension",
+      "grade": "danger",
+      "kicker": "WEAKNESS #1",
+      "sticker": "సిగ్నల్ పోతే రోబో ఖతం! 🚫",
+      "media": [
+        {
+          "type": "photo",
+          "query": "Military robot standing unresponsive with signal disconnect warning graphics",
+          "expect": "Single tactical humanoid robot standing frozen in test arena"
+        }
+      ]
+    },
+    {
+      "anchorText": "మెటల్ రోబోకు",
+      "style": "mystery",
+      "mood": "tension",
+      "grade": "tech",
+      "kicker": "THE BIG QUESTION",
+      "sticker": "రోబోకు జాకెట్ ఎందుకు? 🤔",
+      "media": [
+        {
+          "type": "photo",
+          "query": "Metal robot wearing heavy Kevlar bulletproof vest",
+          "expect": "Close up of metal robot wearing body armor jacket"
+        }
+      ]
+    },
+    {
+      "anchorText": "లోపల ఉన్న",
+      "style": "popout",
+      "mood": "tension",
+      "grade": "danger",
+      "kicker": "VULNERABILITY",
+      "sticker": "ఒక్క బుల్లెట్ చాలు! 💥",
+      "media": [
+        {
+          "type": "photo",
+          "query": "Exposed internal circuitry and battery pack of combat humanoid robot",
+          "expect": "Close up of delicate internal battery and sensor electronics"
+        }
+      ]
+    },
+    {
+      "anchorText": "వీడియోలో రోబో,",
+      "style": "window",
+      "mood": "tension",
+      "grade": "tech",
+      "kicker": "CAMERA STUNT",
+      "sticker": "రోబోట్ డాగ్స్‌కి చేతి సైగలు 🐕",
+      "label": "చైనా ప్రమోషనల్ వీడియో",
+      "media": [
+        {
+          "type": "news",
+          "query": "Humanoid robot making hand gestures to robot dogs Chinese military",
+          "expect": "Humanoid robot making hand signals to military quadruped robot wolves"
+        }
+      ]
+    },
+    {
+      "anchorText": "కానీ రోబోలు",
+      "style": "versus",
+      "mood": "reveal",
+      "grade": "tech",
+      "versus": {
+        "a": "వైర్‌లెస్ సిగ్నల్",
+        "b": "చేతి సైగలు",
+        "prompt": "రోబోలు ఎలా కమ్యూనికేట్ చేస్తాయి?"
+      },
+      "sticker": "టీవీ కెమెరా కోసమే షో! 🎥",
+      "media": [
+        {
+          "type": "photo",
+          "query": "Digital wireless radio signals connecting military robots visual",
+          "expect": "Futuristic wireless signal lines between military devices"
+        },
+        {
+          "type": "photo",
+          "query": "Robot hand making tactical command gesture close up",
+          "expect": "Robot hand pointing forward for video camera"
+        }
+      ]
+    },
+    {
+      "anchorText": "ఇప్పుడు చెప్పేదే",
+      "style": "fullbleed",
+      "mood": "reveal",
+      "grade": "danger",
+      "kicker": "REALITY CHECK",
+      "sticker": "అసలైన నిజం ఇదే! 👀",
+      "media": [
+        {
+          "type": "footage",
+          "query": "Dramatic military battlefield smoke dramatic light silhouette",
+          "expect": "Cinematic battlefield silhouette transition"
+        }
+      ]
+    },
+    {
+      "anchorText": "చైనా ఇప్పటివరకు",
+      "style": "window",
+      "mood": "calm",
+      "grade": "tech",
+      "kicker": "NO ACTIVE ROBOTS",
+      "sticker": "యుద్ధంలో చైనా రోబోల్లేవు!",
+      "label": "సాధారణ చైనా ఆర్మీ విభాగాలు",
+      "media": [
+        {
+          "type": "news",
+          "query": "Chinese army PLA soldiers human infantry drill field practice",
+          "expect": "PLA human soldiers marching in military field exercises"
+        }
+      ]
+    },
+    {
+      "anchorText": "రాయిటర్స్ హండ్రెడ్‌కి",
+      "style": "stat",
+      "mood": "tension",
+      "grade": "tech",
+      "kicker": "REUTERS INVESTIGATION",
+      "sticker": "డాక్యుమెంట్లు బయటపడ్డాయి 📄",
+      "stat": {
+        "value": 100,
+        "prefix": "",
+        "suffix": "+",
+        "label": "మిలిటరీ డాక్యుమెంట్లు పరిశీలన"
+      },
+      "media": [
+        {
+          "type": "photo",
+          "query": "Reuters intelligence report documents stack defense analysis",
+          "expect": "Official looking defense research documents and Reuters report logo concept"
+        }
+      ]
+    },
+    {
+      "anchorText": "బురదలో, కాల్పుల",
+      "style": "stat",
+      "mood": "calm",
+      "grade": "tech",
+      "kicker": "EXPERT ESTIMATE",
+      "sticker": "ఇంకా 5-10 ఏళ్లు పడుతుంది! ⏳",
+      "stat": {
+        "value": 10,
+        "prefix": "5-",
+        "suffix": " ఏళ్లు",
+        "label": "యుద్ధరంగంలో వాడకానికి"
+      },
+      "media": [
+        {
+          "type": "footage",
+          "query": "Military vehicle testing muddy rough terrain battlefield explosion test",
+          "expect": "Muddy battleground environment with combat testing conditions"
+        }
+      ]
+    },
+    {
+      "anchorText": "ఇది చైనా",
+      "style": "montage",
+      "mood": "drive",
+      "grade": "tech",
+      "kicker": "EUROPEAN TESTS",
+      "sticker": "యూరోప్ దేశాల్లో పరీక్షలు 🇪🇺",
+      "media": [
+        {
+          "type": "news",
+          "query": "Estonian military testing unmanned robot ground vehicle",
+          "expect": "Estonian army testing military ground robot"
+        },
+        {
+          "type": "news",
+          "query": "Danish military drone technology defense test",
+          "expect": "Danish defense forces testing tactical military drone tech"
+        },
+        {
+          "type": "news",
+          "query": "Belgian military defense robotics demonstration test",
+          "expect": "Belgian armed forces testing robotic defense system"
+        }
+      ]
+    },
+    {
+      "anchorText": "మన డీఆర్‌డీఓ",
+      "style": "map",
+      "mood": "proud",
+      "grade": "proud",
+      "kicker": "DRDO PUNE • INDIA",
+      "sticker": "మన DRDO రోబో తయారీ! 🇮🇳",
+      "map": {
+        "outlines": [
+          {
+            "name": "India",
+            "kind": "country",
+            "label": "భారతదేశం",
+            "atSec": 0.4
+          },
+          {
+            "name": "Maharashtra",
+            "kind": "state",
+            "label": "మహారాష్ట్ర",
+            "atSec": 1.4
+          },
+          {
+            "name": "Pune",
+            "kind": "district",
+            "state": "Maharashtra",
+            "label": "పుణె DRDO",
+            "atSec": 2.2
+          }
+        ],
+        "pins": [
+          {
+            "lon": 73.8567,
+            "lat": 18.5204,
+            "label": "DRDO పుణె"
+          }
+        ]
+      }
+    },
+    {
+      "anchorText": "మన ఇండియన్",
+      "style": "fullbleed",
+      "mood": "proud",
+      "grade": "proud",
+      "kicker": "INDIAN ARMY",
+      "sticker": "మన ఇండియన్ ఆర్మీ సిద్ధం! 💪",
+      "media": [
+        {
+          "type": "footage",
+          "query": "Indian Army soldiers tactical border patrol high altitude mountain Himalayas",
+          "expect": "Indian Army soldiers in Indian military camouflage in Himalayas"
+        }
+      ]
+    },
+    {
+      "anchorText": "టూ థౌజండ్",
+      "style": "stat",
+      "mood": "proud",
+      "grade": "proud",
+      "kicker": "ARMY GOAL 2027",
+      "sticker": "ప్రతి సైనికుడికి డ్రోన్ ట్రైనింగ్! 🚁",
+      "stat": {
+        "value": 2027,
+        "prefix": "",
+        "suffix": "",
+        "label": "టార్గెట్ ఇయర్"
+      },
+      "media": [
+        {
+          "type": "footage",
+          "query": "Indian Army soldier holding military micro drone controller field exercise",
+          "expect": "Indian soldier operating military surveillance drone controller"
+        }
+      ]
+    },
+    {
+      "anchorText": "భవిష్యత్తు యుద్ధాల్లో",
+      "style": "fullbleed",
+      "mood": "proud",
+      "grade": "proud",
+      "sticker": "ఎవరు గెలుస్తారు? కామెంట్ చేయండి 👇",
+      "sameAs": 1
+    }
+  ]
+}
