@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "SpaceX స్టార్‌షిప్ — 40 అంతస్తుల రాకెట్‌ని గాల్లోనే క్యాచ్ పట్టారు!",
+    "title": "SpaceX స్టార్‌షిప్ — గాల్లోనే క్యాచ్ పట్టారు!",
     "language": "te",
     "width": 1080,
     "height": 1920,
@@ -33,11 +33,11 @@
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.0,
-      "style": "Speak like a calm, confident, fascinated 28-year-old Telangana / Hyderabadi space & tech YouTube creator telling a friend an unbelievable true story: clear natural pace, unhurried pauses between ideas, genuine awe on the Mechazilla catch and Mars mission timeline, warm conversational energy, never rushed or robotic:",
-      "script": "నలభై అంతస్తుల బిల్డింగ్ ఆకాశం నుండి కిందకు పడితే... రెండు స్టీల్ చేతులతో క్యాచ్ పట్టారు!\n\nఇదే స్పేస్ ఎక్స్ స్టార్‌షిప్... మనుషులు తయారు చేసిన అతిపెద్ద రాకెట్! నూట ఇరవై ఒక్క మీటర్ల ఎత్తు, ముప్పై మూడు రాప్టర్ ఇంజన్లతో ఏడు వేల ఐదు వందల టన్నుల శక్తితో పైకి లేస్తుంది.\n\nపాత రాకెట్లలా సముద్రంలో పడేయకుండా... మెకాజిల్లా టవర్ బూస్టర్‌ని గాల్లోనే క్యాచ్ పడుతుంది!\n\nఇంత పెద్ద షిప్ ఎందుకు కట్టారు? భూమి మీద ఎక్కడికైనా గంటలోపు వెళ్లడానికి, రెండు వేల ఇరవై ఏడులో నాసా ఆర్టెమిస్ మిషన్‌తో మనుషుల్ని చంద్రుడి మీదకు దించడానికి... ఇంకా అసలు లక్ష్యం, ఒకేసారి వంద మందిని డైరెక్ట్‌గా మార్స్ మీదకు తీసుకెళ్లి అక్కడ మనుషుల నగరం కట్టడానికి!\n\nరెండు వేల ఇరవై ఆరులో మొదటి అన్‌క్రూడ్ మార్స్ ప్రయోగం, రెండు వేల ఇరవై ఎనిమిది లేదా ఇరవై తొమ్మిదిలో మనుషుల్ని మార్స్‌కు పంపాలని ప్లాన్!\n\nఛాన్స్ ఇస్తే మీరు స్టార్‌షిప్‌లో మార్స్‌కు వెళ్తారా? యెస్ లేదా నో కామెంట్ చేయండి!"
+      "style": "Speak like a natural, confident 28-year-old Telangana / Hyderabadi space & tech creator telling a friend something jaw-dropping: pause naturally after \"ఈ వీడియో చూడండి...\" so the viewer watches the rocket catch, then clear unhurried Telangana flow, never rushed or robotic:",
+      "script": "ఈ వీడియో చూడండి...\n\nఇరవై అంతస్తుల బిల్డింగ్ అంత రాకెట్ ఆకాశం నుంచి కిందికి వస్తుంటే... రెండు స్టీల్ చేతులతో క్యాచ్ పట్టిండ్రు!\n\nఇది స్పేస్ ఎక్స్ స్టార్‌షిప్... మనుషులు తయారు చేసిన అతి పెద్ద రాకెట్! నూట ఇరవై మీటర్ల కంటే ఎత్తు. కింద ముప్పై మూడు ఇంజన్లు!\n\nపాత రాకెట్లు పైకి పోయినంక సముద్రంలో పడిపోయేవి. కానీ దీని కింది భాగాన్ని, మెకాజిల్లా అనే టవర్ గాల్లోనే పట్టుకుంటది. మళ్ళీ వాడుకోవచ్చు!\n\nదీనితో రెండు వేల ఇరవై ఎనిమిదిలో మనుషుల్ని చంద్రుడి మీద దించాలని నాసా ప్లాన్.\n\nకానీ అసలు కల ఇంకా పెద్దది... ఒకేసారి వంద మందిని మార్స్‌కు తీసుకపోయి, అక్కడ ఒక సిటీ కట్టాలని!\n\nఛాన్స్ ఇస్తే మీరు మార్స్‌కు పోతరా? యెస్ ఆర్ నో, కామెంట్ చేయండ్రి!"
     },
     "thumbnail": {
-      "badge": "121m • 33 ENGINES",
+      "badge": "120m+ • 33 ENGINES",
       "headline": "గాల్లోనే క్యాచ్ పట్టారు!",
       "stat": "SPACEX STARSHIP → MARS",
       "image": "assets/images/starship_nb_mars_landing.jpg"
@@ -54,8 +54,8 @@
     },
     "sources": {
       "facts": [
-        "SpaceX Starship height 121 m, 33 Raptor engines (~7,500 tf / 74 MN liftoff thrust), Mechazilla Flight 5 catch (Oct 13, 2024): https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "NASA Artemis III lunar lander & Mars 2026 uncrewed / 2028-2029 crewed target windows: https://www.spacex.com/vehicles/starship/"
+        "SpaceX Starship height >120 m, 33 Raptor engines, Mechazilla Flight 5 catch (Oct 13, 2024): https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "NASA Artemis lunar landing (2028) & SpaceX Mars city plan: https://www.spacex.com/vehicles/starship/"
       ],
       "media": "Real Wikimedia Commons CC/PD media: File:Space X Starship Flight 5 Booster Landing.webm (CC0), File:SpaceX Starship ignition during IFT-5.jpg (CC BY 2.0), File:Starship-IFT2-ascent.jpg (CC BY-SA 4.0), File:SpaceX Super Heavy at sunset.jpg (CC BY 2.0), File:SpaceX workers looking at Super Heavy booster.jpg (Public Domain), File:SpaceX Merlin and sea-level Raptor at Hawthorne.jpg (CC BY-SA 4.0). Custom 9:16 Nano Banana visuals created for this studio."
     },
@@ -68,30 +68,30 @@
   },
   "scenes": [
     {
-      "id": "s01_hook_40_story_catch",
+      "id": "s01_hook_watch_catch",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 2.8,
+      "durationSec": 5.0,
       "transition": "cut",
       "props": {
         "media": "assets/videos/real_starship_catch.mp4",
-        "kicker": "40-STORY ROCKET",
-        "sticker": "గాల్లోనే క్యాచ్ పట్టారు!",
+        "kicker": "WATCH THIS",
+        "sticker": "ఈ వీడియో చూడండి!",
         "credit": "SpaceX Flight 5 / Wikimedia CC0"
       },
       "mood": "tension"
     },
     {
-      "id": "s02_chopstick_arms",
+      "id": "s02_steel_arms_catch",
       "engine": "remotion",
       "type": "pro_window",
-      "durationSec": 2.8,
+      "durationSec": 3.5,
       "transition": "cut",
       "props": {
         "media": "assets/videos/real_starship_catch.mp4",
-        "startSec": 3,
-        "kicker": "MECHAZILLA ARMS",
-        "label": "రెండు స్టీల్ చేతులతో!",
+        "startSec": 4,
+        "kicker": "20-STORY ROCKET CATCH",
+        "label": "రెండు స్టీల్ చేతులతో క్యాచ్!",
         "credit": "Wikimedia CC0"
       },
       "anchorText": "రెండు స్టీల్ చేతులతో"
@@ -100,183 +100,130 @@
       "id": "s03_spacex_starship",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 2.7,
+      "durationSec": 3.0,
       "transition": "whip",
       "props": {
         "media": "assets/images/starship_real_sunset.jpg",
         "kicker": "SPACEX STARSHIP",
-        "sticker": "అతిపెద్ద రాకెట్!",
+        "sticker": "అతి పెద్ద రాకెట్!",
         "motion": "push_in",
         "credit": "Photo: Wikimedia / CC BY 2.0"
       },
-      "anchorText": "ఇదే స్పేస్ ఎక్స్",
+      "anchorText": "ఇది స్పేస్ ఎక్స్",
       "mood": "reveal"
     },
     {
-      "id": "s04_height_121m",
+      "id": "s04_height_120m",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 2.8,
+      "durationSec": 3.0,
       "transition": "cut",
       "props": {
         "media": "assets/images/starship_real_workers.jpg",
         "kicker": "TALLEST ROCKET EVER",
-        "value": 121,
-        "suffix": "మీటర్లు",
-        "label": "మనుషులు కట్టిన అతిపెద్ద రాకెట్",
+        "value": 120,
+        "suffix": "మీటర్లు+",
+        "label": "నూట ఇరవై మీటర్ల కంటే ఎత్తు!",
         "from": "left",
         "credit": "Public Domain / Wikimedia"
       },
-      "anchorText": "నూట ఇరవై ఒక్క"
+      "anchorText": "నూట ఇరవై మీటర్ల"
     },
     {
-      "id": "s05_33_raptors",
+      "id": "s05_33_engines",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 2.9,
+      "durationSec": 3.0,
       "transition": "swipe",
       "props": {
         "media": "assets/images/starship_nb_33_raptors.jpg",
         "kicker": "RAPTOR ENGINES",
         "value": 33,
         "suffix": "ఇంజన్లు",
-        "label": "ఒకేసారి మండుతాయి!",
+        "label": "కింద ముప్పై మూడు ఇంజన్లు!",
         "from": "right"
       },
-      "anchorText": "ముప్పై మూడు రాప్టర్",
+      "anchorText": "కింద ముప్పై మూడు",
       "mood": "drive"
     },
     {
-      "id": "s06_7500_tonnes_thrust",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/starship_real_ignition.jpg",
-        "kicker": "LIFTOFF THRUST",
-        "value": 7500,
-        "suffix": "టన్నులు",
-        "label": "అద్భుతమైన శక్తితో పైకి!",
-        "from": "left",
-        "credit": "Photo: Wikimedia / CC BY 2.0"
-      },
-      "anchorText": "ఏడు వేల ఐదు"
-    },
-    {
-      "id": "s07_mechazilla_catch_sub1",
+      "id": "s06_old_rockets_ocean_sub1",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 4.2,
       "transition": "whip",
       "props": {
         "media": "assets/images/starship_real_ascent.jpg",
-        "kicker": "ZERO OCEAN WASTE",
+        "kicker": "OLD ROCKETS = WASTED",
         "sticker": "మెకాజిల్లా క్యాచ్!",
         "motion": "push_in",
         "subscribeBadge": true,
         "subscribeAtSec": 0.6,
         "credit": "Photo: Wikimedia / CC BY-SA 4.0"
       },
-      "anchorText": "పాత రాకెట్లలా సముద్రంలో"
+      "anchorText": "పాత రాకెట్లు పైకి"
     },
     {
-      "id": "s08_earth_1hr",
+      "id": "s07_reusable_tower",
       "engine": "remotion",
       "type": "pro_cards",
-      "durationSec": 4.5,
+      "durationSec": 3.5,
       "transition": "swipe",
       "props": {
-        "title": "ఎందుకు కట్టారు?",
         "items": [
           {
-            "media": "assets/images/starship_real_sunset.jpg",
+            "media": "assets/images/starship_real_ignition.jpg",
             "from": "left",
-            "label": "భూమిపై ఎక్కడికైనా < 1 గంట!"
+            "label": "గాల్లోనే పట్టుకుంటది"
           },
           {
             "media": "assets/images/starship_real_raptors.jpg",
             "from": "right",
-            "label": "పూర్తిగా రీయూజబుల్",
-            "atSec": 1.1
+            "label": "మళ్ళీ వాడుకోవచ్చు!",
+            "atSec": 0.9
           }
         ]
       },
-      "anchorText": "ఇంత పెద్ద షిప్",
+      "anchorText": "కానీ దీని కింది",
       "mood": "reveal"
     },
     {
-      "id": "s09_artemis_moon_2027",
+      "id": "s08_nasa_moon_2028",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 3.5,
+      "durationSec": 4.2,
       "transition": "cut",
       "props": {
         "media": "assets/images/starship_real_ascent.jpg",
-        "kicker": "NASA ARTEMIS III",
-        "value": 2027,
+        "kicker": "NASA MOON PLAN",
+        "value": 2028,
         "suffix": "",
-        "label": "మనుషుల్ని చంద్రుడి మీదకు!",
+        "label": "మనుషుల్ని చంద్రుడి మీద దించాలని!",
         "from": "right"
       },
-      "anchorText": "రెండు వేల ఇరవై ఏడులో"
+      "anchorText": "దీనితో రెండు వేల"
     },
     {
-      "id": "s10_mars_100_people_sub2",
+      "id": "s09_mars_100_city_sub2",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 4.8,
+      "durationSec": 5.0,
       "transition": "whip",
       "props": {
         "media": "assets/images/starship_nb_mars_landing.jpg",
-        "kicker": "MARS CITY GOAL",
+        "kicker": "THE REAL DREAM: MARS",
         "value": 100,
         "suffix": "మంది",
-        "label": "ఒకేసారి మార్స్ మీదకు!",
+        "label": "ఒకేసారి మార్స్‌పై సిటీ కట్టాలని!",
         "from": "left",
         "subscribeBadge": true,
         "subscribeAtSec": 0.7
       },
-      "anchorText": "ఇంకా అసలు లక్ష్యం,",
+      "anchorText": "కానీ అసలు కల",
       "mood": "reveal"
     },
     {
-      "id": "s11_mars_2026_uncrewed",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 3.8,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/starship_nb_mars_landing.jpg",
-        "focusY": 35,
-        "kicker": "UNCREWED MARS TEST",
-        "value": 2026,
-        "suffix": "",
-        "label": "మొదటి మార్స్ ప్రయోగం!",
-        "from": "right"
-      },
-      "anchorText": "రెండు వేల ఇరవై ఆరులో"
-    },
-    {
-      "id": "s12_mars_2028_crewed",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 4.0,
-      "transition": "swipe",
-      "props": {
-        "media": "assets/images/starship_nb_33_raptors.jpg",
-        "kicker": "FIRST HUMANS TO MARS",
-        "prefix": "2028-",
-        "value": 29,
-        "suffix": "",
-        "label": "మనుషుల్ని మార్స్‌కు పంపే ప్లాన్!",
-        "from": "left"
-      },
-      "anchorText": "రెండు వేల ఇరవై ఎనిమిది",
-      "mood": "drive"
-    },
-    {
-      "id": "s13_cta_mars_yes_no",
+      "id": "s10_cta_mars_yes_no",
       "engine": "remotion",
       "type": "pro_versus",
       "durationSec": 4.8,
@@ -284,14 +231,14 @@
       "props": {
         "a": {
           "media": "assets/images/starship_nb_mars_landing.jpg",
-          "label": "YES — మార్స్‌కు వెళ్తా!"
+          "label": "YES — మార్స్‌కు పోతా!"
         },
         "b": {
           "media": "assets/images/starship_real_ignition.jpg",
           "label": "NO — భూమే సేఫ్!"
         },
-        "prompt": "కామెంట్ చేయండి",
-        "promptAtSec": 1.4
+        "prompt": "కామెంట్ చేయండ్రి!",
+        "promptAtSec": 1.3
       },
       "anchorText": "ఛాన్స్ ఇస్తే మీరు",
       "mood": "calm"
