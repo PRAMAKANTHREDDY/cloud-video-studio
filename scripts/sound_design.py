@@ -61,6 +61,10 @@ SFX_RECIPES: dict[str, list[tuple[float, str, str]]] = {
     "ding": [
         (1.1, "0.45*sin(2*PI*1318.5*t)*exp(-4*t)+0.25*sin(2*PI*1975.5*t)*exp(-5*t)+0.12*sin(2*PI*2637*t)*exp(-7*t)", "aecho=0.6:0.4:90:0.2"),
     ],
+    # gentle, slow warm bell chime for mid-roll subscribe pill
+    "bell": [
+        (1.5, "0.38*sin(2*PI*987.77*t)*exp(-2.6*t)+0.22*sin(2*PI*1479.98*t)*exp(-3.2*t)+0.10*sin(2*PI*1975.53*t)*exp(-4.0*t)", "aecho=0.55:0.35:110:0.22,volume=0.85"),
+    ],
     "shutter": [
         (0.12, "(random(0)*2-1)*(exp(-90*t)+0.7*exp(-90*abs(t-0.055))*gte(t,0.055))", "bandpass=f=3000:w=2600,volume=1.4"),
     ],
@@ -386,6 +390,9 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             add("notify", t0 + 1.1)
         elif typ == "pro_cta":
             add("pop", t0 + 14 / fps)
+        if props.get("subscribeBadge"):
+            sub_at = float(props.get("subscribeAtSec", 0.45)) + 0.35
+            add("bell", t0 + sub_at, 0.72)
         for c in s.get("sfxCues") or []:
             if isinstance(c, dict) and c.get("name") in SFX_RECIPES:
                 add(str(c["name"]), t0 + float(c.get("at", 0)), float(c.get("gain", 1.0)))

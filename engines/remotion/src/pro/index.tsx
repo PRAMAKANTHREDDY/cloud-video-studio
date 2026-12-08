@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
 import { defaultBeats, secondsToFrames } from "../core/motion";
 import { toProTheme } from "../core/ProScene";
@@ -91,8 +91,89 @@ export const ProRouter: React.FC<{
     <AbsoluteFill>
       <Comp props={props} theme={toProTheme(theme, props)} beats={beats} debugSafe={debugSafe} />
       {Array.isArray(props.fx) && props.fx.length ? <FxLayer fx={(props.fx as unknown[]).map(String)} /> : null}
+      {props.subscribeBadge ? <SubscribeBellOverlay atSec={typeof props.subscribeAtSec === "number" ? props.subscribeAtSec : 0.45} /> : null}
       {credit ? <CreditTag text={credit} /> : null}
     </AbsoluteFill>
+  );
+};
+
+/** Compact animated Subscribe + ringing Bell pill that pops cleanly in the safe lower-band without covering the hero. */
+const SubscribeBellOverlay: React.FC<{ atSec?: number }> = ({ atSec = 0.45 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const L = useLayout();
+  const start = Math.round(atSec * fps);
+  if (frame < start) return null;
+  const enterP = spring({ frame: frame - start, fps, config: { damping: 14, mass: 0.75, stiffness: 150 } });
+  const bellRingStart = start + Math.round(0.35 * fps);
+  const bellT = Math.max(0, (frame - bellRingStart) / fps);
+  const bellRot = bellT > 0 && bellT < 1.2 ? Math.sin(bellT * 22) * 18 * Math.exp(-bellT * 2.1) : 0;
+  const clicked = frame >= bellRingStart + Math.round(0.15 * fps);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        bottom: L.height - L.captionBand.top + 28 * L.u,
+        display: "flex",
+        justifyContent: "center",
+        pointerEvents: "none",
+        zIndex: 25,
+        transform: `translateY(${interpolate(enterP, [0, 1], [60 * L.u, 0])}px) scale(${interpolate(enterP, [0, 1], [0.85, 1])})`,
+        opacity: Math.min(1, enterP * 1.8),
+      }}
+    >
+      <div
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 16 * L.u,
+          background: "rgba(11, 14, 20, 0.88)",
+          border: `${2.5 * L.u}px solid rgba(255,255,255,0.22)`,
+          borderRadius: 999,
+          padding: `${12 * L.u}px ${24 * L.u}px`,
+          boxShadow: `0 ${14 * L.u}px ${36 * L.u}px rgba(0,0,0,0.55)`,
+        }}
+      >
+        <div
+          style={{
+            background: clicked ? "#27272A" : "#DC2626",
+            color: "#FFFFFF",
+            fontFamily: TELUGU_FONT_STACK,
+            fontWeight: 900,
+            fontSize: L.type.label * 0.92,
+            letterSpacing: "0.03em",
+            padding: `${8 * L.u}px ${22 * L.u}px`,
+            borderRadius: 999,
+          }}
+        >
+          {clicked ? "SUBSCRIBED" : "SUBSCRIBE"}
+        </div>
+        <div
+          style={{
+            width: 44 * L.u,
+            height: 44 * L.u,
+            borderRadius: "50%",
+            background: clicked ? "#FACC15" : "rgba(255,255,255,0.12)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transform: `rotate(${bellRot}deg)`,
+            transformOrigin: "50% 18%",
+          }}
+        >
+          <svg width={24 * L.u} height={24 * L.u} viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 3a6 6 0 0 0-6 6v3.5L4.3 15.2A1 1 0 0 0 5.1 17h13.8a1 1 0 0 0 .8-1.8L18 12.5V9a6 6 0 0 0-6-6Z"
+              fill={clicked ? "#0B0E14" : "#F8FAFC"}
+            />
+            <path d="M9.5 18.5a2.5 2.5 0 0 0 5 0" stroke={clicked ? "#0B0E14" : "#F8FAFC"} strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
   );
 };
 

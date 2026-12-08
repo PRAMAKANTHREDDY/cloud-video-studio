@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "చైనా రోబో ఆర్మీ వెనుక ఉన్న నిజం",
+    "title": "SpaceX స్టార్‌షిప్ — 40 అంతస్తుల రాకెట్‌ని గాల్లోనే క్యాచ్ పట్టారు!",
     "language": "te",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "voiceSource": "file",
-    "voiceover": "assets/voice/china_robot_army_voice.wav",
+    "voiceSource": "parts",
+    "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": false,
+    "voiceTrimSilence": true,
     "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35,
@@ -20,1539 +20,281 @@
     "captions": {
       "enabled": true,
       "mode": "script",
-      "wordsPerPage": 3
+      "wordsPerPage": 3,
+      "burn": false
     },
     "progressBar": true,
     "burnCaptions": false,
+    "media": [],
+    "cutouts": [],
     "tts": {
-      "enabled": false,
+      "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
-      "temperature": 1.1,
-      "style": "Speak like a friendly 28-year-old Hyderabadi / Telangana urban creator: An energetic, sharp investigative tone with serious military focus transitioning into proud confidence., natural and human:",
-      "script": "చైనా ఆర్మీ రోబో వీడియో చూసి మన ఆర్మీ గురించి అందరం టెన్షన్ పడ్డాం. కానీ ఆ వీడియో వెనుక ఉన్న నాలుగు నిజాలు ఎవరూ చెప్పట్లేదు.\n\nడిసెంబర్ థర్డ్‌న చైనా టీవీ, హెల్మెట్, ఆర్మర్ వేసుకున్న ఒక హ్యూమనాయిడ్ రోబోను చూపించింది.\n\nఇది సొంతంగా ఆలోచించే ఏఐ కాదు. మోషన్ సూట్ వేసుకున్న ఒక మనిషి దూరం నుంచి దాన్ని కంట్రోల్ చేస్తున్నారు. ఏఐ ఇంకా రెడీ కాలేదని తయారుచేసినవాళ్లే ఒప్పుకున్నారు. సిగ్నల్ కట్ అయితే, రోబో పని కూడా ఆగిపోయే ఛాన్స్ ఉంది.\n\nమెటల్ రోబోకు బుల్లెట్‌ప్రూఫ్ జాకెట్, హెల్మెట్ ఎందుకు? లోపల ఉన్న బ్యాటరీ, సెన్సార్లు చాలా సున్నితం. ఒక్క బుల్లెట్ సరైన చోట తగిలితే, ఆట అయిపోతది.\n\nవీడియోలో రోబో, రోబో వోల్వ్స్‌కు చేతితో సైగలు చేస్తుంది. కానీ రోబోలు వైర్‌లెస్ సిగ్నల్స్‌తోనే మాట్లాడుకుంటాయి. ఆ సైగలు ఎక్కువగా టీవీ కెమెరా కోసమే అనిపిస్తుంది.\n\nఇప్పుడు చెప్పేదే అసలైన నిజం, మిస్ అవ్వకండి.\n\nచైనా ఇప్పటివరకు ఏ యుద్ధంలోనూ రోబో ఆర్మీని దింపలేదు. రాయిటర్స్ హండ్రెడ్‌కి పైగా చైనా మిలిటరీ డాక్యుమెంట్స్ చూసి, ఆర్మ్డ్ హ్యూమనాయిడ్ ఏ యూనిట్‌లోనూ లేదని చెప్పింది. బురదలో, కాల్పుల మధ్య ఇవి పని చేయడానికి ఐదు నుంచి పది సంవత్సరాలు పట్టొచ్చని ఎక్స్‌పర్ట్స్ అంటున్నారు.\n\nఇది చైనా ఒక్కటే కాదు. ఎస్టోనియా, డెన్మార్క్, బెల్జియం లాంటి యూరోపియన్ దేశాలు కూడా మిలిటరీ రోబోలను టెస్ట్ చేస్తున్నాయి. మన డీఆర్‌డీఓ కూడా పుణెలో ఆర్మీ కోసం హ్యూమనాయిడ్ రోబో తయారుచేస్తుంది, టార్గెట్ టూ థౌజండ్ ట్వెంటీ సెవెన్.\n\nమన ఇండియన్ ఆర్మీ కూడా వెనకబడలేదు. టూ థౌజండ్ ట్వెంటీ సెవెన్ కల్లా ప్రతి సైనికుడికి డ్రోన్ ఆపరేట్ చేసే ట్రైనింగ్ ఇవ్వాలని ఆర్మీ ప్లాన్ చేస్తుంది.\n\nభవిష్యత్తు యుద్ధాల్లో ఏది గెలుస్తది, రోబోలా లేక సైనికుల ధైర్యమా? కామెంట్‌లో చెప్పండ్రి."
+      "temperature": 1.0,
+      "style": "Speak like a calm, confident, fascinated 28-year-old Telangana / Hyderabadi space & tech YouTube creator telling a friend an unbelievable true story: clear natural pace, unhurried pauses between ideas, genuine awe on the Mechazilla catch and Mars mission timeline, warm conversational energy, never rushed or robotic:",
+      "script": "నలభై అంతస్తుల బిల్డింగ్ ఆకాశం నుండి కిందకు పడితే... రెండు స్టీల్ చేతులతో క్యాచ్ పట్టారు!\n\nఇదే స్పేస్ ఎక్స్ స్టార్‌షిప్... మనుషులు తయారు చేసిన అతిపెద్ద రాకెట్! నూట ఇరవై ఒక్క మీటర్ల ఎత్తు, ముప్పై మూడు రాప్టర్ ఇంజన్లతో ఏడు వేల ఐదు వందల టన్నుల శక్తితో పైకి లేస్తుంది.\n\nపాత రాకెట్లలా సముద్రంలో పడేయకుండా... మెకాజిల్లా టవర్ బూస్టర్‌ని గాల్లోనే క్యాచ్ పడుతుంది!\n\nఇంత పెద్ద షిప్ ఎందుకు కట్టారు? భూమి మీద ఎక్కడికైనా గంటలోపు వెళ్లడానికి, రెండు వేల ఇరవై ఏడులో నాసా ఆర్టెమిస్ మిషన్‌తో మనుషుల్ని చంద్రుడి మీదకు దించడానికి... ఇంకా అసలు లక్ష్యం, ఒకేసారి వంద మందిని డైరెక్ట్‌గా మార్స్ మీదకు తీసుకెళ్లి అక్కడ మనుషుల నగరం కట్టడానికి!\n\nరెండు వేల ఇరవై ఆరులో మొదటి అన్‌క్రూడ్ మార్స్ ప్రయోగం, రెండు వేల ఇరవై ఎనిమిది లేదా ఇరవై తొమ్మిదిలో మనుషుల్ని మార్స్‌కు పంపాలని ప్లాన్!\n\nఛాన్స్ ఇస్తే మీరు స్టార్‌షిప్‌లో మార్స్‌కు వెళ్తారా? యెస్ లేదా నో కామెంట్ చేయండి!"
+    },
+    "thumbnail": {
+      "badge": "121m • 33 ENGINES",
+      "headline": "గాల్లోనే క్యాచ్ పట్టారు!",
+      "stat": "SPACEX STARSHIP → MARS",
+      "image": "assets/images/starship_nb_mars_landing.jpg"
     },
     "theme": {
       "background": "#0B0E14",
       "surface": "#151B26",
-      "accent": "#F5C518",
+      "accent": "#FACC15",
       "accentSecondary": "#DC2626",
       "textPrimary": "#F8FAFC",
       "textMuted": "#CBD5E1",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
       "filmGrain": true
     },
+    "sources": {
+      "facts": [
+        "SpaceX Starship height 121 m, 33 Raptor engines (~7,500 tf / 74 MN liftoff thrust), Mechazilla Flight 5 catch (Oct 13, 2024): https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "NASA Artemis III lunar lander & Mars 2026 uncrewed / 2028-2029 crewed target windows: https://www.spacex.com/vehicles/starship/"
+      ],
+      "media": "Real Wikimedia Commons CC/PD media: File:Space X Starship Flight 5 Booster Landing.webm (CC0), File:SpaceX Starship ignition during IFT-5.jpg (CC BY 2.0), File:Starship-IFT2-ascent.jpg (CC BY-SA 4.0), File:SpaceX Super Heavy at sunset.jpg (CC BY 2.0), File:SpaceX workers looking at Super Heavy booster.jpg (Public Domain), File:SpaceX Merlin and sea-level Raptor at Hawthorne.jpg (CC BY-SA 4.0). Custom 9:16 Nano Banana visuals created for this studio."
+    },
     "sound": {
       "music": "auto",
       "musicDb": -15,
       "sfx": true
     },
-    "pacing": "calm",
-    "fairUse": {
-      "maxClipSec": 4,
-      "maxSharePct": 50,
-      "note": "News excerpts: max 4 s each, muted, shown inside frames under our own Telugu commentary, on-screen Source credit, credits.txt in the description."
-    },
-    "cutouts": [],
-    "media": [
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s00_0_pin.mp4",
-        "startSec": 34.0,
-        "durationSec": 3.5,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s00_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Chinese humanoid robot soldier",
-        "expect": "Chinese humanoid robot soldier",
-        "out": "assets/fetched/china_robot_army/s00_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Khardung_La_(pass),_Checkpoint,_Army,_Ladakh,_North_India.jpg",
-        "out": "assets/fetched/china_robot_army/s01_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Wikimedia Commons contributor / Wikimedia Commons",
-        "license": "CC BY 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Indian Army checkpoint Ladakh",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Indian Army checkpoint Ladakh",
-          "expect": "Indian Army checkpoint Ladakh",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Indian Army checkpoint Ladakh, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s02_0_pin.mp4",
-        "startSec": 52.0,
-        "durationSec": 3.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s02_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Chinese humanoid robot soldier",
-        "expect": "Chinese humanoid robot soldier",
-        "out": "assets/fetched/china_robot_army/s02_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s03_0_pin.mp4",
-        "startSec": 12.0,
-        "durationSec": 2.8,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s03_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Chinese humanoid robot soldier",
-        "expect": "Chinese humanoid robot soldier",
-        "out": "assets/fetched/china_robot_army/s03_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 2
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s04_0_pin.mp4",
-        "startSec": 29.0,
-        "durationSec": 2.5,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s04_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Chinese humanoid robot soldier",
-        "expect": "Chinese humanoid robot soldier",
-        "out": "assets/fetched/china_robot_army/s04_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 3
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s05_0_pin.mp4",
-        "startSec": 88.0,
-        "durationSec": 2.8,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s05_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "operator in motion suit and robot walking",
-        "expect": "operator in motion suit and robot walking",
-        "out": "assets/fetched/china_robot_army/s05_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s06_0_pin.mp4",
-        "startSec": 0.5,
-        "durationSec": 3.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s06_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Chinese humanoid robot soldier",
-        "expect": "Chinese humanoid robot soldier",
-        "out": "assets/fetched/china_robot_army/s06_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 4
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s07_0_pin.mp4",
-        "startSec": 44.0,
-        "durationSec": 3.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s07_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Chinese humanoid robot soldier",
-        "expect": "Chinese humanoid robot soldier",
-        "out": "assets/fetched/china_robot_army/s07_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 5
-      },
-      {
-        "kind": "video_url",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Signals_Locked-_3ID%E2%80%99s_Electronic_Warfare_Fight_at_Combined_Resolve_25-02_%28961535%29.webm",
-        "out": "assets/fetched/china_robot_army/s08_0_pin.mp4",
-        "startSec": 5.0,
-        "durationSec": 4.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Army (DVIDS) / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Signals_Locked-_3ID’s_Electronic_Warfare_Fight_at_Combined_Resolve_25-02_(961535).webm",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "soldiers operating electronic warfare signal jammer",
-        "fallback": [
-          "assets/fetched/china_robot_army/s08_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "soldiers operating electronic warfare signal jammer",
-        "expect": "soldiers operating electronic warfare signal jammer",
-        "out": "assets/fetched/china_robot_army/s08_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s09_0_pin.mp4",
-        "startSec": 20.0,
-        "durationSec": 3.5,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s09_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "robot body armour vest close up",
-        "expect": "robot body armour vest close up",
-        "out": "assets/fetched/china_robot_army/s09_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Unitree_Go2_of_Salvamont_close_up.jpg",
-        "out": "assets/fetched/china_robot_army/s10_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Salvamont / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "robot sensors close up",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "robot sensors close up",
-          "expect": "robot sensors close up",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Unitree_Go2_of_Salvamont_front_view.jpg",
-        "out": "assets/fetched/china_robot_army/s11_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Salvamont / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "robot dog sensors front",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "robot dog sensors front",
-          "expect": "robot dog sensors front",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s12_0_pin.mp4",
-        "startSec": 4.0,
-        "durationSec": 3.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s12_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "humanoid robot with robot wolf",
-        "expect": "humanoid robot with robot wolf",
-        "out": "assets/fetched/china_robot_army/s12_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:3rd_Infantry_Division_Soldiers_operate_Beast+_electronic_warfare_system_during_Combined_Resolve_25-02_(9021214).jpg",
-        "out": "assets/fetched/china_robot_army/s13_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Army (DVIDS) / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "soldiers operating electronic warfare radio system",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "soldiers operating electronic warfare radio system",
-          "expect": "soldiers operating electronic warfare radio system",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=rX9ygTVoa2w",
-        "out": "assets/fetched/china_robot_army/s14_0_pin.mp4",
-        "startSec": 4.0,
-        "durationSec": 3.0,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "CCTV-7 via ShanghaiEye (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "CCTV-7 via ShanghaiEye (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s14_0_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "humanoid robot with robot wolf",
-        "expect": "humanoid robot with robot wolf",
-        "out": "assets/fetched/china_robot_army/s14_0_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "skip": 1
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Soldiers_of_the_Chinese_People's_Liberation_Army_-_2011.jpg",
-        "out": "assets/fetched/china_robot_army/s15_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Department of Defense / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Chinese PLA soldiers",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Chinese PLA soldiers",
-          "expect": "Chinese PLA soldiers",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Chinese PLA soldiers, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:China's_People's_Liberation_Army_soldiers.JPG",
-        "out": "assets/fetched/china_robot_army/s16_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Department of Defense / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Chinese PLA soldiers",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Chinese PLA soldiers",
-          "expect": "Chinese PLA soldiers",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Chinese PLA soldiers, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Honor_guard_of_the_People's_Liberation_Army.jpg",
-        "out": "assets/fetched/china_robot_army/s17_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Department of Defense / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "PLA honor guard",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "PLA honor guard",
-          "expect": "PLA honor guard",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:A_Chinese_soldier_with_the_People's_Liberation_Army_waits_to_assist_with_American_and_Chinese_delegation's_traffic_at_Shenyang_training_base,_China,_March_24,_2007.jpg",
-        "out": "assets/fetched/china_robot_army/s18_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Department of Defense / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Chinese PLA soldier",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Chinese PLA soldier",
-          "expect": "Chinese PLA soldier",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Chinese PLA soldier, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Chinese_honor_guard_in_column_070322-F-0193C-014.JPEG",
-        "out": "assets/fetched/china_robot_army/s19_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Air Force / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "PLA soldiers column",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "PLA soldiers column",
-          "expect": "PLA soldiers column",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Marines_of_the_People's_Liberation_Army_(Navy)_enhanced.jpg",
-        "out": "assets/fetched/china_robot_army/s20_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Department of Defense / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "PLA marines",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "PLA marines",
-          "expect": "PLA marines",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:THeMIS_5th_generation_UGV.jpg",
-        "out": "assets/fetched/china_robot_army/s21_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Milrem Robotics / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "THeMIS military robot vehicle",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "THeMIS military robot vehicle",
-          "expect": "THeMIS military robot vehicle",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: THeMIS military robot vehicle, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:THeMIS_tracked_unmanned_ground_vehicle_with_a_PIT-RADWAR_TUGA_4D_radar_at_MSPO_2026_in_Kielce.jpg",
-        "out": "assets/fetched/china_robot_army/s21_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Wikimedia Commons contributor / Wikimedia Commons",
-        "license": "CC BY 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "THeMIS military robot vehicle",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "THeMIS military robot vehicle",
-          "expect": "THeMIS military robot vehicle",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: THeMIS military robot vehicle, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "video_url",
-        "url": "https://www.youtube.com/watch?v=RLU0w8DNo7M",
-        "out": "assets/fetched/china_robot_army/s21_2_pin.mp4",
-        "startSec": 20.0,
-        "durationSec": 3.5,
-        "maxHeight": 1080,
-        "pinned": true,
-        "optional": true,
-        "credit": "Milrem Robotics (YouTube)",
-        "license": "fair use",
-        "page": "",
-        "provider": "",
-        "usage": "fair_use",
-        "expect": "",
-        "fairUse": {
-          "purpose": "news commentary, discussed in our own Telugu narration",
-          "credit": "Milrem Robotics (YouTube)"
-        },
-        "fallback": [
-          "assets/fetched/china_robot_army/s21_2_photo.jpg",
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "THeMIS robot vehicle driving",
-        "expect": "THeMIS robot vehicle driving",
-        "out": "assets/fetched/china_robot_army/s21_2_photo.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Unitree_robot_dog_-_Romanian_Land_Forces_Day_2023.jpg",
-        "out": "assets/fetched/china_robot_army/s22_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "U.S. Army / Wikimedia Commons",
-        "license": "Public domain",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "military robot dog Romania",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "military robot dog Romania",
-          "expect": "military robot dog Romania",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: military robot dog Romania, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Daksh_-_Remotely_Operated_Vehicle_-_DRDO_-_Pride_of_India_-_Exhibition_-_100th_Indian_Science_Congress_-_Kolkata_2013-01-03_2570.JPG",
-        "out": "assets/fetched/china_robot_army/s23_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Biswarup Ganguly / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "DRDO Daksh robot",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "DRDO Daksh robot",
-          "expect": "DRDO Daksh robot",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: DRDO Daksh robot, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Daksh.JPG",
-        "out": "assets/fetched/china_robot_army/s23_1_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Wikimedia Commons contributor / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "DRDO Daksh robot",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "DRDO Daksh robot",
-          "expect": "DRDO Daksh robot",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: DRDO Daksh robot, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Daksh_-_Remotely_Operated_Vehicle_-_DRDO_-_Pride_of_India_-_Exhibition_-_100th_Indian_Science_Congress_-_Kolkata_2013-01-03_2571.JPG",
-        "out": "assets/fetched/china_robot_army/s24_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Biswarup Ganguly / Wikimedia Commons",
-        "license": "CC BY 3.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "DRDO Daksh robot",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "DRDO Daksh robot",
-          "expect": "DRDO Daksh robot",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: DRDO Daksh robot, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Ladakh_Scouts_mountaineering.jpg",
-        "out": "assets/fetched/china_robot_army/s25_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Indian Army / ADGPI / Wikimedia Commons",
-        "license": "GODL-India",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Indian Army soldiers mountains",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Indian Army soldiers mountains",
-          "expect": "Indian Army soldiers mountains",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Indian Army soldiers mountains, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Troops_of_the_Indian_Army_and_the_Australian_Army_exchanged_their_expertise_in_the_employment_of_cutting_edge_drone_technology_including_nanodrones_in_combat_during_AustraHind_2022_02.jpg",
-        "out": "assets/fetched/china_robot_army/s26_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Ministry of Defence (India) / Wikimedia Commons",
-        "license": "GODL-India",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Indian Army soldiers with drones",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Indian Army soldiers with drones",
-          "expect": "Indian Army soldiers with drones",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Indian Army soldiers with drones, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Troops_of_the_Indian_Army_and_the_Australian_Army_exchanged_their_expertise_in_the_employment_of_cutting_edge_drone_technology_including_nanodrones_in_combat_during_AustraHind_2022_03.jpg",
-        "out": "assets/fetched/china_robot_army/s27_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Ministry of Defence (India) / Wikimedia Commons",
-        "license": "GODL-India",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Indian Army soldiers with drones",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Indian Army soldiers with drones",
-          "expect": "Indian Army soldiers with drones",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Indian Army soldiers with drones, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      },
-      {
-        "kind": "image_url",
-        "url": "https://commons.wikimedia.org/wiki/File:Siachen_warriors.jpg",
-        "out": "assets/fetched/china_robot_army/s29_0_pin.jpg",
-        "maxSize": 1920,
-        "pinned": true,
-        "optional": true,
-        "credit": "Wikimedia Commons contributor / Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "page": "",
-        "provider": "",
-        "usage": "licensed",
-        "expect": "Indian Army soldiers Siachen",
-        "fallbackSearch": {
-          "kind": "image_search",
-          "query": "Indian Army soldiers Siachen",
-          "expect": "Indian Army soldiers Siachen",
-          "provider": "wikimedia,openverse,pexels,pixabay,unsplash,flickr",
-          "minWidth": 900,
-          "optional": true,
-          "webSearch": true,
-          "fairUse": {
-            "purpose": "news commentary: Indian Army soldiers Siachen, discussed in our own Telugu narration",
-            "credit": "auto"
-          }
-        },
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ]
-      }
-    ]
+    "pacing": "calm"
   },
   "scenes": [
     {
-      "id": "s00_fullbleed",
+      "id": "s01_hook_40_story_catch",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 1.966667,
+      "durationSec": 2.8,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/china_robot_army/s00_0_pin.mp4",
-        "kicker": "CHINA • MILITARY TECH",
-        "sticker": "చైనా రోబో సైన్యం నిజమేనా? 🤖",
-        "grade": "danger"
+        "media": "assets/videos/real_starship_catch.mp4",
+        "kicker": "40-STORY ROCKET",
+        "sticker": "గాల్లోనే క్యాచ్ పట్టారు!",
+        "credit": "SpaceX Flight 5 / Wikimedia CC0"
       },
       "mood": "tension"
     },
     {
-      "id": "s01_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.266667,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s01_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "tension",
-      "anchorText": "గురించి అందరం టెన్షన్"
-    },
-    {
-      "id": "s02_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.933333,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s02_0_pin.mp4",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "tension",
-      "anchorText": "వీడియో వెనుక ఉన్న"
-    },
-    {
-      "id": "s03_window",
+      "id": "s02_chopstick_arms",
       "engine": "remotion",
       "type": "pro_window",
-      "durationSec": 2.633333,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s03_0_pin.mp4",
-        "kicker": "DEC 3 BROADCAST",
-        "label": "చైనా హ్యూమనాయిడ్ రోబో",
-        "grade": "tech"
-      },
-      "mood": "tension",
-      "anchorText": "డిసెంబర్ థర్డ్‌న"
-    },
-    {
-      "id": "s04_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.2,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s04_0_pin.mp4",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "tension",
-      "anchorText": "వేసుకున్న ఒక హ్యూమనాయిడ్"
-    },
-    {
-      "id": "s05_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.3,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s05_0_pin.mp4",
-        "kicker": "BEHIND THE SCENES",
-        "sticker": "రిమోట్ కంట్రోల్ మనిషి! 😲",
-        "fx": [
-          "light_leak"
-        ],
-        "grade": "tech"
-      },
-      "mood": "reveal",
-      "anchorText": "ఇది సొంతంగా"
-    },
-    {
-      "id": "s06_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.166667,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s06_0_pin.mp4",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "reveal",
-      "anchorText": "ఒక మనిషి దూరం"
-    },
-    {
-      "id": "s07_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.933333,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s07_0_pin.mp4",
-        "kicker": "",
-        "sticker": "AI ఇంకా రెడీ కాలేదు!",
-        "grade": "tech"
-      },
-      "mood": "calm",
-      "anchorText": "ఏఐ ఇంకా"
-    },
-    {
-      "id": "s08_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
       "durationSec": 2.8,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/china_robot_army/s08_0_pin.mp4",
-        "kicker": "WEAKNESS #1",
-        "sticker": "సిగ్నల్ పోతే రోబో ఖతం! 🚫",
-        "grade": "danger"
+        "media": "assets/videos/real_starship_catch.mp4",
+        "startSec": 3,
+        "kicker": "MECHAZILLA ARMS",
+        "label": "రెండు స్టీల్ చేతులతో!",
+        "credit": "Wikimedia CC0"
       },
-      "mood": "tension",
-      "anchorText": "సిగ్నల్ కట్ అయితే,"
+      "anchorText": "రెండు స్టీల్ చేతులతో"
     },
     {
-      "id": "s09_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.866667,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s09_0_pin.mp4",
-        "kicker": "THE BIG QUESTION",
-        "sticker": "రోబోకు జాకెట్ ఎందుకు? 🤔",
-        "grade": "tech"
-      },
-      "mood": "tension",
-      "anchorText": "మెటల్ రోబోకు"
-    },
-    {
-      "id": "s10_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.833333,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s10_0_pin.jpg",
-        "kicker": "VULNERABILITY",
-        "sticker": "ఒక్క బుల్లెట్ చాలు! 💥",
-        "grade": "danger"
-      },
-      "mood": "tension",
-      "anchorText": "లోపల ఉన్న"
-    },
-    {
-      "id": "s11_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.033333,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s11_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "tension",
-      "anchorText": "ఒక్క బుల్లెట్ సరైన"
-    },
-    {
-      "id": "s12_window",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 3.1,
-      "transition": "whip",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s12_0_pin.mp4",
-        "kicker": "CAMERA STUNT",
-        "label": "చైనా ప్రమోషనల్ వీడియో",
-        "grade": "tech"
-      },
-      "mood": "tension",
-      "anchorText": "వీడియోలో రోబో,"
-    },
-    {
-      "id": "s13_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.633333,
-      "transition": "fadeblack",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s13_0_pin.jpg",
-        "kicker": "",
-        "sticker": "టీవీ కెమెరా కోసమే షో! 🎥",
-        "fx": [
-          "light_leak"
-        ],
-        "grade": "tech"
-      },
-      "mood": "reveal",
-      "anchorText": "కానీ రోబోలు"
-    },
-    {
-      "id": "s14_fullbleed",
+      "id": "s03_spacex_starship",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 2.7,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s14_0_pin.mp4",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "reveal",
-      "anchorText": "సైగలు ఎక్కువగా టీవీ"
-    },
-    {
-      "id": "s15_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.8,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s15_0_pin.jpg",
-        "kicker": "REALITY CHECK",
-        "sticker": "అసలైన నిజం ఇదే! 👀",
-        "fx": [
-          "light_leak"
-        ],
-        "grade": "danger"
-      },
-      "mood": "reveal",
-      "anchorText": "ఇప్పుడు చెప్పేదే"
-    },
-    {
-      "id": "s16_window",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 3.266667,
       "transition": "whip",
-      "transitionDurationSec": 0.25,
       "props": {
-        "media": "assets/fetched/china_robot_army/s16_0_pin.jpg",
-        "kicker": "NO ACTIVE ROBOTS",
-        "label": "సాధారణ చైనా ఆర్మీ విభాగాలు",
-        "grade": "tech"
+        "media": "assets/images/starship_real_sunset.jpg",
+        "kicker": "SPACEX STARSHIP",
+        "sticker": "అతిపెద్ద రాకెట్!",
+        "motion": "push_in",
+        "credit": "Photo: Wikimedia / CC BY 2.0"
       },
-      "mood": "calm",
-      "anchorText": "చైనా ఇప్పటివరకు"
+      "anchorText": "ఇదే స్పేస్ ఎక్స్",
+      "mood": "reveal"
     },
     {
-      "id": "s17_stat",
+      "id": "s04_height_121m",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 2.766667,
+      "durationSec": 2.8,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/china_robot_army/s17_0_pin.jpg",
-        "kicker": "REUTERS INVESTIGATION",
+        "media": "assets/images/starship_real_workers.jpg",
+        "kicker": "TALLEST ROCKET EVER",
+        "value": 121,
+        "suffix": "మీటర్లు",
+        "label": "మనుషులు కట్టిన అతిపెద్ద రాకెట్",
+        "from": "left",
+        "credit": "Public Domain / Wikimedia"
+      },
+      "anchorText": "నూట ఇరవై ఒక్క"
+    },
+    {
+      "id": "s05_33_raptors",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.9,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/images/starship_nb_33_raptors.jpg",
+        "kicker": "RAPTOR ENGINES",
+        "value": 33,
+        "suffix": "ఇంజన్లు",
+        "label": "ఒకేసారి మండుతాయి!",
+        "from": "right"
+      },
+      "anchorText": "ముప్పై మూడు రాప్టర్",
+      "mood": "drive"
+    },
+    {
+      "id": "s06_7500_tonnes_thrust",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/starship_real_ignition.jpg",
+        "kicker": "LIFTOFF THRUST",
+        "value": 7500,
+        "suffix": "టన్నులు",
+        "label": "అద్భుతమైన శక్తితో పైకి!",
+        "from": "left",
+        "credit": "Photo: Wikimedia / CC BY 2.0"
+      },
+      "anchorText": "ఏడు వేల ఐదు"
+    },
+    {
+      "id": "s07_mechazilla_catch_sub1",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 4.2,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/starship_real_ascent.jpg",
+        "kicker": "ZERO OCEAN WASTE",
+        "sticker": "మెకాజిల్లా క్యాచ్!",
+        "motion": "push_in",
+        "subscribeBadge": true,
+        "subscribeAtSec": 0.6,
+        "credit": "Photo: Wikimedia / CC BY-SA 4.0"
+      },
+      "anchorText": "పాత రాకెట్లలా సముద్రంలో"
+    },
+    {
+      "id": "s08_earth_1hr",
+      "engine": "remotion",
+      "type": "pro_cards",
+      "durationSec": 4.5,
+      "transition": "swipe",
+      "props": {
+        "title": "ఎందుకు కట్టారు?",
+        "items": [
+          {
+            "media": "assets/images/starship_real_sunset.jpg",
+            "from": "left",
+            "label": "భూమిపై ఎక్కడికైనా < 1 గంట!"
+          },
+          {
+            "media": "assets/images/starship_real_raptors.jpg",
+            "from": "right",
+            "label": "పూర్తిగా రీయూజబుల్",
+            "atSec": 1.1
+          }
+        ]
+      },
+      "anchorText": "ఇంత పెద్ద షిప్",
+      "mood": "reveal"
+    },
+    {
+      "id": "s09_artemis_moon_2027",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.5,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/starship_real_ascent.jpg",
+        "kicker": "NASA ARTEMIS III",
+        "value": 2027,
+        "suffix": "",
+        "label": "మనుషుల్ని చంద్రుడి మీదకు!",
+        "from": "right"
+      },
+      "anchorText": "రెండు వేల ఇరవై ఏడులో"
+    },
+    {
+      "id": "s10_mars_100_people_sub2",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 4.8,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/starship_nb_mars_landing.jpg",
+        "kicker": "MARS CITY GOAL",
         "value": 100,
-        "prefix": "",
-        "suffix": "+",
-        "label": "మిలిటరీ డాక్యుమెంట్లు పరిశీలన",
-        "from": "right",
-        "grade": "tech"
+        "suffix": "మంది",
+        "label": "ఒకేసారి మార్స్ మీదకు!",
+        "from": "left",
+        "subscribeBadge": true,
+        "subscribeAtSec": 0.7
       },
-      "mood": "tension",
-      "anchorText": "రాయిటర్స్ హండ్రెడ్‌కి"
+      "anchorText": "ఇంకా అసలు లక్ష్యం,",
+      "mood": "reveal"
     },
     {
-      "id": "s18_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 1.633333,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s18_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "tension",
-      "anchorText": "చూసి, ఆర్మ్డ్ హ్యూమనాయిడ్"
-    },
-    {
-      "id": "s19_stat",
+      "id": "s11_mars_2026_uncrewed",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 3.666667,
+      "durationSec": 3.8,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/china_robot_army/s19_0_pin.jpg",
-        "kicker": "EXPERT ESTIMATE",
-        "value": 10,
-        "prefix": "5-",
-        "suffix": " ఏళ్లు",
-        "label": "యుద్ధరంగంలో వాడకానికి",
-        "from": "right",
-        "grade": "tech"
+        "media": "assets/images/starship_nb_mars_landing.jpg",
+        "focusY": 35,
+        "kicker": "UNCREWED MARS TEST",
+        "value": 2026,
+        "suffix": "",
+        "label": "మొదటి మార్స్ ప్రయోగం!",
+        "from": "right"
       },
-      "mood": "calm",
-      "anchorText": "బురదలో, కాల్పుల"
+      "anchorText": "రెండు వేల ఇరవై ఆరులో"
     },
     {
-      "id": "s20_fullbleed",
+      "id": "s12_mars_2028_crewed",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.366667,
+      "type": "pro_stat_card",
+      "durationSec": 4.0,
+      "transition": "swipe",
+      "props": {
+        "media": "assets/images/starship_nb_33_raptors.jpg",
+        "kicker": "FIRST HUMANS TO MARS",
+        "prefix": "2028-",
+        "value": 29,
+        "suffix": "",
+        "label": "మనుషుల్ని మార్స్‌కు పంపే ప్లాన్!",
+        "from": "left"
+      },
+      "anchorText": "రెండు వేల ఇరవై ఎనిమిది",
+      "mood": "drive"
+    },
+    {
+      "id": "s13_cta_mars_yes_no",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 4.8,
       "transition": "cut",
-      "transitionDurationSec": 0.2,
       "props": {
-        "media": "assets/fetched/china_robot_army/s20_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
+        "a": {
+          "media": "assets/images/starship_nb_mars_landing.jpg",
+          "label": "YES — మార్స్‌కు వెళ్తా!"
+        },
+        "b": {
+          "media": "assets/images/starship_real_ignition.jpg",
+          "label": "NO — భూమే సేఫ్!"
+        },
+        "prompt": "కామెంట్ చేయండి",
+        "promptAtSec": 1.4
       },
-      "mood": "calm",
-      "anchorText": "ఐదు నుంచి పది"
-    },
-    {
-      "id": "s21_montage",
-      "engine": "remotion",
-      "type": "pro_montage",
-      "durationSec": 2.733333,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": [
-          "assets/fetched/china_robot_army/s21_0_pin.jpg",
-          "assets/fetched/china_robot_army/s21_1_pin.jpg",
-          "assets/fetched/china_robot_army/s21_2_pin.mp4"
-        ],
-        "accelerate": true,
-        "sticker": "యూరోప్ దేశాల్లో పరీక్షలు 🇪🇺",
-        "grade": "tech"
-      },
-      "mood": "drive",
-      "anchorText": "ఇది చైనా"
-    },
-    {
-      "id": "s22_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.066667,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s22_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "drive",
-      "anchorText": "యూరోపియన్ దేశాలు కూడా"
-    },
-    {
-      "id": "s23_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s23_0_pin.jpg",
-        "kicker": "DRDO PUNE • INDIA",
-        "sticker": "మన DRDO కూడా రెడీ! 🇮🇳",
-        "alts": [
-          "assets/fetched/china_robot_army/s23_1_pin.jpg"
-        ],
-        "grade": "proud"
-      },
-      "mood": "proud",
-      "anchorText": "మన డీఆర్‌డీఓ"
-    },
-    {
-      "id": "s24_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.4,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s24_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "proud",
-      "anchorText": "రోబో తయారుచేస్తుంది, టార్గెట్"
-    },
-    {
-      "id": "s25_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.066667,
-      "transition": "zoom",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s25_0_pin.jpg",
-        "kicker": "INDIAN ARMY",
-        "sticker": "మన ఇండియన్ ఆర్మీ సిద్ధం! 💪",
-        "grade": "proud"
-      },
-      "mood": "proud",
-      "anchorText": "మన ఇండియన్"
-    },
-    {
-      "id": "s26_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s26_0_pin.jpg",
-        "kicker": "ARMY GOAL • 2027",
-        "sticker": "ప్రతి సైనికుడికి డ్రోన్ ట్రైనింగ్! 🚁",
-        "grade": "proud"
-      },
-      "mood": "proud",
-      "anchorText": "టూ థౌజండ్ ట్వెంటీ సెవెన్ కల్లా"
-    },
-    {
-      "id": "s27_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.8,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s27_0_pin.jpg",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "proud",
-      "anchorText": "ఆపరేట్ చేసే ట్రైనింగ్"
-    },
-    {
-      "id": "s28_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.7,
-      "transition": "whip",
-      "transitionDurationSec": 0.25,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s00_0_pin.mp4",
-        "kicker": "",
-        "sticker": "ఎవరు గెలుస్తారు? కామెంట్ చేయండి 👇",
-        "grade": "proud"
-      },
-      "mood": "proud",
-      "anchorText": "భవిష్యత్తు యుద్ధాల్లో"
-    },
-    {
-      "id": "s29_fullbleed",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.433333,
-      "transition": "cut",
-      "transitionDurationSec": 0.2,
-      "props": {
-        "media": "assets/fetched/china_robot_army/s00_0_pin.mp4",
-        "kicker": "",
-        "sticker": ""
-      },
-      "mood": "proud",
-      "anchorText": "లేక సైనికుల ధైర్యమా?"
+      "anchorText": "ఛాన్స్ ఇస్తే మీరు",
+      "mood": "calm"
     }
   ]
 }
