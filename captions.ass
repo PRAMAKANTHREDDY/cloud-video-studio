@@ -1,0 +1,103 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Pop,Noto Sans Telugu,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,90,90,540,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.37,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}రెండేళ్లు{\c&H00FFFFFF&\fscx100\fscy100} నీళ్ల అడుగునే
+Dialogue: 0,0:00:00.37,0:00:00.62,Pop,,0,0,0,,రెండేళ్లు {\c&H0015CCFA&\fscx108\fscy108}నీళ్ల{\c&H00FFFFFF&\fscx100\fscy100} అడుగునే
+Dialogue: 0,0:00:00.62,0:00:01.12,Pop,,0,0,0,,రెండేళ్లు నీళ్ల {\c&H0015CCFA&\fscx108\fscy108}అడుగునే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.12,0:00:01.62,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}పడుకొని{\c&H00FFFFFF&\fscx100\fscy100} ఉన్నడు
+Dialogue: 0,0:00:01.62,0:00:02.30,Pop,,0,0,0,,పడుకొని {\c&H0015CCFA&\fscx108\fscy108}ఉన్నడు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.30,0:00:02.56,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}హుస్సేన్{\c&H00FFFFFF&\fscx100\fscy100} సాగర్ బుద్ధుడు!
+Dialogue: 0,0:00:02.56,0:00:02.81,Pop,,0,0,0,,హుస్సేన్ {\c&H0015CCFA&\fscx108\fscy108}సాగర్{\c&H00FFFFFF&\fscx100\fscy100} బుద్ధుడు!
+Dialogue: 0,0:00:02.81,0:00:03.36,Pop,,0,0,0,,హుస్సేన్ సాగర్ {\c&H0015CCFA&\fscx108\fscy108}బుద్ధుడు!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.36,0:00:03.65,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}మూడు{\c&H00FFFFFF&\fscx100\fscy100} వందల యాభై
+Dialogue: 0,0:00:03.65,0:00:03.95,Pop,,0,0,0,,మూడు {\c&H0015CCFA&\fscx108\fscy108}వందల{\c&H00FFFFFF&\fscx100\fscy100} యాభై
+Dialogue: 0,0:00:03.95,0:00:04.14,Pop,,0,0,0,,మూడు వందల {\c&H0015CCFA&\fscx108\fscy108}యాభై{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.14,0:00:04.44,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}టన్నుల{\c&H00FFFFFF&\fscx100\fscy100} ఒకే గ్రానైట్
+Dialogue: 0,0:00:04.44,0:00:04.64,Pop,,0,0,0,,టన్నుల {\c&H0015CCFA&\fscx108\fscy108}ఒకే{\c&H00FFFFFF&\fscx100\fscy100} గ్రానైట్
+Dialogue: 0,0:00:04.64,0:00:04.93,Pop,,0,0,0,,టన్నుల ఒకే {\c&H0015CCFA&\fscx108\fscy108}గ్రానైట్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.93,0:00:05.13,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}రాయి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.13,0:00:05.33,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}యాభై{\c&H00FFFFFF&\fscx100\fscy100} ఎనిమిది అడుగుల
+Dialogue: 0,0:00:05.33,0:00:05.72,Pop,,0,0,0,,యాభై {\c&H0015CCFA&\fscx108\fscy108}ఎనిమిది{\c&H00FFFFFF&\fscx100\fscy100} అడుగుల
+Dialogue: 0,0:00:05.72,0:00:06.11,Pop,,0,0,0,,యాభై ఎనిమిది {\c&H0015CCFA&\fscx108\fscy108}అడుగుల{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.11,0:00:06.59,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఎత్తు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.59,0:00:06.90,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఇది{\c&H00FFFFFF&\fscx100\fscy100} ఎన్టీఆర్ కల
+Dialogue: 0,0:00:06.90,0:00:07.51,Pop,,0,0,0,,ఇది {\c&H0015CCFA&\fscx108\fscy108}ఎన్టీఆర్{\c&H00FFFFFF&\fscx100\fscy100} కల
+Dialogue: 0,0:00:07.51,0:00:08.10,Pop,,0,0,0,,ఇది ఎన్టీఆర్ {\c&H0015CCFA&\fscx108\fscy108}కల{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.10,0:00:08.41,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}భువనగిరి{\c&H00FFFFFF&\fscx100\fscy100} దగ్గర కొండను
+Dialogue: 0,0:00:08.41,0:00:08.60,Pop,,0,0,0,,భువనగిరి {\c&H0015CCFA&\fscx108\fscy108}దగ్గర{\c&H00FFFFFF&\fscx100\fscy100} కొండను
+Dialogue: 0,0:00:08.60,0:00:08.78,Pop,,0,0,0,,భువనగిరి దగ్గర {\c&H0015CCFA&\fscx108\fscy108}కొండను{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.78,0:00:09.19,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}చెక్కి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.19,0:00:09.36,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఏళ్ల{\c&H00FFFFFF&\fscx100\fscy100} తరబడి కష్టపడి
+Dialogue: 0,0:00:09.36,0:00:09.71,Pop,,0,0,0,,ఏళ్ల {\c&H0015CCFA&\fscx108\fscy108}తరబడి{\c&H00FFFFFF&\fscx100\fscy100} కష్టపడి
+Dialogue: 0,0:00:09.71,0:00:10.06,Pop,,0,0,0,,ఏళ్ల తరబడి {\c&H0015CCFA&\fscx108\fscy108}కష్టపడి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.06,0:00:10.32,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}తయారు{\c&H00FFFFFF&\fscx100\fscy100} చేసిండ్రు
+Dialogue: 0,0:00:10.32,0:00:10.86,Pop,,0,0,0,,తయారు {\c&H0015CCFA&\fscx108\fscy108}చేసిండ్రు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.86,0:00:11.57,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}పందొమ్మిది{\c&H00FFFFFF&\fscx100\fscy100} వందల తొంభై
+Dialogue: 0,0:00:11.57,0:00:12.10,Pop,,0,0,0,,పందొమ్మిది {\c&H0015CCFA&\fscx108\fscy108}వందల{\c&H00FFFFFF&\fscx100\fscy100} తొంభై
+Dialogue: 0,0:00:12.10,0:00:12.74,Pop,,0,0,0,,పందొమ్మిది వందల {\c&H0015CCFA&\fscx108\fscy108}తొంభై{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.74,0:00:13.13,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}మార్చి{\c&H00FFFFFF&\fscx100\fscy100} పది
+Dialogue: 0,0:00:13.13,0:00:13.79,Pop,,0,0,0,,మార్చి {\c&H0015CCFA&\fscx108\fscy108}పది{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.79,0:00:13.97,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}విగ్రహాన్ని{\c&H00FFFFFF&\fscx100\fscy100} బార్జ్ మీద
+Dialogue: 0,0:00:13.97,0:00:14.06,Pop,,0,0,0,,విగ్రహాన్ని {\c&H0015CCFA&\fscx108\fscy108}బార్జ్{\c&H00FFFFFF&\fscx100\fscy100} మీద
+Dialogue: 0,0:00:14.06,0:00:14.14,Pop,,0,0,0,,విగ్రహాన్ని బార్జ్ {\c&H0015CCFA&\fscx108\fscy108}మీద{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.14,0:00:14.56,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఎక్కించి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.56,0:00:14.97,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}లేక్{\c&H00FFFFFF&\fscx100\fscy100} మధ్యలకు తీసుకపోతున్నరు
+Dialogue: 0,0:00:14.97,0:00:15.77,Pop,,0,0,0,,లేక్ {\c&H0015CCFA&\fscx108\fscy108}మధ్యలకు{\c&H00FFFFFF&\fscx100\fscy100} తీసుకపోతున్నరు
+Dialogue: 0,0:00:15.77,0:00:17.46,Pop,,0,0,0,,లేక్ మధ్యలకు {\c&H0015CCFA&\fscx108\fscy108}తీసుకపోతున్నరు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.46,0:00:17.70,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}వంద{\c&H00FFFFFF&\fscx100\fscy100} గజాలు కూడా
+Dialogue: 0,0:00:17.70,0:00:18.06,Pop,,0,0,0,,వంద {\c&H0015CCFA&\fscx108\fscy108}గజాలు{\c&H00FFFFFF&\fscx100\fscy100} కూడా
+Dialogue: 0,0:00:18.06,0:00:18.30,Pop,,0,0,0,,వంద గజాలు {\c&H0015CCFA&\fscx108\fscy108}కూడా{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:18.30,0:00:18.94,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}పోలేదు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:18.94,0:00:18.99,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఒక్క{\c&H00FFFFFF&\fscx100\fscy100} తప్పు కదలిక
+Dialogue: 0,0:00:18.98,0:00:19.03,Pop,,0,0,0,,ఒక్క {\c&H0015CCFA&\fscx108\fscy108}తప్పు{\c&H00FFFFFF&\fscx100\fscy100} కదలిక
+Dialogue: 0,0:00:19.02,0:00:19.28,Pop,,0,0,0,,ఒక్క తప్పు {\c&H0015CCFA&\fscx108\fscy108}కదలిక{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.28,0:00:19.45,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}బార్జ్{\c&H00FFFFFF&\fscx100\fscy100} ఒరిగిపోయింది
+Dialogue: 0,0:00:19.45,0:00:20.26,Pop,,0,0,0,,బార్జ్ {\c&H0015CCFA&\fscx108\fscy108}ఒరిగిపోయింది{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.26,0:00:20.44,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}బుద్ధుడు{\c&H00FFFFFF&\fscx100\fscy100} నీళ్లలోకి
+Dialogue: 0,0:00:20.44,0:00:20.68,Pop,,0,0,0,,బుద్ధుడు {\c&H0015CCFA&\fscx108\fscy108}నీళ్లలోకి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.68,0:00:21.26,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}జారిపోయిండు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:21.26,0:00:21.51,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}పది{\c&H00FFFFFF&\fscx100\fscy100} మంది కూలీలు
+Dialogue: 0,0:00:21.51,0:00:21.76,Pop,,0,0,0,,పది {\c&H0015CCFA&\fscx108\fscy108}మంది{\c&H00FFFFFF&\fscx100\fscy100} కూలీలు
+Dialogue: 0,0:00:21.76,0:00:22.13,Pop,,0,0,0,,పది మంది {\c&H0015CCFA&\fscx108\fscy108}కూలీలు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:22.13,0:00:23.01,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}చనిపోయిండ్రు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:23.01,0:00:23.19,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఆ{\c&H00FFFFFF&\fscx100\fscy100} తర్వాత రెండేళ్లు
+Dialogue: 0,0:00:23.19,0:00:23.73,Pop,,0,0,0,,ఆ {\c&H0015CCFA&\fscx108\fscy108}తర్వాత{\c&H00FFFFFF&\fscx100\fscy100} రెండేళ్లు
+Dialogue: 0,0:00:23.73,0:00:24.57,Pop,,0,0,0,,ఆ తర్వాత {\c&H0015CCFA&\fscx108\fscy108}రెండేళ్లు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.57,0:00:25.05,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}హైదరాబాద్{\c&H00FFFFFF&\fscx100\fscy100} నడిబొడ్డుల
+Dialogue: 0,0:00:25.05,0:00:25.81,Pop,,0,0,0,,హైదరాబాద్ {\c&H0015CCFA&\fscx108\fscy108}నడిబొడ్డుల{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:25.81,0:00:26.11,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}లేక్{\c&H00FFFFFF&\fscx100\fscy100} అడుగున బుద్ధుడు
+Dialogue: 0,0:00:26.11,0:00:26.72,Pop,,0,0,0,,లేక్ {\c&H0015CCFA&\fscx108\fscy108}అడుగున{\c&H00FFFFFF&\fscx100\fscy100} బుద్ధుడు
+Dialogue: 0,0:00:26.72,0:00:27.18,Pop,,0,0,0,,లేక్ అడుగున {\c&H0015CCFA&\fscx108\fscy108}బుద్ధుడు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.18,0:00:27.63,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}అట్లనే{\c&H00FFFFFF&\fscx100\fscy100} పడుకొని ఉన్నడు
+Dialogue: 0,0:00:27.63,0:00:28.24,Pop,,0,0,0,,అట్లనే {\c&H0015CCFA&\fscx108\fscy108}పడుకొని{\c&H00FFFFFF&\fscx100\fscy100} ఉన్నడు
+Dialogue: 0,0:00:28.24,0:00:28.98,Pop,,0,0,0,,అట్లనే పడుకొని {\c&H0015CCFA&\fscx108\fscy108}ఉన్నడు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.98,0:00:29.33,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}పందొమ్మిది{\c&H00FFFFFF&\fscx100\fscy100} వందల తొంభై
+Dialogue: 0,0:00:29.33,0:00:29.58,Pop,,0,0,0,,పందొమ్మిది {\c&H0015CCFA&\fscx108\fscy108}వందల{\c&H00FFFFFF&\fscx100\fscy100} తొంభై
+Dialogue: 0,0:00:29.58,0:00:29.75,Pop,,0,0,0,,పందొమ్మిది వందల {\c&H0015CCFA&\fscx108\fscy108}తొంభై{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.75,0:00:30.18,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}రెండు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:30.18,0:00:30.55,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}డిసెంబర్{\c&H00FFFFFF&\fscx100\fscy100} ఒకటిన పైకి
+Dialogue: 0,0:00:30.55,0:00:30.93,Pop,,0,0,0,,డిసెంబర్ {\c&H0015CCFA&\fscx108\fscy108}ఒకటిన{\c&H00FFFFFF&\fscx100\fscy100} పైకి
+Dialogue: 0,0:00:30.93,0:00:31.11,Pop,,0,0,0,,డిసెంబర్ ఒకటిన {\c&H0015CCFA&\fscx108\fscy108}పైకి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.11,0:00:31.48,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}లేపి{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.48,0:00:31.84,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}జిబ్రాల్టర్{\c&H00FFFFFF&\fscx100\fscy100} రాక్ మీద
+Dialogue: 0,0:00:31.84,0:00:32.03,Pop,,0,0,0,,జిబ్రాల్టర్ {\c&H0015CCFA&\fscx108\fscy108}రాక్{\c&H00FFFFFF&\fscx100\fscy100} మీద
+Dialogue: 0,0:00:32.03,0:00:32.21,Pop,,0,0,0,,జిబ్రాల్టర్ రాక్ {\c&H0015CCFA&\fscx108\fscy108}మీద{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:32.21,0:00:32.95,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}నిలబెట్టిండ్రు{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:32.95,0:00:33.20,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}అందుకే{\c&H00FFFFFF&\fscx100\fscy100} ట్యాంక్ బండ్
+Dialogue: 0,0:00:33.20,0:00:33.53,Pop,,0,0,0,,అందుకే {\c&H0015CCFA&\fscx108\fscy108}ట్యాంక్{\c&H00FFFFFF&\fscx100\fscy100} బండ్
+Dialogue: 0,0:00:33.53,0:00:33.76,Pop,,0,0,0,,అందుకే ట్యాంక్ {\c&H0015CCFA&\fscx108\fscy108}బండ్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.76,0:00:34.00,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}మీద{\c&H00FFFFFF&\fscx100\fscy100} మీరు చూసే
+Dialogue: 0,0:00:34.00,0:00:34.23,Pop,,0,0,0,,మీద {\c&H0015CCFA&\fscx108\fscy108}మీరు{\c&H00FFFFFF&\fscx100\fscy100} చూసే
+Dialogue: 0,0:00:34.23,0:00:34.46,Pop,,0,0,0,,మీద మీరు {\c&H0015CCFA&\fscx108\fscy108}చూసే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:34.46,0:00:34.58,Pop,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H0015CCFA&\fscx108\fscy108}ఈ{\c&H00FFFFFF&\fscx100\fscy100} బుద్ధుడు
+Dialogue: 0,0:00:34.58,0:00:35.08,Pop,,0,0,0,,ఈ {\c&H0015CCFA&\fscx108\fscy108}బుద్ధుడు{\c&H00FFFFFF&\fscx100\fscy100}
