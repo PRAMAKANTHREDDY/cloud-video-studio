@@ -1,17 +1,18 @@
 {
   "meta": {
-    "title": "SpaceX స్టార్‌షిప్ — గాల్లోనే క్యాచ్ పట్టారు!",
+    "title": "బుద్ధుడు 2 ఏళ్లు నీళ్ల అడుగున! | Hussain Sagar",
     "language": "te",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "voiceSource": "parts",
+    "pacing": "fast",
+    "voiceSource": "tts",
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": true,
-    "voiceSpeed": 1.0,
+    "voiceSpeed": 1.08,
     "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.35,
+    "voiceMaxSilenceSec": 0.3,
     "bgMusic": "",
     "bgMusicDb": -24.0,
     "autoDarkBgm": false,
@@ -21,26 +22,96 @@
       "enabled": true,
       "mode": "script",
       "wordsPerPage": 3,
-      "burn": false
+      "burn": true
     },
-    "progressBar": true,
+    "progressBar": false,
     "burnCaptions": false,
-    "media": [],
+    "media": [
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monolithic_Buddha_statue_in_Hussain_Sagar%2C_Hyderabad.jpg?width=1600",
+        "out": "assets/fetched/buddha/hero_day.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "iMahesh / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_Statue_at_the_Hussain_Sagar.jpg?width=1600",
+        "out": "assets/fetched/buddha/blue_sky.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Kuldeepburjbhalaike / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_statue_at_Hussain_Sagar_in_Hyderabad.jpg?width=1600",
+        "out": "assets/fetched/buddha/sunset.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Arpan.chottu / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hussain_Sagar_Buddha.jpg?width=1600",
+        "out": "assets/fetched/buddha/night_portrait.jpg",
+        "license": "CC BY-SA 3.0",
+        "credit": "Avsnarayan / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NT_Rama_Rao_2000_stamp_of_India.jpg?width=1600",
+        "out": "assets/fetched/buddha/ntr_stamp.jpg",
+        "license": "GODL-India",
+        "credit": "India Post / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhongir_Fort_on_an_isolated_monolithic_rock.jpg?width=1600",
+        "out": "assets/fetched/buddha/bhongir.jpg",
+        "license": "CC BY-SA 3.0",
+        "credit": "Gaurav.alaspure / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhuvanagiri_Fort_rock_formations.jpg?width=1600",
+        "out": "assets/fetched/buddha/bhongir_rocks.jpg",
+        "license": "CC0",
+        "credit": "Kasyap / Wikimedia Commons",
+        "pinned": true
+      },
+      {
+        "kind": "image_url",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hussain_sagar_at_night_1.jpg?width=1600",
+        "out": "assets/fetched/buddha/lake_night.jpg",
+        "license": "CC BY-SA 3.0",
+        "credit": "Karthik Easvur / Wikimedia Commons",
+        "pinned": true
+      }
+    ],
     "cutouts": [],
+    "sound": {
+      "music": "auto",
+      "musicDb": -16,
+      "sfx": true
+    },
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
-      "temperature": 1.0,
-      "style": "Speak like a natural, confident 28-year-old Telangana / Hyderabadi space & tech creator telling a friend something jaw-dropping: pause naturally after \"ఈ వీడియో చూడండి...\" so the viewer watches the rocket catch, then clear unhurried Telangana flow, never rushed or robotic:",
-      "script": "ఈ వీడియో చూడండి...\n\nఇరవై అంతస్తుల బిల్డింగ్ అంత రాకెట్ ఆకాశం నుంచి కిందికి వస్తుంటే... రెండు స్టీల్ చేతులతో క్యాచ్ పట్టిండ్రు!\n\nఇది స్పేస్ ఎక్స్ స్టార్‌షిప్... మనుషులు తయారు చేసిన అతి పెద్ద రాకెట్! నూట ఇరవై మీటర్ల కంటే ఎత్తు. కింద ముప్పై మూడు ఇంజన్లు!\n\nపాత రాకెట్లు పైకి పోయినంక సముద్రంలో పడిపోయేవి. కానీ దీని కింది భాగాన్ని, మెకాజిల్లా అనే టవర్ గాల్లోనే పట్టుకుంటది. మళ్ళీ వాడుకోవచ్చు!\n\nదీనితో రెండు వేల ఇరవై ఎనిమిదిలో మనుషుల్ని చంద్రుడి మీద దించాలని నాసా ప్లాన్.\n\nకానీ అసలు కల ఇంకా పెద్దది... ఒకేసారి వంద మందిని మార్స్‌కు తీసుకపోయి, అక్కడ ఒక సిటీ కట్టాలని!\n\nఛాన్స్ ఇస్తే మీరు మార్స్‌కు పోతరా? యెస్ ఆర్ నో, కామెంట్ చేయండ్రి!"
+      "temperature": 1.1,
+      "style": "Speak like a warm, sharp 28-year-old Hyderabadi YouTube creator telling a friend a true story he can't believe: hushed and gripping at the start, quick and clear in the middle, a heavier, quieter tone on the line about the ten workers, never rushed, never robotic, natural Telangana flow:",
+      "script": "రెండేళ్లు నీళ్ల అడుగునే పడుకొని ఉన్నడు... హుస్సేన్ సాగర్ బుద్ధుడు!\n\nమూడు వందల యాభై టన్నుల ఒకే గ్రానైట్ రాయి. యాభై ఎనిమిది అడుగుల ఎత్తు. ఇది ఎన్టీఆర్ కల.\n\nభువనగిరి దగ్గర కొండను చెక్కి, ఏళ్ల తరబడి కష్టపడి తయారు చేసిండ్రు.\n\nపందొమ్మిది వందల తొంభై, మార్చి పది. విగ్రహాన్ని బార్జ్ మీద ఎక్కించి, లేక్ మధ్యలకు తీసుకపోతున్నరు.\n\nవంద గజాలు కూడా పోలేదు... ఒక్క తప్పు కదలిక.\n\nబార్జ్ ఒరిగిపోయింది. బుద్ధుడు నీళ్లలోకి జారిపోయిండు.\n\nపది మంది కూలీలు చనిపోయిండ్రు.\n\nఆ తర్వాత రెండేళ్లు... హైదరాబాద్ నడిబొడ్డుల, లేక్ అడుగున బుద్ధుడు అట్లనే పడుకొని ఉన్నడు.\n\nపందొమ్మిది వందల తొంభై రెండు, డిసెంబర్ ఒకటిన పైకి లేపి, జిబ్రాల్టర్ రాక్ మీద నిలబెట్టిండ్రు.\n\nఅందుకే ట్యాంక్ బండ్ మీద మీరు చూసే ఈ బుద్ధుడు..."
     },
     "thumbnail": {
-      "badge": "120m+ • 33 ENGINES",
-      "headline": "గాల్లోనే క్యాచ్ పట్టారు!",
-      "stat": "SPACEX STARSHIP → MARS",
-      "image": "assets/images/starship_nb_mars_landing.jpg"
+      "badge": "HUSSAIN SAGAR • 1990",
+      "headline": "2 ఏళ్లు నీళ్ల అడుగున!",
+      "stat": "350 TONS • 58 FT",
+      "image": "assets/fetched/buddha/hero_day.jpg"
     },
     "theme": {
       "background": "#0B0E14",
@@ -54,194 +125,200 @@
     },
     "sources": {
       "facts": [
-        "SpaceX Starship height >120 m, 33 Raptor engines, Mechazilla Flight 5 catch (Oct 13, 2024): https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "NASA Artemis lunar landing (2028) & SpaceX Mars city plan: https://www.spacex.com/vehicles/starship/"
+        "Buddha Statue of Hyderabad: 58 ft, 350 t, granite near Raigiri/Bhuvanagiri, NTR began Oct 1985, sank 10 Mar 1990 after ~100 yards on a barge, 10 died, reinstalled 1 Dec 1992: https://en.wikipedia.org/wiki/Buddha_Statue_of_Hyderabad",
+        "Lay submerged two years: https://thesouthfirst.com/telangana/the-buddha-who-sank-and-rose-hyderabads-icon-marks-19-years-since-consecration/"
       ],
-      "media": "Real Wikimedia Commons CC/PD media: File:Space X Starship Flight 5 Booster Landing.webm (CC0), File:SpaceX Starship ignition during IFT-5.jpg (CC BY 2.0), File:Starship-IFT2-ascent.jpg (CC BY-SA 4.0), File:SpaceX Super Heavy at sunset.jpg (CC BY 2.0), File:SpaceX workers looking at Super Heavy booster.jpg (Public Domain), File:SpaceX Merlin and sea-level Raptor at Hawthorne.jpg (CC BY-SA 4.0). Custom 9:16 Nano Banana visuals created for this studio."
-    },
-    "sound": {
-      "music": "auto",
-      "musicDb": -15,
-      "sfx": true
-    },
-    "pacing": "calm"
+      "media": "Real photos: Wikimedia Commons (CC BY-SA / CC0 / GODL-India), credited on screen. Barge, fall, underwater and lifting shots are labelled low-poly 3D reconstructions made for this video."
+    }
   },
   "scenes": [
     {
-      "id": "s01_hook_watch_catch",
+      "id": "s01_hook_underwater",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 5.0,
+      "durationSec": 2.8,
       "transition": "cut",
       "props": {
-        "media": "assets/videos/real_starship_catch.mp4",
-        "kicker": "WATCH THIS",
-        "sticker": "ఈ వీడియో చూడండి!",
-        "credit": "SpaceX Flight 5 / Wikimedia CC0"
+        "media": "assets/videos/buddha_uhook.mp4",
+        "motion": "push_in",
+        "credit": "3D reconstruction"
       },
       "mood": "tension"
     },
     {
-      "id": "s02_steel_arms_catch",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 3.5,
-      "transition": "cut",
-      "props": {
-        "media": "assets/videos/real_starship_catch.mp4",
-        "startSec": 4,
-        "kicker": "20-STORY ROCKET CATCH",
-        "label": "రెండు స్టీల్ చేతులతో క్యాచ్!",
-        "credit": "Wikimedia CC0"
-      },
-      "anchorText": "రెండు స్టీల్ చేతులతో"
-    },
-    {
-      "id": "s03_spacex_starship",
+      "id": "s02_real_statue",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "whip",
+      "durationSec": 1.8,
+      "transition": "cut",
       "props": {
-        "media": "assets/images/starship_real_sunset.jpg",
-        "kicker": "SPACEX STARSHIP",
-        "sticker": "అతి పెద్ద రాకెట్!",
+        "media": "assets/fetched/buddha/hero_day.jpg",
         "motion": "push_in",
-        "credit": "Photo: Wikimedia / CC BY 2.0"
+        "focusY": 40
       },
-      "anchorText": "ఇది స్పేస్ ఎక్స్",
+      "anchorText": "హుస్సేన్ సాగర్ బుద్ధుడు!",
       "mood": "reveal"
     },
     {
-      "id": "s04_height_120m",
+      "id": "s03_350_tons",
       "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 3.0,
+      "type": "pro_stat_slam",
+      "durationSec": 2.4,
       "transition": "cut",
+      "anchorText": "మూడు వందల యాభై టన్నుల",
       "props": {
-        "media": "assets/images/starship_real_workers.jpg",
-        "kicker": "TALLEST ROCKET EVER",
-        "value": 120,
-        "suffix": "మీటర్లు+",
-        "label": "నూట ఇరవై మీటర్ల కంటే ఎత్తు!",
-        "from": "left",
-        "credit": "Public Domain / Wikimedia"
-      },
-      "anchorText": "నూట ఇరవై మీటర్ల"
+        "media": "assets/fetched/buddha/blue_sky.jpg",
+        "value": 350,
+        "label": "టన్నులు"
+      }
     },
     {
-      "id": "s05_33_engines",
+      "id": "s04_58_feet",
       "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 3.0,
-      "transition": "swipe",
+      "type": "pro_stat_slam",
+      "durationSec": 1.9,
+      "transition": "cut",
+      "anchorText": "యాభై ఎనిమిది అడుగుల",
       "props": {
-        "media": "assets/images/starship_nb_33_raptors.jpg",
-        "kicker": "RAPTOR ENGINES",
-        "value": 33,
-        "suffix": "ఇంజన్లు",
-        "label": "కింద ముప్పై మూడు ఇంజన్లు!",
-        "from": "right"
-      },
-      "anchorText": "కింద ముప్పై మూడు",
-      "mood": "drive"
+        "media": "assets/fetched/buddha/sunset.jpg",
+        "value": 58,
+        "label": "అడుగుల ఎత్తు"
+      }
     },
     {
-      "id": "s06_old_rockets_ocean_sub1",
+      "id": "s05_ntr",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 4.2,
-      "transition": "whip",
+      "durationSec": 1.6,
+      "transition": "cut",
       "props": {
-        "media": "assets/images/starship_real_ascent.jpg",
-        "kicker": "OLD ROCKETS = WASTED",
-        "sticker": "మెకాజిల్లా క్యాచ్!",
+        "media": "assets/fetched/buddha/ntr_stamp.jpg",
         "motion": "push_in",
-        "subscribeBadge": true,
-        "subscribeAtSec": 0.6,
-        "credit": "Photo: Wikimedia / CC BY-SA 4.0"
+        "focusX": 30
       },
-      "anchorText": "పాత రాకెట్లు పైకి"
+      "anchorText": "ఇది ఎన్టీఆర్ కల."
     },
     {
-      "id": "s07_reusable_tower",
+      "id": "s06_bhuvanagiri",
       "engine": "remotion",
-      "type": "pro_cards",
-      "durationSec": 3.5,
-      "transition": "swipe",
+      "type": "pro_fullbleed",
+      "durationSec": 3.4,
+      "transition": "cut",
       "props": {
-        "items": [
-          {
-            "media": "assets/images/starship_real_ignition.jpg",
-            "from": "left",
-            "label": "గాల్లోనే పట్టుకుంటది"
-          },
-          {
-            "media": "assets/images/starship_real_raptors.jpg",
-            "from": "right",
-            "label": "మళ్ళీ వాడుకోవచ్చు!",
-            "atSec": 0.9
-          }
+        "media": "assets/fetched/buddha/bhongir.jpg",
+        "motion": "pan_left",
+        "alts": [
+          "assets/fetched/buddha/bhongir_rocks.jpg"
         ]
       },
-      "anchorText": "కానీ దీని కింది",
-      "mood": "reveal"
+      "anchorText": "భువనగిరి దగ్గర కొండను"
     },
     {
-      "id": "s08_nasa_moon_2028",
+      "id": "s07_barge_1990",
       "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 4.2,
+      "type": "pro_fullbleed",
+      "durationSec": 5.2,
       "transition": "cut",
       "props": {
-        "media": "assets/images/starship_real_ascent.jpg",
-        "kicker": "NASA MOON PLAN",
-        "value": 2028,
-        "suffix": "",
-        "label": "మనుషుల్ని చంద్రుడి మీద దించాలని!",
-        "from": "right"
-      },
-      "anchorText": "దీనితో రెండు వేల"
-    },
-    {
-      "id": "s09_mars_100_city_sub2",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 5.0,
-      "transition": "whip",
-      "props": {
-        "media": "assets/images/starship_nb_mars_landing.jpg",
-        "kicker": "THE REAL DREAM: MARS",
-        "value": 100,
-        "suffix": "మంది",
-        "label": "ఒకేసారి మార్స్‌పై సిటీ కట్టాలని!",
-        "from": "left",
+        "media": "assets/videos/buddha_barge.mp4",
+        "kicker": "10 MARCH 1990",
+        "credit": "3D reconstruction",
         "subscribeBadge": true,
-        "subscribeAtSec": 0.7
+        "subscribeAtSec": 3.6
       },
-      "anchorText": "కానీ అసలు కల",
+      "anchorText": "పందొమ్మిది వందల తొంభై, మార్చి",
+      "mood": "drive",
+      "beats": [
+        2.4
+      ]
+    },
+    {
+      "id": "s08_fall",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 6.4,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/buddha_fall.mp4",
+        "credit": "3D reconstruction"
+      },
+      "anchorText": "వంద గజాలు కూడా",
+      "mood": "heartbeat",
+      "beats": [
+        4.3
+      ]
+    },
+    {
+      "id": "s09_ten_died",
+      "engine": "remotion",
+      "type": "pro_stat_slam",
+      "durationSec": 2.2,
+      "transition": "cut",
+      "anchorText": "పది మంది కూలీలు",
+      "props": {
+        "media": "assets/fetched/buddha/lake_night.jpg",
+        "value": 10,
+        "label": "మంది చనిపోయిండ్రు"
+      },
+      "mood": "calm"
+    },
+    {
+      "id": "s10_two_years",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 5.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/buddha_uwide.mp4",
+        "credit": "3D reconstruction"
+      },
+      "anchorText": "ఆ తర్వాత రెండేళ్లు...",
+      "mood": "calm",
+      "beats": [
+        2.6
+      ]
+    },
+    {
+      "id": "s11_rise_1992",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3.2,
+      "transition": "cut",
+      "props": {
+        "media": "assets/videos/buddha_rise.mp4",
+        "kicker": "1 DEC 1992",
+        "credit": "3D reconstruction"
+      },
+      "anchorText": "పందొమ్మిది వందల తొంభై రెండు",
+      "mood": "proud"
+    },
+    {
+      "id": "s12_on_rock",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.0,
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/buddha/hero_day.jpg",
+        "motion": "pull_out",
+        "focusY": 45
+      },
+      "anchorText": "జిబ్రాల్టర్ రాక్ మీద",
       "mood": "reveal"
     },
     {
-      "id": "s10_cta_mars_yes_no",
+      "id": "s13_loop",
       "engine": "remotion",
-      "type": "pro_versus",
-      "durationSec": 4.8,
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
       "transition": "cut",
       "props": {
-        "a": {
-          "media": "assets/images/starship_nb_mars_landing.jpg",
-          "label": "YES — మార్స్‌కు పోతా!"
-        },
-        "b": {
-          "media": "assets/images/starship_real_ignition.jpg",
-          "label": "NO — భూమే సేఫ్!"
-        },
-        "prompt": "కామెంట్ చేయండ్రి!",
-        "promptAtSec": 1.3
+        "media": "assets/fetched/buddha/night_portrait.jpg",
+        "motion": "push_in",
+        "loopTo": "assets/videos/buddha_uhook.mp4"
       },
-      "anchorText": "ఛాన్స్ ఇస్తే మీరు",
-      "mood": "calm"
+      "anchorText": "అందుకే ట్యాంక్ బండ్",
+      "mood": "tension"
     }
   ]
 }
