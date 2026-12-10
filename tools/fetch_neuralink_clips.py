@@ -10,16 +10,40 @@ CLIPS = [  # name, YouTube id, start second (picked from frame sheets), length 6
     ("nl_monkey", "rsCul1sp4hQ", 114), ("nl_noland_smile", "ZzNHxC96rDE", 158),
 ]
 out = pathlib.Path("assets/videos"); out.mkdir(parents=True, exist_ok=True)
+failed = []
 for name, vid, start in CLIPS:
     dst = out / f"{name}.mp4"
     if dst.exists() and dst.stat().st_size > 50_000:
         print("have", dst); continue
-    tmp = out / f"_{name}_src.mp4"
-    subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bv*[height<=1080][ext=mp4]/bv*[height<=1080]/b",
-                    "--download-sections", f"*{start}-{start + 7}", "--force-keyframes-at-cuts",
-                    "-o", str(tmp), "--force-overwrites", f"https://www.youtube.com/watch?v={vid}"], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-t", "6", "-an",
-                    "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dst)], check=True)
-    tmp.unlink(missing_ok=True)
-    print("ok", dst)
-print("Done. Now run: git add assets/videos tools && git commit -m \"Neuralink clips\" && git push")
+    url = f"https://www.youtube.com/watch?v={vid}"
+    done = False
+    for k, fmt in enumerate(["bv*[height<=1080][ext=mp4]/bv*[height<=1080]/b", "b", "best"]):
+        src = out / f"_{name}_src{k}"
+        for f in out.glob(f"_{name}_src{k}*"):
+            f.unlink()
+        # try a section download first, then the whole video (some videos refuse sections)
+        cmds = [["--download-sections", f"*{start}-{start + 7}", "--force-keyframes-at-cuts"], []]
+        for extra in cmds:
+            r = subprocess.run([sys.executable, "-m", "yt_dlp", "-f", fmt, *extra, "-o", str(src) + ".%(ext)s",
+                                "--force-overwrites", "--no-part", url])
+            got = sorted(out.glob(f"_{name}_src{k}.*"))
+            if r.returncode != 0 or not got:
+                continue
+            ss = [] if extra else ["-ss", str(start)]
+            r2 = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ss, "-i", str(got[0]), "-t", "6", "-an",
+                                 "-vf", "scale=-2:'min(1080,ih)'", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
+                                 "-movflags", "+faststart", str(dst)])
+            for f in got:
+                f.unlink()
+            if r2.returncode == 0 and dst.exists() and dst.stat().st_size > 50_000:
+                done = True
+                break
+        if done:
+            break
+    print(("ok " if done else "FAILED ") + str(dst))
+    if not done:
+        failed.append(name)
+if failed:
+    print("These clips failed:", ", ".join(failed), "- copy the error lines above to Claude.")
+else:
+    print("All clips done. Now run: git add assets/videos && git commit -m \"Neuralink clips\" && git push")
