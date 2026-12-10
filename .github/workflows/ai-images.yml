@@ -11,6 +11,10 @@ on:
         description: "Optional comma-separated file names to regenerate"
         type: string
         default: ""
+      provider:
+        description: "gemini | pollinations | auto"
+        type: string
+        default: "auto"
 
 jobs:
   generate:
@@ -24,7 +28,7 @@ jobs:
       - name: Generate illustrations
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/gen_ai_images.py --prompts "${{ inputs.prompts }}" --only "${{ inputs.only }}"
+        run: python3 tools/gen_ai_images.py --prompts "${{ inputs.prompts }}" --only "${{ inputs.only }}" --provider "${{ inputs.provider }}"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

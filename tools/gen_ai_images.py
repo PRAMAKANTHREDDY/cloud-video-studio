@@ -46,16 +46,44 @@ def generate(client, prompt: str, aspect: str) -> bytes:
     raise RuntimeError(f"all models failed: {last}")
 
 
+def generate_pollinations(prompt: str, aspect: str, seed: int) -> bytes:
+    """Free Flux image service (no key). Used when the Gemini key has no image quota."""
+    import urllib.parse
+    import urllib.request
+    w, h = (1080, 1920) if aspect == "9:16" else (1920, 1080)
+    last = None
+    for attempt in range(4):
+        url = (
+            "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1800])
+            + f"?width={w}&height={h}&model=flux&nologo=true&enhance=false&private=true&seed={seed + attempt}"
+        )
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "cloud-video-studio/1.0"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                data = r.read()
+            if len(data) > 20000:
+                print(f"   pollinations ok ({len(data):,} bytes)", flush=True)
+                return data
+            last = RuntimeError(f"tiny response {len(data)} bytes")
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            print(f"   pollinations attempt {attempt + 1} failed: {exc}", flush=True)
+        time.sleep(20)
+    raise RuntimeError(f"pollinations failed: {last}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--only", default="", help="comma-separated out names to (re)generate")
+    ap.add_argument("--provider", default="auto", help="gemini | pollinations | auto (gemini, then pollinations)")
     a = ap.parse_args()
     spec = json.loads(Path(a.prompts).read_text(encoding="utf-8"))
     style = spec.get("style", "")
     aspect = spec.get("aspect", "9:16")
     only = {s.strip() for s in a.only.split(",") if s.strip()}
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"]) if os.environ.get("GEMINI_API_KEY") and a.provider != "pollinations" else None
+    gemini_ok = client is not None
     failed = 0
     for img in spec["images"]:
         out = Path(img["out"])
@@ -64,7 +92,18 @@ def main() -> int:
         prompt = f"{img['prompt']}\n\nStyle: {style}"
         print(f"-> {out}", flush=True)
         try:
-            data = generate(client, prompt, img.get("aspect", aspect))
+            data = None
+            if gemini_ok:
+                try:
+                    data = generate(client, prompt, img.get("aspect", aspect))
+                except Exception as exc:  # noqa: BLE001
+                    print(f"   gemini unavailable ({str(exc)[:120]}); switching to pollinations", flush=True)
+                    gemini_ok = False
+            if data is None:
+                if a.provider == "gemini":
+                    raise RuntimeError("gemini failed")
+                data = generate_pollinations(prompt, img.get("aspect", aspect), int(img.get("seed", 1234)))
+                time.sleep(16)
             im = Image.open(io.BytesIO(data)).convert("RGB")
             if im.height < 1920:
                 s = 1920 / im.height
