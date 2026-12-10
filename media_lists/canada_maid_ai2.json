@@ -81,6 +81,11 @@
    "out": "ai_out/maid_justice_scale.jpg",
    "seed": 26,
    "prompt": "A brass scale of justice standing in a dark empty courtroom, one side tipped, crimson light from behind, dust in the air."
+  },
+  {
+   "out": "ai_out/maid_candles.jpg",
+   "seed": 31,
+   "prompt": "Rows of unlit white candles in total darkness, and exactly one candle burning with a warm flame among them, symbolic, solemn, crimson tint in the smoke."
   }
  ]
 }
