@@ -9,7 +9,7 @@
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": true,
-    "voiceSpeed": 1.0,
+    "voiceSpeed": 1.1,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35,
     "bgMusic": "",
@@ -87,18 +87,16 @@
     {
       "id": "s02_stamp",
       "engine": "remotion",
-      "type": "swiss_kinetic_stamp",
+      "type": "pro_glitch",
       "durationSec": 3.2,
       "transition": "flash",
       "anchorText": "కెనడాలో అయితే...",
       "mood": "tension",
       "props": {
-        "leadText": "GOVT",
-        "highlightText": "PERMISSION",
-        "stampTag": "APPROVED",
-        "subline": "చావుకి గవర్నమెంటే పర్మిషన్!",
-        "accentColor": "#DC2626",
-        "highlightColor": "#F5C518"
+        "image": "assets/images/maid_beds_hall.jpg",
+        "kicker": "CANADA",
+        "title": "చావుకి గవర్నమెంట్ పర్మిషన్!",
+        "highlight": "పర్మిషన్!"
       }
     },
     {
@@ -190,17 +188,32 @@
     {
       "id": "s05_gazette",
       "engine": "remotion",
-      "type": "pol_policy_gazette",
+      "type": "pro_redacted",
       "durationSec": 3.0,
       "transition": "whip",
       "anchorText": "కానీ రెండు వేల ఇరవై ఒకటిలో",
       "mood": "drive",
       "props": {
-        "gazetteTag": "CANADA • CRIMINAL CODE",
-        "billTitle": "MAID LAW • 2016 → BILL C-7 (2021)",
-        "oldClause": "2016: Only if natural death is reasonably foreseeable.",
-        "newClause": "2021: Death no longer needs to be near. A serious, incurable illness or disability can qualify.",
-        "stampText": "ENACTED 2021"
+        "heading": "CANADA • MAID LAW • BILL C-7 (2021)",
+        "rows": [
+          {
+            "key": "2016:",
+            "value": "చావు దగ్గరలో ఉంటేనే",
+            "revealSec": 0.2
+          },
+          {
+            "key": "2021:",
+            "value": "ఆ రూల్ తీసేశారు",
+            "revealSec": 0.9
+          },
+          {
+            "key": "ఇప్పుడు:",
+            "value": "జబ్బు / డిసేబిలిటీ",
+            "revealSec": 1.5
+          }
+        ],
+        "stamp": "CHANGED",
+        "stampSec": 1.9
       }
     },
     {
@@ -221,19 +234,17 @@
     {
       "id": "s07_grid",
       "engine": "remotion",
-      "type": "vox_population_grid",
+      "type": "pro_stat_slam",
       "durationSec": 4.0,
       "transition": "flash",
       "anchorText": "ఫలితం?",
       "mood": "reveal",
       "props": {
-        "title": "ప్రతి 20 చావుల్లో 1",
-        "subtitle": "కెనడా, 2024",
-        "highlightCount": 5,
-        "highlightLabel": "MAID",
-        "legendText": "1 బొమ్మ = 1% చావులు",
-        "highlightColor": "#DC2626",
-        "baseColor": "#334155"
+        "value": 5.1,
+        "decimals": 1,
+        "suffix": "%",
+        "label": "ప్రతి 20 చావుల్లో 1",
+        "sub": "కెనడాలో అన్ని చావుల్లో • 2024"
       }
     },
     {
@@ -255,18 +266,18 @@
     {
       "id": "s09_news",
       "engine": "remotion",
-      "type": "doc_dark_news_quote_inset",
+      "type": "pro_news",
       "durationSec": 3.6,
       "transition": "whip",
       "anchorText": "ఇంకా దారుణం...",
       "mood": "tension",
       "props": {
-        "publication": "CTV NEWS",
+        "publication": "CTV News",
         "date": "2022",
+        "kicker": "REAL REPORT",
         "headline": "Woman with disabilities nears medically assisted death after futile bid for affordable housing",
         "highlightPhrase": "futile bid for affordable housing",
-        "quoteText": "ఇల్లు లేక, డబ్బు లేక... MAID కి అప్లై",
-        "insetImage": "assets/images/maid_empty_room.jpg"
+        "quoteText": "ఇల్లు లేక, డబ్బు లేక... MAID కి అప్లై"
       }
     },
     {
@@ -349,54 +360,57 @@
     {
       "id": "s12_ticket",
       "engine": "remotion",
-      "type": "travel_boarding_postcard",
+      "type": "pro_broll",
       "durationSec": 2.6,
       "transition": "cut",
       "anchorText": "చావడానికే ఫ్లైట్",
       "mood": "tension",
       "props": {
-        "passLabel": "ONE-WAY TICKET",
-        "fromCity": "ANYWHERE",
-        "fromCode": "???",
-        "toCity": "ZURICH",
-        "toCode": "ZRH",
-        "flightNo": "NO RETURN",
-        "durationLabel": "ONE WAY • NO RETURN",
-        "stampTag": "FINAL TRIP",
-        "stampYear": "2026",
-        "footerMeta": "RETURN: NONE"
+        "image": "assets/images/maid_alps_plane.jpg",
+        "kicker": "ONE WAY",
+        "label": "చావడానికే ఫ్లైట్ టికెట్",
+        "motion": "pan_right"
       }
     },
     {
       "id": "s13_offer",
       "engine": "remotion",
-      "type": "iman_icon_vs_grid",
+      "type": "pro_compare",
       "durationSec": 3.0,
       "transition": "flash",
       "anchorText": "పేదవాడికి ఇల్లు,",
       "mood": "tension",
       "props": {
         "title": "పేదవాడికి గవర్నమెంట్ ఇచ్చేది?",
-        "badItems": [
-          "ఇల్లు",
-          "వైద్యం"
-        ],
-        "goodItems": [
-          "చావు: FREE"
-        ]
+        "left": {
+          "image": "assets/images/maid_empty_room.jpg",
+          "value": "✕",
+          "label": "ఇల్లు, వైద్యం"
+        },
+        "right": {
+          "image": "assets/images/maid_doctor_form.jpg",
+          "value": "FREE",
+          "label": "చావు"
+        }
       }
     },
     {
       "id": "s14_free",
       "engine": "remotion",
-      "type": "crimson_puppeteer_noir",
+      "type": "pro_kinetic",
       "durationSec": 2.6,
       "transition": "cut",
       "anchorText": "చావుని మాత్రం",
       "props": {
-        "badge": "GOVT OFFER",
-        "title": "FREE",
-        "subtitle": "చావు మాత్రం ఫ్రీ"
+        "bgImage": "assets/images/maid_wheelchair_corridor.jpg",
+        "kicker": "GOVT OFFER",
+        "lines": [
+          "చావు మాత్రం",
+          "FREE!"
+        ],
+        "highlight": [
+          "FREE!"
+        ]
       }
     },
     {
