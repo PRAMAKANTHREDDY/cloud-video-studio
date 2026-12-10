@@ -440,14 +440,19 @@
     {
       "id": "s17_free",
       "engine": "remotion",
-      "type": "pro_glitch",
+      "type": "pro_kinetic",
       "durationSec": 2.6,
       "transition": "glitch",
       "props": {
-        "image": "assets/images/maid_gift_form.jpg",
+        "bgImage": "assets/images/maid_gift_form.jpg",
         "kicker": "GOVT OFFER",
-        "title": "చావు మాత్రం FREE!",
-        "highlight": "FREE!"
+        "lines": [
+          "చావు మాత్రం",
+          "FREE!"
+        ],
+        "highlight": [
+          "FREE!"
+        ]
       },
       "anchorText": "చావుని మాత్రం"
     },
