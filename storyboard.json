@@ -20,10 +20,11 @@
     "captions": {
       "enabled": true,
       "mode": "script",
-      "wordsPerPage": 3,
+      "wordsPerPage": 4,
       "burn": true,
-      "minPageSec": 1.0,
-      "fontPx": 96
+      "minPageSec": 1.2,
+      "fontPx": 60,
+      "marginBottomPx": 400
     },
     "progressBar": true,
     "burnCaptions": false,
@@ -83,7 +84,7 @@
       "id": "s01_hook",
       "type": "pro_hook",
       "props": {
-        "video": "assets/videos/nl_chess.mp4",
+        "video": "assets/videos/nl_chess_hd.mp4",
         "speed": 0.8,
         "motion": "push_in",
         "kicker": "NEURALINK",
@@ -91,7 +92,8 @@
         "highlight": [
           "చెస్!"
         ],
-        "sourceCredit": "Video: Neuralink"
+        "sourceCredit": "Video: Neuralink",
+        "statAtSec": 0.2
       },
       "mood": "tension",
       "transition": "cut",
@@ -103,7 +105,7 @@
       "type": "pro_broll",
       "anchorText": "పేరు నోలాండ్",
       "props": {
-        "video": "assets/videos/nl_noland_face.mp4",
+        "video": "assets/videos/nl_noland_face_hd.mp4",
         "speed": 0.8,
         "motion": "push_in",
         "kicker": "నోలాండ్ ఆర్బా",
@@ -164,7 +166,7 @@
       "type": "pro_broll",
       "anchorText": "మెదడు సిగ్నల్స్‌ని",
       "props": {
-        "video": "assets/videos/nl_chess_screen.mp4",
+        "video": "assets/videos/nl_chess_screen_hd.mp4",
         "speed": 0.8,
         "motion": "push_in",
         "kicker": "TELEPATHY",
@@ -187,8 +189,9 @@
         "value": 15,
         "suffix": "%",
         "label": "దారాలే మిగిలినయ్",
-        "context": "నెల రోజుల్లో జారిపోయినయ్",
-        "barPercent": 15
+        "context": "85% దారాలు జారిపోయినయ్",
+        "barPercent": 15,
+        "bgImage": "assets/videos/nl_chip_still.mp4"
       },
       "mood": "tension",
       "transition": "glitch",
@@ -205,16 +208,16 @@
         "sticker": "30+",
         "camera": [
           {
-            "lon": -70,
-            "lat": 45,
-            "zoom": 1.0,
+            "lon": -60,
+            "lat": 40,
+            "zoom": 0.92,
             "atSec": 0
           },
           {
             "lon": -70,
             "lat": 45,
-            "zoom": 1.08,
-            "atSec": 5
+            "zoom": 1.1,
+            "atSec": 6
           }
         ],
         "outlines": [
@@ -242,6 +245,26 @@
             "fit": false,
             "color": "#F2C230"
           }
+        ],
+        "pins": [
+          {
+            "lon": -112.07,
+            "lat": 33.45,
+            "label": "ఫీనిక్స్",
+            "atSec": 1.2
+          },
+          {
+            "lon": -79.39,
+            "lat": 43.66,
+            "label": "టొరంటో",
+            "atSec": 2.2
+          },
+          {
+            "lon": -0.13,
+            "lat": 51.52,
+            "label": "లండన్",
+            "atSec": 3.2
+          }
         ]
       },
       "mood": "drive",
@@ -251,22 +274,24 @@
     },
     {
       "id": "s08_fda",
-      "type": "pro_kinetic",
-      "anchorText": "ఈ నవంబర్‌లో",
-      "props": {
-        "bgImage": "assets/videos/nl_participant2.mp4",
-        "lines": [
-          "ఎఫ్‌డీఏ ఓకే ✓",
-          "ALS పెద్ద ట్రయల్"
-        ],
-        "highlight": [
-          "ఓకే"
-        ]
-      },
-      "mood": "reveal",
       "engine": "remotion",
+      "type": "pro_broll",
+      "anchorText": "ఈ నవంబర్‌లో",
       "durationSec": 4.5,
-      "transition": "cut"
+      "transition": "cut",
+      "mood": "reveal",
+      "props": {
+        "video": "assets/videos/nl_participant_crop.mp4",
+        "speed": 0.9,
+        "motion": "push_in",
+        "fit": "cover",
+        "kicker": "నవంబర్ 2026",
+        "label": "FDA ఓకే: ALS పెద్ద ట్రయల్",
+        "highlight": [
+          "FDA"
+        ],
+        "sourceCredit": "Video: Neuralink"
+      }
     },
     {
       "id": "s09_animals",
@@ -293,7 +318,7 @@
       "type": "pro_cta",
       "anchorText": "నోలాండ్ ఇప్పుడు",
       "props": {
-        "image": "assets/videos/nl_noland_smile.mp4",
+        "image": "assets/videos/nl_noland_smile_hd.mp4",
         "question": "మీ మెదడులో చిప్ పెట్టుకుంటరా?",
         "highlight": [
           "చిప్"

@@ -240,13 +240,13 @@ def merge_short_pages(pg: list[list[dict]], min_sec: float, max_words: int, max_
 
 
 def write_ass(words: list[dict], out: Path, width: int, height: int, per_page: int, accent: str, font: str,
-              min_page_sec: float = 0.0, size_px: int = 0) -> int:
+              min_page_sec: float = 0.0, size_px: int = 0, margin_px: int = 0) -> int:
     u = min(width, height) / 1080
     vertical = height > width
     size = size_px or round((92 if vertical else 66) * u)
     outline = round((7 if vertical else 5) * u)
     # sit inside the caption band used by the pro templates (above the Shorts UI)
-    margin_v = round((540 if vertical else 110) * u)
+    margin_v = margin_px or round((540 if vertical else 110) * u)
     margin_lr = round((90 if vertical else 160) * u)
     max_chars = 26 if vertical else 40
     acc = ass_color(accent)
@@ -336,7 +336,8 @@ def main() -> int:
         return 1
     timed = align(words, pauses, total)
     n = write_ass(timed, Path(args.out), width, height, per_page, accent, args.font,
-                  float(cap.get("minPageSec", 0) or 0), int(cap.get("fontPx", 0) or 0))
+                  float(cap.get("minPageSec", 0) or 0), int(cap.get("fontPx", 0) or 0),
+                  int(cap.get("marginBottomPx", 0) or 0))
     if args.words_json:
         Path(args.words_json).write_text(json.dumps(timed, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[captions] {len(words)} words, {len(pauses)} pauses, {total:.2f}s audio -> {n} caption events in {args.out}")
