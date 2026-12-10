@@ -1,0 +1,12 @@
+{
+  "aspect": "9:16",
+  "style": "Cinematic editorial illustration for a serious documentary, painterly digital art with subtle paper grain and film grain, dark moody palette of deep navy, charcoal and black with crimson red accents and one warm light source, strong chiaroscuro, minimal and emotional, shallow depth of field. No text, no letters, no numbers, no logos, no watermarks. No visible faces. Nothing graphic or gory, no needles, no medical procedures. Vertical 9:16 composition with calm empty dark space in the top third and bottom fifth for titles and captions.",
+  "images": [
+    {"out": "ai_out/maid_hook_bed.jpg", "prompt": "A lone person sitting on the edge of a hospital bed in a dark room, seen from behind as a quiet silhouette with slumped shoulders, rain streaking down a tall window, cold blue city lights of a Canadian winter night outside, a soft crimson glow from a bedside monitor."},
+    {"out": "ai_out/maid_doctor_form.jpg", "prompt": "Close-up of a doctor's hand in a white coat sleeve holding a fountain pen just above an official government form on a dark steel desk, a red rubber stamp with a maple leaf resting beside the paper, a single overhead lamp creating a pool of warm light."},
+    {"out": "ai_out/maid_wheelchair_corridor.jpg", "prompt": "An empty wheelchair standing alone in the middle of a very long, empty hospital corridor, cold fluorescent ceiling lights receding into darkness with deep one-point perspective, a single red light glowing at the far end."},
+    {"out": "ai_out/maid_beds_hall.jpg", "prompt": "A vast dark hall filled with endless rows of empty, neatly made white hospital beds stretching to the horizon, a single beam of crimson light falling from above onto the rows, dust in the air."},
+    {"out": "ai_out/maid_empty_room.jpg", "prompt": "A tiny, bare rented room at night: a closed door with an official notice taped to it, a single bare light bulb hanging, an old suitcase and a folded blanket on the floor, cold winter light through a small window, a feeling of loneliness and poverty."},
+    {"out": "ai_out/maid_alps_plane.jpg", "prompt": "A lone passenger airliner flying at night above the snowy Swiss Alps under a full moon, tiny warm cabin window lights, deep navy sky, crimson rim light on the clouds below, the plane small in a huge sky."}
+  ]
+}

@@ -1,0 +1,33 @@
+name: AI Illustrations (Nano Banana)
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompts:
+        description: "Prompts JSON path (e.g. media_lists/canada_maid_ai.json)"
+        required: true
+        type: string
+      only:
+        description: "Optional comma-separated file names to regenerate"
+        type: string
+        default: ""
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet google-genai pillow
+      - name: Generate illustrations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gen_ai_images.py --prompts "${{ inputs.prompts }}" --only "${{ inputs.only }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-images
+          path: ai_out/
+          if-no-files-found: warn
