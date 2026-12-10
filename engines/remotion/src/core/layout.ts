@@ -45,6 +45,8 @@ export interface Layout {
   };
   /** Max characters per headline line before auto-fit shrinks the font. */
   maxHeadlineChars: number;
+  /** Top of the free text area for centred kinetic text (meta.textPlacement "low" pushes it into the lower half). */
+  textTop: number;
 }
 
 export const TYPE_SCALE = {
@@ -64,11 +66,25 @@ export function captionsBurned(): boolean {
   }
 }
 
+/** meta.textScale (0.4-1.2, default 1) shrinks big headline sizes; meta.textPlacement "low" keeps text in the lower half. */
+export function textPrefs(): { scale: number; low: boolean } {
+  try {
+    const m = (getInputProps() as { meta?: { textScale?: number; textPlacement?: string } })?.meta;
+    const sc = Number(m?.textScale);
+    return { scale: Number.isFinite(sc) && sc > 0 ? Math.max(0.4, Math.min(1.2, sc)) : 1, low: m?.textPlacement === "low" };
+  } catch {
+    return { scale: 1, low: false };
+  }
+}
+
 export function computeLayout(width: number, height: number, fps = 30, durationInFrames = 90, captions = captionsBurned()): Layout {
   const ratio = width / height;
   const format: Format = ratio < 0.85 ? "vertical" : ratio > 1.15 ? "landscape" : "square";
   const u = Math.min(width, height) / 1080;
   const ts = TYPE_SCALE[format];
+  const tp = textPrefs();
+  const big = tp.scale;
+  const mid = 1 - (1 - tp.scale) * 0.6;
 
   let safe: Box;
   let captionBand: { top: number; bottom: number };
@@ -101,14 +117,15 @@ export function computeLayout(width: number, height: number, fps = 30, durationI
     captionBand,
     headlineZone,
     type: {
-      display: ts.display * u,
-      h1: ts.h1 * u,
-      h2: ts.h2 * u,
+      display: ts.display * u * big,
+      h1: ts.h1 * u * big,
+      h2: ts.h2 * u * mid,
       body: ts.body * u,
       label: ts.label * u,
       min: ts.min * u,
     },
-    maxHeadlineChars: format === "vertical" ? 16 : 28,
+    maxHeadlineChars: format === "vertical" ? Math.round(16 / Math.max(0.6, big)) : 28,
+    textTop: tp.low ? height * 0.55 : safe.top,
   };
 }
 

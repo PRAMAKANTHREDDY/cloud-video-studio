@@ -122,14 +122,14 @@ export const ProKinetic: React.FC<ProTemplateProps> = ({ props, theme, beats, de
       debugSafe={debugSafe}
       background={
         bgImg ? (
-          <SmartMedia src={bgImg} move="push_in" fit="cover" darken={0.6} />
+          <SmartMedia src={bgImg} move="push_in" fit="cover" darken={L.textTop > L.safe.top ? 0.25 : 0.6} />
         ) : (
           <AbsoluteFill style={{ background: bgs[idx % bgs.length] }} />
         )
       }
     >
       <AbsoluteFill style={{ transform: `translate(${shake.x}px, ${shake.y}px)` }}>
-        <Zone top={L.safe.top} bottom={L.captionBand.top} align="center">
+        <Zone top={L.textTop} bottom={L.captionBand.top} align="center">
           <Kicker text={str(props, "kicker")} bg={idx % 3 === 1 ? "#0B0E14" : theme.accent2} />
           <Headline
             key={idx}

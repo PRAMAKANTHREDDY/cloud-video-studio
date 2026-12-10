@@ -66,47 +66,57 @@
       "musicDb": -15,
       "sfx": true
     },
-    "pacing": "fast"
+    "pacing": "fast",
+    "textScale": 0.5,
+    "textPlacement": "low"
   },
   "scenes": [
     {
       "id": "s01_hook",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.4,
+      "type": "pro_montage",
+      "durationSec": 2.0,
       "transition": "cut",
-      "mood": "tension",
       "props": {
-        "media": "assets/images/maid_hook_bed.jpg",
-        "kicker": "CANADA",
-        "sticker": "బతకడం కష్టంగా ఉందా?",
-        "motion": "push_in",
-        "fx": "vignette_pulse"
-      }
+        "media": [
+          "assets/images/maid_hook_bed.jpg",
+          "assets/images/maid_closeup_hands.jpg"
+        ],
+        "words": [
+          "బతకడం",
+          "కష్టంగా ఉందా?"
+        ]
+      },
+      "mood": "tension"
     },
     {
-      "id": "s02_stamp",
+      "id": "s02_permission",
       "engine": "remotion",
-      "type": "pro_glitch",
-      "durationSec": 3.2,
+      "type": "pro_zoom_through",
+      "durationSec": 2.6,
       "transition": "flash",
-      "anchorText": "కెనడాలో అయితే...",
-      "mood": "tension",
       "props": {
-        "image": "assets/images/maid_beds_hall.jpg",
-        "kicker": "CANADA",
-        "title": "చావుకి గవర్నమెంట్ పర్మిషన్!",
-        "highlight": "పర్మిషన్!"
-      }
+        "image": "assets/images/maid_parliament_night.jpg",
+        "detail": "assets/images/maid_red_stamp.jpg",
+        "title": "కెనడాలో గవర్నమెంటే...",
+        "label": "చావుకి పర్మిషన్!",
+        "highlight": [
+          "పర్మిషన్!"
+        ],
+        "target": [
+          0.5,
+          0.3
+        ]
+      },
+      "anchorText": "కెనడాలో అయితే...",
+      "mood": "tension"
     },
     {
       "id": "s03_canada_map",
       "engine": "remotion",
       "type": "pro_map",
-      "durationSec": 2.4,
+      "durationSec": 2.6,
       "transition": "whip",
-      "anchorText": "ఈ చట్టం పేరు",
-      "mood": "reveal",
       "props": {
         "look": "dark",
         "kicker": "CANADA • LAW",
@@ -122,7 +132,7 @@
             "lon": -96,
             "lat": 58,
             "zoom": 3.2,
-            "atSec": 1.3
+            "atSec": 0.9
           }
         ],
         "outlines": [
@@ -130,7 +140,7 @@
             "name": "Canada",
             "kind": "country",
             "label": "కెనడా",
-            "atSec": 0.6,
+            "atSec": 0.3,
             "fit": false,
             "color": "#DC2626"
           }
@@ -140,158 +150,171 @@
             "lon": -75.7,
             "lat": 45.42,
             "label": "Ottawa",
-            "atSec": 1.5
+            "atSec": 1.0
           }
         ]
-      }
+      },
+      "anchorText": "ఈ చట్టం పేరు",
+      "mood": "reveal"
     },
     {
       "id": "s04_doctor",
       "engine": "remotion",
       "type": "pro_kinetic",
-      "durationSec": 2.4,
+      "durationSec": 2.6,
       "transition": "cut",
-      "anchorText": "అంటే డాక్టర్ల",
       "props": {
         "bgImage": "assets/images/maid_doctor_form.jpg",
         "kicker": "MEDICAL ASSISTANCE IN DYING",
         "lines": [
-          "M.A.I.D.",
-          "డాక్టర్ల సాయంతో చావు"
+          "డాక్టర్ల సాయంతో",
+          "చావు"
         ],
         "highlight": [
           "చావు"
         ]
-      }
+      },
+      "anchorText": "అంటే డాక్టర్ల"
     },
     {
-      "id": "s05a_2016",
+      "id": "s05_2016",
       "engine": "remotion",
-      "type": "pro_kinetic",
+      "type": "pro_fullbleed",
       "durationSec": 2.6,
-      "transition": "cut",
-      "anchorText": "రెండు వేల పదహారులో",
-      "mood": "drive",
+      "transition": "whip",
       "props": {
-        "bgImage": "assets/images/maid_beds_hall.jpg",
+        "media": "assets/images/maid_monitor_hand.jpg",
         "kicker": "2016 • MAID LAW",
-        "lines": [
-          "2016లో",
-          "చావు బతుకుల్లో",
-          "ఉన్నవాళ్లకే"
-        ],
-        "highlight": [
-          "ఉన్నవాళ్లకే"
-        ]
-      }
+        "sticker": "చావు బతుకుల్లో ఉన్నవాళ్లకే",
+        "motion": "push_in"
+      },
+      "anchorText": "రెండు వేల పదహారులో",
+      "mood": "drive"
     },
     {
-      "id": "s05_gazette",
+      "id": "s06_rule",
       "engine": "remotion",
       "type": "pro_redacted",
-      "durationSec": 3.0,
-      "transition": "whip",
-      "anchorText": "కానీ రెండు వేల ఇరవై ఒకటిలో",
-      "mood": "drive",
+      "durationSec": 2.6,
+      "transition": "flash",
       "props": {
         "heading": "CANADA • MAID LAW • BILL C-7 (2021)",
         "rows": [
           {
             "key": "2016:",
             "value": "చావు దగ్గరలో ఉంటేనే",
-            "revealSec": 0.2
+            "revealSec": 0.15
           },
           {
             "key": "2021:",
             "value": "ఆ రూల్ తీసేశారు",
-            "revealSec": 0.9
+            "revealSec": 0.7
           },
           {
             "key": "ఇప్పుడు:",
             "value": "జబ్బు / డిసేబిలిటీ",
-            "revealSec": 1.5
+            "revealSec": 1.2
           }
         ],
         "stamp": "CHANGED",
-        "stampSec": 1.9
-      }
+        "stampSec": 1.5
+      },
+      "anchorText": "కానీ రెండు వేల ఇరవై ఒకటిలో"
     },
     {
-      "id": "s06_wheelchair",
+      "id": "s07_disability",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "durationSec": 2.6,
       "transition": "cut",
-      "anchorText": "ఇప్పుడు చావు దగ్గరలో",
-      "mood": "tension",
       "props": {
-        "media": "assets/images/maid_wheelchair_corridor.jpg",
+        "media": "assets/images/maid_wheelchair_window.jpg",
+        "alts": [
+          "assets/images/maid_cane_room.jpg"
+        ],
         "kicker": "SINCE 2021",
         "sticker": "జబ్బు, డిసేబిలిటీ ఉంటే చాలు",
         "motion": "push_in"
-      }
+      },
+      "anchorText": "ఇప్పుడు చావు దగ్గరలో",
+      "mood": "tension"
     },
     {
-      "id": "s07_grid",
+      "id": "s08_5pct",
       "engine": "remotion",
       "type": "pro_stat_slam",
-      "durationSec": 4.0,
-      "transition": "flash",
-      "anchorText": "ఫలితం?",
-      "mood": "reveal",
+      "durationSec": 2.6,
+      "transition": "zoom",
       "props": {
         "value": 5.1,
         "decimals": 1,
         "suffix": "%",
         "label": "ప్రతి 20 చావుల్లో 1",
         "sub": "కెనడాలో అన్ని చావుల్లో • 2024"
-      }
+      },
+      "anchorText": "ఫలితం?",
+      "mood": "reveal"
     },
     {
-      "id": "s08_16499",
+      "id": "s09_16499",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 3.4,
+      "durationSec": 2.6,
       "transition": "cut",
-      "anchorText": "ఒక్క సంవత్సరంలో",
       "props": {
-        "media": "assets/images/maid_beds_hall.jpg",
+        "media": "assets/images/maid_beds_rows.jpg",
         "kicker": "2024 • 5.1% OF ALL DEATHS",
         "value": 16499,
         "suffix": "మంది",
         "label": "2016లో 1,018 → 2024లో 16,499",
         "from": "left"
-      }
+      },
+      "anchorText": "ఒక్క సంవత్సరంలో"
     },
     {
-      "id": "s09_news",
+      "id": "s10_poverty",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "whip",
+      "props": {
+        "media": "assets/images/maid_eviction_door.jpg",
+        "alts": [
+          "assets/images/maid_tent_bridge.jpg",
+          "assets/images/maid_empty_room.jpg"
+        ],
+        "kicker": "POVERTY",
+        "sticker": "ఇల్లు లేక, డబ్బు లేక...",
+        "motion": "push_in"
+      },
+      "anchorText": "ఇంకా దారుణం...",
+      "mood": "tension"
+    },
+    {
+      "id": "s11_news",
       "engine": "remotion",
       "type": "pro_news",
-      "durationSec": 3.6,
-      "transition": "whip",
-      "anchorText": "ఇంకా దారుణం...",
-      "mood": "tension",
+      "durationSec": 2.6,
+      "transition": "flash",
       "props": {
-        "publication": "CTV News",
+        "publication": "CTV NEWS",
+        "headline": "కెనడా న్యూస్ రిపోర్ట్",
         "date": "2022",
-        "kicker": "REAL REPORT",
-        "headline": "Woman with disabilities nears medically assisted death after futile bid for affordable housing",
-        "highlightPhrase": "futile bid for affordable housing",
-        "quoteText": "ఇల్లు లేక, డబ్బు లేక... MAID కి అప్లై"
-      }
+        "quoteText": "Woman with disabilities nears medically assisted death after futile bid for affordable housing",
+        "highlightPhrase": "futile bid for affordable housing"
+      },
+      "anchorText": "అప్లై చేశారని"
     },
     {
-      "id": "s10_swiss_map",
+      "id": "s12_swiss_map",
       "engine": "remotion",
       "type": "pro_map",
-      "durationSec": 2.8,
+      "durationSec": 2.6,
       "transition": "whip",
-      "anchorText": "స్విట్జర్లాండ్ ఇంకో",
-      "mood": "drive",
       "props": {
         "look": "dark",
         "kicker": "SWITZERLAND",
-        "sticker": "విదేశీయులకి కూడా పర్మిషన్",
+        "sticker": "ఇంకో అడుగు ముందు",
         "camera": [
           {
             "lon": -35,
@@ -303,7 +326,7 @@
             "lon": 8.2,
             "lat": 46.8,
             "zoom": 14,
-            "atSec": 1.9
+            "atSec": 0.9
           }
         ],
         "routes": [
@@ -316,8 +339,8 @@
               8.54,
               47.37
             ],
-            "atSec": 0.2,
-            "durSec": 1.5,
+            "atSec": 0.05,
+            "durSec": 0.8,
             "color": "#F5C518"
           }
         ],
@@ -326,7 +349,7 @@
             "name": "Switzerland",
             "kind": "country",
             "label": "స్విట్జర్లాండ్",
-            "atSec": 1.6,
+            "atSec": 0.8,
             "fit": false,
             "color": "#DC2626"
           }
@@ -336,18 +359,33 @@
             "lon": 8.54,
             "lat": 47.37,
             "label": "Zurich",
-            "atSec": 2.0
+            "atSec": 1.0
           }
         ]
-      }
+      },
+      "anchorText": "స్విట్జర్లాండ్ ఇంకో",
+      "mood": "drive"
     },
     {
-      "id": "s11_500",
+      "id": "s13_foreigners",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/maid_zurich_night.jpg",
+        "kicker": "ZURICH",
+        "sticker": "విదేశీయులకి కూడా పర్మిషన్",
+        "motion": "pan_left"
+      },
+      "anchorText": "అక్కడ విదేశీయులకి"
+    },
+    {
+      "id": "s14_500",
       "engine": "remotion",
       "type": "pro_stat_card",
       "durationSec": 2.6,
       "transition": "cut",
-      "anchorText": "ఏటా ఐదు వందల",
       "props": {
         "media": "assets/images/maid_alps_plane.jpg",
         "kicker": "EVERY YEAR • FROM ABROAD",
@@ -355,78 +393,78 @@
         "suffix": "+ మంది",
         "label": "విదేశాల నుంచి స్విట్జర్లాండ్‌కి",
         "from": "right"
-      }
+      },
+      "anchorText": "ఏటా ఐదు వందల"
     },
     {
-      "id": "s12_ticket",
-      "engine": "remotion",
-      "type": "pro_broll",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "anchorText": "చావడానికే ఫ్లైట్",
-      "mood": "tension",
-      "props": {
-        "image": "assets/images/maid_alps_plane.jpg",
-        "kicker": "ONE WAY",
-        "label": "చావడానికే ఫ్లైట్ టికెట్",
-        "motion": "pan_right"
-      }
-    },
-    {
-      "id": "s13_offer",
-      "engine": "remotion",
-      "type": "pro_compare",
-      "durationSec": 3.0,
-      "transition": "flash",
-      "anchorText": "పేదవాడికి ఇల్లు,",
-      "mood": "tension",
-      "props": {
-        "title": "పేదవాడికి గవర్నమెంట్ ఇచ్చేది?",
-        "left": {
-          "image": "assets/images/maid_empty_room.jpg",
-          "value": "✕",
-          "label": "ఇల్లు, వైద్యం"
-        },
-        "right": {
-          "image": "assets/images/maid_doctor_form.jpg",
-          "value": "FREE",
-          "label": "చావు"
-        }
-      }
-    },
-    {
-      "id": "s14_free",
-      "engine": "remotion",
-      "type": "pro_kinetic",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "anchorText": "చావుని మాత్రం",
-      "props": {
-        "bgImage": "assets/images/maid_wheelchair_corridor.jpg",
-        "kicker": "GOVT OFFER",
-        "lines": [
-          "చావు మాత్రం",
-          "FREE!"
-        ],
-        "highlight": [
-          "FREE!"
-        ]
-      }
-    },
-    {
-      "id": "s15_loop",
+      "id": "s15_flight",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 2.6,
       "transition": "cut",
-      "anchorText": "ఇది కరుణా?",
-      "mood": "calm",
       "props": {
-        "media": "assets/images/maid_hook_bed.jpg",
+        "media": "assets/images/maid_airport_gate.jpg",
+        "alts": [
+          "assets/images/maid_plane_window.jpg"
+        ],
+        "kicker": "ONE WAY",
+        "sticker": "చావడానికే ఫ్లైట్",
+        "motion": "push_in"
+      },
+      "anchorText": "చావడానికే ఫ్లైట్",
+      "mood": "tension"
+    },
+    {
+      "id": "s16_poor",
+      "engine": "remotion",
+      "type": "pro_compare",
+      "durationSec": 2.6,
+      "transition": "flash",
+      "props": {
+        "title": "పేదవాడికి?",
+        "left": {
+          "image": "assets/images/maid_cardboard_bed.jpg",
+          "value": "✕",
+          "label": "ఇల్లు"
+        },
+        "right": {
+          "image": "assets/images/maid_waiting_room.jpg",
+          "value": "✕",
+          "label": "వైద్యం"
+        }
+      },
+      "anchorText": "పేదవాడికి ఇల్లు,",
+      "mood": "tension"
+    },
+    {
+      "id": "s17_free",
+      "engine": "remotion",
+      "type": "pro_glitch",
+      "durationSec": 2.6,
+      "transition": "glitch",
+      "props": {
+        "image": "assets/images/maid_gift_form.jpg",
+        "kicker": "GOVT OFFER",
+        "title": "చావు మాత్రం FREE!",
+        "highlight": "FREE!"
+      },
+      "anchorText": "చావుని మాత్రం"
+    },
+    {
+      "id": "s18_loop",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "props": {
+        "media": "assets/images/maid_justice_scale.jpg",
+        "loopTo": "assets/images/maid_hook_bed.jpg",
         "kicker": "CANADA • MAID",
         "sticker": "కరుణా? లేక మర్డరా?",
         "motion": "push_in"
-      }
+      },
+      "anchorText": "ఇది కరుణా?",
+      "mood": "calm"
     }
   ]
 }
