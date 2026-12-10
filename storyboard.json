@@ -9,7 +9,7 @@
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": true,
-    "voiceSpeed": 1.05,
+    "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35,
     "bgMusic": "",
@@ -25,164 +25,7 @@
     },
     "progressBar": true,
     "burnCaptions": false,
-    "media": [
-      {
-        "kind": "image_search",
-        "query": "woman wheelchair window silhouette",
-        "out": "assets/fetched/maid_wheelchair_window.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "a person in a wheelchair seen from behind or in silhouette near a window, moody"
-      },
-      {
-        "kind": "image_search",
-        "query": "small apartment building windows night",
-        "out": "assets/fetched/maid_apartment.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "an apartment building or small home exterior"
-      },
-      {
-        "kind": "image_search",
-        "query": "dark empty hospital corridor",
-        "out": "assets/fetched/maid_corridor.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "an empty hospital corridor, dim and moody"
-      },
-      {
-        "kind": "image_search",
-        "query": "Toronto skyline CN Tower",
-        "out": "assets/fetched/maid_toronto.jpg",
-        "provider": "wikimedia,pexels,pixabay,openverse",
-        "orientation": "any",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "Toronto city skyline with the CN Tower"
-      },
-      {
-        "kind": "image_search",
-        "query": "Canadian dollar bills",
-        "out": "assets/fetched/maid_dollars.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "Canadian banknotes / money"
-      },
-      {
-        "kind": "image_search",
-        "query": "closed door dark hallway",
-        "out": "assets/fetched/maid_closed_door.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "a closed door in a dim hallway"
-      },
-      {
-        "kind": "image_search",
-        "query": "doctor signing medical form",
-        "out": "assets/fetched/maid_doctor_form.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "a doctor's hand signing a paper form or document, no visible patient"
-      },
-      {
-        "kind": "image_search",
-        "query": "Parliament of Canada Centre Block Ottawa",
-        "out": "assets/fetched/maid_parliament.jpg",
-        "provider": "wikimedia,openverse,pexels,pixabay",
-        "orientation": "any",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "Parliament buildings in Ottawa, Canada"
-      },
-      {
-        "kind": "image_search",
-        "query": "empty hospital bed dark room",
-        "out": "assets/fetched/maid_hospital_bed.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "an empty hospital bed in a room, no people"
-      },
-      {
-        "kind": "image_search",
-        "query": "Zurich Switzerland city river",
-        "out": "assets/fetched/maid_swiss.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "any",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "Zurich or a Swiss city / Swiss Alps scenery"
-      },
-      {
-        "kind": "image_search",
-        "query": "airplane window night flight",
-        "out": "assets/fetched/maid_airplane.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "view out of an airplane window or an airplane in flight"
-      },
-      {
-        "kind": "image_search",
-        "query": "homeless tent city street winter",
-        "out": "assets/fetched/maid_homeless_tent.jpg",
-        "provider": "pexels,pixabay,wikimedia,openverse",
-        "orientation": "portrait",
-        "minWidth": 1000,
-        "optional": true,
-        "fallback": [
-          "assets/images/bg_dark.png"
-        ],
-        "expect": "a tent or makeshift shelter on a city street, no identifiable faces"
-      }
-    ],
+    "media": [],
     "cutouts": [],
     "tts": {
       "enabled": true,
@@ -190,20 +33,20 @@
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.0,
-      "style": "Speak like a warm but intense 28-year-old Telangana / Hyderabadi YouTube creator telling a friend a shocking, heartbreaking true story: punchy fast hook, real emotion and disbelief in the voice, slight anger on the injustice, a heavy quiet beat on 'చావుకి పర్మిషన్', no outro tone at the end (let the final question hang so it loops), never robotic:",
-      "script": "ముప్పై ఒక్క ఏళ్ల అమ్మాయి. వీల్‌చెయిర్‌లో ఉంది. ఆమె అడిగింది ఒక చిన్న ఇల్లు. కానీ దొరికింది... చావుకి పర్మిషన్!\n\nఇది కెనడా, టొరంటో. ఆమె పేరు డెనీస్. నెలకి డిసేబిలిటీ పెన్షన్ కేవలం పదకొండు వందల అరవై తొమ్మిది డాలర్లు. ఆరు నెలలు, పది ఆఫీసులు తిరిగింది. ఒక్క తలుపు కూడా తెరుచుకోలేదు. అప్పుడు మెయిడ్ కి అప్లై చేసింది. ఇద్దరు డాక్టర్లు ఓకే అన్నారు.\n\nమెయిడ్ అంటే డాక్టర్ల సాయంతో చావు. రెండు వేల పదహారులో చావుకి దగ్గరగా ఉన్నవాళ్ల కోసమే తెచ్చారు. కానీ రెండు వేల ఇరవై నాలుగులో కెనడాలో ప్రతి ఇరవై చావుల్లో ఒకటి ఇదే. దాదాపు పదహారున్నర వేల మంది!\n\nస్విట్జర్లాండ్ ఇంకో అడుగు ముందుంది. అక్కడ విదేశీయులకి కూడా అనుమతి ఉంది. ప్రతి సంవత్సరం ఐదు వందల మందికి పైగా... చావడానికే ఫ్లైట్ ఎక్కి వెళ్తున్నారు.\n\nపేదవాడికి ఇల్లు, వైద్యం ఇవ్వలేని గవర్నమెంట్... చావుని మాత్రం ఫ్రీగా ఆఫర్ చేస్తోంది. ఇది కరుణా? లేక మర్డరా?"
+      "style": "Speak like a sharp, intense 28-year-old Telangana / Hyderabadi YouTube creator telling a friend something shocking and unfair: punchy fast hook, real emotion and disbelief, controlled anger on the injustice, brisk energetic pace, a heavy beat before the final question, no outro tone at the end (let the last question hang so it loops), never robotic:",
+      "script": "మీకు బతకడం కష్టంగా ఉందా? కెనడాలో అయితే... గవర్నమెంటే చావుకి పర్మిషన్ ఇస్తుంది! నమ్మట్లేదా?\n\nఈ చట్టం పేరు మెయిడ్. అంటే డాక్టర్ల సాయంతో చావు. రెండు వేల పదహారులో చావు బతుకుల్లో ఉన్నవాళ్ల కోసమే తెచ్చారు.\n\nకానీ రెండు వేల ఇరవై ఒకటిలో రూల్ మార్చారు. ఇప్పుడు చావు దగ్గరలో లేకపోయినా, తగ్గని జబ్బు లేదా డిసేబిలిటీ ఉంటే చాలు.\n\nఫలితం? రెండు వేల ఇరవై నాలుగులో కెనడాలో ప్రతి ఇరవై చావుల్లో ఒకటి ఇదే. ఒక్క సంవత్సరంలో పదహారు వేల నాలుగు వందల తొంభై తొమ్మిది మంది!\n\nఇంకా దారుణం... కొందరు ఇల్లు లేక, డబ్బు లేక అప్లై చేశారని న్యూస్ రిపోర్ట్స్ వచ్చాయి.\n\nస్విట్జర్లాండ్ ఇంకో అడుగు ముందు. అక్కడ విదేశీయులకి కూడా పర్మిషన్ ఉంది. ఏటా ఐదు వందల మందికి పైగా... చావడానికే ఫ్లైట్ ఎక్కుతున్నారు.\n\nపేదవాడికి ఇల్లు, వైద్యం ఇవ్వలేని గవర్నమెంట్... చావుని మాత్రం ఫ్రీగా ఆఫర్ చేస్తోంది. ఇది కరుణా? లేక మర్డరా?"
     },
     "thumbnail": {
       "badge": "CANADA LAW",
       "headline": "చావుకి గవర్నమెంట్ పర్మిషన్!",
       "stat": "1 IN 20 DEATHS • 2024",
-      "image": "assets/fetched/maid_wheelchair_window.jpg"
+      "image": "assets/images/maid_hook_bed.jpg"
     },
     "theme": {
-      "background": "#0B0E14",
+      "background": "#07090D",
       "surface": "#151B26",
-      "accent": "#EF4444",
-      "accentSecondary": "#FACC15",
+      "accent": "#DC2626",
+      "accentSecondary": "#F5C518",
       "textPrimary": "#F8FAFC",
       "textMuted": "#CBD5E1",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
@@ -211,11 +54,12 @@
     },
     "sources": {
       "facts": [
-        "Denise (pseudonym), 31, Toronto, $1,169/mo ODSP, ~10 agencies over 6 months, approved by two providers: https://ctvnews.ca/health/woman-with-disabilities-nears-medically-assisted-death-after-futile-bid-for-affordable-housing-1.5882202",
-        "2024: 16,499 MAID provisions = 5.1% of deaths in Canada: https://www.canada.ca/en/health-canada/services/publications/health-system-services/annual-report-medical-assistance-dying-2024.html",
+        "2024: 16,499 MAID provisions = 5.1% of deaths; 2016: 1,018 (Health Canada annual reports): https://www.canada.ca/en/health-canada/services/publications/health-system-services/annual-report-medical-assistance-dying-2024.html",
+        "Bill C-7 (March 2021) removed the 'reasonably foreseeable natural death' requirement (Track 2).",
+        "Applicants citing housing/poverty, reported cases: https://ctvnews.ca/health/woman-with-disabilities-nears-medically-assisted-death-after-futile-bid-for-affordable-housing-1.5882202",
         "Switzerland open to non-residents, 500+ from abroad per year: https://www.swissinfo.ch/eng/assisted-suicide/switzerland-no-longer-wants-to-foot-the-bill-for-suicide-tourism/88896839"
       ],
-      "media": "Licensed stock/Wikimedia photos via meta.media; no real patients shown; CTV headline shown as text for news commentary."
+      "media": "AI-generated editorial illustrations (Flux) + animated graphics. No real patients shown. CTV headline shown as text for news commentary."
     },
     "sound": {
       "music": "auto",
@@ -229,265 +73,334 @@
       "id": "s01_hook",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "mood": "tension",
-      "props": {
-        "media": "assets/fetched/maid_wheelchair_window.jpg",
-        "kicker": "CANADA • TRUE STORY",
-        "sticker": "31 ఏళ్లు • వీల్‌చెయిర్",
-        "motion": "push_in"
-      }
-    },
-    {
-      "id": "s02_house",
-      "engine": "remotion",
-      "type": "pro_broll",
-      "durationSec": 2.0,
-      "transition": "cut",
-      "anchorText": "ఆమె అడిగింది",
-      "props": {
-        "image": "assets/fetched/maid_apartment.jpg",
-        "label": "అడిగింది: ఒక చిన్న ఇల్లు",
-        "motion": "pan_left"
-      }
-    },
-    {
-      "id": "s03_permission",
-      "engine": "remotion",
-      "type": "pro_kinetic",
       "durationSec": 2.4,
-      "transition": "flash",
-      "anchorText": "కానీ దొరికింది...",
+      "transition": "cut",
       "mood": "tension",
       "props": {
-        "bgImage": "assets/fetched/maid_corridor.jpg",
-        "lines": [
-          "కానీ దొరికింది...",
-          "చావుకి పర్మిషన్!"
+        "media": "assets/images/maid_hook_bed.jpg",
+        "kicker": "CANADA",
+        "sticker": "బతకడం కష్టంగా ఉందా?",
+        "motion": "push_in",
+        "fx": "vignette_pulse"
+      }
+    },
+    {
+      "id": "s02_stamp",
+      "engine": "remotion",
+      "type": "swiss_kinetic_stamp",
+      "durationSec": 3.2,
+      "transition": "flash",
+      "anchorText": "కెనడాలో అయితే...",
+      "mood": "tension",
+      "props": {
+        "leadText": "GOVT",
+        "highlightText": "PERMISSION",
+        "stampTag": "APPROVED",
+        "subline": "చావుకి గవర్నమెంటే పర్మిషన్!",
+        "accentColor": "#DC2626",
+        "highlightColor": "#F5C518"
+      }
+    },
+    {
+      "id": "s03_canada_map",
+      "engine": "remotion",
+      "type": "pro_map",
+      "durationSec": 2.4,
+      "transition": "whip",
+      "anchorText": "ఈ చట్టం పేరు",
+      "mood": "reveal",
+      "props": {
+        "look": "dark",
+        "kicker": "CANADA • LAW",
+        "sticker": "MAID",
+        "camera": [
+          {
+            "lon": -40,
+            "lat": 35,
+            "zoom": 1.3,
+            "atSec": 0
+          },
+          {
+            "lon": -96,
+            "lat": 58,
+            "zoom": 3.2,
+            "atSec": 1.3
+          }
         ],
-        "highlight": [
-          "పర్మిషన్!"
+        "outlines": [
+          {
+            "name": "Canada",
+            "kind": "country",
+            "label": "కెనడా",
+            "atSec": 0.6,
+            "fit": false,
+            "color": "#DC2626"
+          }
+        ],
+        "pins": [
+          {
+            "lon": -75.7,
+            "lat": 45.42,
+            "label": "Ottawa",
+            "atSec": 1.5
+          }
         ]
       }
     },
     {
-      "id": "s04_toronto",
+      "id": "s04_doctor",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "whip",
-      "anchorText": "ఇది కెనడా,",
-      "mood": "drive",
+      "type": "pro_kinetic",
+      "durationSec": 2.4,
+      "transition": "cut",
+      "anchorText": "అంటే డాక్టర్ల",
       "props": {
-        "media": "assets/fetched/maid_toronto.jpg",
-        "kicker": "TORONTO, CANADA",
-        "sticker": "డెనీస్ కథ",
-        "motion": "pan_right"
+        "bgImage": "assets/images/maid_doctor_form.jpg",
+        "kicker": "MEDICAL ASSISTANCE IN DYING",
+        "lines": [
+          "M.A.I.D.",
+          "డాక్టర్ల సాయంతో చావు"
+        ],
+        "highlight": [
+          "చావు"
+        ]
       }
     },
     {
-      "id": "s05_pension",
+      "id": "s05a_2016",
       "engine": "remotion",
-      "type": "pro_stat_card",
+      "type": "pro_kinetic",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "రెండు వేల పదహారులో",
+      "mood": "drive",
+      "props": {
+        "bgImage": "assets/images/maid_beds_hall.jpg",
+        "kicker": "2016 • MAID LAW",
+        "lines": [
+          "2016లో",
+          "చావు బతుకుల్లో",
+          "ఉన్నవాళ్లకే"
+        ],
+        "highlight": [
+          "ఉన్నవాళ్లకే"
+        ]
+      }
+    },
+    {
+      "id": "s05_gazette",
+      "engine": "remotion",
+      "type": "pol_policy_gazette",
+      "durationSec": 3.0,
+      "transition": "whip",
+      "anchorText": "కానీ రెండు వేల ఇరవై ఒకటిలో",
+      "mood": "drive",
+      "props": {
+        "gazetteTag": "CANADA • CRIMINAL CODE",
+        "billTitle": "MAID LAW • 2016 → BILL C-7 (2021)",
+        "oldClause": "2016: Only if natural death is reasonably foreseeable.",
+        "newClause": "2021: Death no longer needs to be near. A serious, incurable illness or disability can qualify.",
+        "stampText": "ENACTED 2021"
+      }
+    },
+    {
+      "id": "s06_wheelchair",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "cut",
-      "anchorText": "నెలకి డిసేబిలిటీ",
+      "anchorText": "ఇప్పుడు చావు దగ్గరలో",
+      "mood": "tension",
       "props": {
-        "media": "assets/fetched/maid_dollars.jpg",
-        "kicker": "DISABILITY PENSION / MONTH",
-        "value": 1169,
-        "prefix": "$",
-        "label": "నెలకి వచ్చే పెన్షన్ ఇంతే",
+        "media": "assets/images/maid_wheelchair_corridor.jpg",
+        "kicker": "SINCE 2021",
+        "sticker": "జబ్బు, డిసేబిలిటీ ఉంటే చాలు",
+        "motion": "push_in"
+      }
+    },
+    {
+      "id": "s07_grid",
+      "engine": "remotion",
+      "type": "vox_population_grid",
+      "durationSec": 4.0,
+      "transition": "flash",
+      "anchorText": "ఫలితం?",
+      "mood": "reveal",
+      "props": {
+        "title": "ప్రతి 20 చావుల్లో 1",
+        "subtitle": "కెనడా, 2024",
+        "highlightCount": 5,
+        "highlightLabel": "MAID",
+        "legendText": "1 బొమ్మ = 1% చావులు",
+        "highlightColor": "#DC2626",
+        "baseColor": "#334155"
+      }
+    },
+    {
+      "id": "s08_16499",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3.4,
+      "transition": "cut",
+      "anchorText": "ఒక్క సంవత్సరంలో",
+      "props": {
+        "media": "assets/images/maid_beds_hall.jpg",
+        "kicker": "2024 • 5.1% OF ALL DEATHS",
+        "value": 16499,
+        "suffix": "మంది",
+        "label": "2016లో 1,018 → 2024లో 16,499",
         "from": "left"
       }
     },
     {
-      "id": "s06_doors",
+      "id": "s09_news",
       "engine": "remotion",
-      "type": "pro_broll",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "anchorText": "ఆరు నెలలు,",
-      "props": {
-        "image": "assets/fetched/maid_closed_door.jpg",
-        "kicker": "6 MONTHS • 10 AGENCIES",
-        "label": "ఒక్క తలుపు కూడా తెరుచుకోలేదు",
-        "motion": "push_in"
-      }
-    },
-    {
-      "id": "s07_ctv",
-      "engine": "remotion",
-      "type": "pro_news",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "anchorText": "అప్పుడు మెయిడ్",
-      "mood": "reveal",
-      "props": {
-        "publication": "CTV News",
-        "date": "2022",
-        "headline": "Woman nears assisted death after futile bid for affordable housing",
-        "highlightPhrase": "futile bid for affordable housing",
-        "kicker": "CTV NEWS • 2022"
-      }
-    },
-    {
-      "id": "s08_approved",
-      "engine": "remotion",
-      "type": "pro_broll",
-      "durationSec": 2.2,
-      "transition": "cut",
-      "anchorText": "ఇద్దరు డాక్టర్లు",
-      "props": {
-        "image": "assets/fetched/maid_doctor_form.jpg",
-        "kicker": "APPROVED",
-        "label": "ఇద్దరు డాక్టర్లు: ఓకే",
-        "motion": "push_in"
-      }
-    },
-    {
-      "id": "s09_maid",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 2.6,
+      "type": "doc_dark_news_quote_inset",
+      "durationSec": 3.6,
       "transition": "whip",
-      "anchorText": "మెయిడ్ అంటే",
+      "anchorText": "ఇంకా దారుణం...",
+      "mood": "tension",
       "props": {
-        "media": "assets/fetched/maid_corridor.jpg",
-        "kicker": "M.A.I.D.",
-        "label": "Medical Assistance in Dying"
+        "publication": "CTV NEWS",
+        "date": "2022",
+        "headline": "Woman with disabilities nears medically assisted death after futile bid for affordable housing",
+        "highlightPhrase": "futile bid for affordable housing",
+        "quoteText": "ఇల్లు లేక, డబ్బు లేక... MAID కి అప్లై",
+        "insetImage": "assets/images/maid_empty_room.jpg"
       }
     },
     {
-      "id": "s10_2016",
+      "id": "s10_swiss_map",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
-      "transition": "cut",
-      "anchorText": "రెండు వేల పదహారులో",
-      "props": {
-        "media": "assets/fetched/maid_parliament.jpg",
-        "kicker": "2016 LAW",
-        "sticker": "చావుకి దగ్గరగా ఉన్నవాళ్లకే",
-        "motion": "push_in"
-      }
-    },
-    {
-      "id": "s11_one_in_20",
-      "engine": "remotion",
-      "type": "pro_kinetic",
-      "durationSec": 3.0,
-      "transition": "flash",
-      "anchorText": "కానీ రెండు వేల ఇరవై నాలుగులో",
-      "mood": "reveal",
-      "props": {
-        "bgImage": "assets/fetched/maid_hospital_bed.jpg",
-        "lines": [
-          "2024లో కెనడాలో",
-          "ప్రతి 20 చావుల్లో",
-          "1 ఇదే!"
-        ],
-        "highlight": [
-          "1",
-          "ఇదే!"
-        ]
-      }
-    },
-    {
-      "id": "s12_16499",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "anchorText": "దాదాపు పదహారున్నర",
-      "props": {
-        "media": "assets/fetched/maid_hospital_bed.jpg",
-        "kicker": "2024 • 5.1% OF ALL DEATHS",
-        "value": 16499,
-        "suffix": "మంది",
-        "label": "ఒక్క సంవత్సరంలోనే",
-        "from": "right"
-      }
-    },
-    {
-      "id": "s13_swiss",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
+      "type": "pro_map",
+      "durationSec": 2.8,
       "transition": "whip",
       "anchorText": "స్విట్జర్లాండ్ ఇంకో",
       "mood": "drive",
       "props": {
-        "media": "assets/fetched/maid_swiss.jpg",
+        "look": "dark",
         "kicker": "SWITZERLAND",
-        "sticker": "విదేశీయులకి కూడా అనుమతి",
-        "motion": "pan_left"
-      }
-    },
-    {
-      "id": "s14_500",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 2.4,
-      "transition": "cut",
-      "anchorText": "ప్రతి సంవత్సరం ఐదు",
-      "props": {
-        "media": "assets/fetched/maid_airplane.jpg",
-        "kicker": "EVERY YEAR, FROM ABROAD",
-        "value": 500,
-        "suffix": "+",
-        "label": "ఏటా విదేశాల నుంచి",
-        "from": "left"
-      }
-    },
-    {
-      "id": "s15_flight",
-      "engine": "remotion",
-      "type": "pro_broll",
-      "durationSec": 2.2,
-      "transition": "cut",
-      "anchorText": "చావడానికే ఫ్లైట్",
-      "props": {
-        "image": "assets/fetched/maid_airplane.jpg",
-        "label": "చావడానికే ఫ్లైట్ టికెట్",
-        "motion": "drift_up"
-      }
-    },
-    {
-      "id": "s16_poor",
-      "engine": "remotion",
-      "type": "pro_broll",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "anchorText": "పేదవాడికి ఇల్లు,",
-      "mood": "tension",
-      "props": {
-        "image": "assets/fetched/maid_homeless_tent.jpg",
-        "label": "ఇల్లు? వైద్యం? ఇవ్వలేరు",
-        "motion": "push_in"
-      }
-    },
-    {
-      "id": "s17_free",
-      "engine": "remotion",
-      "type": "pro_kinetic",
-      "durationSec": 2.4,
-      "transition": "flash",
-      "anchorText": "చావుని మాత్రం",
-      "props": {
-        "bgImage": "assets/fetched/maid_corridor.jpg",
-        "lines": [
-          "చావు మాత్రం",
-          "FREE!"
+        "sticker": "విదేశీయులకి కూడా పర్మిషన్",
+        "camera": [
+          {
+            "lon": -35,
+            "lat": 48,
+            "zoom": 1.6,
+            "atSec": 0
+          },
+          {
+            "lon": 8.2,
+            "lat": 46.8,
+            "zoom": 14,
+            "atSec": 1.9
+          }
         ],
-        "highlight": [
-          "FREE!"
+        "routes": [
+          {
+            "from": [
+              -79.38,
+              43.65
+            ],
+            "to": [
+              8.54,
+              47.37
+            ],
+            "atSec": 0.2,
+            "durSec": 1.5,
+            "color": "#F5C518"
+          }
+        ],
+        "outlines": [
+          {
+            "name": "Switzerland",
+            "kind": "country",
+            "label": "స్విట్జర్లాండ్",
+            "atSec": 1.6,
+            "fit": false,
+            "color": "#DC2626"
+          }
+        ],
+        "pins": [
+          {
+            "lon": 8.54,
+            "lat": 47.37,
+            "label": "Zurich",
+            "atSec": 2.0
+          }
         ]
       }
     },
     {
-      "id": "s18_loop",
+      "id": "s11_500",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "ఏటా ఐదు వందల",
+      "props": {
+        "media": "assets/images/maid_alps_plane.jpg",
+        "kicker": "EVERY YEAR • FROM ABROAD",
+        "value": 500,
+        "suffix": "+ మంది",
+        "label": "విదేశాల నుంచి స్విట్జర్లాండ్‌కి",
+        "from": "right"
+      }
+    },
+    {
+      "id": "s12_ticket",
+      "engine": "remotion",
+      "type": "travel_boarding_postcard",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "చావడానికే ఫ్లైట్",
+      "mood": "tension",
+      "props": {
+        "passLabel": "ONE-WAY TICKET",
+        "fromCity": "ANYWHERE",
+        "fromCode": "???",
+        "toCity": "ZURICH",
+        "toCode": "ZRH",
+        "flightNo": "NO RETURN",
+        "durationLabel": "ONE WAY • NO RETURN",
+        "stampTag": "FINAL TRIP",
+        "stampYear": "2026",
+        "footerMeta": "RETURN: NONE"
+      }
+    },
+    {
+      "id": "s13_offer",
+      "engine": "remotion",
+      "type": "iman_icon_vs_grid",
+      "durationSec": 3.0,
+      "transition": "flash",
+      "anchorText": "పేదవాడికి ఇల్లు,",
+      "mood": "tension",
+      "props": {
+        "title": "పేదవాడికి గవర్నమెంట్ ఇచ్చేది?",
+        "badItems": [
+          "ఇల్లు",
+          "వైద్యం"
+        ],
+        "goodItems": [
+          "చావు: FREE"
+        ]
+      }
+    },
+    {
+      "id": "s14_free",
+      "engine": "remotion",
+      "type": "crimson_puppeteer_noir",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "చావుని మాత్రం",
+      "props": {
+        "badge": "GOVT OFFER",
+        "title": "FREE",
+        "subtitle": "చావు మాత్రం ఫ్రీ"
+      }
+    },
+    {
+      "id": "s15_loop",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 2.6,
@@ -495,7 +408,7 @@
       "anchorText": "ఇది కరుణా?",
       "mood": "calm",
       "props": {
-        "media": "assets/fetched/maid_wheelchair_window.jpg",
+        "media": "assets/images/maid_hook_bed.jpg",
         "kicker": "CANADA • MAID",
         "sticker": "కరుణా? లేక మర్డరా?",
         "motion": "push_in"
