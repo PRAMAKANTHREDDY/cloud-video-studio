@@ -82,142 +82,246 @@
   "scenes": [
     {
       "id": "s01_hook",
-      "type": "pro_hook",
+      "engine": "remotion",
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "tension",
       "props": {
         "video": "assets/videos/nl_chess_hd.mp4",
-        "speed": 0.8,
-        "motion": "push_in",
-        "kicker": "NEURALINK",
-        "title": "ఆలోచనతోనే చెస్!",
-        "highlight": [
-          "చెస్!"
+        "credit": "Video: Neuralink",
+        "stripTop": 0.09,
+        "strips": [
+          {
+            "text": "ఆలోచనతోనే చెస్!",
+            "atSec": 0.05,
+            "highlight": [
+              "చెస్!"
+            ]
+          }
         ],
-        "sourceCredit": "Video: Neuralink",
-        "statAtSec": 0.2
-      },
-      "mood": "tension",
-      "transition": "cut",
-      "engine": "remotion",
-      "durationSec": 4.5
+        "punch": [
+          {
+            "atSec": 1.4,
+            "scale": 1.12
+          }
+        ],
+        "circle": {
+          "x": 0.45,
+          "y": 0.27,
+          "r": 0.17,
+          "atSec": 1.0,
+          "label": "మౌస్ లేదు!"
+        }
+      }
     },
     {
       "id": "s02_noland",
-      "type": "pro_broll",
-      "anchorText": "పేరు నోలాండ్",
+      "engine": "remotion",
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "calm",
       "props": {
         "video": "assets/videos/nl_noland_face_hd.mp4",
-        "speed": 0.8,
-        "motion": "push_in",
-        "kicker": "నోలాండ్ ఆర్బా",
-        "label": "2016 ప్రమాదం • పక్షవాతం",
-        "highlight": [
-          "2016"
+        "credit": "Video: Neuralink",
+        "strips": [
+          {
+            "text": "నోలాండ్ ఆర్బా",
+            "atSec": 0.15,
+            "color": "#FBF7EE"
+          },
+          {
+            "text": "2016: పక్షవాతం",
+            "atSec": 2.6,
+            "highlight": [
+              "2016:"
+            ]
+          }
         ],
-        "sourceCredit": "Video: Neuralink"
+        "circle": {
+          "x": 0.6,
+          "y": 0.33,
+          "r": 0.15,
+          "atSec": 0.5
+        },
+        "punch": [
+          {
+            "atSec": 2.6,
+            "scale": 1.1
+          }
+        ]
       },
-      "mood": "calm",
-      "engine": "remotion",
-      "durationSec": 4.5,
-      "transition": "cut"
+      "anchorText": "పేరు నోలాండ్"
     },
     {
       "id": "s03_chip",
-      "type": "pro_broll",
-      "anchorText": "ఎనిమిదేళ్ల తర్వాత",
+      "engine": "remotion",
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "reveal",
       "props": {
         "video": "assets/videos/nl_chip_still.mp4",
-        "speed": 1,
-        "motion": "push_in",
-        "kicker": "జనవరి 2024",
-        "label": "చిప్ + 64 దారాలు",
-        "highlight": [
-          "64"
+        "credit": "Video: Neuralink",
+        "strips": [
+          {
+            "text": "జనవరి 2024: మెదడులో చిప్",
+            "atSec": 0.2,
+            "highlight": [
+              "చిప్"
+            ]
+          },
+          {
+            "text": "64 దారాలు",
+            "atSec": 3.6,
+            "highlight": [
+              "64"
+            ],
+            "color": "#FBF7EE"
+          }
         ],
-        "sourceCredit": "Video: Neuralink"
+        "threads": {
+          "x": 0.5,
+          "y": 0.46,
+          "count": 64,
+          "atSec": 3.6,
+          "len": 0.9
+        }
       },
-      "mood": "reveal",
-      "engine": "remotion",
-      "durationSec": 4.5,
-      "transition": "cut"
+      "anchorText": "ఎనిమిదేళ్ల తర్వాత"
     },
     {
       "id": "s04_robot",
       "engine": "remotion",
-      "type": "pro_broll",
-      "anchorText": "ఆ దారాలను",
+      "type": "pro_vox",
       "durationSec": 4.5,
       "transition": "cut",
       "mood": "drive",
       "props": {
         "video": "assets/videos/nl_robot_inset.mp4",
-        "speed": 1,
-        "motion": "none",
-        "fit": "cover",
-        "kicker": "రోబో సర్జరీ",
-        "label": "1,024 ఎలక్ట్రోడ్లు",
-        "highlight": [
-          "1,024"
+        "credit": "Video: Neuralink",
+        "iris": true,
+        "strips": [
+          {
+            "text": "డాక్టర్ కాదు, రోబో!",
+            "atSec": 0.9,
+            "highlight": [
+              "రోబో!"
+            ]
+          },
+          {
+            "text": "1,024 ఎలక్ట్రోడ్లు",
+            "atSec": 3.0,
+            "highlight": [
+              "1,024"
+            ],
+            "color": "#FBF7EE"
+          }
         ],
-        "sourceCredit": "Video: Neuralink"
-      }
+        "punch": [
+          {
+            "atSec": 0.9,
+            "scale": 1.12
+          }
+        ]
+      },
+      "anchorText": "ఆ దారాలను"
     },
     {
       "id": "s05_telepathy",
-      "type": "pro_broll",
-      "anchorText": "మెదడు సిగ్నల్స్‌ని",
+      "engine": "remotion",
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "reveal",
       "props": {
         "video": "assets/videos/nl_chess_screen_hd.mp4",
-        "speed": 0.8,
-        "motion": "push_in",
-        "kicker": "TELEPATHY",
-        "label": "ఆలోచనే మౌస్",
-        "highlight": [
-          "ఆలోచనే"
+        "credit": "Video: Neuralink",
+        "punch": [
+          {
+            "atSec": 0.1,
+            "scale": 1.08
+          }
         ],
-        "sourceCredit": "Video: Neuralink"
+        "masked": {
+          "text": "TELEPATHY",
+          "atSec": 2.4,
+          "sub": "ఆలోచనే మౌస్"
+        }
       },
-      "mood": "reveal",
-      "engine": "remotion",
-      "durationSec": 4.5,
-      "transition": "cut"
+      "anchorText": "మెదడు సిగ్నల్స్‌ని"
     },
     {
       "id": "s06_twist",
-      "type": "pro_stat",
-      "anchorText": "కానీ, ఇక్కడే",
-      "props": {
-        "value": 15,
-        "suffix": "%",
-        "label": "దారాలే మిగిలినయ్",
-        "context": "85% దారాలు జారిపోయినయ్",
-        "barPercent": 15,
-        "bgImage": "assets/videos/nl_chip_still.mp4"
-      },
-      "mood": "tension",
-      "transition": "glitch",
       "engine": "remotion",
-      "durationSec": 4.5
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "glitch",
+      "mood": "tension",
+      "props": {
+        "video": "assets/videos/nl_chip_still.mp4",
+        "grayscaleAtSec": 0,
+        "darken": 0.55,
+        "stripTop": 0.08,
+        "strips": [
+          {
+            "text": "కానీ... ట్విస్ట్!",
+            "atSec": 0.05,
+            "color": "#B8312A",
+            "highlight": [
+              "ట్విస్ట్!"
+            ]
+          }
+        ],
+        "threads": {
+          "x": 0.5,
+          "y": 0.25,
+          "count": 40,
+          "atSec": 0.0,
+          "retractAtSec": 1.6,
+          "keep": 0.15,
+          "len": 0.6
+        },
+        "bar": {
+          "from": 100,
+          "to": 15,
+          "atSec": 2.6,
+          "label": "మిగిలిన దారాలు"
+        }
+      },
+      "anchorText": "కానీ, ఇక్కడే"
     },
     {
       "id": "s07_map",
+      "engine": "remotion",
       "type": "pro_map",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "drive",
       "anchorText": "సాఫ్ట్‌వేర్ మార్చి",
       "props": {
-        "look": "dark",
+        "look": "paper",
         "kicker": "30+ మంది",
         "sticker": "30+",
         "camera": [
           {
-            "lon": -60,
-            "lat": 40,
-            "zoom": 0.92,
+            "lon": 78,
+            "lat": 20,
+            "zoom": 1.0,
             "atSec": 0
           },
           {
-            "lon": -70,
+            "lon": -98,
+            "lat": 40,
+            "zoom": 1.55,
+            "atSec": 1.8
+          },
+          {
+            "lon": -60,
             "lat": 45,
-            "zoom": 1.1,
-            "atSec": 6
+            "zoom": 1.0,
+            "atSec": 4.4
           }
         ],
         "outlines": [
@@ -225,7 +329,7 @@
             "name": "United States of America",
             "kind": "country",
             "label": "అమెరికా",
-            "atSec": 0.8,
+            "atSec": 1.6,
             "fit": false,
             "color": "#F2C230"
           },
@@ -233,7 +337,7 @@
             "name": "Canada",
             "kind": "country",
             "label": "కెనడా",
-            "atSec": 1.8,
+            "atSec": 2.6,
             "fit": false,
             "color": "#B8312A"
           },
@@ -241,94 +345,155 @@
             "name": "United Kingdom",
             "kind": "country",
             "label": "బ్రిటన్",
-            "atSec": 2.8,
+            "atSec": 3.4,
             "fit": false,
-            "color": "#F2C230"
+            "color": "#14213D"
           }
         ],
         "pins": [
           {
             "lon": -112.07,
             "lat": 33.45,
-            "label": "ఫీనిక్స్",
-            "atSec": 1.2
+            "atSec": 1.9
           },
           {
             "lon": -79.39,
             "lat": 43.66,
-            "label": "టొరంటో",
-            "atSec": 2.2
+            "atSec": 2.8
           },
           {
             "lon": -0.13,
             "lat": 51.52,
-            "label": "లండన్",
-            "atSec": 3.2
+            "atSec": 3.6
+          }
+        ],
+        "routes": [
+          {
+            "from": [
+              -112.07,
+              33.45
+            ],
+            "to": [
+              -79.39,
+              43.66
+            ],
+            "atSec": 2.2,
+            "durSec": 0.8,
+            "color": "#B8312A"
+          },
+          {
+            "from": [
+              -79.39,
+              43.66
+            ],
+            "to": [
+              -0.13,
+              51.52
+            ],
+            "atSec": 3.0,
+            "durSec": 0.9,
+            "color": "#14213D"
           }
         ]
-      },
-      "mood": "drive",
-      "engine": "remotion",
-      "durationSec": 4.5,
-      "transition": "cut"
+      }
     },
     {
       "id": "s08_fda",
       "engine": "remotion",
-      "type": "pro_broll",
-      "anchorText": "ఈ నవంబర్‌లో",
+      "type": "pro_vox",
       "durationSec": 4.5,
       "transition": "cut",
       "mood": "reveal",
       "props": {
         "video": "assets/videos/nl_participant_crop.mp4",
+        "credit": "Video: Neuralink",
         "speed": 0.9,
-        "motion": "push_in",
-        "fit": "cover",
-        "kicker": "నవంబర్ 2026",
-        "label": "FDA ఓకే: ALS పెద్ద ట్రయల్",
-        "highlight": [
-          "FDA"
+        "strips": [
+          {
+            "text": "నవంబర్ 2026",
+            "atSec": 0.1,
+            "color": "#FBF7EE"
+          }
         ],
-        "sourceCredit": "Video: Neuralink"
-      }
+        "stamp": {
+          "text": "FDA OK",
+          "atSec": 1.2,
+          "sub": "ALS పెద్ద ట్రయల్"
+        }
+      },
+      "anchorText": "ఈ నవంబర్‌లో"
     },
     {
       "id": "s09_animals",
-      "type": "pro_broll",
-      "anchorText": "కానీ దీని వెనకాల",
+      "engine": "remotion",
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "tension",
       "props": {
         "video": "assets/videos/nl_monkey.mp4",
+        "credit": "Video: Neuralink",
         "speed": 0.8,
-        "motion": "push_in",
-        "kicker": "రాయిటర్స్, 2022",
-        "label": "1,500 జంతువులు చనిపోయినయ్",
-        "highlight": [
-          "1,500"
+        "grayscaleAtSec": 0.6,
+        "darken": 0.35,
+        "strips": [
+          {
+            "text": "1,500 జంతువులు చనిపోయినయ్",
+            "atSec": 0.3,
+            "highlight": [
+              "1,500"
+            ]
+          },
+          {
+            "text": "రాయిటర్స్ రిపోర్ట్, 2022",
+            "atSec": 1.0,
+            "color": "#FBF7EE"
+          }
         ],
-        "sourceCredit": "Video: Neuralink"
+        "grid": {
+          "rows": 10,
+          "cols": 10,
+          "atSec": 1.4,
+          "fadeSec": 3.0,
+          "label": "ఒక్క చుక్క = 15 జంతువులు"
+        }
       },
-      "mood": "tension",
-      "engine": "remotion",
-      "durationSec": 4.5,
-      "transition": "cut"
+      "anchorText": "కానీ దీని వెనకాల"
     },
     {
       "id": "s10_cta",
-      "type": "pro_cta",
-      "anchorText": "నోలాండ్ ఇప్పుడు",
-      "props": {
-        "image": "assets/videos/nl_noland_smile_hd.mp4",
-        "question": "మీ మెదడులో చిప్ పెట్టుకుంటరా?",
-        "highlight": [
-          "చిప్"
-        ],
-        "commentPrompt": "YES / NO కామెంట్ చేయండ్రి"
-      },
-      "mood": "calm",
       "engine": "remotion",
+      "type": "pro_vox",
       "durationSec": 4.5,
-      "transition": "cut"
+      "transition": "cut",
+      "mood": "calm",
+      "props": {
+        "video": "assets/videos/nl_noland_smile_hd.mp4",
+        "credit": "Video: Neuralink",
+        "strips": [
+          {
+            "text": "మళ్లీ కాలేజీకి!",
+            "atSec": 0.2,
+            "highlight": [
+              "కాలేజీకి!"
+            ]
+          },
+          {
+            "text": "మీ మెదడులో చిప్ పెట్టుకుంటరా?",
+            "atSec": 2.4,
+            "highlight": [
+              "చిప్"
+            ],
+            "color": "#FBF7EE"
+          }
+        ],
+        "split": {
+          "left": "YES",
+          "right": "NO",
+          "atSec": 3.2
+        }
+      },
+      "anchorText": "నోలాండ్ ఇప్పుడు"
     }
   ]
 }

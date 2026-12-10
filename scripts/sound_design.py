@@ -180,6 +180,7 @@ TYPE_MOOD = {
     "pro_typed": "tension",
     "pro_map": "calm",
     "pro_stat": "drive",
+    "pro_vox": "drive",
     "pro_compare": "drive",
     "pro_news": "tension",
     "pro_timeline": "calm",
@@ -333,6 +334,27 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             for r in props.get("rings") or []:
                 if isinstance(r, dict):
                     add("hit", t0 + float(r.get("atSec", 0.8)), 0.6)
+        elif typ == "pro_vox":
+            for st in props.get("strips") or []:
+                add("hit", t0 + float(st.get("atSec", 0.1)) + 0.05, 0.75)
+            for pc in props.get("punch") or []:
+                add("whoosh", t0 + float(pc.get("atSec", 0)) - 0.12, 0.6)
+            if props.get("circle"):
+                add("scribble", t0 + float(props["circle"].get("atSec", 0.4)), 0.8)
+            if props.get("threads"):
+                add("riser", t0 + float(props["threads"].get("atSec", 0.3)), 0.5)
+                if props["threads"].get("retractAtSec") is not None:
+                    add("glitch", t0 + float(props["threads"]["retractAtSec"]), 0.8)
+            if props.get("bar"):
+                add("boom", t0 + float(props["bar"].get("atSec", 0.6)) + 1.0, 0.9)
+            if props.get("stamp"):
+                add("boom", t0 + float(props["stamp"].get("atSec", 0.4)) + 0.1, 0.9)
+            if props.get("grid"):
+                add("heartbeat", t0 + float(props["grid"].get("atSec", 0.8)), 0.8)
+            if props.get("masked"):
+                add("whoosh", t0 + float(props["masked"].get("atSec", 0.3)), 0.7)
+            if props.get("split"):
+                add("pop", t0 + float(props["split"].get("atSec", 0.3)) + 0.1, 0.8)
         elif typ == "pro_mystery":
             add("heartbeat", t0 + 0.1, 0.7) if "heartbeat" in SFX_RECIPES else add("riser", t0 + 0.1, 0.6)
             if props.get("revealAtSec") is not None:

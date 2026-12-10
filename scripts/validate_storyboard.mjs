@@ -26,6 +26,7 @@ const PRO_TYPES = [
   "pro_ticker",
   "pro_typed",
   "pro_map",
+  "pro_vox",
   "pro_cold_open",
   "pro_proof_headline",
   "pro_atlas_zoom",

@@ -12,6 +12,7 @@ import { ProCallout, ProGlitch, ProMontage, ProSplitReveal, ProZoomThrough } fro
 import { FxLayer } from "../core/Fx";
 import { ProCards, ProFullbleed, ProPopout, ProStatCard, ProVersus, ProWindow } from "./EditorialStyles";
 import { ProMap } from "./MapStyles";
+import { VoxSkill } from "./VoxSkill";
 import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHooks";
 import { ProArchiveCollage, ProAtlasZoom, ProColdOpen, ProFreezeIntro, ProGridPick, ProMarkerSpotlight, ProPollEnder, ProProofHeadline, ProRedacted, ProStatSlam, ProThenNow, ProTimelineScrub } from "./CreatorStyles";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
@@ -22,6 +23,7 @@ import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./Ph
  */
 export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_hook: ProHook,
+  pro_vox: VoxSkill,
   pro_broll: ProBroll,
   pro_cutout: ProCutout,
   pro_kinetic: ProKinetic,
