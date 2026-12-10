@@ -42,3 +42,4 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 ## Process
 - [ ] Use the installed skills for real (vox-explainer, motion-effects, animated-chart, remotion-maps); say which shot uses which. Template-only edits look basic.
 - [ ] One render per round. Frame-check before sending; list any remaining flaw in the message.
+- [ ] Cut-outs are sized by HEIGHT inside the free area; the head is always fully in frame. Check the first frame of the shot is not empty.
