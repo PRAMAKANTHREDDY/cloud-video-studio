@@ -11,6 +11,13 @@ CLIPS = [  # name, YouTube id, start second (picked from frame sheets), length 6
 ]
 out = pathlib.Path("assets/videos"); out.mkdir(parents=True, exist_ok=True)
 failed = []
+# YouTube "confirm you're not a bot": pass a browser you're signed in to YouTube with, e.g.
+#   python tools/fetch_neuralink_clips.py firefox      (or: edge, chrome; close that browser first)
+#   python tools/fetch_neuralink_clips.py cookies.txt  (a cookies file exported from the browser)
+AUTH = []
+if len(sys.argv) > 1:
+    a = sys.argv[1]
+    AUTH = ["--cookies", a] if a.lower().endswith(".txt") else ["--cookies-from-browser", a]
 for name, vid, start in CLIPS:
     dst = out / f"{name}.mp4"
     if dst.exists() and dst.stat().st_size > 50_000:
@@ -24,7 +31,7 @@ for name, vid, start in CLIPS:
         # try a section download first, then the whole video (some videos refuse sections)
         cmds = [["--download-sections", f"*{start}-{start + 7}", "--force-keyframes-at-cuts"], []]
         for extra in cmds:
-            r = subprocess.run([sys.executable, "-m", "yt_dlp", "-f", fmt, *extra, "-o", str(src) + ".%(ext)s",
+            r = subprocess.run([sys.executable, "-m", "yt_dlp", *AUTH, "-f", fmt, *extra, "-o", str(src) + ".%(ext)s",
                                 "--force-overwrites", "--no-part", url])
             got = sorted(out.glob(f"_{name}_src{k}.*"))
             if r.returncode != 0 or not got:
