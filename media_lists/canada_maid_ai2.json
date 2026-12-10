@@ -1,22 +1,86 @@
 {
-  "aspect": "9:16",
-  "style": "Cinematic documentary film still, photorealistic with painterly grade, dark moody palette of deep navy, charcoal and black with crimson red accents and one warm practical light source, strong chiaroscuro, shallow depth of field, anamorphic lens, film grain. No text, no letters, no numbers, no logos, no watermark. No visible faces. Nothing graphic, no needles, no medical procedures. Vertical 9:16 composition, main subject in the upper two thirds.",
-  "images": [
-    {"out": "ai_out/maid_closeup_hands.jpg", "seed": 11, "prompt": "Extreme close-up of tired elderly hands clasped together on a hospital blanket, a white hospital wristband on the wrist, cold window light."},
-    {"out": "ai_out/maid_parliament_night.jpg", "seed": 12, "prompt": "Parliament Hill in Ottawa at night, the gothic Peace Tower lit from below, heavy storm clouds, crimson glow in the sky, low dramatic angle."},
-    {"out": "ai_out/maid_red_stamp.jpg", "seed": 13, "prompt": "A heavy red rubber stamp slamming down onto an official paper file on a dark wooden desk, motion blur, ink splash, dramatic top light."},
-    {"out": "ai_out/maid_monitor_hand.jpg", "seed": 14, "prompt": "An old person's hand resting on white hospital sheets next to a heart monitor glowing green in a very dark room at night."},
-    {"out": "ai_out/maid_wheelchair_window.jpg", "seed": 15, "prompt": "An empty wheelchair facing a tall window in a dim, bare room, grey winter light falling across the floor, dust in the air."},
-    {"out": "ai_out/maid_cane_room.jpg", "seed": 16, "prompt": "A wooden walking cane leaning against a peeling wall in a dark, cramped apartment, a single lamp, pill bottles on a small table."},
-    {"out": "ai_out/maid_beds_rows.jpg", "seed": 17, "prompt": "A vast dark hospital ward with long rows of empty white hospital beds, all neatly made, a single crimson light beam from a high window."},
-    {"out": "ai_out/maid_eviction_door.jpg", "seed": 18, "prompt": "Close-up of an apartment door in a dim hallway with an official notice taped on it, a padlock on the handle, harsh overhead light."},
-    {"out": "ai_out/maid_tent_bridge.jpg", "seed": 19, "prompt": "A small tent under a concrete city bridge in a snowy Canadian winter night, orange street light, seen from a distance, no people visible."},
-    {"out": "ai_out/maid_zurich_night.jpg", "seed": 20, "prompt": "Zurich old town at night beside the Limmat river, church spires, cold mist over the water, lights reflected, moody and quiet."},
-    {"out": "ai_out/maid_airport_gate.jpg", "seed": 21, "prompt": "An almost empty airport departure gate at night, one lone traveler seen from far behind holding a small suitcase, looking at a plane through the big window."},
-    {"out": "ai_out/maid_plane_window.jpg", "seed": 22, "prompt": "View through an airplane window at night, moonlit clouds below, the wing tip light glowing red, reflection of a dim cabin."},
-    {"out": "ai_out/maid_cardboard_bed.jpg", "seed": 23, "prompt": "A flattened cardboard box bed and a thin blanket on a snowy city sidewalk at night, a shop's neon reflecting in the slush, nobody there."},
-    {"out": "ai_out/maid_waiting_room.jpg", "seed": 24, "prompt": "An overcrowded hospital emergency waiting room, rows of plastic chairs, blurred silhouettes of people waiting, cold fluorescent light, a clock on the wall."},
-    {"out": "ai_out/maid_gift_form.jpg", "seed": 25, "prompt": "A single white paper form tied with a shiny red gift ribbon and bow, lying alone on a steel table under a hard spotlight in a dark room, ironic and eerie."},
-    {"out": "ai_out/maid_justice_scale.jpg", "seed": 26, "prompt": "A brass scale of justice standing in a dark empty courtroom, one side tipped, crimson light from behind, dust in the air."}
-  ]
+ "aspect": "9:16",
+ "style": "cinematic documentary film still, photorealistic, dark moody navy and black with crimson accents, one warm light, chiaroscuro, shallow depth of field, film grain, no text, no faces, vertical",
+ "images": [
+  {
+   "out": "ai_out/maid_closeup_hands.jpg",
+   "seed": 11,
+   "prompt": "Extreme close-up of tired elderly hands clasped together on a hospital blanket, a white hospital wristband on the wrist, cold window light."
+  },
+  {
+   "out": "ai_out/maid_parliament_night.jpg",
+   "seed": 12,
+   "prompt": "Parliament Hill in Ottawa at night, the gothic Peace Tower lit from below, heavy storm clouds, crimson glow in the sky, low dramatic angle."
+  },
+  {
+   "out": "ai_out/maid_red_stamp.jpg",
+   "seed": 13,
+   "prompt": "A heavy red rubber stamp slamming down onto an official paper file on a dark wooden desk, motion blur, ink splash, dramatic top light."
+  },
+  {
+   "out": "ai_out/maid_monitor_hand.jpg",
+   "seed": 14,
+   "prompt": "An old person's hand resting on white hospital sheets next to a heart monitor glowing green in a very dark room at night."
+  },
+  {
+   "out": "ai_out/maid_wheelchair_window.jpg",
+   "seed": 15,
+   "prompt": "An empty wheelchair facing a tall window in a dim, bare room, grey winter light falling across the floor, dust in the air."
+  },
+  {
+   "out": "ai_out/maid_cane_room.jpg",
+   "seed": 16,
+   "prompt": "A wooden walking cane leaning against a peeling wall in a dark, cramped apartment, a single lamp, pill bottles on a small table."
+  },
+  {
+   "out": "ai_out/maid_beds_rows.jpg",
+   "seed": 17,
+   "prompt": "A vast dark hospital ward with long rows of empty white hospital beds, all neatly made, a single crimson light beam from a high window."
+  },
+  {
+   "out": "ai_out/maid_eviction_door.jpg",
+   "seed": 18,
+   "prompt": "Close-up of an apartment door in a dim hallway with an official notice taped on it, a padlock on the handle, harsh overhead light."
+  },
+  {
+   "out": "ai_out/maid_tent_bridge.jpg",
+   "seed": 19,
+   "prompt": "A small tent under a concrete city bridge in a snowy Canadian winter night, orange street light, seen from a distance, no people visible."
+  },
+  {
+   "out": "ai_out/maid_zurich_night.jpg",
+   "seed": 20,
+   "prompt": "Zurich old town at night beside the Limmat river, church spires, cold mist over the water, lights reflected, moody and quiet."
+  },
+  {
+   "out": "ai_out/maid_airport_gate.jpg",
+   "seed": 21,
+   "prompt": "An almost empty airport departure gate at night, one lone traveler seen from far behind holding a small suitcase, looking at a plane through the big window."
+  },
+  {
+   "out": "ai_out/maid_plane_window.jpg",
+   "seed": 22,
+   "prompt": "View through an airplane window at night, moonlit clouds below, the wing tip light glowing red, reflection of a dim cabin."
+  },
+  {
+   "out": "ai_out/maid_cardboard_bed.jpg",
+   "seed": 23,
+   "prompt": "A flattened cardboard box bed and a thin blanket on a snowy city sidewalk at night, a shop's neon reflecting in the slush, nobody there."
+  },
+  {
+   "out": "ai_out/maid_waiting_room.jpg",
+   "seed": 24,
+   "prompt": "An overcrowded hospital emergency waiting room, rows of plastic chairs, blurred silhouettes of people waiting, cold fluorescent light, a clock on the wall."
+  },
+  {
+   "out": "ai_out/maid_gift_form.jpg",
+   "seed": 25,
+   "prompt": "A single white paper form tied with a shiny red gift ribbon and bow, lying alone on a steel table under a hard spotlight in a dark room, ironic and eerie."
+  },
+  {
+   "out": "ai_out/maid_justice_scale.jpg",
+   "seed": 26,
+   "prompt": "A brass scale of justice standing in a dark empty courtroom, one side tipped, crimson light from behind, dust in the air."
+  }
+ ]
 }

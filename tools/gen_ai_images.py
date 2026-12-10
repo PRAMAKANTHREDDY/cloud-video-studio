@@ -52,7 +52,7 @@ def generate_pollinations(prompt: str, aspect: str, seed: int) -> bytes:
     import urllib.request
     w, h = (1080, 1920) if aspect == "9:16" else (1920, 1080)
     last = None
-    for attempt in range(4):
+    for attempt in range(8):
         url = (
             "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1800])
             + f"?width={w}&height={h}&model=flux&nologo=true&enhance=false&private=true&seed={seed + attempt}"
@@ -68,7 +68,7 @@ def generate_pollinations(prompt: str, aspect: str, seed: int) -> bytes:
         except Exception as exc:  # noqa: BLE001
             last = exc
             print(f"   pollinations attempt {attempt + 1} failed: {exc}", flush=True)
-        time.sleep(20)
+        time.sleep(25)
     raise RuntimeError(f"pollinations failed: {last}")
 
 
