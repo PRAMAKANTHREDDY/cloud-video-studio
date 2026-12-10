@@ -105,7 +105,7 @@
         ],
         "target": [
           0.5,
-          0.3
+          0.5
         ]
       },
       "anchorText": "కెనడాలో అయితే...",
@@ -246,6 +246,7 @@
       "durationSec": 2.6,
       "transition": "zoom",
       "props": {
+        "image": "assets/images/maid_candles.jpg",
         "value": 5.1,
         "decimals": 1,
         "suffix": "%",
