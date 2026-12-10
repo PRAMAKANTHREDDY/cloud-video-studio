@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "బుద్ధుడు 2 ఏళ్లు నీళ్ల అడుగున! | Hussain Sagar",
+    "title": "చావుకి గవర్నమెంట్ పర్మిషన్! | Canada MAID Law",
     "language": "te",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "voiceSource": "parts",
+    "voiceSource": "tts",
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": true,
-    "voiceSpeed": 1.0,
+    "voiceSpeed": 1.05,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35,
     "bgMusic": "",
@@ -25,7 +25,164 @@
     },
     "progressBar": true,
     "burnCaptions": false,
-    "media": [],
+    "media": [
+      {
+        "kind": "image_search",
+        "query": "woman wheelchair window silhouette",
+        "out": "assets/fetched/maid_wheelchair_window.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "a person in a wheelchair seen from behind or in silhouette near a window, moody"
+      },
+      {
+        "kind": "image_search",
+        "query": "small apartment building windows night",
+        "out": "assets/fetched/maid_apartment.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "an apartment building or small home exterior"
+      },
+      {
+        "kind": "image_search",
+        "query": "dark empty hospital corridor",
+        "out": "assets/fetched/maid_corridor.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "an empty hospital corridor, dim and moody"
+      },
+      {
+        "kind": "image_search",
+        "query": "Toronto skyline CN Tower",
+        "out": "assets/fetched/maid_toronto.jpg",
+        "provider": "wikimedia,pexels,pixabay,openverse",
+        "orientation": "any",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "Toronto city skyline with the CN Tower"
+      },
+      {
+        "kind": "image_search",
+        "query": "Canadian dollar bills",
+        "out": "assets/fetched/maid_dollars.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "Canadian banknotes / money"
+      },
+      {
+        "kind": "image_search",
+        "query": "closed door dark hallway",
+        "out": "assets/fetched/maid_closed_door.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "a closed door in a dim hallway"
+      },
+      {
+        "kind": "image_search",
+        "query": "doctor signing medical form",
+        "out": "assets/fetched/maid_doctor_form.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "a doctor's hand signing a paper form or document, no visible patient"
+      },
+      {
+        "kind": "image_search",
+        "query": "Parliament of Canada Centre Block Ottawa",
+        "out": "assets/fetched/maid_parliament.jpg",
+        "provider": "wikimedia,openverse,pexels,pixabay",
+        "orientation": "any",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "Parliament buildings in Ottawa, Canada"
+      },
+      {
+        "kind": "image_search",
+        "query": "empty hospital bed dark room",
+        "out": "assets/fetched/maid_hospital_bed.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "an empty hospital bed in a room, no people"
+      },
+      {
+        "kind": "image_search",
+        "query": "Zurich Switzerland city river",
+        "out": "assets/fetched/maid_swiss.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "any",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "Zurich or a Swiss city / Swiss Alps scenery"
+      },
+      {
+        "kind": "image_search",
+        "query": "airplane window night flight",
+        "out": "assets/fetched/maid_airplane.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "view out of an airplane window or an airplane in flight"
+      },
+      {
+        "kind": "image_search",
+        "query": "homeless tent city street winter",
+        "out": "assets/fetched/maid_homeless_tent.jpg",
+        "provider": "pexels,pixabay,wikimedia,openverse",
+        "orientation": "portrait",
+        "minWidth": 1000,
+        "optional": true,
+        "fallback": [
+          "assets/images/bg_dark.png"
+        ],
+        "expect": "a tent or makeshift shelter on a city street, no identifiable faces"
+      }
+    ],
     "cutouts": [],
     "tts": {
       "enabled": true,
@@ -33,20 +190,20 @@
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.0,
-      "style": "Speak like a calm, gripping 28-year-old Telangana / Hyderabadi documentary creator telling a true story: strong punchy opening hook, clear unhurried pace, solemn pause on the tragedy, no outro tone at the end (let the final line trail naturally into a loop), never robotic:",
-      "script": "రెండేళ్లు నీళ్ల అడుగునే పడుకుని ఉన్నాడు... హుస్సేన్ సాగర్ బుద్ధుడు!\n\nమూడు వందల యాభై టన్నుల ఒకే గ్రానైట్ రాయి. యాభై ఎనిమిది అడుగుల ఎత్తు. ఇది ఎన్టీఆర్ కల.\n\nభువనగిరి దగ్గర కొండని చెక్కి, ఐదేళ్లు కష్టపడి తయారు చేశారు.\n\nపందొమ్మిది వందల తొంభై మార్చి పది. విగ్రహాన్ని బార్జ్ మీద ఎక్కించి లేక్ మధ్యకి తీసుకెళ్తున్నారు.\n\nకేవలం వంద గజాలు వెళ్లింది... ఒక్క తప్పు కదలిక.\n\nబార్జ్ ఒరిగిపోయింది. బుద్ధుడు నీళ్లలోకి జారిపోయాడు. పది మంది కూలీలు చనిపోయారు.\n\nఆ తర్వాత రెండేళ్లు... హైదరాబాద్ నడిబొడ్డున, లేక్ అడుగున బుద్ధుడు పడుకుని ఉన్నాడు.\n\nపందొమ్మిది వందల తొంభై రెండు డిసెంబర్ ఒకటిన పైకి లేపి, జిబ్రాల్టర్ రాక్ మీద నిలబెట్టారు.\n\nఅందుకే ట్యాంక్ బండ్ మీద మీరు చూసే ఈ బుద్ధుడు..."
+      "style": "Speak like a warm but intense 28-year-old Telangana / Hyderabadi YouTube creator telling a friend a shocking, heartbreaking true story: punchy fast hook, real emotion and disbelief in the voice, slight anger on the injustice, a heavy quiet beat on 'చావుకి పర్మిషన్', no outro tone at the end (let the final question hang so it loops), never robotic:",
+      "script": "ముప్పై ఒక్క ఏళ్ల అమ్మాయి. వీల్‌చెయిర్‌లో ఉంది. ఆమె అడిగింది ఒక చిన్న ఇల్లు. కానీ దొరికింది... చావుకి పర్మిషన్!\n\nఇది కెనడా, టొరంటో. ఆమె పేరు డెనీస్. నెలకి డిసేబిలిటీ పెన్షన్ కేవలం పదకొండు వందల అరవై తొమ్మిది డాలర్లు. ఆరు నెలలు, పది ఆఫీసులు తిరిగింది. ఒక్క తలుపు కూడా తెరుచుకోలేదు. అప్పుడు మెయిడ్ కి అప్లై చేసింది. ఇద్దరు డాక్టర్లు ఓకే అన్నారు.\n\nమెయిడ్ అంటే డాక్టర్ల సాయంతో చావు. రెండు వేల పదహారులో చావుకి దగ్గరగా ఉన్నవాళ్ల కోసమే తెచ్చారు. కానీ రెండు వేల ఇరవై నాలుగులో కెనడాలో ప్రతి ఇరవై చావుల్లో ఒకటి ఇదే. దాదాపు పదహారున్నర వేల మంది!\n\nస్విట్జర్లాండ్ ఇంకో అడుగు ముందుంది. అక్కడ విదేశీయులకి కూడా అనుమతి ఉంది. ప్రతి సంవత్సరం ఐదు వందల మందికి పైగా... చావడానికే ఫ్లైట్ ఎక్కి వెళ్తున్నారు.\n\nపేదవాడికి ఇల్లు, వైద్యం ఇవ్వలేని గవర్నమెంట్... చావుని మాత్రం ఫ్రీగా ఆఫర్ చేస్తోంది. ఇది కరుణా? లేక మర్డరా?"
     },
     "thumbnail": {
-      "badge": "2 YEARS UNDERWATER",
-      "headline": "బుద్ధుడు 2 ఏళ్లు నీళ్ల అడుగున!",
-      "stat": "350 TONNES • 58 FT • 1990",
-      "image": "assets/images/buddha_nb_underwater.jpg"
+      "badge": "CANADA LAW",
+      "headline": "చావుకి గవర్నమెంట్ పర్మిషన్!",
+      "stat": "1 IN 20 DEATHS • 2024",
+      "image": "assets/fetched/maid_wheelchair_window.jpg"
     },
     "theme": {
       "background": "#0B0E14",
       "surface": "#151B26",
-      "accent": "#FACC15",
-      "accentSecondary": "#DC2626",
+      "accent": "#EF4444",
+      "accentSecondary": "#FACC15",
       "textPrimary": "#F8FAFC",
       "textMuted": "#CBD5E1",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
@@ -54,10 +211,11 @@
     },
     "sources": {
       "facts": [
-        "58 ft, 350 tons granite from near Raigiri/Bhuvanagiri, NTR began Oct 1985, sank 10 Mar 1990 after ~100 yards, 10 died, reinstalled 1 Dec 1992: https://en.wikipedia.org/wiki/Buddha_Statue_of_Hyderabad",
-        "Submerged two years, 'one bad move and the statue tipped over': https://thesouthfirst.com/telangana/the-buddha-who-sank-and-rose-hyderabads-icon-marks-19-years-since-consecration/"
+        "Denise (pseudonym), 31, Toronto, $1,169/mo ODSP, ~10 agencies over 6 months, approved by two providers: https://ctvnews.ca/health/woman-with-disabilities-nears-medically-assisted-death-after-futile-bid-for-affordable-housing-1.5882202",
+        "2024: 16,499 MAID provisions = 5.1% of deaths in Canada: https://www.canada.ca/en/health-canada/services/publications/health-system-services/annual-report-medical-assistance-dying-2024.html",
+        "Switzerland open to non-residents, 500+ from abroad per year: https://www.swissinfo.ch/eng/assisted-suicide/switzerland-no-longer-wants-to-foot-the-bill-for-suicide-tourism/88896839"
       ],
-      "media": "Real Wikimedia Commons CC/PD photos: Buddha Statue Hussain Sagar (CC BY-SA 4.0), N. T. Rama Rao 1952 (Public Domain). Clearly animated reconstructions generated for 1990 barge transport, capsize, and underwater period."
+      "media": "Licensed stock/Wikimedia photos via meta.media; no real patients shown; CTV headline shown as text for news commentary."
     },
     "sound": {
       "music": "auto",
@@ -68,198 +226,280 @@
   },
   "scenes": [
     {
-      "id": "s01_hook_statue",
+      "id": "s01_hook",
       "engine": "remotion",
       "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "mood": "tension",
+      "props": {
+        "media": "assets/fetched/maid_wheelchair_window.jpg",
+        "kicker": "CANADA • TRUE STORY",
+        "sticker": "31 ఏళ్లు • వీల్‌చెయిర్",
+        "motion": "push_in"
+      }
+    },
+    {
+      "id": "s02_house",
+      "engine": "remotion",
+      "type": "pro_broll",
+      "durationSec": 2.0,
+      "transition": "cut",
+      "anchorText": "ఆమె అడిగింది",
+      "props": {
+        "image": "assets/fetched/maid_apartment.jpg",
+        "label": "అడిగింది: ఒక చిన్న ఇల్లు",
+        "motion": "pan_left"
+      }
+    },
+    {
+      "id": "s03_permission",
+      "engine": "remotion",
+      "type": "pro_kinetic",
       "durationSec": 2.4,
-      "transition": "cut",
+      "transition": "flash",
+      "anchorText": "కానీ దొరికింది...",
+      "mood": "tension",
       "props": {
-        "media": "assets/images/buddha_real_dusk.jpg",
-        "kicker": "HUSSAIN SAGAR",
-        "sticker": "2 ఏళ్లు నీళ్ల అడుగున!",
-        "motion": "push_in",
-        "credit": "Photo: Wikimedia / CC BY-SA 4.0"
-      },
-      "mood": "tension"
-    },
-    {
-      "id": "s02_350t_58ft_ntr",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 4.0,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/buddha_real_ntr.jpg",
-        "kicker": "350 TONNES • 58 FT",
-        "value": 350,
-        "suffix": "టన్నులు",
-        "label": "58 అడుగుల ఒకే గ్రానైట్ • NTR కల",
-        "from": "left",
-        "credit": "Photo: Public Domain"
-      },
-      "anchorText": "మూడు వందల యాభై",
-      "mood": "reveal"
-    },
-    {
-      "id": "s03_bhuvanagiri_map",
-      "engine": "remotion",
-      "type": "pro_map",
-      "durationSec": 4.0,
-      "transition": "swipe",
-      "props": {
-        "look": "paper",
-        "kicker": "5 YEARS CARVING",
-        "sticker": "భువనగిరి → హైదరాబాద్",
-        "camera": [
-          {
-            "lon": 78.68,
-            "lat": 17.45,
-            "zoom": 65,
-            "atSec": 0
-          },
-          {
-            "lon": 78.47,
-            "lat": 17.42,
-            "zoom": 95,
-            "atSec": 2.0
-          }
+        "bgImage": "assets/fetched/maid_corridor.jpg",
+        "lines": [
+          "కానీ దొరికింది...",
+          "చావుకి పర్మిషన్!"
         ],
-        "outlines": [
-          {
-            "name": "Telangana",
-            "kind": "state",
-            "label": "తెలంగాణ",
-            "atSec": 0.2,
-            "fit": false
-          }
-        ],
-        "routes": [
-          {
-            "from": [
-              78.89,
-              17.51
-            ],
-            "to": [
-              78.47,
-              17.42
-            ],
-            "atSec": 0.9,
-            "durSec": 1.6,
-            "label": "50 km"
-          }
-        ],
-        "pins": [
-          {
-            "lon": 78.89,
-            "lat": 17.51,
-            "label": "Bhuvanagiri",
-            "atSec": 0.6
-          },
-          {
-            "lon": 78.47,
-            "lat": 17.42,
-            "label": "Hussain Sagar",
-            "atSec": 2.2
-          }
+        "highlight": [
+          "పర్మిషన్!"
         ]
-      },
-      "anchorText": "భువనగిరి దగ్గర కొండని"
+      }
     },
     {
-      "id": "s04_1990_barge_sub",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 5.0,
-      "transition": "whip",
-      "props": {
-        "media": "assets/images/buddha_nb_barge.jpg",
-        "kicker": "10 MARCH 1990 • RECONSTRUCTION",
-        "label": "బార్జ్ మీద లేక్ మధ్యలోకి...",
-        "subscribeBadge": true,
-        "subscribeAtSec": 1.8
-      },
-      "anchorText": "పందొమ్మిది వందల తొంభై మార్చి",
-      "mood": "drive"
-    },
-    {
-      "id": "s05_100_yards_tilt",
+      "id": "s04_toronto",
       "engine": "remotion",
       "type": "pro_fullbleed",
-      "durationSec": 4.0,
-      "transition": "cut",
+      "durationSec": 2.6,
+      "transition": "whip",
+      "anchorText": "ఇది కెనడా,",
+      "mood": "drive",
       "props": {
-        "media": "assets/images/buddha_nb_tilt_sink.jpg",
-        "kicker": "JUST 100 YARDS",
-        "sticker": "ఒక్క తప్పు కదలిక!",
-        "motion": "handheld",
-        "grade": "danger"
-      },
-      "anchorText": "కేవలం వంద గజాలు",
-      "mood": "heartbeat"
+        "media": "assets/fetched/maid_toronto.jpg",
+        "kicker": "TORONTO, CANADA",
+        "sticker": "డెనీస్ కథ",
+        "motion": "pan_right"
+      }
     },
     {
-      "id": "s06_10_died_tragedy",
+      "id": "s05_pension",
       "engine": "remotion",
       "type": "pro_stat_card",
-      "durationSec": 5.0,
+      "durationSec": 3.0,
       "transition": "cut",
+      "anchorText": "నెలకి డిసేబిలిటీ",
       "props": {
-        "media": "assets/images/buddha_nb_tilt_sink.jpg",
-        "focusY": 70,
-        "kicker": "1990 TRAGEDY",
-        "value": 10,
-        "suffix": "మంది",
-        "label": "బార్జ్ ఒరిగిపోయింది... 10 మంది మృతి",
-        "from": "right",
-        "grade": "danger"
-      },
-      "anchorText": "బార్జ్ ఒరిగిపోయింది.",
-      "mood": "tension"
+        "media": "assets/fetched/maid_dollars.jpg",
+        "kicker": "DISABILITY PENSION / MONTH",
+        "value": 1169,
+        "prefix": "$",
+        "label": "నెలకి వచ్చే పెన్షన్ ఇంతే",
+        "from": "left"
+      }
     },
     {
-      "id": "s07_two_years_underwater",
+      "id": "s06_doors",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 5.0,
-      "transition": "whip",
+      "type": "pro_broll",
+      "durationSec": 3.0,
+      "transition": "cut",
+      "anchorText": "ఆరు నెలలు,",
       "props": {
-        "media": "assets/images/buddha_nb_underwater.jpg",
-        "kicker": "2 YEARS SUBMERGED",
-        "sticker": "లేక్ అడుగున బుద్ధుడు",
-        "motion": "push_in",
-        "grade": "tech"
-      },
-      "anchorText": "ఆ తర్వాత రెండేళ్లు...",
-      "mood": "reveal"
+        "image": "assets/fetched/maid_closed_door.jpg",
+        "kicker": "6 MONTHS • 10 AGENCIES",
+        "label": "ఒక్క తలుపు కూడా తెరుచుకోలేదు",
+        "motion": "push_in"
+      }
     },
     {
-      "id": "s08_1992_gibraltar_rock",
+      "id": "s07_ctv",
+      "engine": "remotion",
+      "type": "pro_news",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "అప్పుడు మెయిడ్",
+      "mood": "reveal",
+      "props": {
+        "publication": "CTV News",
+        "date": "2022",
+        "headline": "Woman nears assisted death after futile bid for affordable housing",
+        "highlightPhrase": "futile bid for affordable housing",
+        "kicker": "CTV NEWS • 2022"
+      }
+    },
+    {
+      "id": "s08_approved",
+      "engine": "remotion",
+      "type": "pro_broll",
+      "durationSec": 2.2,
+      "transition": "cut",
+      "anchorText": "ఇద్దరు డాక్టర్లు",
+      "props": {
+        "image": "assets/fetched/maid_doctor_form.jpg",
+        "kicker": "APPROVED",
+        "label": "ఇద్దరు డాక్టర్లు: ఓకే",
+        "motion": "push_in"
+      }
+    },
+    {
+      "id": "s09_maid",
       "engine": "remotion",
       "type": "pro_window",
-      "durationSec": 5.0,
-      "transition": "swipe",
+      "durationSec": 2.6,
+      "transition": "whip",
+      "anchorText": "మెయిడ్ అంటే",
       "props": {
-        "media": "assets/images/buddha_real_night.jpg",
-        "kicker": "1 DECEMBER 1992",
-        "label": "జిబ్రాల్టర్ రాక్ మీద నిలబెట్టారు!",
-        "credit": "Photo: Wikimedia / CC BY-SA 4.0"
-      },
-      "anchorText": "పందొమ్మిది వందల తొంభై రెండు"
+        "media": "assets/fetched/maid_corridor.jpg",
+        "kicker": "M.A.I.D.",
+        "label": "Medical Assistance in Dying"
+      }
     },
     {
-      "id": "s09_loop_tank_bund",
+      "id": "s10_2016",
       "engine": "remotion",
       "type": "pro_fullbleed",
       "durationSec": 3.0,
       "transition": "cut",
+      "anchorText": "రెండు వేల పదహారులో",
       "props": {
-        "media": "assets/images/buddha_real_dusk.jpg",
-        "kicker": "TANK BUND ICON",
-        "sticker": "మీరు చూసే ఈ బుద్ధుడు...",
+        "media": "assets/fetched/maid_parliament.jpg",
+        "kicker": "2016 LAW",
+        "sticker": "చావుకి దగ్గరగా ఉన్నవాళ్లకే",
         "motion": "push_in"
-      },
-      "anchorText": "అందుకే ట్యాంక్ బండ్",
-      "mood": "calm"
+      }
+    },
+    {
+      "id": "s11_one_in_20",
+      "engine": "remotion",
+      "type": "pro_kinetic",
+      "durationSec": 3.0,
+      "transition": "flash",
+      "anchorText": "కానీ రెండు వేల ఇరవై నాలుగులో",
+      "mood": "reveal",
+      "props": {
+        "bgImage": "assets/fetched/maid_hospital_bed.jpg",
+        "lines": [
+          "2024లో కెనడాలో",
+          "ప్రతి 20 చావుల్లో",
+          "1 ఇదే!"
+        ],
+        "highlight": [
+          "1",
+          "ఇదే!"
+        ]
+      }
+    },
+    {
+      "id": "s12_16499",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "దాదాపు పదహారున్నర",
+      "props": {
+        "media": "assets/fetched/maid_hospital_bed.jpg",
+        "kicker": "2024 • 5.1% OF ALL DEATHS",
+        "value": 16499,
+        "suffix": "మంది",
+        "label": "ఒక్క సంవత్సరంలోనే",
+        "from": "right"
+      }
+    },
+    {
+      "id": "s13_swiss",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "whip",
+      "anchorText": "స్విట్జర్లాండ్ ఇంకో",
+      "mood": "drive",
+      "props": {
+        "media": "assets/fetched/maid_swiss.jpg",
+        "kicker": "SWITZERLAND",
+        "sticker": "విదేశీయులకి కూడా అనుమతి",
+        "motion": "pan_left"
+      }
+    },
+    {
+      "id": "s14_500",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 2.4,
+      "transition": "cut",
+      "anchorText": "ప్రతి సంవత్సరం ఐదు",
+      "props": {
+        "media": "assets/fetched/maid_airplane.jpg",
+        "kicker": "EVERY YEAR, FROM ABROAD",
+        "value": 500,
+        "suffix": "+",
+        "label": "ఏటా విదేశాల నుంచి",
+        "from": "left"
+      }
+    },
+    {
+      "id": "s15_flight",
+      "engine": "remotion",
+      "type": "pro_broll",
+      "durationSec": 2.2,
+      "transition": "cut",
+      "anchorText": "చావడానికే ఫ్లైట్",
+      "props": {
+        "image": "assets/fetched/maid_airplane.jpg",
+        "label": "చావడానికే ఫ్లైట్ టికెట్",
+        "motion": "drift_up"
+      }
+    },
+    {
+      "id": "s16_poor",
+      "engine": "remotion",
+      "type": "pro_broll",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "పేదవాడికి ఇల్లు,",
+      "mood": "tension",
+      "props": {
+        "image": "assets/fetched/maid_homeless_tent.jpg",
+        "label": "ఇల్లు? వైద్యం? ఇవ్వలేరు",
+        "motion": "push_in"
+      }
+    },
+    {
+      "id": "s17_free",
+      "engine": "remotion",
+      "type": "pro_kinetic",
+      "durationSec": 2.4,
+      "transition": "flash",
+      "anchorText": "చావుని మాత్రం",
+      "props": {
+        "bgImage": "assets/fetched/maid_corridor.jpg",
+        "lines": [
+          "చావు మాత్రం",
+          "FREE!"
+        ],
+        "highlight": [
+          "FREE!"
+        ]
+      }
+    },
+    {
+      "id": "s18_loop",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.6,
+      "transition": "cut",
+      "anchorText": "ఇది కరుణా?",
+      "mood": "calm",
+      "props": {
+        "media": "assets/fetched/maid_wheelchair_window.jpg",
+        "kicker": "CANADA • MAID",
+        "sticker": "కరుణా? లేక మర్డరా?",
+        "motion": "push_in"
+      }
     }
   ]
 }
