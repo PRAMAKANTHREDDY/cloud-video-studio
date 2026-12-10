@@ -139,7 +139,6 @@
       "mood": "calm",
       "props": {
         "cutout": "assets/cutouts/nl_noland_face.png",
-        "cutoutWidth": 0.82,
         "arrowAtSec": 1.0,
         "strips": [
           {
@@ -155,7 +154,8 @@
             "color": "#FBF7EE"
           }
         ],
-        "stripTop": 0.1
+        "stripTop": 0.1,
+        "cutoutHeight": 0.42
       },
       "anchorText": "పేరు నోలాండ్"
     },
@@ -511,7 +511,6 @@
       "mood": "calm",
       "props": {
         "cutout": "assets/cutouts/nl_noland_smile.png",
-        "cutoutWidth": 0.8,
         "arrowAtSec": 0.8,
         "stripTop": 0.1,
         "strips": [
@@ -540,7 +539,8 @@
           "left": "YES",
           "right": "NO",
           "atSec": 3.2
-        }
+        },
+        "cutoutHeight": 0.42
       },
       "anchorText": "నోలాండ్ ఇప్పుడు"
     }

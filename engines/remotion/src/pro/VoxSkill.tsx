@@ -151,7 +151,7 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
         {/* collage mode (vox-explainer cut-out): newsprint paper, B&W cut-out with white sticker edge, dashed arrow, doodles */}
         {str(props, "cutout") ? (() => {
           const bob = Math.sin(frame / fps * 1.4) * 6 * u;
-          const inP = prog(0, 0.45);
+          const inP = interpolate(raw, [0, 8], [0.35, 1], { extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
           const arrowP = prog(num(props, "arrowAtSec", 0.9), 0.6);
           const lines = Array.from({ length: 34 }, (_, i) => i);
           return (
@@ -172,9 +172,9 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
                 <circle cx={W * 0.9} cy={H * 0.66} r={34 * u} fill={YELLOW} />
               </svg>
               {/* the cut-out */}
-              <div style={{ position: "absolute", right: -W * 0.04, bottom: H - (L.captionBand.top - 10 * u), width: W * num(props, "cutoutWidth", 0.78),
+              <div style={{ position: "absolute", right: W * 0.02, bottom: H - (L.captionBand.top - 10 * u), height: H * num(props, "cutoutHeight", 0.5), display: "flex", justifyContent: "flex-end", alignItems: "flex-end", maxWidth: W * 0.96,
                 transform: `translateY(${(1 - inP) * 160 * u + bob}px) rotate(${(1 - inP) * 4}deg)`, opacity: inP > 0 ? 1 : 0 }}>
-                <Img src={resolveAsset(str(props, "cutout"))} style={{ width: "100%", display: "block",
+                <Img src={resolveAsset(str(props, "cutout"))} style={{ height: "100%", width: "auto", maxWidth: W * 0.96, objectFit: "contain", display: "block",
                   filter: `drop-shadow(0 ${10 * u}px ${16 * u}px rgba(0,0,0,0.35))` }} />
               </div>
               {/* dashed arrow from the headline to the person */}
