@@ -1,7 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, useCurrentFrame } from "remotion";
 import { TELUGU_FONT_STACK, useLayout } from "../core/layout";
-import { SmartMedia } from "../core/Media";
+import { resolveAsset, SmartMedia } from "../core/Media";
 import { impactShake } from "../core/motion";
 import { ProScene } from "../core/ProScene";
 import { list, num, objs, ProTemplateProps, str } from "./shared";
@@ -115,7 +115,7 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
   for (const pch of objs(props, "punch")) scale *= 1 + (num(pch, "scale", 1.18) - 1) * prog(num(pch, "atSec", 0), 0.18);
   const gAt = props.grayscaleAtSec !== undefined ? num(props, "grayscaleAtSec", 0) : -1;
   const gray = gAt >= 0 ? prog(gAt, 0.8) : 0;
-  const iris = props.iris ? interpolate(raw, [0, 10], [4, 75], { extrapolateRight: "clamp", easing: Easing.bezier(0.65, 0, 0.35, 1) }) : 100;
+  const iris = props.iris ? interpolate(raw, [0, 6], [12, 75], { extrapolateRight: "clamp", easing: Easing.bezier(0.65, 0, 0.35, 1) }) : 100;
 
   // strips
   const strips = objs(props, "strips");
@@ -137,7 +137,7 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
   const bottomLimit = L.captionBand.top - 30 * u;
 
   return (
-    <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe} background={<AbsoluteFill style={{ background: NAVY }} />}>
+    <ProScene theme={theme} move="none" beats={beats} debugSafe={debugSafe} background={<AbsoluteFill style={{ background: props.cutout ? PAPER : NAVY }} />}>
       <AbsoluteFill style={{ clipPath: `circle(${iris}% at 50% 50%)`, transform: `translate(${shake.x}px, ${shake.y}px)` }}>
         {/* footage, the hero */}
         <AbsoluteFill style={{ transform: `scale(${scale})`, transformOrigin: `${num(props, "focusX", 50)}% ${num(props, "focusY", 45)}%`, filter: `grayscale(${gray}) contrast(${1 + gray * 0.15})` }}>
@@ -147,8 +147,48 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
             <AbsoluteFill style={{ background: NAVY }} />
           )}
         </AbsoluteFill>
+
+        {/* collage mode (vox-explainer cut-out): newsprint paper, B&W cut-out with white sticker edge, dashed arrow, doodles */}
+        {str(props, "cutout") ? (() => {
+          const bob = Math.sin(frame / fps * 1.4) * 6 * u;
+          const inP = prog(0, 0.45);
+          const arrowP = prog(num(props, "arrowAtSec", 0.9), 0.6);
+          const lines = Array.from({ length: 34 }, (_, i) => i);
+          return (
+            <AbsoluteFill style={{ background: PAPER }}>
+              {/* newsprint columns + grid */}
+              <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.5 }}>
+                <pattern id="grid" width={40 * u} height={40 * u} patternUnits="userSpaceOnUse"><path d={`M ${40 * u} 0 L 0 0 0 ${40 * u}`} fill="none" stroke="#d8cfbd" strokeWidth={1} /></pattern>
+                <rect width={W} height={H} fill="url(#grid)" />
+                {lines.map((i) => (
+                  <g key={i} opacity={0.55}>
+                    <rect x={40 * u} y={H * 0.36 + i * 26 * u} width={W * 0.36 - ((i * 53) % 90) * u} height={7 * u} fill="#b9ae99" />
+                    <rect x={W * 0.6} y={H * 0.08 + i * 22 * u} width={W * 0.34 - ((i * 31) % 70) * u} height={6 * u} fill="#c9bfab" />
+                  </g>
+                ))}
+                <circle cx={W * 0.83} cy={H * 0.30} r={70 * u} fill="none" stroke={NAVY} strokeWidth={3 * u} strokeDasharray={`${8 * u} ${10 * u}`} />
+                <path d={`M ${W * 0.08} ${H * 0.30} q ${30 * u} ${-40 * u} ${60 * u} 0 t ${60 * u} 0 t ${60 * u} 0`} fill="none" stroke={RED} strokeWidth={5 * u} />
+                <circle cx={W * 0.16} cy={H * 0.62} r={52 * u} fill={RED} opacity={0.85} />
+                <circle cx={W * 0.9} cy={H * 0.66} r={34 * u} fill={YELLOW} />
+              </svg>
+              {/* the cut-out */}
+              <div style={{ position: "absolute", right: -W * 0.04, bottom: H - (L.captionBand.top - 10 * u), width: W * num(props, "cutoutWidth", 0.78),
+                transform: `translateY(${(1 - inP) * 160 * u + bob}px) rotate(${(1 - inP) * 4}deg)`, opacity: inP > 0 ? 1 : 0 }}>
+                <Img src={resolveAsset(str(props, "cutout"))} style={{ width: "100%", display: "block",
+                  filter: `drop-shadow(0 ${10 * u}px ${16 * u}px rgba(0,0,0,0.35))` }} />
+              </div>
+              {/* dashed arrow from the headline to the person */}
+              <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+                <path d={`M ${W * 0.22} ${H * 0.30} C ${W * 0.18} ${H * 0.42}, ${W * 0.26} ${H * 0.48}, ${W * 0.42} ${H * 0.50}`} fill="none" stroke={RED}
+                  strokeWidth={6 * u} strokeDasharray={`${16 * u} ${12 * u}`} pathLength={1000} style={{ strokeDashoffset: 0 }}
+                  opacity={arrowP} />
+                <path d={`M ${W * 0.42} ${H * 0.50} l ${-30 * u} ${-18 * u} M ${W * 0.42} ${H * 0.50} l ${-24 * u} ${24 * u}`} stroke={RED} strokeWidth={6 * u} strokeLinecap="round" opacity={arrowP} />
+              </svg>
+            </AbsoluteFill>
+          );
+        })() : null}
         {/* top scrim so the paper strips read */}
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(10,14,28,0.55) 0%, rgba(10,14,28,0) 32%, rgba(10,14,28,0) 62%, rgba(10,14,28,0.45) 100%)` }} />
+        <AbsoluteFill style={{ opacity: str(props, "cutout") ? 0 : 1, background: `linear-gradient(180deg, rgba(10,14,28,0.55) 0%, rgba(10,14,28,0) 32%, rgba(10,14,28,0) 62%, rgba(10,14,28,0.45) 100%)` }} />
 
         {/* flowing paths: threads out of the chip (motion-effects #15) */}
         {threads ? (() => {
@@ -274,7 +314,7 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
           const p = prog(pt(masked, "atSec", 0.3), 0.6);
           return (
             <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.40, textAlign: "center" }}>
-              <div style={{ overflow: "hidden", display: "inline-block", background: NAVY, padding: `${8 * u}px ${30 * u}px` }}>
+              <div style={{ overflow: "hidden", display: "inline-block", background: NAVY, padding: `${8 * u}px ${30 * u}px`, opacity: p > 0 ? 1 : 0, clipPath: `inset(0 ${(1 - Math.min(1, p * 2.5)) * 50}% 0 ${(1 - Math.min(1, p * 2.5)) * 50}%)` }}>
                 <div style={{ transform: `translateY(${(1 - p) * 110}%)`, fontFamily: "'Noto Sans', sans-serif", fontWeight: 900, fontSize: L.type.display * 1.1, color: YELLOW, letterSpacing: 6 * u }}>
                   {str(masked, "text")}
                 </div>
@@ -306,9 +346,6 @@ export const VoxSkill: React.FC<ProTemplateProps> = ({ props, theme, beats, debu
               p={prog(num(s, "atSec", 0.1 + i * 0.5), 0.28)} highlight={list(s, "highlight")} seed={i + 3} />
           ))}
         </div>
-        {str(props, "credit") ? (
-          <div style={{ position: "absolute", right: 24 * u, top: L.safe.top + 6 * u, fontFamily: "'Noto Sans', sans-serif", fontSize: 22 * u, color: "rgba(255,255,255,0.75)" }}>{str(props, "credit")}</div>
-        ) : null}
       </AbsoluteFill>
       <Grain frame={raw} />
     </ProScene>

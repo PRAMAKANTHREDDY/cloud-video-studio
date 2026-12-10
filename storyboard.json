@@ -29,7 +29,22 @@
     "progressBar": true,
     "burnCaptions": false,
     "media": [],
-    "cutouts": [],
+    "cutouts": [
+      {
+        "src": "assets/images/nl_noland_face_src.jpg",
+        "out": "assets/cutouts/nl_noland_face.png",
+        "grayscale": true,
+        "contrast": 1.25,
+        "stickerBorder": 16
+      },
+      {
+        "src": "assets/images/nl_noland_smile_src.jpg",
+        "out": "assets/cutouts/nl_noland_smile.png",
+        "grayscale": true,
+        "contrast": 1.25,
+        "stickerBorder": 16
+      }
+    ],
     "tts": {
       "enabled": true,
       "provider": "gemini",
@@ -123,36 +138,60 @@
       "transition": "cut",
       "mood": "calm",
       "props": {
-        "video": "assets/videos/nl_noland_face_hd.mp4",
-        "credit": "Video: Neuralink",
+        "cutout": "assets/cutouts/nl_noland_face.png",
+        "cutoutWidth": 0.82,
+        "arrowAtSec": 1.0,
         "strips": [
           {
             "text": "నోలాండ్ ఆర్బా",
-            "atSec": 0.15,
-            "color": "#FBF7EE"
+            "atSec": 0.15
           },
           {
             "text": "2016: పక్షవాతం",
             "atSec": 2.6,
             "highlight": [
               "2016:"
+            ],
+            "color": "#FBF7EE"
+          }
+        ],
+        "stripTop": 0.1
+      },
+      "anchorText": "పేరు నోలాండ్"
+    },
+    {
+      "id": "s03_neuralink",
+      "engine": "remotion",
+      "type": "pro_vox",
+      "durationSec": 4.5,
+      "transition": "cut",
+      "mood": "reveal",
+      "anchorText": "ఎనిమిదేళ్ల తర్వాత",
+      "props": {
+        "video": "assets/videos/nl_chip.mp4",
+        "speed": 0.5,
+        "credit": "Video: Neuralink",
+        "strips": [
+          {
+            "text": "8 ఏళ్ల తర్వాత...",
+            "atSec": 0.15,
+            "color": "#FBF7EE"
+          },
+          {
+            "text": "జనవరి 2024: మెదడులో చిప్",
+            "atSec": 1.8,
+            "highlight": [
+              "చిప్"
             ]
           }
         ],
-        "circle": {
-          "x": 0.6,
-          "y": 0.33,
-          "r": 0.15,
-          "atSec": 0.5
-        },
         "punch": [
           {
-            "atSec": 2.6,
+            "atSec": 1.8,
             "scale": 1.1
           }
         ]
-      },
-      "anchorText": "పేరు నోలాండ్"
+      }
     },
     {
       "id": "s03_chip",
@@ -166,30 +205,28 @@
         "credit": "Video: Neuralink",
         "strips": [
           {
-            "text": "జనవరి 2024: మెదడులో చిప్",
+            "text": "64 దారాలు",
             "atSec": 0.2,
             "highlight": [
-              "చిప్"
-            ]
-          },
-          {
-            "text": "64 దారాలు",
-            "atSec": 3.6,
-            "highlight": [
               "64"
-            ],
-            "color": "#FBF7EE"
+            ]
           }
         ],
         "threads": {
           "x": 0.5,
           "y": 0.46,
           "count": 64,
-          "atSec": 3.6,
+          "atSec": 0.3,
           "len": 0.9
-        }
+        },
+        "punch": [
+          {
+            "atSec": 1.6,
+            "scale": 1.12
+          }
+        ]
       },
-      "anchorText": "ఎనిమిదేళ్ల తర్వాత"
+      "anchorText": "దానికి వెంట్రుక"
     },
     {
       "id": "s04_robot",
@@ -199,9 +236,8 @@
       "transition": "cut",
       "mood": "drive",
       "props": {
-        "video": "assets/videos/nl_robot_inset.mp4",
+        "video": "assets/videos/nl_robot_inset2.mp4",
         "credit": "Video: Neuralink",
-        "iris": true,
         "strips": [
           {
             "text": "డాక్టర్ కాదు, రోబో!",
@@ -288,7 +324,13 @@
           "to": 15,
           "atSec": 2.6,
           "label": "మిగిలిన దారాలు"
-        }
+        },
+        "punch": [
+          {
+            "atSec": 3.6,
+            "scale": 1.1
+          }
+        ]
       },
       "anchorText": "కానీ, ఇక్కడే"
     },
@@ -315,13 +357,13 @@
             "lon": -98,
             "lat": 40,
             "zoom": 1.55,
-            "atSec": 1.8
+            "atSec": 1.1
           },
           {
             "lon": -60,
             "lat": 45,
             "zoom": 1.0,
-            "atSec": 4.4
+            "atSec": 2.7
           }
         ],
         "outlines": [
@@ -329,7 +371,7 @@
             "name": "United States of America",
             "kind": "country",
             "label": "అమెరికా",
-            "atSec": 1.6,
+            "atSec": 0.9,
             "fit": false,
             "color": "#F2C230"
           },
@@ -337,7 +379,7 @@
             "name": "Canada",
             "kind": "country",
             "label": "కెనడా",
-            "atSec": 2.6,
+            "atSec": 1.5,
             "fit": false,
             "color": "#B8312A"
           },
@@ -345,7 +387,7 @@
             "name": "United Kingdom",
             "kind": "country",
             "label": "బ్రిటన్",
-            "atSec": 3.4,
+            "atSec": 2.1,
             "fit": false,
             "color": "#14213D"
           }
@@ -354,17 +396,17 @@
           {
             "lon": -112.07,
             "lat": 33.45,
-            "atSec": 1.9
+            "atSec": 1.1
           },
           {
             "lon": -79.39,
             "lat": 43.66,
-            "atSec": 2.8
+            "atSec": 1.7
           },
           {
             "lon": -0.13,
             "lat": 51.52,
-            "atSec": 3.6
+            "atSec": 2.3
           }
         ],
         "routes": [
@@ -377,8 +419,8 @@
               -79.39,
               43.66
             ],
-            "atSec": 2.2,
-            "durSec": 0.8,
+            "atSec": 1.3,
+            "durSec": 0.6,
             "color": "#B8312A"
           },
           {
@@ -390,8 +432,8 @@
               -0.13,
               51.52
             ],
-            "atSec": 3.0,
-            "durSec": 0.9,
+            "atSec": 1.9,
+            "durSec": 0.7,
             "color": "#14213D"
           }
         ]
@@ -468,8 +510,10 @@
       "transition": "cut",
       "mood": "calm",
       "props": {
-        "video": "assets/videos/nl_noland_smile_hd.mp4",
-        "credit": "Video: Neuralink",
+        "cutout": "assets/cutouts/nl_noland_smile.png",
+        "cutoutWidth": 0.8,
+        "arrowAtSec": 0.8,
+        "stripTop": 0.1,
         "strips": [
           {
             "text": "మళ్లీ కాలేజీకి!",

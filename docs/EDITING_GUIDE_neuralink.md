@@ -62,3 +62,11 @@ Verified clip IDs and in-points, picked from frame sheets of each video (the URL
 | 9 | Monkey MindPong (the label is about testing overall, not this monkey) | rsCul1sp4hQ | 114 s |
 | 10 | Noland smiling + comment question | ZzNHxC96rDE | 158 s |
 Clips are 5 s, muted, played at 0.8x so each 4.5-6 s shot never freezes. Captions: burned, 3 words a page, 96 px, every page at least 1.0 s (scripts/script_captions.py minPageSec/fontPx). voiceSpeed 1.0 (no speed-up). meta.pacing "calm".
+
+## v5 changes (after the v1-v4 review)
+- Noland shots (2 and 10) are Vox cut-outs (B&W, white sticker edge) on newsprint paper with dashed arrow and doodles. No circles on faces.
+- Shot 3 split in two: Neuralink HQ footage ("8 ఏళ్ల తర్వాత"), then the implant with threads, so no still holds > 4 s.
+- Robot shot re-cut to open on the robot (source 2.4-5.0 s at 0.5x), implant inset kept.
+- TELEPATHY box only appears as it opens; no iris from black; credit once.
+- Map animation finishes by 2.7 s and holds, so all 3 countries and both routes are clear.
+- Never-repeat checklist: .claude/skills/shorts-qa-checklist/SKILL.md
