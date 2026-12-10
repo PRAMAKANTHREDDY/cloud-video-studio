@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "చావుకి గవర్నమెంట్ పర్మిషన్! | Canada MAID Law",
+    "title": "మెదడులో చిప్! ఆలోచనతోనే చెస్ | Neuralink",
     "language": "te",
     "width": 1080,
     "height": 1920,
@@ -9,7 +9,7 @@
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": true,
-    "voiceSpeed": 1.1,
+    "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35,
     "bgMusic": "",
@@ -21,456 +21,396 @@
       "enabled": true,
       "mode": "script",
       "wordsPerPage": 3,
-      "burn": false
+      "burn": true,
+      "minPageSec": 1.0,
+      "fontPx": 96
     },
     "progressBar": true,
     "burnCaptions": false,
-    "media": [],
+    "media": [
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=ZzNHxC96rDE",
+        "out": "assets/fetched/nl_chess.mp4",
+        "startSec": 115,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=ZzNHxC96rDE",
+        "out": "assets/fetched/nl_noland_face.mp4",
+        "startSec": 38,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=4jinl9ykvg8",
+        "out": "assets/fetched/nl_chip.mp4",
+        "startSec": 55,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=KO53gwuqZUQ",
+        "out": "assets/fetched/nl_robot.mp4",
+        "startSec": 186,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=ZzNHxC96rDE",
+        "out": "assets/fetched/nl_chess_screen.mp4",
+        "startSec": 139,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=C8Y25O8ZCXk",
+        "out": "assets/fetched/nl_participant2.mp4",
+        "startSec": 19,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=rsCul1sp4hQ",
+        "out": "assets/fetched/nl_monkey.mp4",
+        "startSec": 114,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      },
+      {
+        "kind": "video_url",
+        "url": "https://www.youtube.com/watch?v=ZzNHxC96rDE",
+        "out": "assets/fetched/nl_noland_smile.mp4",
+        "startSec": 158,
+        "durationSec": 5,
+        "maxHeight": 1080,
+        "optional": true,
+        "fallback": "assets/images/bg_dark.png",
+        "fairUse": {
+          "purpose": "news commentary on Neuralink's brain implant",
+          "credit": "Neuralink (YouTube)"
+        }
+      }
+    ],
     "cutouts": [],
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
-      "temperature": 1.0,
-      "style": "Speak like a sharp, intense 28-year-old Telangana / Hyderabadi YouTube creator telling a friend something shocking and unfair: punchy fast hook, real emotion and disbelief, controlled anger on the injustice, brisk energetic pace, a heavy beat before the final question, no outro tone at the end (let the last question hang so it loops), never robotic:",
-      "script": "మీకు బతకడం కష్టంగా ఉందా? కెనడాలో అయితే... గవర్నమెంటే చావుకి పర్మిషన్ ఇస్తుంది! నమ్మట్లేదా?\n\nఈ చట్టం పేరు మెయిడ్. అంటే డాక్టర్ల సాయంతో చావు. రెండు వేల పదహారులో చావు బతుకుల్లో ఉన్నవాళ్ల కోసమే తెచ్చారు.\n\nకానీ రెండు వేల ఇరవై ఒకటిలో రూల్ మార్చారు. ఇప్పుడు చావు దగ్గరలో లేకపోయినా, తగ్గని జబ్బు లేదా డిసేబిలిటీ ఉంటే చాలు.\n\nఫలితం? రెండు వేల ఇరవై నాలుగులో కెనడాలో ప్రతి ఇరవై చావుల్లో ఒకటి ఇదే. ఒక్క సంవత్సరంలో పదహారు వేల నాలుగు వందల తొంభై తొమ్మిది మంది!\n\nఇంకా దారుణం... కొందరు ఇల్లు లేక, డబ్బు లేక అప్లై చేశారని న్యూస్ రిపోర్ట్స్ వచ్చాయి.\n\nస్విట్జర్లాండ్ ఇంకో అడుగు ముందు. అక్కడ విదేశీయులకి కూడా పర్మిషన్ ఉంది. ఏటా ఐదు వందల మందికి పైగా... చావడానికే ఫ్లైట్ ఎక్కుతున్నారు.\n\nపేదవాడికి ఇల్లు, వైద్యం ఇవ్వలేని గవర్నమెంట్... చావుని మాత్రం ఫ్రీగా ఆఫర్ చేస్తోంది. ఇది కరుణా? లేక మర్డరా?"
+      "temperature": 1.1,
+      "style": "Speak like a sharp, warm 28-year-old Telangana / Hyderabadi YouTube creator telling a friend something mind-blowing: punchy hook, genuine amazement, a clear beat before the twist, steady clear pace so every word is easy to follow, a curious open question at the end (no outro tone, let it hang so it loops), never robotic:",
+      "script": "ఈ మనిషి ఒక్క వేలు కూడా కదపలేడు. కానీ... ఆలోచనతోనే చెస్ ఆడుతున్నడు!\n\nపేరు నోలాండ్ ఆర్బా. రెండువేల పదహారులో ఈత కొడుతుంటే ప్రమాదం. భుజాల కింద మొత్తం పక్షవాతం.\n\nఎనిమిదేళ్ల తర్వాత, ఎలాన్ మస్క్ కంపెనీ న్యూరాలింక్, ఆయన మెదడులో ఒక చిప్ పెట్టింది.\n\nఆ దారాలను మెదడులోకి గుచ్చింది మనిషి కాదు, రోబో! వెంట్రుక కంటే సన్నటి అరవై నాలుగు దారాలు. వెయ్యికి పైగా ఎలక్ట్రోడ్లు.\n\nమెదడు సిగ్నల్స్‌ని చదివి, ఆలోచనతోనే కంప్యూటర్‌ని నడిపిస్తది. దీని పేరు టెలిపతీ.\n\nకానీ, ఇక్కడే ఒక ట్విస్ట్! నెల రోజుల్లోనే చాలా దారాలు బయటికి జారినయ్. పదిహేను శాతమే మిగిలినయ్.\n\nసాఫ్ట్‌వేర్ మార్చి మళ్లీ నడిపించిండ్రు. ఇప్పుడు అమెరికా, కెనడా, బ్రిటన్‌లో ముప్పై మందికి పైగా ఈ చిప్ ఉంది.\n\nఈ నవంబర్‌లో, ఏఎల్‌ఎస్ పేషెంట్ల కోసం పెద్ద ట్రయల్‌కి ఎఫ్‌డీఏ ఓకే చెప్పింది.\n\nకానీ దీని వెనకాల, దాదాపు పదిహేను వందల జంతువులు చనిపోయినయ్ అని రాయిటర్స్ రిపోర్ట్.\n\nనోలాండ్ ఇప్పుడు మళ్లీ కాలేజీకి పోతున్నడు. మరి మీరు? మీ మెదడులో చిప్ పెట్టుకుంటరా?"
     },
     "thumbnail": {
-      "badge": "CANADA LAW",
-      "headline": "చావుకి గవర్నమెంట్ పర్మిషన్!",
-      "stat": "1 IN 20 DEATHS • 2024",
-      "image": "assets/images/maid_hook_bed.jpg"
+      "badge": "NEURALINK",
+      "headline": "మెదడులో చిప్!",
+      "stat": "30+ PEOPLE • 2026",
+      "image": "assets/fetched/nl_chess.mp4"
     },
     "theme": {
-      "background": "#07090D",
-      "surface": "#151B26",
-      "accent": "#DC2626",
-      "accentSecondary": "#F5C518",
-      "textPrimary": "#F8FAFC",
+      "background": "#0B1020",
+      "surface": "#14213D",
+      "accent": "#F2C230",
+      "accentSecondary": "#B8312A",
+      "textPrimary": "#FBF7EE",
       "textMuted": "#CBD5E1",
       "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
       "filmGrain": true
     },
     "sources": {
       "facts": [
-        "2024: 16,499 MAID provisions = 5.1% of deaths; 2016: 1,018 (Health Canada annual reports): https://www.canada.ca/en/health-canada/services/publications/health-system-services/annual-report-medical-assistance-dying-2024.html",
-        "Bill C-7 (March 2021) removed the 'reasonably foreseeable natural death' requirement (Track 2).",
-        "Applicants citing housing/poverty, reported cases: https://ctvnews.ca/health/woman-with-disabilities-nears-medically-assisted-death-after-futile-bid-for-affordable-housing-1.5882202",
-        "Switzerland open to non-residents, 500+ from abroad per year: https://www.swissinfo.ch/eng/assisted-suicide/switzerland-no-longer-wants-to-foot-the-bill-for-suicide-tourism/88896839"
+        "Noland Arbaugh: 2016 swimming accident, paralysed below shoulders; chess livestream 20 Mar 2024; back in college classes (Fortune, Aug 2025): https://en.wikipedia.org/wiki/Noland_Arbaugh",
+        "First implant Jan 2024: https://en.wikipedia.org/wiki/Neuralink",
+        "Robot inserts threads; 1,024 electrodes on 64 threads; Telepathy: https://www.npr.org/2024/01/30/1227850900/elon-musk-neuralink-implant-clinical-trial",
+        "Threads retracted, ~15% left: https://www.nbcnews.com/science/science-news/implant-elon-musks-neuralink-suffers-setback-threads-retract-patients-rcna151443",
+        "30+ participants US/Canada/UK; FDA OK for LINK pivotal ALS study 25 Nov 2026: https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+        "~1,500 animals killed since 2018 (Reuters, Dec 2022): https://fortune.com/2022/12/06/elon-musk-neuralink-staff-claim-rushed-brain-implant-trials-led-to-needless-deaths-1500-animals/"
       ],
-      "media": "AI-generated editorial illustrations (Flux) + animated graphics. No real patients shown. CTV headline shown as text for news commentary."
+      "media": "Short clips from Neuralink's official YouTube channel for news commentary, credited on screen. Graphics made in code."
     },
     "sound": {
       "music": "auto",
       "musicDb": -15,
       "sfx": true
     },
-    "pacing": "fast",
-    "textScale": 0.5,
-    "textPlacement": "low"
+    "pacing": "calm",
+    "textScale": 0.6,
+    "textPlacement": "high",
+    "fairUse": {
+      "maxSharePct": 90,
+      "maxClipSec": 5
+    }
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "engine": "remotion",
-      "type": "pro_montage",
-      "durationSec": 2.0,
-      "transition": "cut",
+      "type": "pro_hook",
       "props": {
-        "media": [
-          "assets/images/maid_hook_bed.jpg",
-          "assets/images/maid_closeup_hands.jpg"
-        ],
-        "words": [
-          "బతకడం",
-          "కష్టంగా ఉందా?"
-        ]
-      },
-      "mood": "tension"
-    },
-    {
-      "id": "s02_permission",
-      "engine": "remotion",
-      "type": "pro_zoom_through",
-      "durationSec": 2.6,
-      "transition": "flash",
-      "props": {
-        "image": "assets/images/maid_parliament_night.jpg",
-        "detail": "assets/images/maid_red_stamp.jpg",
-        "title": "కెనడాలో గవర్నమెంటే...",
-        "label": "చావుకి పర్మిషన్!",
+        "video": "assets/fetched/nl_chess.mp4",
+        "speed": 0.8,
+        "motion": "push_in",
+        "kicker": "NEURALINK",
+        "title": "ఆలోచనతోనే చెస్!",
         "highlight": [
-          "పర్మిషన్!"
+          "చెస్!"
         ],
-        "target": [
-          0.5,
-          0.5
-        ]
+        "sourceCredit": "Video: Neuralink"
       },
-      "anchorText": "కెనడాలో అయితే...",
-      "mood": "tension"
+      "mood": "tension",
+      "transition": "cut",
+      "engine": "remotion",
+      "durationSec": 4.5
     },
     {
-      "id": "s03_canada_map",
+      "id": "s02_noland",
+      "type": "pro_broll",
+      "anchorText": "పేరు నోలాండ్",
+      "props": {
+        "video": "assets/fetched/nl_noland_face.mp4",
+        "speed": 0.8,
+        "motion": "push_in",
+        "kicker": "నోలాండ్ ఆర్బా",
+        "label": "2016 ప్రమాదం • పక్షవాతం",
+        "highlight": [
+          "2016"
+        ],
+        "sourceCredit": "Video: Neuralink"
+      },
+      "mood": "calm",
       "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s03_chip",
+      "type": "pro_broll",
+      "anchorText": "ఎనిమిదేళ్ల తర్వాత",
+      "props": {
+        "video": "assets/fetched/nl_chip.mp4",
+        "speed": 0.8,
+        "motion": "push_in",
+        "kicker": "జనవరి 2024",
+        "label": "మెదడులో చిప్",
+        "highlight": [
+          "చిప్"
+        ],
+        "sourceCredit": "Video: Neuralink"
+      },
+      "mood": "reveal",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s04_robot",
+      "type": "pro_stat",
+      "anchorText": "ఆ దారాలను",
+      "props": {
+        "bgImage": "assets/fetched/nl_robot.mp4",
+        "value": 1024,
+        "label": "ఎలక్ట్రోడ్లు",
+        "context": "64 దారాలు • రోబో సర్జరీ"
+      },
+      "mood": "drive",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s05_telepathy",
+      "type": "pro_broll",
+      "anchorText": "మెదడు సిగ్నల్స్‌ని",
+      "props": {
+        "video": "assets/fetched/nl_chess_screen.mp4",
+        "speed": 0.8,
+        "motion": "push_in",
+        "kicker": "TELEPATHY",
+        "label": "ఆలోచనే మౌస్",
+        "highlight": [
+          "ఆలోచనే"
+        ],
+        "sourceCredit": "Video: Neuralink"
+      },
+      "mood": "reveal",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s06_twist",
+      "type": "pro_stat",
+      "anchorText": "కానీ, ఇక్కడే",
+      "props": {
+        "value": 15,
+        "suffix": "%",
+        "label": "దారాలే మిగిలినయ్",
+        "context": "నెల రోజుల్లో జారిపోయినయ్",
+        "barPercent": 15
+      },
+      "mood": "tension",
+      "transition": "glitch",
+      "engine": "remotion",
+      "durationSec": 4.5
+    },
+    {
+      "id": "s07_map",
       "type": "pro_map",
-      "durationSec": 2.6,
-      "transition": "whip",
+      "anchorText": "సాఫ్ట్‌వేర్ మార్చి",
       "props": {
         "look": "dark",
-        "kicker": "CANADA • LAW",
-        "sticker": "MAID",
+        "kicker": "30+ మంది",
+        "sticker": "30+",
         "camera": [
           {
-            "lon": -40,
-            "lat": 35,
-            "zoom": 1.3,
+            "lon": -70,
+            "lat": 45,
+            "zoom": 1.0,
             "atSec": 0
           },
           {
-            "lon": -96,
-            "lat": 58,
-            "zoom": 3.2,
-            "atSec": 0.9
+            "lon": -70,
+            "lat": 45,
+            "zoom": 1.08,
+            "atSec": 5
           }
         ],
         "outlines": [
+          {
+            "name": "United States of America",
+            "kind": "country",
+            "label": "అమెరికా",
+            "atSec": 0.8,
+            "fit": false,
+            "color": "#F2C230"
+          },
           {
             "name": "Canada",
             "kind": "country",
             "label": "కెనడా",
-            "atSec": 0.3,
+            "atSec": 1.8,
             "fit": false,
-            "color": "#DC2626"
-          }
-        ],
-        "pins": [
-          {
-            "lon": -75.7,
-            "lat": 45.42,
-            "label": "Ottawa",
-            "atSec": 1.0
-          }
-        ]
-      },
-      "anchorText": "ఈ చట్టం పేరు",
-      "mood": "reveal"
-    },
-    {
-      "id": "s04_doctor",
-      "engine": "remotion",
-      "type": "pro_kinetic",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "props": {
-        "bgImage": "assets/images/maid_doctor_form.jpg",
-        "kicker": "MEDICAL ASSISTANCE IN DYING",
-        "lines": [
-          "డాక్టర్ల సాయంతో",
-          "చావు"
-        ],
-        "highlight": [
-          "చావు"
-        ]
-      },
-      "anchorText": "అంటే డాక్టర్ల"
-    },
-    {
-      "id": "s05_2016",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "whip",
-      "props": {
-        "media": "assets/images/maid_monitor_hand.jpg",
-        "kicker": "2016 • MAID LAW",
-        "sticker": "చావు బతుకుల్లో ఉన్నవాళ్లకే",
-        "motion": "push_in"
-      },
-      "anchorText": "రెండు వేల పదహారులో",
-      "mood": "drive"
-    },
-    {
-      "id": "s06_rule",
-      "engine": "remotion",
-      "type": "pro_redacted",
-      "durationSec": 2.6,
-      "transition": "flash",
-      "props": {
-        "heading": "CANADA • MAID LAW • BILL C-7 (2021)",
-        "rows": [
-          {
-            "key": "2016:",
-            "value": "చావు దగ్గరలో ఉంటేనే",
-            "revealSec": 0.15
+            "color": "#B8312A"
           },
           {
-            "key": "2021:",
-            "value": "ఆ రూల్ తీసేశారు",
-            "revealSec": 0.7
-          },
-          {
-            "key": "ఇప్పుడు:",
-            "value": "జబ్బు / డిసేబిలిటీ",
-            "revealSec": 1.2
-          }
-        ],
-        "stamp": "CHANGED",
-        "stampSec": 1.5
-      },
-      "anchorText": "కానీ రెండు వేల ఇరవై ఒకటిలో"
-    },
-    {
-      "id": "s07_disability",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/maid_wheelchair_window.jpg",
-        "alts": [
-          "assets/images/maid_cane_room.jpg"
-        ],
-        "kicker": "SINCE 2021",
-        "sticker": "జబ్బు, డిసేబిలిటీ ఉంటే చాలు",
-        "motion": "push_in"
-      },
-      "anchorText": "ఇప్పుడు చావు దగ్గరలో",
-      "mood": "tension"
-    },
-    {
-      "id": "s08_5pct",
-      "engine": "remotion",
-      "type": "pro_stat_slam",
-      "durationSec": 2.6,
-      "transition": "zoom",
-      "props": {
-        "image": "assets/images/maid_candles.jpg",
-        "value": 5.1,
-        "decimals": 1,
-        "suffix": "%",
-        "label": "ప్రతి 20 చావుల్లో 1",
-        "sub": "కెనడాలో అన్ని చావుల్లో • 2024"
-      },
-      "anchorText": "ఫలితం?",
-      "mood": "reveal"
-    },
-    {
-      "id": "s09_16499",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/maid_beds_rows.jpg",
-        "kicker": "2024 • 5.1% OF ALL DEATHS",
-        "value": 16499,
-        "suffix": "మంది",
-        "label": "2016లో 1,018 → 2024లో 16,499",
-        "from": "left"
-      },
-      "anchorText": "ఒక్క సంవత్సరంలో"
-    },
-    {
-      "id": "s10_poverty",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "whip",
-      "props": {
-        "media": "assets/images/maid_eviction_door.jpg",
-        "alts": [
-          "assets/images/maid_tent_bridge.jpg",
-          "assets/images/maid_empty_room.jpg"
-        ],
-        "kicker": "POVERTY",
-        "sticker": "ఇల్లు లేక, డబ్బు లేక...",
-        "motion": "push_in"
-      },
-      "anchorText": "ఇంకా దారుణం...",
-      "mood": "tension"
-    },
-    {
-      "id": "s11_news",
-      "engine": "remotion",
-      "type": "pro_news",
-      "durationSec": 2.6,
-      "transition": "flash",
-      "props": {
-        "publication": "CTV NEWS",
-        "headline": "కెనడా న్యూస్ రిపోర్ట్",
-        "date": "2022",
-        "quoteText": "Woman with disabilities nears medically assisted death after futile bid for affordable housing",
-        "highlightPhrase": "futile bid for affordable housing"
-      },
-      "anchorText": "అప్లై చేశారని"
-    },
-    {
-      "id": "s12_swiss_map",
-      "engine": "remotion",
-      "type": "pro_map",
-      "durationSec": 2.6,
-      "transition": "whip",
-      "props": {
-        "look": "dark",
-        "kicker": "SWITZERLAND",
-        "sticker": "ఇంకో అడుగు ముందు",
-        "camera": [
-          {
-            "lon": -35,
-            "lat": 48,
-            "zoom": 1.6,
-            "atSec": 0
-          },
-          {
-            "lon": 8.2,
-            "lat": 46.8,
-            "zoom": 14,
-            "atSec": 0.9
-          }
-        ],
-        "routes": [
-          {
-            "from": [
-              -79.38,
-              43.65
-            ],
-            "to": [
-              8.54,
-              47.37
-            ],
-            "atSec": 0.05,
-            "durSec": 0.8,
-            "color": "#F5C518"
-          }
-        ],
-        "outlines": [
-          {
-            "name": "Switzerland",
+            "name": "United Kingdom",
             "kind": "country",
-            "label": "స్విట్జర్లాండ్",
-            "atSec": 0.8,
+            "label": "బ్రిటన్",
+            "atSec": 2.8,
             "fit": false,
-            "color": "#DC2626"
-          }
-        ],
-        "pins": [
-          {
-            "lon": 8.54,
-            "lat": 47.37,
-            "label": "Zurich",
-            "atSec": 1.0
+            "color": "#FBF7EE"
           }
         ]
       },
-      "anchorText": "స్విట్జర్లాండ్ ఇంకో",
-      "mood": "drive"
+      "mood": "drive",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
     },
     {
-      "id": "s13_foreigners",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/maid_zurich_night.jpg",
-        "kicker": "ZURICH",
-        "sticker": "విదేశీయులకి కూడా పర్మిషన్",
-        "motion": "pan_left"
-      },
-      "anchorText": "అక్కడ విదేశీయులకి"
-    },
-    {
-      "id": "s14_500",
-      "engine": "remotion",
-      "type": "pro_stat_card",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/maid_alps_plane.jpg",
-        "kicker": "EVERY YEAR • FROM ABROAD",
-        "value": 500,
-        "suffix": "+ మంది",
-        "label": "విదేశాల నుంచి స్విట్జర్లాండ్‌కి",
-        "from": "right"
-      },
-      "anchorText": "ఏటా ఐదు వందల"
-    },
-    {
-      "id": "s15_flight",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
-      "props": {
-        "media": "assets/images/maid_airport_gate.jpg",
-        "alts": [
-          "assets/images/maid_plane_window.jpg"
-        ],
-        "kicker": "ONE WAY",
-        "sticker": "చావడానికే ఫ్లైట్",
-        "motion": "push_in"
-      },
-      "anchorText": "చావడానికే ఫ్లైట్",
-      "mood": "tension"
-    },
-    {
-      "id": "s16_poor",
-      "engine": "remotion",
-      "type": "pro_compare",
-      "durationSec": 2.6,
-      "transition": "flash",
-      "props": {
-        "title": "పేదవాడికి?",
-        "left": {
-          "image": "assets/images/maid_cardboard_bed.jpg",
-          "value": "✕",
-          "label": "ఇల్లు"
-        },
-        "right": {
-          "image": "assets/images/maid_waiting_room.jpg",
-          "value": "✕",
-          "label": "వైద్యం"
-        }
-      },
-      "anchorText": "పేదవాడికి ఇల్లు,",
-      "mood": "tension"
-    },
-    {
-      "id": "s17_free",
-      "engine": "remotion",
+      "id": "s08_fda",
       "type": "pro_kinetic",
-      "durationSec": 2.6,
-      "transition": "glitch",
+      "anchorText": "ఈ నవంబర్‌లో",
       "props": {
-        "bgImage": "assets/images/maid_gift_form.jpg",
-        "kicker": "GOVT OFFER",
+        "bgImage": "assets/fetched/nl_participant2.mp4",
         "lines": [
-          "చావు మాత్రం",
-          "FREE!"
+          "ఎఫ్‌డీఏ ఓకే ✓",
+          "ALS పెద్ద ట్రయల్"
         ],
         "highlight": [
-          "FREE!"
+          "ఓకే"
         ]
       },
-      "anchorText": "చావుని మాత్రం"
+      "mood": "reveal",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
     },
     {
-      "id": "s18_loop",
-      "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.6,
-      "transition": "cut",
+      "id": "s09_animals",
+      "type": "pro_broll",
+      "anchorText": "కానీ దీని వెనకాల",
       "props": {
-        "media": "assets/images/maid_justice_scale.jpg",
-        "loopTo": "assets/images/maid_hook_bed.jpg",
-        "kicker": "CANADA • MAID",
-        "sticker": "కరుణా? లేక మర్డరా?",
-        "motion": "push_in"
+        "video": "assets/fetched/nl_monkey.mp4",
+        "speed": 0.8,
+        "motion": "push_in",
+        "kicker": "రాయిటర్స్, 2022",
+        "label": "1,500 జంతువులు చనిపోయినయ్",
+        "highlight": [
+          "1,500"
+        ],
+        "sourceCredit": "Video: Neuralink"
       },
-      "anchorText": "ఇది కరుణా?",
-      "mood": "calm"
+      "mood": "tension",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
+    },
+    {
+      "id": "s10_cta",
+      "type": "pro_cta",
+      "anchorText": "నోలాండ్ ఇప్పుడు",
+      "props": {
+        "image": "assets/fetched/nl_noland_smile.mp4",
+        "question": "మీ మెదడులో చిప్ పెట్టుకుంటరా?",
+        "highlight": [
+          "చిప్"
+        ],
+        "commentPrompt": "YES / NO కామెంట్ చేయండ్రి"
+      },
+      "mood": "calm",
+      "engine": "remotion",
+      "durationSec": 4.5,
+      "transition": "cut"
     }
   ]
 }

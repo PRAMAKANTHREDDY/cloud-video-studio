@@ -221,10 +221,29 @@ def clean(word: str) -> str:
     return w.replace("{", "(").replace("}", ")")
 
 
-def write_ass(words: list[dict], out: Path, width: int, height: int, per_page: int, accent: str, font: str) -> int:
+def merge_short_pages(pg: list[list[dict]], min_sec: float, max_words: int, max_chars: int) -> list[list[dict]]:
+    """Readability: a caption page must stay on screen at least min_sec. Short pages merge into the next one
+    (never past a sentence end, never over max_words / max_chars)."""
+    if min_sec <= 0:
+        return pg
+    out: list[list[dict]] = []
+    for page in pg:
+        if out:
+            prev = out[-1]
+            dur = prev[-1]["end"] - prev[0]["start"]
+            fits = len(prev) + len(page) <= max_words and sum(len(x["text"]) for x in prev + page) <= max_chars
+            if dur < min_sec and fits and not SENTENCE_END.search(prev[-1]["text"]):
+                out[-1] = prev + page
+                continue
+        out.append(list(page))
+    return out
+
+
+def write_ass(words: list[dict], out: Path, width: int, height: int, per_page: int, accent: str, font: str,
+              min_page_sec: float = 0.0, size_px: int = 0) -> int:
     u = min(width, height) / 1080
     vertical = height > width
-    size = round((92 if vertical else 66) * u)
+    size = size_px or round((92 if vertical else 66) * u)
     outline = round((7 if vertical else 5) * u)
     # sit inside the caption band used by the pro templates (above the Shorts UI)
     margin_v = round((540 if vertical else 110) * u)
@@ -246,7 +265,7 @@ Style: Pop,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,10
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
-    pg = pages(words, per_page, max_chars)
+    pg = merge_short_pages(pages(words, per_page, max_chars), min_page_sec, per_page + 1, max_chars)
     for pi, page in enumerate(pg):
         page_end = page[-1]["end"]
         next_start = pg[pi + 1][0]["start"] if pi + 1 < len(pg) else page_end + 0.4
@@ -316,7 +335,8 @@ def main() -> int:
         print(f"[captions] Could not read duration of {args.voice}", file=sys.stderr)
         return 1
     timed = align(words, pauses, total)
-    n = write_ass(timed, Path(args.out), width, height, per_page, accent, args.font)
+    n = write_ass(timed, Path(args.out), width, height, per_page, accent, args.font,
+                  float(cap.get("minPageSec", 0) or 0), int(cap.get("fontPx", 0) or 0))
     if args.words_json:
         Path(args.words_json).write_text(json.dumps(timed, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[captions] {len(words)} words, {len(pauses)} pauses, {total:.2f}s audio -> {n} caption events in {args.out}")
