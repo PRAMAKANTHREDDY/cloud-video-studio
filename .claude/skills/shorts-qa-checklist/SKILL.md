@@ -34,6 +34,8 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 ## Voice (learned on the SpaceX Short)
 - [ ] The whole voice is ONE TTS take (one call, one key). Lines stitched from separate calls sound like different people.
 - [ ] `tools/voice_prep.py` passed: edge silence <= 0.06 s, no pause inside a line over 0.18 s, loudness spread <= 1.5 dB.
+- [ ] Every shot starts on its own first word (SpaceX v3, 0:56: "SCIENTISTS WARN" shot played over the next line). `voice_prep.py` was run with `--ref` single-line takes, or every line ends with . ! ? or …; no "cut ... not in a pause" or "cut in the wrong place" fail in `qa_voice.json`.
+- [ ] Listened to every "word gap" cut and every warning in `qa_voice.json`, and checked the frame at each of those cuts against the word being said.
 - [ ] Gap between lines in the mix is about 0.06 s. Listen across every shot cut: no dead air, no voice change.
 
 ## Captions / subtitles

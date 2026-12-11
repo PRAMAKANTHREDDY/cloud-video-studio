@@ -103,7 +103,7 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
 
 ---
 
-6. **Shorts voice = one take (see `TELUGU_VOICE_GUIDE.md`, top section):** generate the whole script in ONE TTS call, then `tools/voice_prep.py` (split at pauses, trim edges, word gaps <= 0.18 s, -16 dB per line, QA exit code). Never stitch lines from separate TTS calls or keys; never pad lines with silence.
+6. **Shorts voice = one take (see `TELUGU_VOICE_GUIDE.md`, top section):** generate the whole script in ONE TTS call, then `tools/voice_prep.py` (split at pauses, trim edges, word gaps <= 0.18 s, -16 dB per line, QA exit code). Never stitch lines from separate TTS calls or keys; never pad lines with silence. Pass `--ref` single-line takes so every shot starts on its own first word; without them every line must end with . ! ? or …, and a cut outside a pause or a line far from its expected length fails QA.
 
 ## 5. Adding New Scenes or Templates
 
@@ -125,3 +125,6 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
 - **`web_screenshot`**: Headless Playwright Chromium capture of live news articles, Wikipedia pages, government sites, or web apps (`url`, `out`, optional `width`, `height`, `selector`, `scrollY`, `fullPage`, `darkMode`, `highlightText`).
 
 Fetched images in `assets/fetched/` can chain directly into `meta.cutouts` (`rembg`), `photo_pan`, `doc_web_footage_card`, or any Remotion template; fetched video clips feed directly into `raw_clip` or `doc_web_footage_card`. Never attempt to bypass paywalls, logins, DRM, or CAPTCHAs/anti-bot gates.
+
+## Delivery: title and description with every final video
+Every final video goes to the project folder together with `title_and_description.txt` in the same folder: 2-3 title options (under 100 characters, Telugu hook first), a description in the video's language that matches the script's claims, a one-paragraph English summary, and hashtags. Attach both files in the delivery message.

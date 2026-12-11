@@ -10,9 +10,13 @@ What went wrong: each line was a separate TTS call (different runs, two API keys
 
 Rules:
 1. Generate the **whole script as ONE take**: one TTS call, one key, temperature 0.7, one line per row (`scripts_in/<video>_onetake.json`, `"timeoutSec": 300`). Never stitch lines from different calls, runs or keys.
-2. Split, trim and level with `python3 tools/voice_prep.py take.wav scripts_in/<video>_segments.json OUT --speed 1.12` (add `--prior old/segments.json` if single-line takes exist). It cuts at the pauses, trims every clip to speech, squeezes pauses inside a line to at most 0.18 s, and matches every line to -16 dB.
-3. The gap between lines in the mix is 0.06 s (twist beat 0.30 s). Never add fixed padding on top of the TTS silence.
-4. `voice_prep.py` writes `qa_voice.json` and exits 1 on edge silence, long pauses or a loudness spread over 1.5 dB. Do not render until it passes, and listen to the lines at every shot cut once.
+2. Split, trim and level with `python3 tools/voice_prep.py take.wav scripts_in/<video>_segments.json OUT --speed 1.12 --ref REFDIR`. It finds each line's start, trims every clip to speech, squeezes pauses inside a line to at most 0.18 s, and matches every line to -16 dB.
+3. **Every shot must start on its own first word** (learned at 0:56 of the SpaceX Short v3). The take said "...ప్రమాదంగా మారొచ్చని సైంటిస్టులు వార్నింగ్ ఇస్తున్నారు!" with no pause between the two lines, so the old splitter guessed. It cut one line late and then used the "…" pause inside "మరి మస్క్ ప్లాన్… మాస్టర్ స్ట్రోకా?" as a line cut. The "SCIENTISTS WARN" shot then played over "మరి మస్క్ ప్లాన్". To stop this:
+   - **Reference takes (`--ref`)**: keep single-line TTS takes of the same lines (old per-line runs are fine; their voice does not matter). `voice_prep.py` aligns the one take to them (DTW on MFCCs) and snaps each cut to the nearest real pause, or to the quietest word gap inside a sentence. Make them once per script with `voice-segments.yml`, even if some lines fail; missing lines fall back to the pause split.
+   - **Without references**, every voice line must END with . ! ? or … in the script, so the take has a real pause at every cut. A comma is not enough. If a shot must change mid-sentence, either make reference takes or move the shot change to the next sentence end. A cut that is not in a pause FAILS QA.
+   - QA also FAILS when a line's length is far from its expected length: more than 30% off the reference and more than 35% off its character share. That is a cut in the wrong place. A single disagreement is a warning; listen to that cut.
+4. The gap between lines in the mix is 0.06 s (twist beat 0.30 s). Never add fixed padding on top of the TTS silence.
+5. `voice_prep.py` writes `qa_voice.json` (per-line stats, every cut with its time and kind: pause or word gap, fails, warnings) and exits 1 on a misplaced cut, edge silence, long pauses or a loudness spread over 1.5 dB. Do not render until it passes. Then listen to the voice at every "word gap" cut and every warning.
 
 ## Step 1: Google AI Studio (Manual) or GitHub Actions (`GEMINI_API_KEY`)
 
