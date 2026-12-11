@@ -37,7 +37,7 @@ On-screen wording for Musk stays close to the source: chip "ఎలాన్ మ�
 
 ### Colour palette (Vox look + Telugu colour psychology)
 
-The base is the "dark grid motion background" from Ramakanth's plan: ink navy `#0A0F1F` with a thin cyan grid that slowly drifts (built in code, not a YouTube download). Real photos get the Vox treatment: duotone or B&W cut-out, white sticker edge, torn-paper card, halftone, slow push-in. Never a flat full-screen stock photo.
+The base is the "dark grid motion background" from Ramakanth's plan: ink navy `#0A0F1F` with a thin cyan grid that slowly drifts (built in code, not a YouTube download). Real photos become clean cut-outs (rembg) with a thin white edge and deep shadow, or rounded glass cards, with a slow push-in. NO torn paper (Ramakanth: outdated). Never a flat full-screen stock photo.
 
 | Role | Colour | Why (for Telugu viewers) |
 |---|---|---|
