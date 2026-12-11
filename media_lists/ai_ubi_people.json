@@ -1,0 +1,10 @@
+{
+  "style": "Cinematic editorial photo-illustration, ultra sharp, high detail, moody low-key lighting, deep navy background with a single cold cyan rim light, shallow depth of field, 35mm look, subtle film grain, no text, no logos, no watermarks, vertical 9:16 composition with the subject in the middle third",
+  "aspect": "9:16",
+  "images": [
+    {"out": "ai_out/sad_A_desk_box.jpg", "prompt": "A young Indian male IT employee in his late 20s, office ID lanyard around his neck, sitting at an empty desk holding a cardboard box of his belongings, head down, hand on forehead, devastated, glowing laptop screen casting cyan light on his face, dark modern Hyderabad tech office behind him"},
+    {"out": "ai_out/sad_B_woman_phone.jpg", "prompt": "A young Indian woman software engineer in a formal kurta and office ID card, standing in a dark office corridor staring at her phone in shock and disappointment, eyes glistening, phone screen lighting her face, blurred rows of empty desks behind"},
+    {"out": "ai_out/sad_C_group_robots.jpg", "prompt": "A small group of four disappointed Indian office workers of different ages holding cardboard boxes, walking out of a glass tech office building at night, shoulders slumped, while sleek white humanoid robots sit at their desks inside, glowing cyan screens, cinematic wide shot"},
+    {"out": "ai_out/sad_D_closeup.jpg", "prompt": "Extreme close-up portrait of a middle-aged Indian man in a pressed office shirt looking straight into the camera with a worried, disappointed expression, eye contact, sweat on forehead, a cyan reflection of computer code across his face, dark background"}
+  ]
+}
