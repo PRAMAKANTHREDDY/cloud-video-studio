@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Charon voice, one Gemini TTS call per script segment, so every shot can be cut exactly on the voice.
+
+Input JSON: {"voice": "Charon", "temperature": 0.85, "segments": ["...", ...]}
+Output: voice_out/seg_XX.wav (24 kHz mono as returned) + voice_out/segments.json with durations.
+No pitch shift, no speed-up. Runs in GitHub Actions with the GEMINI_API_KEY secret.
+"""
+import json, subprocess, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from generate_voice_and_captions import synthesize_gemini_tts  # noqa: E402
+
+
+def dur(p: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout
+    return float(out.strip())
+
+
+def main(spec_path: str) -> int:
+    spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+    out = Path("voice_out"); out.mkdir(exist_ok=True)
+    cfg = {"voice": spec.get("voice", "Charon"), "temperature": spec.get("temperature", 0.85)}
+    res = []
+    for i, text in enumerate(spec["segments"]):
+        for attempt in range(4):
+            try:
+                parts = synthesize_gemini_tts(text, cfg, out / f"_raw_{i:02d}")
+                break
+            except Exception as exc:  # noqa: BLE001
+                print(f"segment {i} attempt {attempt + 1} failed: {exc}", flush=True)
+                time.sleep(20 * (attempt + 1))
+        else:
+            print(f"FAILED segment {i}"); return 1
+        wav = out / f"seg_{i:02d}.wav"
+        parts[0].replace(wav)
+        res.append({"i": i, "text": text, "file": wav.name, "dur": round(dur(wav), 3)})
+        print(res[-1], flush=True)
+    (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

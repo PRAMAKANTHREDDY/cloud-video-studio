@@ -1,0 +1,28 @@
+name: Voice segments (Charon, per shot)
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Segments JSON (e.g. scripts_in/ai_ubi_segments.json)"
+        required: true
+        type: string
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install --quiet google-genai
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/tts_segments.py "${{ inputs.spec }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-segments
+          path: voice_out/
