@@ -103,6 +103,8 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
 
 ---
 
+6. **Shorts voice = one take (see `TELUGU_VOICE_GUIDE.md`, top section):** generate the whole script in ONE TTS call, then `tools/voice_prep.py` (split at pauses, trim edges, word gaps <= 0.18 s, -16 dB per line, QA exit code). Never stitch lines from separate TTS calls or keys; never pad lines with silence.
+
 ## 5. Adding New Scenes or Templates
 
 - **Remotion templates:** Add a React component in `engines/remotion/src/templates/`, register its `type` in `engines/remotion/src/SceneRouter.tsx` and `engines/remotion/src/types.ts`, and add it to `scripts/validate_storyboard.mjs`.

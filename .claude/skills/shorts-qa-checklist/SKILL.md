@@ -31,6 +31,11 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] Source credit shown once (ProRouter `credit`), not twice.
 - [ ] Dots/grids checked at full resolution before calling them broken (thumbnails lie).
 
+## Voice (learned on the SpaceX Short)
+- [ ] The whole voice is ONE TTS take (one call, one key). Lines stitched from separate calls sound like different people.
+- [ ] `tools/voice_prep.py` passed: edge silence <= 0.06 s, no pause inside a line over 0.18 s, loudness spread <= 1.5 dB.
+- [ ] Gap between lines in the mix is about 0.06 s. Listen across every shot cut: no dead air, no voice change.
+
 ## Captions / subtitles
 - [ ] Subtitles small (about 60 px) at the bottom (marginBottomPx ~400), 3-4 words, each page at least 1.2 s. Never big and centred.
 - [ ] Subtitles clear of insets and stamps.

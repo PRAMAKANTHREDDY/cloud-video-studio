@@ -4,6 +4,16 @@ This guide documents the exact 5-step workflow baked into **Cloud Video Studio**
 
 ---
 
+## Voice for Shorts: one take, no gaps (mandatory, learned on the SpaceX Short, Dec 2026)
+
+What went wrong: each line was a separate TTS call (different runs, two API keys), so the voice changed between lines (pitch 120-186 Hz, loudness spread 4.7 dB). Every clip also kept 0.1-0.9 s of TTS silence at its edges, which stacked into audible gaps between shots. And "…", "—" and commas left 0.2-0.6 s holes between words.
+
+Rules:
+1. Generate the **whole script as ONE take**: one TTS call, one key, temperature 0.7, one line per row (`scripts_in/<video>_onetake.json`, `"timeoutSec": 300`). Never stitch lines from different calls, runs or keys.
+2. Split, trim and level with `python3 tools/voice_prep.py take.wav scripts_in/<video>_segments.json OUT --speed 1.12` (add `--prior old/segments.json` if single-line takes exist). It cuts at the pauses, trims every clip to speech, squeezes pauses inside a line to at most 0.18 s, and matches every line to -16 dB.
+3. The gap between lines in the mix is 0.06 s (twist beat 0.30 s). Never add fixed padding on top of the TTS silence.
+4. `voice_prep.py` writes `qa_voice.json` and exits 1 on edge silence, long pauses or a loudness spread over 1.5 dB. Do not render until it passes, and listen to the lines at every shot cut once.
+
 ## Step 1: Google AI Studio (Manual) or GitHub Actions (`GEMINI_API_KEY`)
 
 ### Option A — Manual in Google AI Studio (Free Interactive Control)
