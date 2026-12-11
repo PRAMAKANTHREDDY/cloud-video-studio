@@ -43,3 +43,17 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] Use the installed skills for real (vox-explainer, motion-effects, animated-chart, remotion-maps); say which shot uses which. Template-only edits look basic.
 - [ ] One render per round. Frame-check before sending; list any remaining flaw in the message.
 - [ ] Cut-outs are sized by HEIGHT inside the free area; the head is always fully in frame. Check the first frame of the shot is not empty.
+
+## Learned from Neuralink v5 (user: "animations primitive, no modern editing")
+- [ ] Hook: the first 1 s must MOVE (start mid-action, fast punch-in or speed ramp) and show a big question/claim on screen. A static laptop shot with a drawn circle is not a hook.
+- [ ] Visual change every 1.5-2 s, not every 4 s: punch-in/out, reframe, speed ramp, new layer, SFX hit. Same frame for 5 s = scroll-away.
+- [ ] Cut-out collages must have depth and movement: 2.5D parallax (subject, paper, doodles on separate layers drifting at different speeds), a slight 3D tilt, and an outline/glow draw-on. A cut-out sitting still in one corner with empty paper is primitive.
+- [ ] Balance the frame: the subject fills the free area (no half-empty paper). Strips never overlap the subject's head.
+- [ ] No flat placeholder graphics: thread fans, plain bars and grey inset boxes need depth (shadow, glow, light sweep, 3D), or replace them with real footage.
+- [ ] Transitions are designed: whip-pan with motion blur, zoom-through, match cut, mask wipe on the subject. Never only a hard cut or fade between every scene.
+- [ ] Text animates per word (kinetic pop/scale/slide with overshoot), key words colour-flash on the beat. Static labels that just appear are not enough.
+- [ ] Use text-behind-subject at least once (subject mask over a big title) — the signature modern-Shorts look.
+- [ ] Impact moments (twist, numbers, stamp) get camera shake + flash frame + bass hit + chromatic split, then settle. Numbers count up, bars race, not jump.
+- [ ] Map: textured globe/terrain with glow borders, 3D tilt and labels that never overlap (offset leader lines). A plain flat-colour globe reads as basic.
+- [ ] Ending loops back into the first frame (seamless loop) so replays count.
+- [ ] Before saying "pro", compare 3 frames side by side with a top channel's Short in the same niche. If ours looks flatter, it is not done.
