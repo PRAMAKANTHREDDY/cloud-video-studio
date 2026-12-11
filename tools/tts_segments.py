@@ -24,14 +24,15 @@ def main(spec_path: str) -> int:
     only = {int(x) for x in str(spec.get("only", "")).split(",") if x.strip()}
 
     def _timeout(*_):
-        raise TimeoutError("TTS call took longer than 90 s")
+        raise TimeoutError(f"TTS call took longer than {limit} s")
     signal.signal(signal.SIGALRM, _timeout)
+    limit = int(spec.get("timeoutSec", 90))
     for i, text in enumerate(spec["segments"]):
         if only and i not in only:
             continue
         for attempt in range(4):
             try:
-                signal.alarm(90)
+                signal.alarm(limit)
                 parts = synthesize_gemini_tts(text, cfg, out / f"_raw_{i:02d}")
                 signal.alarm(0)
                 break
