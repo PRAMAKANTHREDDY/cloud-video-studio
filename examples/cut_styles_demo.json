@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "title": "Cut styles demo: supercut hook + text match cuts (9:16 Short)",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#0B0E14",
+   "surface": "#151B26",
+   "accent": "#FACC15",
+   "accentSecondary": "#DC2626",
+   "textPrimary": "#F8FAFC",
+   "textMuted": "#CBD5E1",
+   "filmGrain": true
+  },
+  "captions": { "enabled": false },
+  "progressBar": false,
+  "sound": { "music": "auto", "musicDb": -15, "sfx": true },
+  "_note": "Silent template demo (docs/CUT_STYLES.md). The supercut uses the illustrated fallback cards; swap in real clips with props.clips[]. No stock media anywhere."
+ },
+ "scenes": [
+  {
+   "id": "supercut_hook",
+   "engine": "remotion",
+   "type": "pro_supercut",
+   "durationSec": 3.6,
+   "transition": "cut",
+   "props": {
+    "word": "AI",
+    "words": ["AI", "ఏఐ", "A.I.", "AI!", "AI?", "ఏఐ!"],
+    "count": 12,
+    "clipSec": 0.3,
+    "accelerate": true,
+    "counter": true,
+    "kicker": "{n} సార్లు",
+    "title": "అందరి నోట ఒకటే మాట",
+    "highlight": ["ఒకటే"]
+   }
+  },
+  {
+   "id": "match_morph",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 2.4,
+   "props": {
+    "mode": "morph",
+    "from": { "text": "JOBS", "bg": "paper", "kicker": "2020" },
+    "to": { "text": "BOTS", "bg": "ink", "kicker": "2030", "color": "#FACC15" },
+    "matchAtSec": 0.9,
+    "matchSec": 0.5
+   }
+  },
+  {
+   "id": "match_align",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 2.4,
+   "props": {
+    "mode": "align",
+    "from": { "text": "ఉద్యోగం", "bg": "ink", "size": "mega", "y": 0.45 },
+    "to": { "text": "ఉద్యోగం?", "bg": "red", "size": "display", "y": 0.3, "kicker": "ఇంకెన్ని రోజులు" },
+    "matchAtSec": 0.9,
+    "matchSec": 0.4,
+    "cut": "mask"
+   }
+  },
+  {
+   "id": "match_shape",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 2.4,
+   "props": {
+    "mode": "shape",
+    "from": { "text": "BRAIN", "bg": "paper" },
+    "to": { "text": "CHIP", "bg": "ink", "shape": "box", "color": "#0B0E14", "kicker": "ఒక్క చిప్" },
+    "matchAtSec": 0.9,
+    "matchSec": 0.55
+   }
+  }
+ ]
+}

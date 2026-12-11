@@ -311,6 +311,17 @@ def build_mastered_audio(
             if p.exists() and idx < len(scene_starts):
                 sfx_events.append((p, scene_starts[idx], float(scene.get("sfxVolume", 0.65))))
 
+    # pro_supercut with props.clipAudio: each clip's own audio ("AI!") cut to its slot
+    fps_i = int(meta.get("fps", 30) or 30)
+    for idx, scene in enumerate(scenes_meta):
+        if scene.get("type") == "pro_supercut" and (scene.get("props") or {}).get("clipAudio") and idx < len(scene_starts):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+            import supercut_timing  # noqa: E402
+
+            wav = supercut_timing.build_clip_audio(scene, fps_i, out_audio.parent / f"_supercut_{idx:03d}.wav")
+            if wav:
+                sfx_events.append((wav, scene_starts[idx], float((scene.get("props") or {}).get("clipAudioVolume", 1.0))))
+
     if extra_sfx:
         sfx_events.extend(extra_sfx)
 

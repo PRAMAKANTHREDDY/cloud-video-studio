@@ -65,3 +65,11 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] Map: textured globe/terrain with glow borders, 3D tilt and labels that never overlap (offset leader lines). A plain flat-colour globe reads as basic.
 - [ ] Ending loops back into the first frame (seamless loop) so replays count.
 - [ ] Before saying "pro", compare 3 frames side by side with a top channel's Short in the same niche. If ours looks flatter, it is not done.
+
+## Cut styles (supercut + text match cut, `docs/CUT_STYLES.md`)
+- [ ] Supercut: every clip is 0.12-0.5 s, 6+ different people/cards, and every clip shows the person saying THE word at its in-point (`startSec` read from a frame sheet + waveform, not guessed). No validator R14 warning left.
+- [ ] Supercut: the word is readable on every clip (or heard clearly with `clipAudio`), the title card holds >= 0.7 s, and no clip repeats. No stock photos as filler: use the illustrated speaker cards.
+- [ ] Supercut with real clips: speaker credit via `label`, fair-use rules (R12), clip audio levelled (no clip much louder than the next).
+- [ ] Text match cut: word A on screen >= 0.5 s before it moves, the match lasts 0.2-0.8 s, word B holds >= 0.6 s. No validator R15 warning left.
+- [ ] Text match cut: check every 2nd frame across the match. Shared letters land exactly on B's letters (morph), A lands on B's box (align), the block lands on B's shape (shape). Telugu words use `align` (never split conjuncts).
+- [ ] The match lands on the narration: `matchAtSec` = the moment the voice says word B.

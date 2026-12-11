@@ -56,8 +56,10 @@ const PRO_TYPES = [
   "pro_glitch",
   "pro_split_reveal",
   "pro_zoom_through",
+  "pro_supercut",
+  "pro_text_match_cut",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through"]);
+const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",
@@ -283,7 +285,8 @@ function lintQuality(sb, errors, warnings, plannedOutputs) {
   if (vertical) {
     if (total > 180) errors.push(`[R3 pacing] Shorts must be <= 180s; storyboard is ${total.toFixed(1)}s.`);
     const first = scenes[0] || {};
-    if ((Number(first.durationSec) || 0) > 3.2) {
+    // a supercut hook changes picture every <=0.5 s, so it may run up to ~5 s
+    if ((Number(first.durationSec) || 0) > (first.type === "pro_supercut" ? 5.2 : 3.2)) {
       warnings.push(`[R3 hook] First scene is ${first.durationSec}s. Keep the hook under ~3s and change the picture fast.`);
     }
     scenes.forEach((s, i) => {
@@ -386,6 +389,84 @@ function lintQuality(sb, errors, warnings, plannedOutputs) {
   scenes.forEach((s, i) => {
     if (s.engine === "remotion" && String(s.type || "").startsWith("pro_")) walk(s.props || {}, `scenes[${i}] (${s.id}).props`);
   });
+
+  // R14 supercut: every clip <= 0.5 s, enough clips to read as a supercut, all of them fit, title gets time
+  const fps = Number(meta.fps) || 30;
+  scenes.forEach((s, i) => {
+    if (s.type !== "pro_supercut") return;
+    const p = s.props || {};
+    const where = `scenes[${i}] (${s.id})`;
+    const clips = Array.isArray(p.clips) ? p.clips : [];
+    const n = clips.length || Math.max(3, Math.round(Number(p.count) || 12));
+    const slots = supercutSlots(n, fps, Math.round((Number(s.durationSec) || 0) * fps), p);
+    if (n < 6) warnings.push(`[R14 supercut] ${where}: only ${n} clips. A supercut needs 6+ different people/cards to read as one.`);
+    const asked = Number(p.bpm) > 0 ? (60 / Number(p.bpm)) * (Number(p.beatsPerClip) || 0.5) : Number(p.clipSec) || 0.32;
+    if (!Array.isArray(p.beats) && asked > 0.5) warnings.push(`[R14 supercut] ${where}: clip length ${asked.toFixed(2)}s is over 0.5 s; it is clamped to 0.5 s. Use shorter clips or a faster bpm.`);
+    if (Array.isArray(p.beats)) {
+      for (let k = 1; k < p.beats.length; k++) if (p.beats[k] - p.beats[k - 1] > 0.5) { warnings.push(`[R14 supercut] ${where}: beats ${p.beats[k - 1]}-${p.beats[k]} leave a ${(p.beats[k] - p.beats[k - 1]).toFixed(2)}s clip; keep every clip <= 0.5 s.`); break; }
+    }
+    if (slots.length < n) warnings.push(`[R14 supercut] ${where}: only ${slots.length}/${n} clips fit in ${s.durationSec}s. Lengthen the scene or shorten clipSec.`);
+    const lastEnd = slots.length ? slots[slots.length - 1].end / fps : 0;
+    const tail = (Number(s.durationSec) || 0) - lastEnd;
+    if (p.title && tail < 0.7) warnings.push(`[R14 supercut] ${where}: the title card gets ${tail.toFixed(2)}s after the last clip; give it >= 0.7 s (lengthen durationSec).`);
+    if (!p.title && tail > 0.4) warnings.push(`[R14 supercut] ${where}: ${tail.toFixed(2)}s of end card with no title. Add props.title or shorten the scene.`);
+    if (p.clipAudio && !clips.some((c) => (typeof c === "string" ? c : c && c.src))) warnings.push(`[R14 supercut] ${where}: clipAudio is on but no clip has a src; the illustrated fallback has no audio (sound design adds ticks instead).`);
+    clips.forEach((c, k) => {
+      const src = typeof c === "string" ? c : c && c.src;
+      if (src && !/\.(mp4|mov|webm|m4v)$/i.test(String(src))) warnings.push(`[R14 supercut] ${where}.clips[${k}]: '${src}' is a still. Supercut clips should be video of someone saying the word.`);
+    });
+  });
+
+  // R15 text match cut: both words present, A is readable before the match, B holds after it
+  scenes.forEach((s, i) => {
+    if (s.type !== "pro_text_match_cut") return;
+    const p = s.props || {};
+    const where = `scenes[${i}] (${s.id})`;
+    const a = p.from && typeof p.from.text === "string" ? p.from.text : "";
+    const b = p.to && typeof p.to.text === "string" ? p.to.text : "";
+    if (!a || !b) { errors.push(`[R15 match cut] ${where}: props.from.text and props.to.text are both required.`); return; }
+    const d = Number(s.durationSec) || 0;
+    const mode = p.mode || "morph";
+    const at = Number.isFinite(Number(p.matchAtSec)) ? Number(p.matchAtSec) : d * 0.4;
+    const len = Number.isFinite(Number(p.matchSec)) ? Number(p.matchSec) : mode === "align" ? 0.35 : 0.45;
+    if (at < 0.5) warnings.push(`[R15 match cut] ${where}: matchAtSec ${at}s; show word A for >= 0.5 s so the viewer reads it before it changes.`);
+    if (d - (at + len) < 0.6) warnings.push(`[R15 match cut] ${where}: word B holds ${(d - at - len).toFixed(2)}s after the match; give it >= 0.6 s.`);
+    if (len < 0.2 || len > 0.8) warnings.push(`[R15 match cut] ${where}: matchSec ${len}s; keep the match 0.2-0.8 s (snappy, but long enough to see the letters move).`);
+    if (mode === "morph") {
+      const la = new Set([...a.toLowerCase()].filter((c) => c.trim()));
+      const shared = [...b.toLowerCase()].filter((c) => la.has(c)).length;
+      if (!shared) warnings.push(`[R15 match cut] ${where}: '${a}' and '${b}' share no letters, so "morph" just crossfades. Use mode "align" or "shape", or pick words that share letters.`);
+    }
+    if (mode === "shape" && !p.to.shape) warnings.push(`[R15 match cut] ${where}: mode "shape" without props.to.shape; defaulting to "box".`);
+    if (!["morph", "align", "shape"].includes(mode)) errors.push(`[R15 match cut] ${where}: mode must be morph | align | shape.`);
+    for (const [k, t] of [["from", a], ["to", b]]) if (t.length > 16) warnings.push(`[R15 match cut] ${where}: ${k}.text is ${t.length} chars; a match cut reads best with one short word or number (<= 16 chars).`);
+  });
+}
+
+/** Mirrors supercutSlots() in engines/remotion/src/pro/CutStyles.tsx and scripts/supercut_timing.py. */
+function supercutSlots(n, fps, totalFrames, p) {
+  const beats = Array.isArray(p.beats) ? p.beats.map(Number).filter((t) => Number.isFinite(t) && t >= 0) : [];
+  const starts = [];
+  if (beats.length >= n) {
+    for (let i = 0; i < n; i++) starts.push(beats[i]);
+    starts.push(beats.length > n ? beats[n] : beats[n - 1] + Math.min(0.5, beats[n - 1] - (beats[n - 2] ?? 0) || 0.32));
+  } else {
+    const bpm = Number(p.bpm) || 0;
+    const base = bpm > 0 ? (60 / bpm) * (Number.isFinite(Number(p.beatsPerClip)) && p.beatsPerClip !== undefined ? Number(p.beatsPerClip) : 0.5) : Number.isFinite(Number(p.clipSec)) && p.clipSec !== undefined ? Number(p.clipSec) : 0.32;
+    const clamped = Math.max(0.12, Math.min(0.5, base));
+    const accel = p.accelerate ? 0.92 : 1;
+    let t = Number(p.startSec) || 0;
+    for (let i = 0; i < n; i++) { starts.push(t); t += Math.max(0.12, clamped * Math.pow(accel, i)); }
+    starts.push(t);
+  }
+  const slots = [];
+  for (let i = 0; i < n; i++) {
+    const s = Math.round(starts[i] * fps);
+    const e = Math.round(starts[i + 1] * fps);
+    if (s >= totalFrames) break;
+    slots.push({ start: s, end: Math.max(s + 1, Math.min(totalFrames, e)) });
+  }
+  return slots;
 }
 
 function main() {

@@ -11,6 +11,7 @@ Claude Code picks them up automatically from `.claude/skills/` when you open thi
 | animated-chart | same | MIT | Bars to line, counters, before/after with exact numbers. |
 | title-sequence-3d | same | MIT | Three.js cinematic opener / hook shot. |
 | reel-export | same | MIT | Safe 1080x1920 H.264 export with ffprobe checks before upload. |
+| cut-styles | this repo | — | Supercut hook (`pro_supercut`) and text match cut (`pro_text_match_cut`) recipes and checks (docs/CUT_STYLES.md). |
 
 Notes
 - The motion-graphics skills build each scene as one HTML file with `window.seek()`. They suggest HyperFrames for export; that is optional and they say to ask before installing anything. Our own Remotion/ffmpeg pipeline works too.

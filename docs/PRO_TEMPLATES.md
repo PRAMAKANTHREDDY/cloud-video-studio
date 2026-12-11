@@ -72,6 +72,8 @@ If .wav parts exist and a TTS script is enabled with no `voiceSource` set, both 
 | R11 | Voice and pictures drift apart (scenes spread evenly because Whisper failed on Telugu) | Scenes are cut on `anchorText` using script-timed words, not Whisper. The validator errors when an anchor isn't in the script; `--timing` prints predicted scene lengths |
 | R12 | Copyright strikes from news / YouTube clips | Fair-use guard: `fairUse.purpose` required, clips clamped to 5 s, muted, under 30% of runtime, on-screen `Source:` credit, `out/credits.txt` for the description, fallback media if the site blocks the download |
 | R13 | Music too loud, too quiet, or obviously looping | Procedural mood bed normalized to -14 LUFS, mixed at -15 dB and side-chain ducked under the voice; sections crossfade by mood |
+| R14 | Supercut clips too long / too few / title squeezed | Validator R14 (`docs/CUT_STYLES.md`) |
+| R15 | Match cut too fast to read, or B cut off | Validator R15 |
 
 ## Checks: what runs where
 
@@ -121,3 +123,12 @@ Any pro scene can add `props.fx`: `light_leak`, `letterbox`, `scanlines`, `rgb_p
 - Copy `out/credits.txt` (in the `resolved-plan` artifact) into the YouTube description.
 - YouTube may block GitHub runners; then the `fallback` is used automatically and the render still finishes.
 - Fair use is a legal judgement, not a guarantee. These rules lower the risk; they don't remove it.
+
+
+## Cut styles (Dec 2026)
+| Type | What it does | Key props |
+|---|---|---|
+| `pro_supercut` | Hook of many 0.12-0.5 s clips of different people saying the same word ("AI, AI, AI"), cut on the beat, then a title card. Pluggable real clips (with their own audio) or original illustrated speaker cards | `word`, `words[]`, `clips[]`, `count`, `clipSec` / `bpm` / `beats[]`, `accelerate`, `clipAudio`, `title` |
+| `pro_text_match_cut` | Text in shot A morphs / aligns / turns into a shape in shot B while the picture changes | `mode` (morph, align, shape), `from{text,bg,image}`, `to{text,bg,shape}`, `matchAtSec`, `matchSec`, `cut` |
+
+Full guide: `docs/CUT_STYLES.md`. Validator rules R14 (supercut) and R15 (match cut).

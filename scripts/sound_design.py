@@ -162,6 +162,8 @@ TYPE_MOOD = {
     "pro_split_reveal": "reveal",
     "pro_zoom_through": "reveal",
     "pro_montage": "drive",
+    "pro_supercut": "drive",
+    "pro_text_match_cut": "reveal",
     "pro_cards": "drive",
     "pro_phone": "tension",
     "pro_voiceclone": "tension",
@@ -272,6 +274,18 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             add("riser", t0 - 1.6, 0.8)   # rises, then the music drops out for 0.5 s ...
             add("hit", t0 + 0.02, 1.0)    # ... and the reveal lands on a hit
         # clean sound: hits only at the hook, section changes and number reveals (no hit on every sticker)
+        if typ == "pro_supercut":  # also when it is the hook (scene 0)
+            import supercut_timing  # same folder
+
+            clips = supercut_timing.clip_list(props)
+            n = len(clips) or max(3, round(float(props.get("count", 12))))
+            sl = supercut_timing.slots(n, fps, round(d * fps), props)
+            if not (props.get("clipAudio") and clips):
+                for k, (st, _e) in enumerate(sl):  # illustrated cards: a soft tick on every cut
+                    if k:
+                        add("tick", t0 + st / fps, 0.55)
+            if sl and props.get("title"):
+                add("hit", t0 + sl[-1][1] / fps, 0.9)  # the title lands on a hit
         if i == 0:
             add("boom", 0.0, 1.0)  # the hook lands on a hard hit, no fade-in
             add("hit", 0.0, 0.8)
@@ -293,6 +307,9 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             add("boom", t0 + 0.02, 0.7)
         elif typ == "pro_montage":
             pass  # clean cuts, the music carries the rhythm
+        elif typ == "pro_text_match_cut":
+            at = float(props.get("matchAtSec", d * 0.4))
+            add("whoosh", t0 + at - 0.05, 0.6)
         elif typ == "pro_callout":
             fz = float(props.get("freezeAtSec", 0.5))
             add("hit", t0 + fz, 0.8)
