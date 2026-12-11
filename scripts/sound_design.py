@@ -164,6 +164,7 @@ TYPE_MOOD = {
     "pro_montage": "drive",
     "pro_supercut": "drive",
     "pro_text_match_cut": "reveal",
+    "pro_newspaper": "tension",
     "pro_cards": "drive",
     "pro_phone": "tension",
     "pro_voiceclone": "tension",
@@ -307,6 +308,13 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             add("boom", t0 + 0.02, 0.7)
         elif typ == "pro_montage":
             pass  # clean cuts, the music carries the rhythm
+        elif typ == "pro_newspaper":
+            clips = props.get("clippings") or [props]
+            for k, c in enumerate(clips):
+                at = float(c.get("atSec", k * d / max(1, len(clips))))
+                add("whoosh", t0 + at - 0.12, 0.7)  # the clipping slams in
+                add("hit", t0 + at + 0.1, 0.6)
+                add("scribble", t0 + at + 0.3, 0.5)  # marker on the headline
         elif typ == "pro_text_match_cut":
             at = float(props.get("matchAtSec", d * 0.4))
             add("whoosh", t0 + at - 0.05, 0.6)

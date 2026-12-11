@@ -8,6 +8,7 @@ import { ProScene, ProTheme, Zone } from "../core/ProScene";
 import { Headline, Kicker } from "../core/Text";
 import { useFontsReady } from "../core/fonts";
 import { list, num, objs, ProTemplateProps, str } from "./shared";
+import { PagesMatchCut } from "./PagesMatchCut";
 
 /* ────────────────────────────────────────────────────────────────────────────────────────────
  * Shared timing for pro_supercut. scripts/supercut_timing.py mirrors this exactly, so the clip
@@ -75,7 +76,7 @@ const DISPLAY_FONTS = [
 const pick = <T,>(arr: T[], i: number, salt: number): T => arr[Math.abs((i * 7 + salt * 3 + ((i * salt) % 5)) % arr.length)];
 
 /** Flat, original "talking person" illustration (no stock). Mouth opens/closes so it reads as speaking. */
-const Speaker: React.FC<{ i: number; size: number; talking: boolean; outline?: boolean }> = ({ i, size, talking, outline = true }) => {
+export const Speaker: React.FC<{ i: number; size: number; talking: boolean; outline?: boolean }> = ({ i, size, talking, outline = true }) => {
   const skin = pick(SKIN, i, 1);
   const shirt = pick(SHIRT, i, 2);
   const hair = pick(HAIR, i, 3);
@@ -495,7 +496,11 @@ const GlyphRow: React.FC<{ g: GlyphLayout; shadow: boolean; opacity?: number }> 
  *   matchAtSec  when the match starts (default 40% of the scene); matchSec its length (default 0.45 s)
  *   cut         background change: "cut" (hard cut at the midpoint, default) | "mask" (B grows out of the text)
  */
-export const ProTextMatchCut: React.FC<ProTemplateProps> = ({ props, theme, debugSafe }) => {
+export const ProTextMatchCut: React.FC<ProTemplateProps> = (p) =>
+  p.props.mode === "pages" ? <PagesMatchCut {...p} /> : <TextMatchCutWord {...p} />;
+
+/** morph / align / shape: one word in shot A becomes the word (or shape) of shot B. */
+const TextMatchCutWord: React.FC<ProTemplateProps> = ({ props, theme, debugSafe }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const L = useLayout();

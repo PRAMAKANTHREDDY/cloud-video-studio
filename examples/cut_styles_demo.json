@@ -14,9 +14,15 @@
    "textMuted": "#CBD5E1",
    "filmGrain": true
   },
-  "captions": { "enabled": false },
+  "captions": {
+   "enabled": false
+  },
   "progressBar": false,
-  "sound": { "music": "auto", "musicDb": -15, "sfx": true },
+  "sound": {
+   "music": "auto",
+   "musicDb": -15,
+   "sfx": true
+  },
   "_note": "Silent template demo (docs/CUT_STYLES.md). The supercut uses the illustrated fallback cards; swap in real clips with props.clips[]. No stock media anywhere."
  },
  "scenes": [
@@ -28,14 +34,23 @@
    "transition": "cut",
    "props": {
     "word": "AI",
-    "words": ["AI", "ఏఐ", "A.I.", "AI!", "AI?", "ఏఐ!"],
+    "words": [
+     "AI",
+     "ఏఐ",
+     "A.I.",
+     "AI!",
+     "AI?",
+     "ఏఐ!"
+    ],
     "count": 12,
     "clipSec": 0.3,
     "accelerate": true,
     "counter": true,
     "kicker": "{n} సార్లు",
     "title": "అందరి నోట ఒకటే మాట",
-    "highlight": ["ఒకటే"]
+    "highlight": [
+     "ఒకటే"
+    ]
    }
   },
   {
@@ -45,8 +60,17 @@
    "durationSec": 2.4,
    "props": {
     "mode": "morph",
-    "from": { "text": "JOBS", "bg": "paper", "kicker": "2020" },
-    "to": { "text": "BOTS", "bg": "ink", "kicker": "2030", "color": "#FACC15" },
+    "from": {
+     "text": "JOBS",
+     "bg": "paper",
+     "kicker": "2020"
+    },
+    "to": {
+     "text": "BOTS",
+     "bg": "ink",
+     "kicker": "2030",
+     "color": "#FACC15"
+    },
     "matchAtSec": 0.9,
     "matchSec": 0.5
    }
@@ -58,8 +82,19 @@
    "durationSec": 2.4,
    "props": {
     "mode": "align",
-    "from": { "text": "ఉద్యోగం", "bg": "ink", "size": "mega", "y": 0.45 },
-    "to": { "text": "ఉద్యోగం?", "bg": "red", "size": "display", "y": 0.3, "kicker": "ఇంకెన్ని రోజులు" },
+    "from": {
+     "text": "ఉద్యోగం",
+     "bg": "ink",
+     "size": "mega",
+     "y": 0.45
+    },
+    "to": {
+     "text": "ఉద్యోగం?",
+     "bg": "red",
+     "size": "display",
+     "y": 0.3,
+     "kicker": "ఇంకెన్ని రోజులు"
+    },
     "matchAtSec": 0.9,
     "matchSec": 0.4,
     "cut": "mask"
@@ -72,10 +107,134 @@
    "durationSec": 2.4,
    "props": {
     "mode": "shape",
-    "from": { "text": "BRAIN", "bg": "paper" },
-    "to": { "text": "CHIP", "bg": "ink", "shape": "box", "color": "#0B0E14", "kicker": "ఒక్క చిప్" },
+    "from": {
+     "text": "BRAIN",
+     "bg": "paper"
+    },
+    "to": {
+     "text": "CHIP",
+     "bg": "ink",
+     "shape": "box",
+     "color": "#0B0E14",
+     "kicker": "ఒక్క చిప్"
+    },
     "matchAtSec": 0.9,
     "matchSec": 0.55
+   }
+  },
+  {
+   "id": "match_pages",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 3.4,
+   "props": {
+    "mode": "pages",
+    "phrase": "Artificial Intelligence",
+    "count": 12,
+    "pageSec": 0.2,
+    "accelerate": true,
+    "reveal": true,
+    "pages": [
+     {
+      "title": "Tech Desk",
+      "text": "Every big company now says the same thing in its yearly report: Artificial Intelligence will change how we work, how we hire and how we pay people."
+     },
+     {
+      "title": "Opinion",
+      "text": "Ten years ago nobody in Hyderabad talked about it. Today Artificial Intelligence comes up at every tea stall, every office and every family dinner."
+     },
+     {
+      "style": 3,
+      "text": "Search results for the week show one phrase above all others. Artificial Intelligence was typed more than any film star, any cricket score and any election."
+     },
+     {
+      "title": "Business",
+      "text": "Investors poured record money into start-ups that promise Artificial Intelligence for farming, banking, health care and schools across India."
+     },
+     {
+      "style": 2,
+      "text": "The minister told reporters that Artificial Intelligence must create jobs, not take them away, and asked companies to train their workers first."
+     },
+     {
+      "title": "Explainer",
+      "text": "So what exactly is Artificial Intelligence, and why is everybody suddenly so worried about it? Here is the simple version in five points."
+     },
+     {
+      "style": 1,
+      "title": "Education",
+      "text": "Colleges in Telangana are adding new courses on Artificial Intelligence, and seats filled up within days of the announcement."
+     },
+     {
+      "style": 4,
+      "text": "My grandfather asked me last week what Artificial Intelligence is. I tried to explain, and he laughed: so the computer thinks now?"
+     },
+     {
+      "title": "Jobs",
+      "text": "Recruiters say the most common line in job ads this year is simple: experience with Artificial Intelligence tools preferred."
+     },
+     {
+      "style": 3,
+      "text": "Trending now: Artificial Intelligence, new phone launch, monsoon update, cricket final, gold price today, exam results."
+     },
+     {
+      "title": "Health",
+      "text": "Doctors at a city hospital are testing Artificial Intelligence that reads scans in seconds, but they say a human still signs the report."
+     },
+     {
+      "style": 0,
+      "title": "Notes",
+      "text": "Question for the video: is Artificial Intelligence a threat to our jobs, or the biggest opportunity of our lives?"
+     }
+    ],
+    "size": "display"
+   }
+  },
+  {
+   "id": "newspaper_stack",
+   "engine": "remotion",
+   "type": "pro_newspaper",
+   "durationSec": 4.8,
+   "props": {
+    "enter": "slam",
+    "_note": "Demo copy only (sample masthead). In a real video write your own one-line summary of the actual story and credit the real publication.",
+    "clippings": [
+     {
+      "date": "Dec 11, 2026",
+      "headline": "AI Tools Now Write Half of All New Code",
+      "highlight": [
+       "Half",
+       "of",
+       "All"
+      ],
+      "deck": "Sample clipping for the template demo: a short summary line goes here.",
+      "publication": "The Sample Ledger",
+      "illustration": true,
+      "atSec": 0
+     },
+     {
+      "date": "డిసెంబర్ 11",
+      "headline": "హైదరాబాద్‌లో ఏఐ ఉద్యోగాలు డబుల్",
+      "highlight": [
+       "ఏఐ",
+       "ఉద్యోగాలు"
+      ],
+      "deck": "ఇది డెమో క్లిప్పింగ్: ఇక్కడ వార్త సారాంశం ఒక లైన్‌లో వస్తది.",
+      "publication": "నమూనా పత్రిక",
+      "atSec": 1.6
+     },
+     {
+      "date": "Dec 12, 2026",
+      "headline": "Who Pays When the Robot Takes the Job?",
+      "highlight": [
+       "Who",
+       "Pays"
+      ],
+      "deck": "Sample clipping: the question your video answers.",
+      "publication": "The Sample Ledger",
+      "illustration": true,
+      "atSec": 3.2
+     }
+    ]
    }
   }
  ]

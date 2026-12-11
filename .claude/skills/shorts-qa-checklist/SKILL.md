@@ -66,10 +66,12 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] Ending loops back into the first frame (seamless loop) so replays count.
 - [ ] Before saying "pro", compare 3 frames side by side with a top channel's Short in the same niche. If ours looks flatter, it is not done.
 
-## Cut styles (supercut + text match cut, `docs/CUT_STYLES.md`)
+## Cut styles (supercut, text match cut, newspaper, `docs/CUT_STYLES.md`)
 - [ ] Supercut: every clip is 0.12-0.5 s, 6+ different people/cards, and every clip shows the person saying THE word at its in-point (`startSec` read from a frame sheet + waveform, not guessed). No validator R14 warning left.
 - [ ] Supercut: the word is readable on every clip (or heard clearly with `clipAudio`), the title card holds >= 0.7 s, and no clip repeats. No stock photos as filler: use the illustrated speaker cards.
 - [ ] Supercut with real clips: speaker credit via `label`, fair-use rules (R12), clip audio levelled (no clip much louder than the next).
 - [ ] Text match cut: word A on screen >= 0.5 s before it moves, the match lasts 0.2-0.8 s, word B holds >= 0.6 s. No validator R15 warning left.
 - [ ] Text match cut: check every 2nd frame across the match. Shared letters land exactly on B's letters (morph), A lands on B's box (align), the block lands on B's shape (shape). Telugu words use `align` (never split conjuncts).
 - [ ] The match lands on the narration: `matchAtSec` = the moment the voice says word B.
+- [ ] Text match cut, pages mode: the highlighted phrase sits on exactly the same pixels on every page (frame-step across 3 swaps); 8+ different pages, none repeated back to back; screenshots have a measured `focus` box; real articles credited.
+- [ ] Newspaper: each clipping holds >= 1.2 s after it lands so the marker finishes; headline is our own short summary (no copied paragraph, no real masthead logo); the person is a cut-out PNG (or the drawn fallback), never a boxed photo; no validator R16 warning left.

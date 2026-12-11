@@ -18,6 +18,11 @@ import "@fontsource/anton/400.css";
 import "@fontsource/oswald/700.css";
 import "@fontsource/special-elite/400.css";
 import "@fontsource/permanent-marker/400.css";
+// newsprint headlines for pro_newspaper (pro/NewspaperStyles.tsx)
+import "@fontsource/noto-serif/700.css";
+import "@fontsource/noto-serif/800.css";
+import "@fontsource/noto-serif-telugu/700.css";
+import "@fontsource/noto-serif-telugu/800.css";
 import { continueRender, delayRender } from "remotion";
 
 let waited = false;
@@ -34,6 +39,8 @@ export function waitForFonts(): void {
     document.fonts.load(`700 40px "Oswald"`, "Aa0"),
     document.fonts.load(`400 40px "Special Elite"`, "Aa0"),
     document.fonts.load(`400 40px "Permanent Marker"`, "Aa0"),
+    document.fonts.load(`800 40px "Noto Serif"`, "Aa0"),
+    document.fonts.load(`800 40px "Noto Serif Telugu"`, "తెలుగు"),
   ]);
   Promise.all(loads)
     .catch(() => undefined)

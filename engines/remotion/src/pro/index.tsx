@@ -14,6 +14,7 @@ import { ProCards, ProFullbleed, ProPopout, ProStatCard, ProVersus, ProWindow } 
 import { ProMap } from "./MapStyles";
 import { VoxSkill } from "./VoxSkill";
 import { ProSupercut, ProTextMatchCut } from "./CutStyles";
+import { ProNewspaper } from "./NewspaperStyles";
 import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHooks";
 import { ProArchiveCollage, ProAtlasZoom, ProColdOpen, ProFreezeIntro, ProGridPick, ProMarkerSpotlight, ProPollEnder, ProProofHeadline, ProRedacted, ProStatSlam, ProThenNow, ProTimelineScrub } from "./CreatorStyles";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
@@ -45,6 +46,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   // cut styles: supercut hook + text match cut (docs/CUT_STYLES.md)
   pro_supercut: ProSupercut,
   pro_text_match_cut: ProTextMatchCut,
+  pro_newspaper: ProNewspaper,
   // editorial styles: footage is the hero, text stays small
   pro_cards: ProCards,
   pro_window: ProWindow,

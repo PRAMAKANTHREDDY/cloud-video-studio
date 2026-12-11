@@ -10,7 +10,7 @@ This repository renders multi-engine videos **100% in GitHub Actions** using **c
 - Always set `meta.voiceSource` ("tts" | "parts" | "file") when voice parts exist.
 - Shorts pacing: a visual change every 1-3 s; hook <= 3 s; end on a comment-driving question (`pro_cta`).
 - After a render, read `qa-report-*` (black gaps, frozen frames, empty frames, loudness, captions).
-- Cut styles (`docs/CUT_STYLES.md`, skill `cut-styles`): `pro_supercut` for a repeated-word hook (clips 0.12-0.5 s, real clips via `clips[]` + `clipAudio`, illustrated speaker cards otherwise; never stock filler) and `pro_text_match_cut` (morph / align / shape) for story turns carried by a word. Validator rules R14 / R15.
+- Cut styles (`docs/CUT_STYLES.md`, skill `cut-styles`): `pro_supercut` for a repeated-word hook (clips 0.12-0.5 s, real clips via `clips[]` + `clipAudio`, illustrated speaker cards otherwise; never stock filler), `pro_text_match_cut` (`pages` = the Vox / Johnny Harris locked-phrase trend; morph / align / shape for story turns carried by a word) and `pro_newspaper` (clipping slam + marker highlights, stacked as a transition). Validator rules R14 / R15 / R16.
 
 ---
 

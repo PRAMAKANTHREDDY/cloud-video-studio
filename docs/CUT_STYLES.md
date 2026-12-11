@@ -1,8 +1,9 @@
-# Cut styles: `pro_supercut` and `pro_text_match_cut`
+# Cut styles: `pro_supercut`, `pro_text_match_cut` and `pro_newspaper`
 
 Two editing styles for Shorts and long videos. Both are `pro_*` templates (built on `engines/remotion/src/core`),
 so they use the shared type scale, safe areas and fonts. Code: `engines/remotion/src/pro/CutStyles.tsx`.
-Demo storyboard: `examples/cut_styles_demo.json`. Validator rules: R14 (supercut) and R15 (match cut).
+Code for pages mode: `pro/PagesMatchCut.tsx`; newspaper: `pro/NewspaperStyles.tsx`.
+Demo storyboard: `examples/cut_styles_demo.json`. Validator rules: R14 (supercut), R15 (match cut), R16 (newspaper).
 
 ---
 
@@ -102,9 +103,53 @@ picture changes underneath. (It lives in one clip because the stitcher's `xfade`
 |---|---|---|
 | `morph` (default) | Letters both words share glide to their new place (longest common subsequence); the others blur out / rise in. Size, colour and font interpolate. | Two words that share letters: JOBS → BOTS, 2020 → 2030, LOAN → LION, ₹500 → ₹5000 |
 | `align` | A's whole word slides and scales onto B's word, then dissolves into it while the picture cuts. | Same word in a new context, Telugu words (ఉద్యోగం → ఉద్యోగం?), a word on a sign becoming a headline |
+| `pages` | One highlighted phrase stays locked while pages flash behind it (see below). | A name or phrase "everyone" is talking about: the Vox / Johnny Harris trend |
 | `shape` | A's word collapses into a solid block that grows into B's shape (`box`, `circle`, `bar`, `underline`), then B's text lands on it. | Word → object: BRAIN → CHIP, ZERO → a coin, a name → a stamp |
 
-### Per side (`from`, `to`)
+
+### Mode `pages`: the trending text match cut (Vox / Johnny Harris, "Paper Animator" look)
+
+This is the effect most people mean by "text match cut": **one highlighted phrase stays locked in the same
+place on screen while the page around it changes every few frames** (articles, headlines, documents,
+search results), all mentioning the same name or phrase. Then the last page holds (optionally pulling back).
+
+```json
+{
+  "id": "everyone_says_ai",
+  "engine": "remotion",
+  "type": "pro_text_match_cut",
+  "durationSec": 3.4,
+  "props": {
+    "mode": "pages",
+    "phrase": "Artificial Intelligence",
+    "size": "display",
+    "count": 12,
+    "pageSec": 0.2,
+    "accelerate": true,
+    "reveal": true,
+    "pages": [
+      { "title": "Tech Desk", "text": "... Artificial Intelligence will change how we work ..." },
+      { "style": 3, "text": "Search results for the week show ... Artificial Intelligence was typed more than ..." },
+      { "image": "assets/fetched/articles/ai_01.png", "focus": [0.12, 0.31, 0.38, 0.05] }
+    ]
+  }
+}
+```
+
+- **Real screenshots** (`image` + `focus: [x, y, w, h]`, fractions of the picture, marking where the phrase is):
+  the picture is scaled so that box lands on the locked phrase box at the same height on every page. Capture
+  them with `meta.media` `web_screenshot` + `highlightText` (CI) or on the laptop; credit them (R12).
+- **Original typeset pages** (`text` that contains the phrase, optional `title`, `style` 0-4 = crumpled paper,
+  clean web page, newsprint, dark screen, old document): drawn in code with crumpled-paper lighting and
+  depth-of-field blur on the lines away from the phrase. Mix both kinds freely. A page whose text lacks the
+  phrase gets neutral filler.
+- The yellow marker wipes across the phrase once (`highlightAtSec`, `highlightColor`), then stays on every page.
+- Camera: a slow push over the whole scene, a small 3D tilt that changes per page, a 2-frame settle and a blur
+  frame on every swap. `reveal: true` pulls back on the last page.
+- `pageSec` 0.1-0.3 s (default 0.2), `accelerate` shortens each page by 10%, `holdSec` sets the last page.
+- `y` (0-1) is where the phrase sits; keep it in the top half of a Short. The phrase auto-shrinks to fit.
+
+### Per side (`from`, `to`) — modes morph / align / shape
 
 `text`, `image` | `video` (optional), `bg` (`ink`, `paper`, `accent`, `red` or a hex colour; an illustrated
 backdrop with halftone / stripes / grid texture is drawn when there is no picture), `font`
@@ -129,10 +174,48 @@ To match-cut between two separate scenes (e.g. a `pro_broll` and a `pro_kinetic`
 
 ---
 
+## 3. Newspaper transition (`pro_newspaper`)
+
+The Vox newspaper animation: a clipping on crumpled newsprint **slams in** (zoom from 1.5x with motion blur,
+overshoot, settle), then the edit plays on it: the red date tag pops, the key headline words get a yellow
+marker wipe one by one, the deck gets highlighted, the masthead line draws, and a B&W cut-out with a red
+sticker edge slides in from the right. The paper "boils" on twos like printed stop-motion. Each next clipping
+slams in over the last one, which is pushed back and darkened: that stack is the transition.
+
+```json
+{
+  "id": "headlines",
+  "engine": "remotion",
+  "type": "pro_newspaper",
+  "durationSec": 4.8,
+  "props": {
+    "enter": "slam",
+    "clippings": [
+      { "date": "Dec 11, 2026", "headline": "Your one-line summary of the story", "highlight": ["one-line"],
+        "deck": "One or two short lines.", "publication": "Real publication name",
+        "image": "assets/cutouts/person.png", "atSec": 0 },
+      { "date": "డిసెంబర్ 11", "headline": "హైదరాబాద్‌లో ఏఐ ఉద్యోగాలు డబుల్", "highlight": ["ఏఐ"], "atSec": 1.6 }
+    ]
+  }
+}
+```
+
+- `headline`: write your own short summary of the real story (under ~70 characters); `highlight[]` = the words
+  that get the marker. Telugu switches to Noto Serif Telugu automatically.
+- `publication` is set as plain serif type. Never paste a real masthead logo; credit the source (R12).
+- `image`: a transparent cut-out PNG (`meta.cutouts`). No cut-out? `illustration: true` draws an original person.
+- `enter`: `slam` (default), `slide` (up from below with motion blur) or `drop`. `stepped: false` turns off the
+  on-twos boil. Give every clipping >= 1.2 s (`atSec`), so its highlights finish and hold.
+
+R16 checks: headline present and short, highlight words set, deck length, time per clipping, cut-out is a PNG.
+
+---
+
 ## Sound
 
 `scripts/sound_design.py`: supercut = `drive` mood, tick on every cut (fallback cards) and a hit when the title
-lands; text match cut = `reveal` mood with a short whoosh at the match.
+lands; text match cut = `reveal` mood with a short whoosh at the match; newspaper = `tension`, whoosh + hit
+on every slam and a marker scribble on the headline.
 
 ## Preview locally (cloud container only, never on the 8 GB laptop)
 

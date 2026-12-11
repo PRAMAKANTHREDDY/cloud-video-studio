@@ -58,8 +58,9 @@ const PRO_TYPES = [
   "pro_zoom_through",
   "pro_supercut",
   "pro_text_match_cut",
+  "pro_newspaper",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut"]);
+const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",
@@ -422,6 +423,23 @@ function lintQuality(sb, errors, warnings, plannedOutputs) {
     if (s.type !== "pro_text_match_cut") return;
     const p = s.props || {};
     const where = `scenes[${i}] (${s.id})`;
+    if (p.mode === "pages") {
+      const phrase = typeof p.phrase === "string" ? p.phrase : "";
+      if (!phrase) { errors.push(`[R15 match cut] ${where}: mode "pages" needs props.phrase (the words that stay locked on screen).`); return; }
+      const pages = Array.isArray(p.pages) ? p.pages : [];
+      const n = Math.max(pages.length, Number(p.count) || pages.length || 12);
+      const ps = Number.isFinite(Number(p.pageSec)) ? Number(p.pageSec) : 0.2;
+      if (n < 6) warnings.push(`[R15 match cut] ${where}: ${n} pages; the pages effect needs 6+ different pages to read.`);
+      if (ps > 0.35) warnings.push(`[R15 match cut] ${where}: pageSec ${ps}s; the trend swaps pages every 0.1-0.3 s.`);
+      if (phrase.length > 28) warnings.push(`[R15 match cut] ${where}: phrase is ${phrase.length} chars; keep it to a name or 1-3 words so it stays big.`);
+      if (pages.length && pages.length < n) warnings.push(`[R15 match cut] ${where}: ${pages.length} pages cycled to ${n}; repeated pages are noticeable, add more.`);
+      pages.forEach((pg, k) => {
+        if (pg && typeof pg === "object" && pg.image && !(Array.isArray(pg.focus) && pg.focus.length === 4)) warnings.push(`[R15 match cut] ${where}.pages[${k}]: screenshot without focus [x,y,w,h]; the phrase won't line up. Mark where the phrase is in the picture.`);
+        const t = typeof pg === "string" ? pg : pg && pg.text;
+        if (t && !String(t).includes(phrase)) warnings.push(`[R15 match cut] ${where}.pages[${k}]: text does not contain the phrase '${phrase}'; filler is used instead.`);
+      });
+      return;
+    }
     const a = p.from && typeof p.from.text === "string" ? p.from.text : "";
     const b = p.to && typeof p.to.text === "string" ? p.to.text : "";
     if (!a || !b) { errors.push(`[R15 match cut] ${where}: props.from.text and props.to.text are both required.`); return; }
@@ -438,8 +456,30 @@ function lintQuality(sb, errors, warnings, plannedOutputs) {
       if (!shared) warnings.push(`[R15 match cut] ${where}: '${a}' and '${b}' share no letters, so "morph" just crossfades. Use mode "align" or "shape", or pick words that share letters.`);
     }
     if (mode === "shape" && !p.to.shape) warnings.push(`[R15 match cut] ${where}: mode "shape" without props.to.shape; defaulting to "box".`);
-    if (!["morph", "align", "shape"].includes(mode)) errors.push(`[R15 match cut] ${where}: mode must be morph | align | shape.`);
+    if (!["morph", "align", "shape"].includes(mode)) errors.push(`[R15 match cut] ${where}: mode must be morph | align | shape | pages.`);
     for (const [k, t] of [["from", a], ["to", b]]) if (t.length > 16) warnings.push(`[R15 match cut] ${where}: ${k}.text is ${t.length} chars; a match cut reads best with one short word or number (<= 16 chars).`);
+  });
+}
+
+// R16 newspaper: headline short enough to stay big, every clipping gets time for its edit beats
+function lintNewspaper(sb, errors, warnings) {
+  (sb.scenes || []).forEach((s, i) => {
+    if (s.type !== "pro_newspaper") return;
+    const p = s.props || {};
+    const where = `scenes[${i}] (${s.id})`;
+    const clips = Array.isArray(p.clippings) && p.clippings.length ? p.clippings : [p];
+    const d = Number(s.durationSec) || 0;
+    const starts = clips.map((c, k) => (Number.isFinite(Number(c.atSec)) ? Number(c.atSec) : (k * d) / clips.length));
+    clips.forEach((c, k) => {
+      const w = `${where}${clips === p.clippings ? `.clippings[${k}]` : ""}`;
+      if (!c.headline) errors.push(`[R16 newspaper] ${w}: headline is required.`);
+      if (c.headline && String(c.headline).length > 70) warnings.push(`[R16 newspaper] ${w}: headline is ${String(c.headline).length} chars; keep it under ~70 so it stays big (it is your own summary, not the full article title).`);
+      if (c.headline && !(Array.isArray(c.highlight) && c.highlight.length)) warnings.push(`[R16 newspaper] ${w}: no highlight[] words. The marker wipe on the key words is what makes the shot read.`);
+      if (c.deck && String(c.deck).length > 140) warnings.push(`[R16 newspaper] ${w}: deck is ${String(c.deck).length} chars; 1-2 short lines read best.`);
+      const end = k + 1 < clips.length ? starts[k + 1] : d;
+      if (end - starts[k] < 1.2) warnings.push(`[R16 newspaper] ${w}: on screen ${(end - starts[k]).toFixed(2)}s before the next clipping; give each clipping >= 1.2 s so the highlight finishes and holds.`);
+      if (c.image && !/\.png$/i.test(String(c.image))) warnings.push(`[R16 newspaper] ${w}: image should be a transparent cut-out PNG (meta.cutouts), not a rectangle photo.`);
+    });
   });
 }
 
@@ -677,6 +717,7 @@ function main() {
     });
 
     lintQuality(sb, errors, warnings, plannedOutputs);
+    lintNewspaper(sb, errors, warnings);
 
     if (errors.length === 0) {
       const counts = sb.scenes.reduce((acc, s) => {

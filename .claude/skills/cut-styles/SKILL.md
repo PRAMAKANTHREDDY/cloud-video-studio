@@ -1,16 +1,18 @@
 ---
 name: cut-styles
-description: Build a supercut hook (many 0.12-0.5 s clips of different people saying the same word, "AI, AI, AI") or a text match cut (word in shot A morphs / aligns / turns into a shape in shot B) with the pro_supercut and pro_text_match_cut templates. Use when a script opens on a repeated word, when someone says "supercut", "match cut", "text match cut", "word morph", or when two shots share a word or number.
+description: Build a newspaper transition (Vox clipping slam with marker highlights), a supercut hook (many 0.12-0.5 s clips of different people saying the same word, "AI, AI, AI") or a text match cut (a locked highlighted phrase while pages flash behind it, or a word that morphs / aligns / turns into a shape) with the pro_supercut, pro_text_match_cut and pro_newspaper templates. Use when a script opens on a repeated word, when someone says "supercut", "match cut", "text match cut", "word morph", "newspaper animation", "Johnny Harris style", or when two shots share a word or number.
 ---
 
-# Cut styles: supercut + text match cut
+# Cut styles: supercut, text match cut, newspaper transition
 
 Full reference: `docs/CUT_STYLES.md`. Code: `engines/remotion/src/pro/CutStyles.tsx`. Example: `examples/cut_styles_demo.json`.
 
 ## When to use which
 
 - **Supercut (`pro_supercut`)** — the hook. The word everyone is saying (AI, UPI, బంగారం, "layoffs"). 8-16 clips, every one 0.12-0.5 s, cut on the beat, then a title card. First scene only, up to ~5 s.
-- **Text match cut (`pro_text_match_cut`)** — a turn in the story carried by a word: before → after (2020 → 2030), cause → effect (JOBS → BOTS), word → object (BRAIN → CHIP). Max one or two per Short, at the story's turns.
+- **Text match cut, pages (`pro_text_match_cut` mode `pages`)** — the trend: a name/phrase everyone is talking about stays locked and highlighted while 8-15 different pages flash behind it (0.1-0.3 s each). Use it when the line is "everybody is talking about X".
+- **Newspaper transition (`pro_newspaper`)** — proof that a story is real: clipping slams in, marker on the key words, cut-out of the person; the next clipping slams over it.
+- **Text match cut, word (`morph` / `align` / `shape`)** — a turn in the story carried by a word: before → after (2020 → 2030), cause → effect (JOBS → BOTS), word → object (BRAIN → CHIP). Max one or two per Short, at the story's turns.
 
 ## Supercut recipe
 
@@ -29,9 +31,21 @@ Full reference: `docs/CUT_STYLES.md`. Code: `engines/remotion/src/pro/CutStyles.
 4. `cut: "mask"` lets B grow out of the word; the default hard cut at the midpoint is the classic match cut.
 5. Put the match on the voice: `matchAtSec` = the moment the narrator says word B.
 
+## Pages recipe (the Vox / Johnny Harris text match cut)
+
+1. Collect 8-15 pages that contain the phrase: real article screenshots (`image` + `focus` box around the phrase, from a frame/screen check, never guessed) and/or original typeset pages (`text` containing the phrase).
+2. `pageSec` 0.15-0.25, `accelerate: true`, `reveal: true` on the last page, phrase `y` in the top half.
+3. Check every page frame: the phrase box sits on exactly the same pixels page to page; only the page moves.
+
+## Newspaper recipe
+
+1. One clipping per claim: your own one-line headline summary, 1-3 `highlight` words, a short deck, the real publication name as text (no logo), the date.
+2. Cut-out PNG of the person (`meta.cutouts`) or `illustration: true`; never a rectangle photo.
+3. `atSec` on the narration: each clipping lands on the word that introduces it, >= 1.2 s apart.
+
 ## Checks before pushing
 
-- `node scripts/validate_storyboard.mjs` shows no R14 / R15 warnings (or each one is deliberate).
+- `node scripts/validate_storyboard.mjs` shows no R14 / R15 / R16 warnings (or each one is deliberate).
 - `cd engines/remotion && npx tsc --noEmit`.
 - Frame sheet of the scene (every 2nd frame around the match / every cut): no empty first frame, the word is readable on every supercut clip, the matched letters land on B's letters, nothing under the Shorts UI.
 - Shorts QA checklist: section "Cut styles".
