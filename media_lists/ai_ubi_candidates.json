@@ -1,0 +1,286 @@
+{
+ "groups": [
+  {
+   "name": "1. Hook: disappointed worker (0:00-0:02)",
+   "items": [
+    {
+     "id": "H1",
+     "label": "Man packing up his things",
+     "url": "https://images.pexels.com/photos/7581031/pexels-photo-7581031.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/7581031/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H2",
+     "label": "Organising belongings in a box",
+     "url": "https://images.pexels.com/photos/7581040/pexels-photo-7581040.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/7581040/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H3",
+     "label": "Holding box with plant, office",
+     "url": "https://images.pexels.com/photos/9301823/pexels-photo-9301823.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/9301823/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H4",
+     "label": "Stressed on the phone, office",
+     "url": "https://images.pexels.com/photos/7581021/pexels-photo-7581021.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/7581021/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H5",
+     "label": "Frustrated, hands on head",
+     "url": "https://images.pexels.com/photos/34014555/pexels-photo-34014555/free-photo-of-frustrated-young-man-with-hands-on-head.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/34014555/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H6",
+     "label": "Woman in distress at office desk",
+     "url": "https://images.pexels.com/photos/6028546/pexels-photo-6028546.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/6028546/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H7",
+     "label": "Woman stressed at her desk",
+     "url": "https://images.pexels.com/photos/4226215/pexels-photo-4226215.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/4226215/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "H8",
+     "label": "Woman packing her belongings",
+     "url": "https://images.pexels.com/photos/4226220/pexels-photo-4226220.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/4226220/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    }
+   ]
+  },
+  {
+   "name": "2. Elon Musk photo (0:04-0:06, cut-out)",
+   "items": [
+    {
+     "id": "M1",
+     "label": "Musk, March 2024",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_-_March_28,_2024.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_March_28,_2024.jpg",
+     "license": "CC BY 4.0",
+     "credit": "Wcamp9 / Wikimedia Commons",
+     "fit": "cover"
+    },
+    {
+     "id": "M2",
+     "label": "Musk, Brazil 2022",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Brazil_2022.png?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Brazil_2022.png",
+     "license": "CC BY 2.0",
+     "credit": "Min. Comunicacoes / Wikimedia Commons",
+     "fit": "cover"
+    },
+    {
+     "id": "M3",
+     "label": "Musk, press conference",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_at_a_Press_Conference.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_at_a_Press_Conference.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Daniel Oberhaus / Wikimedia Commons",
+     "fit": "cover"
+    },
+    {
+     "id": "M4",
+     "label": "Musk, Royal Society 2018",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Royal_Society.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Duncan.Hull / Wikimedia Commons",
+     "fit": "cover"
+    }
+   ]
+  },
+  {
+   "name": "3. Empty office / robots / relaxing (0:13-0:28)",
+   "items": [
+    {
+     "id": "E1",
+     "label": "Empty office desks",
+     "url": "https://images.pexels.com/photos/7071/space-desk-office-workspace.jpg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/7071/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "E2",
+     "label": "Empty conference room",
+     "url": "https://images.pexels.com/photos/9300767/pexels-photo-9300767.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/9300767/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "R1",
+     "label": "Humanoid robot, blue glow",
+     "url": "https://images.pexels.com/photos/8566521/pexels-photo-8566521.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/8566521/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "R2",
+     "label": "Humanoid robot portrait",
+     "url": "https://images.pexels.com/photos/18799044/pexels-photo-18799044/free-photo-of-portrait-of-a-humanoid-robot.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/18799044/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "R3",
+     "label": "Robots assembling a car",
+     "url": "https://images.pexels.com/photos/19233057/pexels-photo-19233057/free-photo-of-assembling-machines-in-factory.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/19233057/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "R4",
+     "label": "Robot arm welding, sparks",
+     "url": "https://images.pexels.com/photos/11951215/pexels-photo-11951215.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/11951215/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "X1",
+     "label": "Indian man lounging, reading",
+     "url": "https://images.pexels.com/photos/4307668/pexels-photo-4307668.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/4307668/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "X2",
+     "label": "Man relaxing on couch, coffee",
+     "url": "https://images.pexels.com/photos/7580973/pexels-photo-7580973.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/7580973/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    }
+   ]
+  },
+  {
+   "name": "4. USA: company logos + Capitol (0:28-0:36)",
+   "items": [
+    {
+     "id": "L1",
+     "label": "OpenAI logo",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/OpenAI_Logo.svg?width=1200",
+     "source": "https://commons.wikimedia.org/wiki/File:OpenAI_Logo.svg",
+     "license": "Public domain",
+     "credit": " / Wikimedia Commons",
+     "fit": "pad"
+    },
+    {
+     "id": "L2",
+     "label": "Google logo",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Google_2015_logo.svg?width=1200",
+     "source": "https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg",
+     "license": "Public domain",
+     "credit": " / Wikimedia Commons",
+     "fit": "pad"
+    },
+    {
+     "id": "L3",
+     "label": "Nvidia logo",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nvidia_logo.svg?width=1200",
+     "source": "https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg",
+     "license": "Public domain",
+     "credit": " / Wikimedia Commons",
+     "fit": "pad"
+    },
+    {
+     "id": "L4",
+     "label": "Tesla logo",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesla_T_symbol.svg?width=1200",
+     "source": "https://commons.wikimedia.org/wiki/File:Tesla_T_symbol.svg",
+     "license": "Public domain",
+     "credit": " / Wikimedia Commons",
+     "fit": "pad"
+    },
+    {
+     "id": "U1",
+     "label": "US Capitol",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/United_States_Capitol_west_front_edit2.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_west_front_edit2.jpg",
+     "license": "Public domain",
+     "credit": "Architect of the Capitol / Wikimedia Commons",
+     "fit": "cover"
+    }
+   ]
+  },
+  {
+   "name": "5. India: IT workers / streets (0:38-0:42)",
+   "items": [
+    {
+     "id": "I1",
+     "label": "Bengaluru traffic jam",
+     "url": "https://images.pexels.com/photos/29848581/pexels-photo-29848581/free-photo-of-heavy-traffic-jam-in-bengaluru-city-streets.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/29848581/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "I2",
+     "label": "Bengaluru autos",
+     "url": "https://images.pexels.com/photos/36997696/pexels-photo-36997696/free-photo-of-heavy-traffic-jam-with-auto-rickshaws-in-bengaluru.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/36997696/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "I3",
+     "label": "Hyderabad street",
+     "url": "https://images.pexels.com/photos/11742283/pexels-photo-11742283.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/11742283/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "I4",
+     "label": "Hyderabad aerial",
+     "url": "https://images.pexels.com/photos/30383863/pexels-photo-30383863/free-photo-of-aerial-view-of-urban-hyderabad-landscape.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/30383863/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "I5",
+     "label": "Charminar street, Hyderabad",
+     "url": "https://images.pexels.com/photos/19595163/pexels-photo-19595163/free-photo-of-charminar-over-street-in-hyderabad-in-india.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/19595163/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    },
+    {
+     "id": "I6",
+     "label": "Hyderabad skyscrapers",
+     "url": "https://images.pexels.com/photos/4456656/pexels-photo-4456656.jpeg?auto=compress&cs=tinysrgb&w=2400",
+     "source": "https://www.pexels.com/photo/4456656/",
+     "license": "Pexels licence (free)",
+     "credit": "Pexels"
+    }
+   ]
+  }
+ ]
+}

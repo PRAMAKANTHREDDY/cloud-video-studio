@@ -1,0 +1,25 @@
+name: Media candidates (contact sheet for approval)
+
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "Candidates JSON path (e.g. media_lists/ai_ubi_candidates.json)"
+        required: true
+        type: string
+
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet pillow
+      - run: python3 tools/media_candidates.py "${{ inputs.list }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-candidates
+          path: cand_out/

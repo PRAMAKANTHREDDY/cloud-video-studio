@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Download candidate images (with source + licence) and build labelled contact sheets for user approval.
+
+Input JSON: {"groups": [{"name": "...", "items": [{"id": "H1", "label": "...", "url": "https://...", "source": "page url", "license": "..."}]}]}
+Output: cand_out/<group>.jpg sheets + cand_out/full/<id>.<ext> originals + cand_out/manifest.json.
+Runs in GitHub Actions (hosts like Wikimedia/Pexels are reachable there). Nothing is used in a video until approved.
+"""
+import json, sys, io, re, time
+from pathlib import Path
+import urllib.request
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+UA = {"User-Agent": "cloud-video-studio media-candidates/1.0 (GitHub Actions)"}
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+def get(url):
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            err = e; time.sleep(3)
+    raise err
+
+def main(path):
+    spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    out = Path("cand_out"); (out / "full").mkdir(parents=True, exist_ok=True)
+    f = ImageFont.truetype(FONT, 20); fb = ImageFont.truetype(FONTB, 26); ft = ImageFont.truetype(FONTB, 34)
+    manifest = []
+    for g in spec["groups"]:
+        TW, TH, cols = 420, 560, 4
+        items = g["items"]; rows = (len(items) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * (TW + 20) + 20, 80 + rows * (TH + 110)), "#0b0e18")
+        d = ImageDraw.Draw(sheet); d.text((20, 22), g["name"], font=ft, fill="white")
+        for k, it in enumerate(items):
+            x = 20 + (k % cols) * (TW + 20); y = 80 + (k // cols) * (TH + 110)
+            rec = dict(it)
+            try:
+                data = get(it["url"]); im = Image.open(io.BytesIO(data)); im.load()
+                if im.mode in ("RGBA", "LA", "P"):
+                    bg = Image.new("RGB", im.size, "#ffffff"); im = im.convert("RGBA"); bg.paste(im, mask=im.split()[-1]); im = bg
+                im = im.convert("RGB"); rec["size"] = f"{im.width}x{im.height}"
+                ext = "jpg"; im.save(out / "full" / f"{it['id']}.{ext}", quality=95)
+                fit = it.get("fit", "cover")
+                tile = ImageOps.fit(im, (TW, TH), Image.LANCZOS, centering=(0.5, 0.35)) if fit == "cover" else ImageOps.pad(im, (TW, TH), Image.LANCZOS, color="#ffffff")
+                sheet.paste(tile, (x, y))
+            except Exception as e:  # noqa: BLE001
+                rec["error"] = str(e)[:200]; rec["size"] = "FAILED"
+                d.rectangle([x, y, x + TW, y + TH], outline="#ff3b47", width=3); d.text((x + 20, y + 20), "download failed", font=f, fill="#ff3b47")
+            d.rectangle([x, y, x + 64, y + 40], fill="#FFC531"); d.text((x + 8, y + 6), it["id"], font=fb, fill="#0b0e18")
+            d.text((x, y + TH + 8), it["label"][:38], font=fb, fill="white")
+            d.text((x, y + TH + 44), f"{rec['size']}  {it.get('license','')}"[:44], font=f, fill="#FFC531" if rec["size"] != "FAILED" else "#ff3b47")
+            d.text((x, y + TH + 72), it.get("credit", "")[:44], font=f, fill="#aab")
+            manifest.append(rec)
+        name = re.sub(r"[^a-z0-9]+", "_", g["name"].lower()).strip("_")[:40]
+        sheet.save(out / f"{name}.jpg", quality=90)
+        print("sheet", name, flush=True)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
+    bad = [m["id"] for m in manifest if m.get("size") == "FAILED"]
+    print("failed:", bad)
+
+if __name__ == "__main__":
+    main(sys.argv[1])
