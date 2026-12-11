@@ -132,6 +132,6 @@ Any pro scene can add `props.fx`: `light_leak`, `letterbox`, `scanlines`, `rgb_p
 | `pro_supercut` | Hook of many 0.12-0.5 s clips of different people saying the same word ("AI, AI, AI"), cut on the beat, then a title card. Pluggable real clips (with their own audio) or original illustrated speaker cards | `word`, `words[]`, `clips[]`, `count`, `clipSec` / `bpm` / `beats[]`, `accelerate`, `clipAudio`, `title` |
 | `pro_text_match_cut` | Text in shot A morphs / aligns / turns into a shape in shot B; or (`mode: "pages"`) one highlighted phrase stays locked while pages flash behind it | `mode` (morph, align, shape, pages), `phrase`, `pages[]`, `from{text,bg,image}`, `to{text,bg,shape}`, `matchAtSec`, `matchSec`, `cut` |
 
-| `pro_newspaper` | Vox newspaper animation / transition: clippings slam in on crumpled newsprint, marker wipes on key words, cut-out slides in, each new clipping stacks over the last | `clippings[{date, headline, highlight[], deck, publication, image, atSec}]`, `enter` |
+| `pro_newspaper` | Vox newspaper animation / transition: headline types on over crumpled newsprint, marker follows the typing, deck highlighted line by line, cut-out rises, focus-pull punch-in, next clipping racks in from blur | `clippings[{date, headline, highlight[], deck, deckHighlight, publication, image, cps, atSec}]`, `enter` |
 
 Full guide: `docs/CUT_STYLES.md`. Validator rules R14 (supercut), R15 (match cut), R16 (newspaper).

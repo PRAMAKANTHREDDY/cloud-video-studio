@@ -312,9 +312,11 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             clips = props.get("clippings") or [props]
             for k, c in enumerate(clips):
                 at = float(c.get("atSec", k * d / max(1, len(clips))))
-                add("whoosh", t0 + at - 0.12, 0.7)  # the clipping slams in
-                add("hit", t0 + at + 0.1, 0.6)
-                add("scribble", t0 + at + 0.3, 0.5)  # marker on the headline
+                if k:
+                    add("whoosh", t0 + at - 0.12, 0.6)  # defocus -> next clipping racks in
+                add("scribble", t0 + at + 0.35, 0.5)  # marker following the typed headline
+                typed = len(str(c.get("headline", ""))) / float(c.get("cps", 24) or 24)
+                add("hit", t0 + at + typed + 1.3, 0.55)  # focus pull / punch-in
         elif typ == "pro_text_match_cut":
             at = float(props.get("matchAtSec", d * 0.4))
             add("whoosh", t0 + at - 0.05, 0.6)

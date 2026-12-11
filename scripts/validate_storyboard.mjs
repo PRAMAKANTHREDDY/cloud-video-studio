@@ -477,7 +477,9 @@ function lintNewspaper(sb, errors, warnings) {
       if (c.headline && !(Array.isArray(c.highlight) && c.highlight.length)) warnings.push(`[R16 newspaper] ${w}: no highlight[] words. The marker wipe on the key words is what makes the shot read.`);
       if (c.deck && String(c.deck).length > 140) warnings.push(`[R16 newspaper] ${w}: deck is ${String(c.deck).length} chars; 1-2 short lines read best.`);
       const end = k + 1 < clips.length ? starts[k + 1] : d;
-      if (end - starts[k] < 1.2) warnings.push(`[R16 newspaper] ${w}: on screen ${(end - starts[k]).toFixed(2)}s before the next clipping; give each clipping >= 1.2 s so the highlight finishes and holds.`);
+      const typeSec = String(c.headline || "").length / (Number(c.cps) || 24);
+      const need = typeSec + (c.deck ? 1.4 : 0.6) + 0.6;
+      if (end - starts[k] < need) warnings.push(`[R16 newspaper] ${w}: on screen ${(end - starts[k]).toFixed(2)}s; typing the headline takes ~${typeSec.toFixed(1)}s, so give it >= ${need.toFixed(1)}s (or raise cps) so the marker, deck and focus pull finish.`);
       if (c.image && !/\.png$/i.test(String(c.image))) warnings.push(`[R16 newspaper] ${w}: image should be a transparent cut-out PNG (meta.cutouts), not a rectangle photo.`);
     });
   });

@@ -193,46 +193,32 @@
    "id": "newspaper_stack",
    "engine": "remotion",
    "type": "pro_newspaper",
-   "durationSec": 4.8,
+   "durationSec": 8.0,
    "props": {
-    "enter": "slam",
+    "enter": "focus",
     "_note": "Demo copy only (sample masthead). In a real video write your own one-line summary of the actual story and credit the real publication.",
     "clippings": [
      {
       "date": "Dec 11, 2026",
-      "headline": "AI Tools Now Write Half of All New Code",
+      "headline": "'AI Will Write Half of All New Code,' Report Says",
       "highlight": [
-       "Half",
-       "of",
-       "All"
+       "'AI Will Write Half of All New Code,'"
       ],
-      "deck": "Sample clipping for the template demo: a short summary line goes here.",
+      "deck": "Sample clipping for the template demo. Your own one-line summary of the real story goes here, two or three short lines at most.",
       "publication": "The Sample Ledger",
       "illustration": true,
       "atSec": 0
      },
      {
-      "date": "డిసెంబర్ 11",
-      "headline": "హైదరాబాద్‌లో ఏఐ ఉద్యోగాలు డబుల్",
+      "date": "డిసెంబర్ 11, 2026",
+      "headline": "హైదరాబాద్‌లో ఏఐ ఉద్యోగాలు డబుల్ అయినయ్",
       "highlight": [
-       "ఏఐ",
-       "ఉద్యోగాలు"
+       "ఏఐ ఉద్యోగాలు"
       ],
-      "deck": "ఇది డెమో క్లిప్పింగ్: ఇక్కడ వార్త సారాంశం ఒక లైన్‌లో వస్తది.",
+      "deck": "ఇది డెమో క్లిప్పింగ్. ఇక్కడ అసలు వార్త సారాంశం రెండు మూడు లైన్లలో వస్తది.",
       "publication": "నమూనా పత్రిక",
-      "atSec": 1.6
-     },
-     {
-      "date": "Dec 12, 2026",
-      "headline": "Who Pays When the Robot Takes the Job?",
-      "highlight": [
-       "Who",
-       "Pays"
-      ],
-      "deck": "Sample clipping: the question your video answers.",
-      "publication": "The Sample Ledger",
       "illustration": true,
-      "atSec": 3.2
+      "atSec": 4.2
      }
     ]
    }

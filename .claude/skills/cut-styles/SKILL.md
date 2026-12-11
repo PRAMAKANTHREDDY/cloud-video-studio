@@ -1,6 +1,6 @@
 ---
 name: cut-styles
-description: Build a newspaper transition (Vox clipping slam with marker highlights), a supercut hook (many 0.12-0.5 s clips of different people saying the same word, "AI, AI, AI") or a text match cut (a locked highlighted phrase while pages flash behind it, or a word that morphs / aligns / turns into a shape) with the pro_supercut, pro_text_match_cut and pro_newspaper templates. Use when a script opens on a repeated word, when someone says "supercut", "match cut", "text match cut", "word morph", "newspaper animation", "Johnny Harris style", or when two shots share a word or number.
+description: Build a newspaper transition (Vox newspaper animation: typed headline, marker highlights, focus pull), a supercut hook (many 0.12-0.5 s clips of different people saying the same word, "AI, AI, AI") or a text match cut (a locked highlighted phrase while pages flash behind it, or a word that morphs / aligns / turns into a shape) with the pro_supercut, pro_text_match_cut and pro_newspaper templates. Use when a script opens on a repeated word, when someone says "supercut", "match cut", "text match cut", "word morph", "newspaper animation", "Johnny Harris style", or when two shots share a word or number.
 ---
 
 # Cut styles: supercut, text match cut, newspaper transition
@@ -11,7 +11,7 @@ Full reference: `docs/CUT_STYLES.md`. Code: `engines/remotion/src/pro/CutStyles.
 
 - **Supercut (`pro_supercut`)** — the hook. The word everyone is saying (AI, UPI, బంగారం, "layoffs"). 8-16 clips, every one 0.12-0.5 s, cut on the beat, then a title card. First scene only, up to ~5 s.
 - **Text match cut, pages (`pro_text_match_cut` mode `pages`)** — the trend: a name/phrase everyone is talking about stays locked and highlighted while 8-15 different pages flash behind it (0.1-0.3 s each). Use it when the line is "everybody is talking about X".
-- **Newspaper transition (`pro_newspaper`)** — proof that a story is real: clipping slams in, marker on the key words, cut-out of the person; the next clipping slams over it.
+- **Newspaper transition (`pro_newspaper`)** — proof that a story is real: the headline types on over crumpled newsprint, the marker follows the typing, the deck gets highlighted line by line, a focus-pull punch-in, then the next clipping racks in from blur.
 - **Text match cut, word (`morph` / `align` / `shape`)** — a turn in the story carried by a word: before → after (2020 → 2030), cause → effect (JOBS → BOTS), word → object (BRAIN → CHIP). Max one or two per Short, at the story's turns.
 
 ## Supercut recipe
@@ -41,7 +41,8 @@ Full reference: `docs/CUT_STYLES.md`. Code: `engines/remotion/src/pro/CutStyles.
 
 1. One clipping per claim: your own one-line headline summary, 1-3 `highlight` words, a short deck, the real publication name as text (no logo), the date.
 2. Cut-out PNG of the person (`meta.cutouts`) or `illustration: true`; never a rectangle photo.
-3. `atSec` on the narration: each clipping lands on the word that introduces it, >= 1.2 s apart.
+3. `atSec` on the narration: each clipping starts on the word that introduces it, with headline length / cps + 2 s before the next one.
+4. Frame-check: the marker never runs ahead of the typed letters, no deck line wraps twice, the cut-out never covers text.
 
 ## Checks before pushing
 

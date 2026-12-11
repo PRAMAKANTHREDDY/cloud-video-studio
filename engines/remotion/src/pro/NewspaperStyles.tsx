@@ -1,216 +1,287 @@
 import React from "react";
-import { fitTextOnNLines } from "@remotion/layout-utils";
+import { measureText } from "@remotion/layout-utils";
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { useLayout } from "../core/layout";
 import { resolveAsset } from "../core/Media";
-import { EASE_OUT } from "../core/motion";
+import { EASE_IN_OUT, EASE_OUT } from "../core/motion";
 import { ProScene, ProTheme } from "../core/ProScene";
 import { useFontsReady } from "../core/fonts";
 import { Speaker } from "./CutStyles";
 import { num, objs, ProTemplateProps, str } from "./shared";
 
 /**
- * pro_newspaper — Vox-style newspaper animation + "newspaper transition".
+ * pro_newspaper — the Vox "newspaper animation", rebuilt frame by frame from the reference edit:
  *
- * A clipping on crumpled newsprint SLAMS in (zoom from 1.5x with motion blur, overshoot, settle),
- * then the edit plays on it: red date tag pops, the key headline words get a yellow marker wipe,
- * the deck lines get highlighted, the masthead fades in, a B&W cut-out (red sticker edge) slides
- * in on the right. The paper "boils" on twos (tiny stepped jitter) like stop-motion print.
- * Every next clipping slams in over the last one, which is pushed back and darkened: that stack
- * is the newspaper transition.
+ *  0.0 s  full-frame crumpled paper with a faint dot grid. Nothing moves except a slow push-in.
+ *  0.0 s  the red date tag racks into focus (blurred pink bar -> sharp tag).
+ *  0.1 s  the headline TYPES ON letter by letter (~24 letters/s), each new letter blurs in.
+ *         The yellow marker follows the typing across the highlight[] words, a few letters behind.
+ *  0.6 s  the B&W cut-out (red sticker edge) rises from the bottom edge on the right.
+ *  after  the deck blurs in, then each deck line gets the marker, one line after the other;
+ *         the masthead line draws under it.
+ *  later  focus pull: the whole page defocuses for ~0.3 s while the camera punches in ~12 %,
+ *         then snaps sharp.
+ *  next   newspaper transition to the next clipping: the page defocuses out, the next page
+ *         racks in from blur (enter "focus", default) — or slams in with a zoom blur (enter "slam").
  *
- * props: clippings[] — { publication, date, headline, highlight[], deck, image (cut-out PNG),
- *        illustration (true = original drawn person when you have no cut-out), atSec, tilt }
- *        (or the same fields directly on props for one clipping)
- *        enter "slam" (default) | "slide" | "drop";  stepped (default true);  y (0-1 top of the clipping)
- * Text you put on a clipping is your own summary of the story; never copy a real masthead logo —
- * publication is drawn as plain serif type.
+ * props: clippings[] { date, headline, highlight[] (words or phrases of the headline), deck,
+ *        deckHighlight (true = every deck line, false, or a list of phrases), publication,
+ *        image (cut-out PNG), illustration (true = original drawn person), atSec, cps (letters/s),
+ *        focusPullSec } (or those fields directly on props for one clipping);
+ *        enter "focus" | "slam";  y (0-1 top of the text block, default 0.3)
+ * Headlines are your own one-line summary of the real story; the publication is plain serif text, never a logo.
  */
 
 type Clip = Record<string, unknown>;
 
 const isLatin = (s: string) => /^[\x20-\x7E‘’“”—–…₹]*$/.test(s);
 const serif = (s: string) => (isLatin(s) ? "'Noto Serif', 'Noto Serif Telugu', serif" : "'Noto Serif Telugu', 'Noto Serif', serif");
+const MARKER = "rgba(246, 231, 62, 0.92)";
 
-/** deterministic tiny jitter that changes every 2 frames (animation on twos) */
-function boil(frame: number, seed: number, amp: number): { x: number; y: number; r: number } {
-  const k = Math.floor(frame / 2) + seed * 13;
-  const h = (n: number) => {
-    const v = Math.sin(n * 12.9898 + seed * 78.233) * 43758.5453;
-    return v - Math.floor(v) - 0.5;
+function graphemes(t: string): string[] {
+  try {
+    const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: string }) => { segment: (x: string) => Iterable<{ segment: string }> } }).Segmenter;
+    if (Seg) return Array.from(new Seg("te", { granularity: "grapheme" }).segment(t)).map((s) => s.segment);
+  } catch {
+    /* fall through */
+  }
+  return Array.from(t);
+}
+
+function wrap(text: string, family: string, weight: number, size: number, max: number): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const out: string[] = [];
+  let cur = "";
+  const w = (s: string) => {
+    try {
+      return measureText({ text: s, fontFamily: family, fontSize: size, fontWeight: String(weight), validateFontIsLoaded: false }).width;
+    } catch {
+      return s.length * size * 0.55;
+    }
   };
-  return { x: h(k) * amp, y: h(k + 7) * amp, r: h(k + 3) * 0.3 };
+  for (const word of words) {
+    const next = cur ? `${cur} ${word}` : word;
+    if (cur && w(next) > max) {
+      out.push(cur);
+      cur = word;
+    } else cur = next;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/** Character positions of the headline covered by highlight[] (phrases or single words). */
+function markRanges(text: string, hl: string[]): boolean[] {
+  const on = new Array(text.length).fill(false);
+  for (const h of hl) {
+    if (!h) continue;
+    let from = 0;
+    for (;;) {
+      const at = text.indexOf(h, from);
+      if (at < 0) break;
+      for (let k = at; k < at + h.length; k++) on[k] = true;
+      from = at + h.length;
+    }
+  }
+  return on;
 }
 
 export const ProNewspaper: React.FC<ProTemplateProps> = ({ props, theme, debugSafe }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const L = useLayout();
-  useFontsReady();
   const list0 = objs(props, "clippings");
   const clips: Clip[] = list0.length ? list0 : [props];
   const n = clips.length;
   const starts = clips.map((c, k) => Math.round((Number.isFinite(Number(c.atSec)) ? Number(c.atSec) : (k * durationInFrames) / n / fps) * fps));
-  const stepped = props.stepped !== false;
-  const f = stepped ? frame - (frame % 2) : frame;
-
+  let idx = 0;
+  for (let k = 0; k < n; k++) if (frame >= starts[k]) idx = k;
+  const start = starts[idx];
+  const end = idx + 1 < n ? starts[idx + 1] : durationInFrames;
   return (
-    <ProScene theme={theme} move="none" debugSafe={debugSafe} background={<Desk />}>
-      {clips.map((c, k) => {
-        const s = starts[k];
-        if (frame < s) return null;
-        const next = k + 1 < n ? starts[k + 1] : Infinity;
-        const behind = frame >= next ? interpolate(frame, [next, next + 8], [0, 1], { extrapolateRight: "clamp", easing: EASE_OUT }) : 0;
-        const covered = k + 2 < n && frame >= starts[k + 2] + 10; // two layers down: stop drawing
-        if (covered) return null;
-        return <Clipping key={k} c={c} k={k} start={s} f={f} frame={frame} behind={behind} enterKind={str(props, "enter", "slam")} topY={num(props, "y", 0.44)} theme={theme} />;
-      })}
+    <ProScene theme={theme} move="none" debugSafe={debugSafe} background={<AbsoluteFill style={{ background: "#D9D7D2" }} />}>
+      <Clipping key={idx} c={clips[idx]} k={idx} start={start} end={end} last={idx === n - 1} enterKind={str(props, "enter", "focus")} topY={num(props, "y", 0.17)} theme={theme} />
     </ProScene>
   );
 };
 
-/** Dark desk with a faint dot grid (the surface the clippings land on). */
-const Desk: React.FC = () => {
+const Clipping: React.FC<{ c: Clip; k: number; start: number; end: number; last: boolean; enterKind: string; topY: number; theme: ProTheme }> = ({ c, k, start, end, last, enterKind, topY, theme }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const L = useLayout();
+  useFontsReady();
+  const local = frame - start;
+  const len = end - start;
+
+  // ---- text + timing ----
+  const headline = str(c, "headline");
+  const deck = str(c, "deck");
+  const pub = str(c, "publication");
+  const date = str(c, "date");
+  const cps = num(c, "cps", 24);
+  const g = graphemes(headline);
+  const typeStart = 3;
+  const perChar = fps / Math.max(6, cps);
+  const typeEnd = typeStart + g.length * perChar;
+  const typed = (local - typeStart) / perChar; // graphemes on screen (fractional)
+  const hlList = Array.isArray(c.highlight) ? (c.highlight as unknown[]).map(String) : [];
+  const marks = markRanges(headline, hlList);
+  const gStart: number[] = [];
+  g.reduce((acc, s) => (gStart.push(acc), acc + s.length), 0);
+
+  const left = L.safe.left;
+  const textW = L.safe.right - L.safe.left;
+  const hFont = serif(headline);
+  const hSize = L.type.h1 * (L.isVertical ? 1.12 : 0.86);
+  const dSize = L.type.body * (L.isVertical ? 0.9 : 0.74);
+  const dFont = serif(deck);
+  const deckLines = deck ? wrap(deck, dFont, 700, dSize, textW * 0.9) : [];
+  const deckIn = Math.round(typeEnd + 3);
+  const deckHl = c.deckHighlight === undefined ? true : c.deckHighlight;
+  const lineHlStart = (j: number) => deckIn + 8 + j * 9;
+  const pubIn = deckIn + 4;
+
+  // focus pull + punch-in (after the deck highlights)
+  const fpDefault = Math.min(len - 0.5 * fps, Math.max(lineHlStart(deckLines.length) + 4, len * 0.62));
+  const fp = Number.isFinite(Number(c.focusPullSec)) ? Math.round(Number(c.focusPullSec) * fps) : Math.round(fpDefault);
+  const pull = interpolate(local, [fp, fp + 5, fp + 10], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const punch = interpolate(local, [fp + 2, fp + 8], [1, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_IN_OUT });
+  const push = interpolate(local, [0, Math.max(1, len)], [1, 1.05]);
+
+  // newspaper transition: rack focus in at the start, defocus out before the next clipping
+  let enterBlur = 0;
+  let enterScale = 1;
+  if (k > 0 || enterKind === "slam") {
+    if (enterKind === "slam") {
+      const p = spring({ frame: local, fps, config: { damping: 14, stiffness: 180, mass: 0.8 } });
+      enterScale = interpolate(p, [0, 1], [1.45, 1]);
+      enterBlur = Math.max(0, 1 - p * 1.3) * 24;
+    } else {
+      enterBlur = interpolate(local, [0, 7], [14, 0], { extrapolateRight: "clamp", easing: EASE_OUT });
+      enterScale = interpolate(local, [0, 7], [1.04, 1], { extrapolateRight: "clamp", easing: EASE_OUT });
+    }
+  }
+  const exitBlur = last ? 0 : interpolate(local, [len - 5, len], [0, 14], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_IN_OUT });
+  const blur = (enterBlur + exitBlur + pull * 7) * L.u;
+
+  // date tag racks into focus
+  const tagFocus = interpolate(local, [0, 8], [0, 1], { extrapolateRight: "clamp", easing: EASE_OUT });
+
+  // cut-out rises from the bottom edge
+  const hasPic = Boolean(str(c, "image")) || Boolean(c.illustration);
+  const rise = interpolate(local, [18, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
+
+  const originY = L.height * (topY + 0.08);
   return (
-    <AbsoluteFill style={{ background: "#3A3B3E" }}>
-      <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 18%, transparent 20%)", backgroundSize: `${34 * L.u}px ${34 * L.u}px` }} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.08), rgba(0,0,0,0.45) 100%)" }} />
+    <AbsoluteFill style={{ filter: blur > 0.15 ? `blur(${blur}px)` : undefined }}>
+      <AbsoluteFill style={{ transformOrigin: `50% ${originY}px`, transform: `scale(${push * punch * enterScale})` }}>
+        <Paper k={k} />
+        <div style={{ position: "absolute", left, top: L.height * topY, width: textW, display: "flex", flexDirection: "column", gap: 16 * L.u }}>
+          {date ? (
+            <div
+              style={{
+                alignSelf: "flex-start",
+                background: tagFocus > 0.5 ? theme.accent2 : "rgba(220,38,38,0.45)",
+                color: `rgba(255,255,255,${tagFocus})`,
+                fontFamily: serif(date),
+                fontWeight: 700,
+                fontSize: L.type.min * 0.82,
+                padding: `${3 * L.u}px ${12 * L.u}px`,
+                filter: `blur(${(1 - tagFocus) * 8 * L.u}px)`,
+                opacity: Math.min(1, local / 2 + 0.2),
+              }}
+            >
+              {date}
+            </div>
+          ) : null}
+          <div style={{ fontFamily: hFont, fontWeight: 700, fontSize: hSize, lineHeight: 1.18, color: "#151515", letterSpacing: "-0.01em" }}>
+            {g.map((ch, i) => {
+              const age = typed - i; // > 0 once typed
+              if (age <= 0) return null;
+              const inP = Math.min(1, age / 2.5);
+              const on = marks[gStart[i]];
+              const markAge = age - 4 * (cps / 24); // the marker trails the typing by a few letters
+              const hl = on && markAge > 0;
+              return (
+                <span
+                  key={i}
+                  style={{
+                    opacity: inP,
+                    filter: inP < 1 ? `blur(${(1 - inP) * 5 * L.u}px)` : undefined,
+                    backgroundImage: hl ? `linear-gradient(${MARKER}, ${MARKER})` : undefined,
+                    backgroundRepeat: "no-repeat",
+                    backgroundSize: hl ? `${Math.min(1, markAge / 1.5) * 100}% 84%` : undefined,
+                    backgroundPosition: "0 62%",
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
+                  {ch}
+                </span>
+              );
+            })}
+          </div>
+          {deckLines.length ? (
+            <div style={{ marginTop: 6 * L.u, fontFamily: dFont, fontWeight: 700, fontSize: dSize, lineHeight: 1.36, color: "#2A2A2A" }}>
+              {deckLines.map((line, j) => {
+                const vis = interpolate(local, [deckIn + j * 2, deckIn + j * 2 + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
+                const want = deckHl === true || (Array.isArray(deckHl) && (deckHl as unknown[]).some((p) => line.includes(String(p))));
+                const w = want ? interpolate(local, [lineHlStart(j), lineHlStart(j) + 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+                return (
+                  <div key={j} style={{ whiteSpace: "nowrap", opacity: vis, filter: vis < 1 ? `blur(${(1 - vis) * 6 * L.u}px)` : undefined }}>
+                    <span style={{ backgroundImage: `linear-gradient(${MARKER}, ${MARKER})`, backgroundRepeat: "no-repeat", backgroundSize: `${w * 100}% 80%`, backgroundPosition: "0 65%" }}>{line}</span>
+                  </div>
+                );
+              })}
+            </div>
+          ) : null}
+          {pub ? (
+            <div style={{ marginTop: 10 * L.u, display: "flex", alignItems: "center", gap: 18 * L.u, width: hasPic ? textW * 0.55 : textW, opacity: interpolate(local, [pubIn, pubIn + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+              <span style={{ fontFamily: serif(pub), fontWeight: 800, fontStyle: "italic", fontSize: L.type.label * 0.95, color: "#151515", whiteSpace: "nowrap" }}>{pub}</span>
+              <span style={{ flex: 1, height: 2 * L.u, background: "#151515", transformOrigin: "left", transform: `scaleX(${interpolate(local, [pubIn, pubIn + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT })})` }} />
+            </div>
+          ) : null}
+        </div>
+        {hasPic ? <Cutout c={c} k={k} rise={rise} theme={theme} /> : null}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
-const Clipping: React.FC<{ c: Clip; k: number; start: number; f: number; frame: number; behind: number; enterKind: string; topY: number; theme: ProTheme }> = ({ c, k, start, f, frame, behind, enterKind, topY, theme }) => {
-  const { fps, durationInFrames } = useVideoConfig();
+/** Full-frame crumpled newsprint with a faint dot grid (static, like the reference). */
+const Paper: React.FC<{ k: number }> = ({ k }) => {
   const L = useLayout();
-  const local = f - start;
-  const p = spring({ frame: local, fps, config: { damping: 13, stiffness: 170, mass: 0.8 } });
-  const tilt = Number.isFinite(Number(c.tilt)) ? Number(c.tilt) : [-1.4, 1.1, -0.8, 1.6][k % 4];
-  let scale = 1;
-  let ty = 0;
-  let blur = 0;
-  let rot = tilt;
-  if (enterKind === "slide") {
-    ty = (1 - p) * L.height * 0.7;
-    blur = (1 - Math.min(1, p)) * 18 * L.u;
-  } else if (enterKind === "drop") {
-    scale = interpolate(p, [0, 1], [1.25, 1]);
-    ty = (1 - p) * -L.height * 0.15;
-    rot = tilt + (1 - p) * 8;
-  } else {
-    scale = interpolate(p, [0, 1], [1.55, 1]);
-    blur = Math.max(0, 1 - p * 1.25) * 26 * L.u;
-    rot = tilt + (1 - p) * (k % 2 ? -6 : 6);
-  }
-  const push = interpolate(frame - start, [0, durationInFrames], [1, 1.06], { extrapolateLeft: "clamp" });
-  const j = boil(f, k + 1, 3 * L.u);
-  const pushedBack = 1 - 0.07 * behind;
-
-  const W = L.width * (L.isVertical ? 0.92 : 0.7);
-  const left = (L.width - W) / 2;
-  const top = L.height * topY;
-  const pad = 46 * L.u;
-  const hasPic = Boolean(str(c, "image")) || Boolean(c.illustration);
-  const textW = (hasPic ? W * 0.64 : W) - pad * 2;
-  const headline = str(c, "headline");
-  const hlWords = new Set((Array.isArray(c.highlight) ? (c.highlight as unknown[]).map(String) : []).flatMap((w) => w.split(/\s+/)));
-  const hFont = serif(headline);
-  let hSize = L.type.h1 * 1.05;
-  try {
-    hSize = Math.max(L.type.h2 * 0.8, fitTextOnNLines({ text: headline || " ", maxLines: 4, maxBoxWidth: textW, fontFamily: hFont, fontWeight: "800", maxFontSize: L.type.h1 * 1.05, validateFontIsLoaded: false }).fontSize);
-  } catch {
-    /* keep default */
-  }
-  const deck = str(c, "deck");
-  const pub = str(c, "publication");
-  const date = str(c, "date");
-  const words = headline.split(/\s+/).filter(Boolean);
-  // edit beats (frames after the clipping lands)
-  const tDate = 5;
-  const tHead = 9;
-  const hlIdx = words.map((w) => hlWords.has(w.replace(/[‘’“”"',.!?:;]/g, "")) || hlWords.has(w));
-  const nHl = hlIdx.filter(Boolean).length;
-  const tDeck = tHead + Math.max(1, nHl) * 3 + 6;
-  const tPub = tDeck + 8;
-  const tPic = 6;
-  const wipe = (t0: number, len: number) => interpolate(local, [t0, t0 + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
-
-  let hlCount = 0;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left,
-        top,
-        width: W,
-        transformOrigin: "50% 50%",
-        transform: `translateY(-50%) translate(${j.x}px, ${ty + j.y}px) scale(${scale * push * pushedBack}) rotate(${rot + j.r}deg)`,
-        filter: `${blur > 0.2 ? `blur(${blur}px) ` : ""}brightness(${1 - 0.45 * behind})`,
-      }}
-    >
-      <div style={{ position: "relative", background: "#ECE8DF", padding: pad, overflow: "hidden", boxShadow: `0 ${24 * L.u}px ${60 * L.u}px rgba(0,0,0,0.55)`, clipPath: "polygon(0 1%, 6% 0, 19% 1.2%, 33% 0.2%, 52% 1%, 70% 0, 86% 1.1%, 100% 0.3%, 99.4% 99%, 85% 100%, 66% 98.8%, 47% 100%, 28% 98.9%, 11% 100%, 0.5% 99.2%)" }}>
-        {/* crumpled newsprint + dot grid + halftone */}
-        <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, opacity: 0.5, mixBlendMode: "multiply" }}>
-          <filter id={`np${k}`}>
-            <feTurbulence type="fractalNoise" baseFrequency={0.009} numOctaves={4} seed={5 + k * 9} result="n" />
-            <feDiffuseLighting in="n" lightingColor="#ffffff" surfaceScale={5} result="lit">
-              <feDistantLight azimuth={230 + k * 25} elevation={45} />
-            </feDiffuseLighting>
-          </filter>
-          <rect width="100%" height="100%" filter={`url(#np${k})`} />
-        </svg>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(0,0,0,0.13) 16%, transparent 18%)", backgroundSize: `${26 * L.u}px ${26 * L.u}px` }} />
-        <div style={{ position: "relative", width: textW, display: "flex", flexDirection: "column", gap: 18 * L.u }}>
-          {date ? (
-            <div style={{ alignSelf: "flex-start", background: theme.accent2, color: "#fff", fontFamily: serif(date), fontWeight: 700, fontSize: L.type.min * 0.9, padding: `${4 * L.u}px ${14 * L.u}px`, transform: `scale(${interpolate(wipe(tDate, 4), [0, 1], [0.6, 1])})`, transformOrigin: "left center", opacity: wipe(tDate, 2) }}>{date}</div>
-          ) : null}
-          <div style={{ fontFamily: hFont, fontWeight: 800, fontSize: hSize, lineHeight: 1.22, color: "#141414" }}>
-            {words.map((w, i) => {
-              const on = hlIdx[i];
-              const q = on ? wipe(tHead + 3 * hlCount++, 4) : 0;
-              return (
-                <span key={i} style={{ backgroundImage: on ? `linear-gradient(${theme.accent}, ${theme.accent})` : undefined, backgroundRepeat: "no-repeat", backgroundSize: `${q * 100}% 86%`, backgroundPosition: "0 60%", padding: on ? `0 ${hSize * 0.06}px` : undefined, display: "inline", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>
-                  {w}
-                </span>
-              );
-            }).flatMap((el, i) => (i ? [" ", el] : [el]))}
-          </div>
-          {deck ? (
-            <div style={{ fontFamily: serif(deck), fontWeight: 700, fontSize: L.type.body * 0.9, lineHeight: 1.42, color: "#2A2A2A" }}>
-              <span style={{ backgroundImage: `linear-gradient(${theme.accent}, ${theme.accent})`, backgroundRepeat: "no-repeat", backgroundSize: `${wipe(tDeck, 10) * 100}% 78%`, backgroundPosition: "0 70%", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>{deck}</span>
-            </div>
-          ) : null}
-          {pub ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 18 * L.u, opacity: wipe(tPub, 6) }}>
-              <span style={{ fontFamily: serif(pub), fontWeight: 800, fontStyle: "italic", fontSize: L.type.label, color: "#141414", whiteSpace: "nowrap" }}>{pub}</span>
-              <span style={{ flex: 1, height: 3 * L.u, background: "#141414", transformOrigin: "left", transform: `scaleX(${wipe(tPub, 10)})` }} />
-            </div>
-          ) : null}
-        </div>
-      </div>
-      {hasPic ? <Cutout c={c} k={k} W={W} local={local} t0={tPic} theme={theme} /> : null}
-    </div>
+    <AbsoluteFill style={{ background: "#F1F0EC" }}>
+      <svg width={L.width} height={L.height} style={{ position: "absolute", inset: 0, opacity: 0.6, mixBlendMode: "multiply" }}>
+        <filter id={`np${k}`}>
+          <feTurbulence type="fractalNoise" baseFrequency={0.0045} numOctaves={5} seed={11 + k * 7} result="n" />
+          <feDiffuseLighting in="n" lightingColor="#ffffff" surfaceScale={7} result="lit">
+            <feDistantLight azimuth={215 + k * 30} elevation={38} />
+          </feDiffuseLighting>
+        </filter>
+        <rect width="100%" height="100%" filter={`url(#np${k})`} />
+      </svg>
+      <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(40,40,40,0.22) 14%, transparent 16%)", backgroundSize: `${30 * L.u}px ${30 * L.u}px` }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 45% 35%, rgba(255,255,255,0.22), rgba(255,255,255,0) 100%)" }} />
+    </AbsoluteFill>
   );
 };
 
-/** B&W cut-out with a red sticker edge, sliding in from the right and breaking the clipping's frame. */
-const Cutout: React.FC<{ c: Clip; k: number; W: number; local: number; t0: number; theme: ProTheme }> = ({ c, k, W, local, t0, theme }) => {
+/** B&W cut-out with a red sticker edge, rising from the bottom edge on the right. */
+const Cutout: React.FC<{ c: Clip; k: number; rise: number; theme: ProTheme }> = ({ c, k, rise, theme }) => {
   const L = useLayout();
-  const q = interpolate(local, [t0, t0 + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
   const img = str(c, "image");
   const red = theme.accent2;
-  const edge = `drop-shadow(0 0 ${3 * L.u}px ${red}) drop-shadow(0 0 ${3 * L.u}px ${red}) drop-shadow(0 ${14 * L.u}px ${20 * L.u}px rgba(0,0,0,0.5))`;
-  const h = W * 0.62;
+  const edge = `drop-shadow(0 0 ${3 * L.u}px ${red}) drop-shadow(0 0 ${3 * L.u}px ${red}) drop-shadow(0 ${10 * L.u}px ${24 * L.u}px rgba(0,0,0,0.35))`;
+  const h = L.height * (L.isVertical ? 0.28 : 0.42);
   return (
-    <div style={{ position: "absolute", right: -W * 0.04, bottom: -W * 0.02, width: W * 0.46, height: h, display: "flex", alignItems: "flex-end", justifyContent: "center", transform: `translateX(${(1 - q) * W * 0.5}px)`, opacity: Math.min(1, q * 2) }}>
+    <div style={{ position: "absolute", right: L.width * 0.02, bottom: 0, width: L.width * 0.62, height: h, display: "flex", alignItems: "flex-end", justifyContent: "flex-end", transform: `translateY(${(1 - rise) * h}px)` }}>
       {img ? (
-        <Img src={resolveAsset(img)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", filter: `grayscale(1) contrast(1.25) ${edge}` }} />
+        <Img src={resolveAsset(img)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", objectPosition: "bottom right", filter: `grayscale(1) contrast(1.25) ${edge}` }} />
       ) : (
-        <div style={{ filter: `grayscale(1) contrast(1.2) ${edge}` }}>
-          <Speaker i={k * 3 + 1} size={W * 0.36} talking={false} outline={false} />
+        <div style={{ filter: `grayscale(1) contrast(1.15) ${edge}`, marginBottom: -h * 0.02 }}>
+          <Speaker i={k * 3 + 1} size={h * 0.8} talking={false} outline={false} />
         </div>
       )}
     </div>
   );
 };
-

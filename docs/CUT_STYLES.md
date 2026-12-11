@@ -176,46 +176,54 @@ To match-cut between two separate scenes (e.g. a `pro_broll` and a `pro_kinetic`
 
 ## 3. Newspaper transition (`pro_newspaper`)
 
-The Vox newspaper animation: a clipping on crumpled newsprint **slams in** (zoom from 1.5x with motion blur,
-overshoot, settle), then the edit plays on it: the red date tag pops, the key headline words get a yellow
-marker wipe one by one, the deck gets highlighted, the masthead line draws, and a B&W cut-out with a red
-sticker edge slides in from the right. The paper "boils" on twos like printed stop-motion. Each next clipping
-slams in over the last one, which is pushed back and darkened: that stack is the transition.
+The Vox newspaper animation, rebuilt frame by frame from the reference edit (first ~4 s of the
+"How to edit like Vox: newspaper animation" Short):
+
+| Time | What happens |
+|---|---|
+| 0.0 s | Full-frame crumpled newsprint with a faint dot grid. The page stays still; only a slow push-in. |
+| 0.0 s | The red date tag racks into focus (blurred pink bar, then a sharp tag). |
+| 0.1 s | The headline **types on letter by letter** (`cps`, default 24 letters/s), each new letter blurring in. |
+| with the typing | The yellow marker follows the typing across the `highlight[]` words, a few letters behind. |
+| 0.6 s | The B&W cut-out with a red sticker edge rises from the bottom edge on the right. |
+| after the headline | The deck blurs in, then each deck line gets the marker, one line after the other; the masthead rule draws. |
+| ~60 % | Focus pull: the page defocuses for ~0.3 s while the camera punches in ~12 %, then snaps sharp. |
+| next clipping | The page defocuses out and the next page racks in from blur (`enter: "focus"`, default), or slams in with a zoom blur (`enter: "slam"`). |
 
 ```json
 {
   "id": "headlines",
   "engine": "remotion",
   "type": "pro_newspaper",
-  "durationSec": 4.8,
+  "durationSec": 8.0,
   "props": {
-    "enter": "slam",
     "clippings": [
-      { "date": "Dec 11, 2026", "headline": "Your one-line summary of the story", "highlight": ["one-line"],
-        "deck": "One or two short lines.", "publication": "Real publication name",
-        "image": "assets/cutouts/person.png", "atSec": 0 },
-      { "date": "డిసెంబర్ 11", "headline": "హైదరాబాద్‌లో ఏఐ ఉద్యోగాలు డబుల్", "highlight": ["ఏఐ"], "atSec": 1.6 }
+      { "date": "Dec 11, 2026", "headline": "'Your one-line summary,' of the real story",
+        "highlight": ["'Your one-line summary,'"], "deck": "Two or three short lines.",
+        "publication": "Real publication name", "image": "assets/cutouts/person.png", "atSec": 0 },
+      { "date": "డిసెంబర్ 11", "headline": "హైదరాబాద్‌లో ఏఐ ఉద్యోగాలు డబుల్", "highlight": ["ఏఐ ఉద్యోగాలు"],
+        "deck": "...", "illustration": true, "atSec": 4.2 }
     ]
   }
 }
 ```
 
-- `headline`: write your own short summary of the real story (under ~70 characters); `highlight[]` = the words
-  that get the marker. Telugu switches to Noto Serif Telugu automatically.
-- `publication` is set as plain serif type. Never paste a real masthead logo; credit the source (R12).
-- `image`: a transparent cut-out PNG (`meta.cutouts`). No cut-out? `illustration: true` draws an original person.
-- `enter`: `slam` (default), `slide` (up from below with motion blur) or `drop`. `stepped: false` turns off the
-  on-twos boil. Give every clipping >= 1.2 s (`atSec`), so its highlights finish and hold.
+- `highlight[]`: exact words or phrases of the headline (the marker follows the typing over them).
+- `deckHighlight`: `true` (every line, default), `false`, or a list of phrases (only lines containing them).
+- `cps` sets typing speed; `focusPullSec` moves the punch-in; `y` (0-1) is the top of the text block.
+- Write the headline as your own short summary (under ~70 characters). The publication is plain serif type; never a real masthead logo. Credit the source (R12).
+- `image` is a transparent cut-out PNG (`meta.cutouts`); with no cut-out, `illustration: true` draws an original person.
+- Give each clipping time to type and settle: about headline length / cps + 2 s (R16 warns).
 
-R16 checks: headline present and short, highlight words set, deck length, time per clipping, cut-out is a PNG.
+R16 checks: headline present and short, highlight words set, deck length, enough time per clipping for
+typing + deck + focus pull, cut-out is a PNG.
 
 ---
 
 ## Sound
 
 `scripts/sound_design.py`: supercut = `drive` mood, tick on every cut (fallback cards) and a hit when the title
-lands; text match cut = `reveal` mood with a short whoosh at the match; newspaper = `tension`, whoosh + hit
-on every slam and a marker scribble on the headline.
+lands; text match cut = `reveal` mood with a short whoosh at the match; newspaper = `tension`, a marker scribble while the headline types, a hit on the focus pull and a whoosh into every next clipping.
 
 ## Preview locally (cloud container only, never on the 8 GB laptop)
 
