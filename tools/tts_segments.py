@@ -40,11 +40,12 @@ def main(spec_path: str) -> int:
                 print(f"segment {i} attempt {attempt + 1} failed: {exc}", flush=True)
                 time.sleep(20 * (attempt + 1))
         else:
-            print(f"FAILED segment {i}"); return 1
+            print(f"FAILED segment {i}, skipping (resume later with \"only\")", flush=True); continue
         wav = out / f"seg_{i:02d}.wav"
         parts[0].replace(wav)
         res.append({"i": i, "text": text, "file": wav.name, "dur": round(dur(wav), 3)})
         print(res[-1], flush=True)
+        (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
