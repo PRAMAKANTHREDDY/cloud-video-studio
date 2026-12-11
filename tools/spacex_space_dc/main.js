@@ -424,10 +424,14 @@ shot(56.7, 58.6, [[0, 'కామెంట్ చేయండి 👇']], [.7], `
  });
 
 // ---------- timeline ----------
-export const DUR = S[S.length - 1].end;
+export let DUR = S[S.length - 1].end;
 let lastShot = -1;
+let TM = null; try { if (location.search.includes('final')) TM = await fetch('timing.json').then(r => r.json()); } catch (e) { }
 window.seek = (T) => {
-  let i = S.findIndex(s => T >= s.start && T < s.end); if (i < 0) i = S.length - 1; const s = S[i]; const t = T - s.start, d = s.end - s.start;
+  let i, t, d;
+  if (TM) { i = TM.shots.findIndex(x => T >= x[0] && T < x[1]); if (i < 0) i = TM.shots.length - 1; const [a, b] = TM.shots[i]; const s0 = S[i]; d = s0.end - s0.start; t = Math.max(0, T - a) * d / (b - a); }
+  else { i = S.findIndex(s => T >= s.start && T < s.end); if (i < 0) i = S.length - 1; t = T - S[i].start; d = S[i].end - S[i].start; }
+  const s = S[i];
   S.forEach((x, j) => x.e.style.display = j === i ? 'block' : 'none');
   s.e.style.opacity = 1;
   earth.position.set(0, 0, 0); earth.scale.setScalar(1); sunLight.intensity = 3.2; amb.intensity = .5; rim.intensity = 1.2; grid.style.transform = '';
@@ -436,7 +440,7 @@ window.seek = (T) => {
   s.frame(t, d, s.e);
   $('#gl').style.visibility = grid.style.display === 'block' ? 'hidden' : 'visible';
   // subtitles
-  let txt = ''; for (const [t0, tx] of s.subs) if (t >= t0) txt = tx; sub.textContent = txt;
+  let txt = ''; if (TM) { for (const [a, b, tx] of TM.subs) if (T >= a && T < b) txt = tx; } else for (const [t0, tx] of s.subs) if (t >= t0) txt = tx; sub.textContent = txt;
   // camera-ish punch-ins on the whole stage: slow push + step punch on each beat + whip-in at the start
   let sc = 1 + t * .012; for (const b of s.beats) sc += .045 * eo(k(t, b, b + .12));
   const w = 1 - eo(k(t, 0, .16)); const dir = (i % 2 ? 1 : -1);
@@ -449,6 +453,6 @@ window.seek = (T) => {
   const rp = s.opts.redPulse; $('#vig').style.boxShadow = rp && t > rp[0] ? `inset 0 0 ${300 + 80 * Math.sin(t * 10)}px 80px #b0001888` : 'inset 0 0 280px 60px #000';
   Wd.render();
 };
-window.DUR = DUR;
+window.DUR = TM ? TM.end : DUR;
 await document.fonts.ready; await Promise.all(Wd.loading);
 window.ready = true;
