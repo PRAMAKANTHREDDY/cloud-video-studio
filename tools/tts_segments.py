@@ -5,7 +5,7 @@ Input JSON: {"voice": "Charon", "temperature": 0.85, "segments": ["...", ...]}
 Output: voice_out/seg_XX.wav (24 kHz mono as returned) + voice_out/segments.json with durations.
 No pitch shift, no speed-up. Runs in GitHub Actions with the GEMINI_API_KEY secret.
 """
-import json, subprocess, sys, time
+import json, signal, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from generate_voice_and_captions import synthesize_gemini_tts  # noqa: E402
@@ -21,12 +21,22 @@ def main(spec_path: str) -> int:
     out = Path("voice_out"); out.mkdir(exist_ok=True)
     cfg = {"voice": spec.get("voice", "Charon"), "temperature": spec.get("temperature", 0.85)}
     res = []
+    only = {int(x) for x in str(spec.get("only", "")).split(",") if x.strip()}
+
+    def _timeout(*_):
+        raise TimeoutError("TTS call took longer than 90 s")
+    signal.signal(signal.SIGALRM, _timeout)
     for i, text in enumerate(spec["segments"]):
+        if only and i not in only:
+            continue
         for attempt in range(4):
             try:
+                signal.alarm(90)
                 parts = synthesize_gemini_tts(text, cfg, out / f"_raw_{i:02d}")
+                signal.alarm(0)
                 break
             except Exception as exc:  # noqa: BLE001
+                signal.alarm(0)
                 print(f"segment {i} attempt {attempt + 1} failed: {exc}", flush=True)
                 time.sleep(20 * (attempt + 1))
         else:
