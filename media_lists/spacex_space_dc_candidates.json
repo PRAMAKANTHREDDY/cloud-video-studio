@@ -1,0 +1,189 @@
+{
+ "groups": [
+  {
+   "name": "1. Elon Musk (cut-out with rim light)",
+   "items": [
+    {
+     "id": "M1",
+     "label": "Musk, Royal Society (used in UBI)",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Royal_Society.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "M2",
+     "label": "Musk 2025, portrait",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_%2854349592271%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_%2854349592271%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "M3",
+     "label": "Musk 2025, cropped",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_%2854350004945%29_%28cropped%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_%2854350004945%29_%28cropped%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "M4",
+     "label": "Musk at US Space Command",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SpaceX_CEO_Elon_Musk_visits_N%26NC_and_AFSPC_%28190416-F-ZZ999-006%29_%28cropped%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:SpaceX_CEO_Elon_Musk_visits_N%26NC_and_AFSPC_%28190416-F-ZZ999-006%29_%28cropped%29.jpg",
+     "license": "Public domain",
+     "credit": "Wikimedia Commons"
+    }
+   ]
+  },
+  {
+   "name": "2. Rocket launch (10 lakh satellites go up)",
+   "items": [
+    {
+     "id": "R1",
+     "label": "Starship IFT-5 liftoff",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Liftoff_of_SpaceX_IFT-5_%2854064037095%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Liftoff_of_SpaceX_IFT-5_%2854064037095%29.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "R2",
+     "label": "Starship IFT-5 on pad",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SpaceX_Starship_during_IFT-5.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:SpaceX_Starship_during_IFT-5.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "R3",
+     "label": "Starship IFT-2 ascent",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Starship-IFT2-ascent.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Starship-IFT2-ascent.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "R4",
+     "label": "Falcon 9 Starlink launch",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Falcon_9_Starlink_4-43_Launch_%288281484%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Falcon_9_Starlink_4-43_Launch_%288281484%29.jpg",
+     "license": "Public domain",
+     "credit": "Wikimedia Commons"
+    }
+   ]
+  },
+  {
+   "name": "3. Data centre on Earth",
+   "items": [
+    {
+     "id": "D1",
+     "label": "Server racks, blue aisle",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Datacenter_Server_Racks_%2822370909788%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_%2822370909788%29.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "D2",
+     "label": "Data centre racks, Amravati (India)",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Racks_Amravati_Data_Center.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "D3",
+     "label": "Technician at server rack",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg",
+     "license": "CC0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "D4",
+     "label": "Server hall",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimedia_Foundation_Servers-8055_02.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_02.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Wikimedia Commons"
+    }
+   ]
+  },
+  {
+   "name": "4. Power and water on Earth",
+   "items": [
+    {
+     "id": "P1",
+     "label": "Cooling towers with steam",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/CLOUDS_OF_STEAM_RISE_FROM_THE_WATER_COOLING_TOWERS_OF_THE_JOHN_AMOS_POWER_PLANT_ON_THE_KANAWHA_RIVER_-_NARA_-_551155.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:CLOUDS_OF_STEAM_RISE_FROM_THE_WATER_COOLING_TOWERS_OF_THE_JOHN_AMOS_POWER_PLANT_ON_THE_KANAWHA_RIVER_-_NARA_-_551155.jpg",
+     "license": "Public domain",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "P2",
+     "label": "Cooling tower, wide",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cooling_tower_in_Iru_Thermal_Power_Plant.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Cooling_tower_in_Iru_Thermal_Power_Plant.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "P3",
+     "label": "Power lines (portrait)",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/FvfCoralnaBatoSRc0731_12.JPG?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:FvfCoralnaBatoSRc0731_12.JPG",
+     "license": "CC BY-SA 3.0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "P4",
+     "label": "Power plant towers (portrait)",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Doel_nuclear_power_plant.JPG?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Doel_nuclear_power_plant.JPG",
+     "license": "CC BY-SA 3.0",
+     "credit": "Wikimedia Commons"
+    }
+   ]
+  },
+  {
+   "name": "5. Real satellites already up there",
+   "items": [
+    {
+     "id": "S1",
+     "label": "Starlink train over Tübingen (real)",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Starlink_%C3%BCber_dem_Rathaus_in_T%C3%BCbingen.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Starlink_%C3%BCber_dem_Rathaus_in_T%C3%BCbingen.jpg",
+     "license": "CC0",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "S2",
+     "label": "ISS solar arrays, violet light",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Moonlit%2C_violet-hued_view_of_the_International_Space_Station%E2%80%99s_main_solar_arrays_%28iss073e0850593%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Moonlit%2C_violet-hued_view_of_the_International_Space_Station%E2%80%99s_main_solar_arrays_%28iss073e0850593%29.jpg",
+     "license": "Public domain",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "S3",
+     "label": "ISS solar arrays",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ISS-50_Solar_arrays_on_the_International_Space_Station.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:ISS-50_Solar_arrays_on_the_International_Space_Station.jpg",
+     "license": "Public domain",
+     "credit": "Wikimedia Commons"
+    },
+    {
+     "id": "S4",
+     "label": "Starship seen from the ISS",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Launch_of_SpaceX_Starship_6_rocket_seen_from_the_International_Space_Station_%28iss072e220161%2C_cropped%29.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Launch_of_SpaceX_Starship_6_rocket_seen_from_the_International_Space_Station_%28iss072e220161%2C_cropped%29.jpg",
+     "license": "Public domain",
+     "credit": "Wikimedia Commons"
+    }
+   ]
+  }
+ ]
+}
