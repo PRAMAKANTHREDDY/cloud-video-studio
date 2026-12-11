@@ -1,5 +1,5 @@
 import React from "react";
-import { measureText } from "@remotion/layout-utils";
+import { fitTextOnNLines, measureText } from "@remotion/layout-utils";
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { useLayout } from "../core/layout";
 import { resolveAsset } from "../core/Media";
@@ -99,7 +99,7 @@ export const ProNewspaper: React.FC<ProTemplateProps> = ({ props, theme, debugSa
   const end = idx + 1 < n ? starts[idx + 1] : durationInFrames;
   return (
     <ProScene theme={theme} move="none" debugSafe={debugSafe} background={<AbsoluteFill style={{ background: "#D9D7D2" }} />}>
-      <Clipping key={idx} c={clips[idx]} k={idx} start={start} end={end} last={idx === n - 1} enterKind={str(props, "enter", "focus")} topY={num(props, "y", 0.17)} theme={theme} />
+      <Clipping key={idx} c={clips[idx]} k={idx} start={start} end={end} last={idx === n - 1} enterKind={str(props, "enter", "focus")} topY={num(props, "y", 0.12)} theme={theme} />
     </ProScene>
   );
 };
@@ -129,12 +129,24 @@ const Clipping: React.FC<{ c: Clip; k: number; start: number; end: number; last:
   g.reduce((acc, s) => (gStart.push(acc), acc + s.length), 0);
 
   const left = L.safe.left;
-  const textW = L.safe.right - L.safe.left;
   const hFont = serif(headline);
-  const hSize = L.type.h1 * (L.isVertical ? 1.12 : 0.86);
-  const dSize = L.type.body * (L.isVertical ? 0.9 : 0.74);
+  // the page zooms (push + punch-in, up to ~1.13x) from the text's left edge, so keep room on the right
+  const textW = (L.safe.right - L.safe.left) / 1.14;
+  // headline auto-fits to 3 lines so the text block always ends above the cut-out
+  let hSize = L.type.h1 * (L.isVertical ? 1.0 : 0.86);
+  try {
+    hSize = Math.max(L.type.h2 * 0.75, fitTextOnNLines({ text: headline || " ", maxLines: 3, maxBoxWidth: textW * 0.96, fontFamily: hFont, fontWeight: "700", maxFontSize: hSize, validateFontIsLoaded: false }).fontSize);
+  } catch {
+    /* keep default */
+  }
   const dFont = serif(deck);
-  const deckLines = deck ? wrap(deck, dFont, 700, dSize, textW * 0.9) : [];
+  // deck: shrink (down to 70 %) until it fits in 3 lines, so nothing is cut and it ends above the cut-out
+  let dSize = L.type.body * (L.isVertical ? 0.82 : 0.74);
+  let deckLines = deck ? wrap(deck, dFont, 700, dSize, textW * 0.9) : [];
+  for (let t = 0; t < 6 && deckLines.length > 3; t++) {
+    dSize *= 0.94;
+    deckLines = wrap(deck, dFont, 700, dSize, textW * 0.9);
+  }
   const deckIn = Math.round(typeEnd + 3);
   const deckHl = c.deckHighlight === undefined ? true : c.deckHighlight;
   const lineHlStart = (j: number) => deckIn + 8 + j * 9;
@@ -144,8 +156,8 @@ const Clipping: React.FC<{ c: Clip; k: number; start: number; end: number; last:
   const fpDefault = Math.min(len - 0.5 * fps, Math.max(lineHlStart(deckLines.length) + 4, len * 0.62));
   const fp = Number.isFinite(Number(c.focusPullSec)) ? Math.round(Number(c.focusPullSec) * fps) : Math.round(fpDefault);
   const pull = interpolate(local, [fp, fp + 5, fp + 10], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const punch = interpolate(local, [fp + 2, fp + 8], [1, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_IN_OUT });
-  const push = interpolate(local, [0, Math.max(1, len)], [1, 1.05]);
+  const punch = interpolate(local, [fp + 2, fp + 8], [1, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_IN_OUT });
+  const push = interpolate(local, [0, Math.max(1, len)], [1, 1.04]);
 
   // newspaper transition: rack focus in at the start, defocus out before the next clipping
   let enterBlur = 0;
@@ -173,7 +185,7 @@ const Clipping: React.FC<{ c: Clip; k: number; start: number; end: number; last:
   const originY = L.height * (topY + 0.08);
   return (
     <AbsoluteFill style={{ filter: blur > 0.15 ? `blur(${blur}px)` : undefined }}>
-      <AbsoluteFill style={{ transformOrigin: `50% ${originY}px`, transform: `scale(${push * punch * enterScale})` }}>
+      <AbsoluteFill style={{ transformOrigin: `${left}px ${originY}px`, transform: `scale(${push * punch * enterScale})` }}>
         <Paper k={k} />
         <div style={{ position: "absolute", left, top: L.height * topY, width: textW, display: "flex", flexDirection: "column", gap: 16 * L.u }}>
           {date ? (
@@ -240,8 +252,8 @@ const Clipping: React.FC<{ c: Clip; k: number; start: number; end: number; last:
             </div>
           ) : null}
         </div>
-        {hasPic ? <Cutout c={c} k={k} rise={rise} theme={theme} /> : null}
       </AbsoluteFill>
+      {hasPic ? <Cutout c={c} k={k} rise={rise} theme={theme} grow={push * enterScale} /> : null}
     </AbsoluteFill>
   );
 };
@@ -267,19 +279,21 @@ const Paper: React.FC<{ k: number }> = ({ k }) => {
 };
 
 /** B&W cut-out with a red sticker edge, rising from the bottom edge on the right. */
-const Cutout: React.FC<{ c: Clip; k: number; rise: number; theme: ProTheme }> = ({ c, k, rise, theme }) => {
+const Cutout: React.FC<{ c: Clip; k: number; rise: number; theme: ProTheme; grow: number }> = ({ c, k, rise, theme, grow }) => {
   const L = useLayout();
   const img = str(c, "image");
   const red = theme.accent2;
   const edge = `drop-shadow(0 0 ${3 * L.u}px ${red}) drop-shadow(0 0 ${3 * L.u}px ${red}) drop-shadow(0 ${10 * L.u}px ${24 * L.u}px rgba(0,0,0,0.35))`;
-  const h = L.height * (L.isVertical ? 0.28 : 0.42);
+  // big enough to read, face above the Shorts UI (bottom ~430 px) and clear of the right-side buttons
+  const h = L.height * (L.isVertical ? 0.4 : 0.5);
+  const right = L.isVertical ? L.width - L.safe.right - 40 * L.u : L.width * 0.04;
   return (
-    <div style={{ position: "absolute", right: L.width * 0.02, bottom: 0, width: L.width * 0.62, height: h, display: "flex", alignItems: "flex-end", justifyContent: "flex-end", transform: `translateY(${(1 - rise) * h}px)` }}>
+    <div style={{ position: "absolute", right, bottom: 0, width: L.width * 0.7, height: h, display: "flex", alignItems: "flex-end", justifyContent: "flex-end", transformOrigin: "100% 100%", transform: `translateY(${(1 - rise) * h}px) scale(${grow})` }}>
       {img ? (
         <Img src={resolveAsset(img)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", objectPosition: "bottom right", filter: `grayscale(1) contrast(1.25) ${edge}` }} />
       ) : (
         <div style={{ filter: `grayscale(1) contrast(1.15) ${edge}`, marginBottom: -h * 0.02 }}>
-          <Speaker i={k * 3 + 1} size={h * 0.8} talking={false} outline={false} />
+          <Speaker i={k * 3 + 1} size={h * 0.78} talking={false} outline={false} />
         </div>
       )}
     </div>
