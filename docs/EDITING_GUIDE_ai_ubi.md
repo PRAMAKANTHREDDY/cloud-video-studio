@@ -27,7 +27,7 @@ On-screen wording for Musk stays close to the source: chip "ఎలాన్ మ�
 
 1. **First 1 second must move.** The thumb decides in under a second. We open mid-action with a speed ramp (140% to 100% scale in 8 frames) and a familiar Indian trigger: a bank "credited" SMS sliding onto a phone. Money cues light up the reward system faster than any title.
 2. **Loss beats gain (loss aversion).** People react about twice as strongly to losing something. Shot 1 shows *your* office ID being pulled away before the money arrives. "మీ ఉద్యోగం" is self-reference: the viewer sees their own job, not "jobs".
-3. **Faces and eye contact.** A face looking into the lens holds attention longer than any graphic. Musk appears as a sharp Vox cut-out looking at camera (shot 2), and again as a callback in shot 7. One real face only, so it stays special.
+3. **Faces and emotion.** A human face holds attention longer than any graphic, and a disappointed face triggers empathy ("that could be me"). The hook opens on a disappointed worker, then Musk looks into the lens. Faces are cut-outs on paper, never circled.
 4. **Curiosity gap (open loop).** The question "where does the money come from?" is asked at 13 s and only half-answered (UBI). The twist (India pays, US collects) closes it at 32 s, and the comment question re-opens it. The brain keeps watching to close the loop (Zeigarnik effect).
 5. **Pattern interrupt every 1.5-2 s.** Each beat changes something: punch-in, new layer, whip, counter, SFX. Big interrupts on purpose at "ఒక్క నిమిషం" (freeze + desaturate + record scratch) and "ట్విస్ట్" (0.3 s silence, then glitch + bass drop + shake).
 6. **Numbers as anchors.** 40% and 140 కోట్లు count up (never jump) and land with a hit. A number that moves is read; a static number is skipped.
@@ -35,58 +35,55 @@ On-screen wording for Musk stays close to the source: chip "ఎలాన్ మ�
 8. **Kinetic text, not labels.** Every headline pops word by word with overshoot (scale 0.6 to 1.08 to 1.0 in 6 frames), key word flashes colour on the beat.
 9. **Looping end.** The last frame (YES/NO poll) collapses into the phone SMS of frame 1, so the replay looks continuous and counts as a rewatch.
 
-### Colour palette (emotion + contrast)
+### Colour palette (Vox look + Telugu colour psychology)
 
-| Role | Colour | Why |
+The base is the "dark grid motion background" from Ramakanth's plan: ink navy `#0A0F1F` with a thin cyan grid that slowly drifts (built in code, not a YouTube download). Real photos get the Vox treatment: duotone or B&W cut-out, white sticker edge, torn-paper card, halftone, slow push-in. Never a flat full-screen stock photo.
+
+| Role | Colour | Why (for Telugu viewers) |
 |---|---|---|
-| Base / background | Ink navy `#0A0F1F` with subtle grain | Dark base makes every accent pop on phone screens (OLED), feels serious and "news". Not pure black, so it never looks like a dead frame. |
-| AI / robots | Electric cyan `#22E1FF` | Cold, synthetic, "machine". Cyan vs the warm colours below is the teal-orange contrast pair the eye separates fastest. |
-| Money / income | Gold `#FFC531` | Warm, reward, "rupee". Used ONLY for money, so a flash of gold = money in the viewer's head. |
-| Threat / job loss / twist | Alert red `#FF3B47` | Danger and urgency; reserved for loss moments and the twist so it keeps its punch. |
-| India | Saffron `#FF9933` + white | Instant "this is about us" signal in the twist section. |
-| USA | Cool blue `#4C7DFF` | Reads as "the other side" against saffron. |
-| Paper / people | Warm paper `#F3EEE4`, halftone | Vox cut-out cards for people: tactile and human against the cold digital base. |
+| Base | Ink navy `#0A0F1F` + drifting cyan grid | Premium, "news/tech" feel; makes every accent pop on OLED phones. |
+| Big on-screen text | Turmeric yellow `#FFD000` | Yellow is the attention colour (pasupu, auspicious, also road-sign alert). The plan's English punch lines (NO JOB = FREE SALARY?) are yellow. |
+| Money / salary credit | Gold `#FFC531` | Gold = money and reward. Only used for money so a flash of gold means "money". |
+| Fired people / loss / twist | Kumkum red `#FF3B47` | Red = danger and loss. The fired 40% turn blue → red. |
+| Workers still employed | Blue `#4C7DFF` | Calm, "safe" contrast to the red. |
+| AI / robots | Electric cyan `#22E1FF` | Cold, machine. Teal-vs-red/orange is the fastest contrast pair for the eye. |
+| India | Saffron `#FF9933` + white + green | Instant "this is about us". |
+| YES / NO | Green `#22C55E` / Red `#FF3B47` | Universal yes/no; green also reads as prosperity. |
+| People cut-out cards | Warm paper `#F3EEE4` | Tactile, human against the cold digital base. |
 
-Rule: one accent colour leads each shot; red appears in only 5 shots (1, 3, 6, 12, 13) so it stays alarming.
+Rule: one accent leads each shot; red only for loss moments and the twist so it keeps its punch.
 
-### Sound design
+### Sound design (from the plan)
 
-- Bed: dark pulse at 100 bpm, -24 dB under voice, sidechain ducked (stitch_final.py). Switches to a tense heartbeat pulse in the twist section.
-- Money: soft "ding" plus coin click on every SMS credit (a Pavlov cue, same sound every time).
-- Transitions: whoosh on whips, swoosh-in on zoom-through, short riser into shot 12.
-- Impact: sub-bass hit + glitch crunch on "ట్విస్ట్", record scratch on "ఒక్క నిమిషం", typing ticks under the counter.
-- 0.3 s of silence right before the twist (silence is the strongest audio interrupt).
-- Master -14 LUFS; voice always on top.
+Text appears → "pop". Scene change → "whoosh". Money → "cash cha-ching" (same sound every time). Twist → music stops for 1 s, then bass drop + glass crack. Low dark pulse bed at -24 dB, ducked under the voice; master -14 LUFS.
 
 ### Captions
 
-Small subtitles (about 60 px, Noto Sans Telugu Bold, white with navy stroke), bottom at marginBottomPx ~400, 3-4 words a page, each page at least 1.2 s, script-timed (`meta.captions.mode: "script"`, never Whisper). Big kinetic headlines are separate and sit at y 380-760.
+Two layers: (1) the plan's big English punch lines in turmeric yellow (kinetic, per word, at y 300-700); (2) small Telugu subtitles (about 60 px, bottom at marginBottomPx ~400, 3-4 words a page, at least 1.2 s each, script-timed, never Whisper).
 
-## Shot list (beats every 1.5-2 s)
+## Shot list (Ramakanth's line-by-line plan, merged; a visual change every 1.5-2 s)
 
-Timings are targets; final timings come from the Charon voice. Every shot is built in Remotion (`remotion-best-practices`: one Sequence per shot) using `pro_*` templates and `core/motion.ts`.
+Times are from the plan; final times follow the Charon voice. Every image is shown to the user on a contact sheet before use (`media_lists/ai_ubi_candidates.json`, sheet built by `.github/workflows/media-candidates.yml`).
 
-| # | Line | Beats (what moves) | Transition out | Skill / technique |
+| Time | Voice | Visual | On-screen text | Skill / technique |
 |---|---|---|---|---|
-| 1 | AI వల్ల మీ ఉద్యోగం పోతే… | 0.0 s: speed-ramp punch-in on an office ID badge "EMPLOYEE" on a lanyard (3D tilt, light sweep). 0.8 s: a cyan robot arm yanks it off-frame (motion blur), red "JOB LOST" stamp + shake. | whip-pan down | motion-effects #13 perspective shift (badge tilt), vox-explainer stamp |
-| 1b | గవర్నమెంటే మీకు నెల నెలా జీతం ఇస్తుందట! | 1.8 s: phone flies up, SMS "₹ జమ అయింది" slides in with ding (gold). 2.6 s: kinetic "నెల నెలా జీతం?" pops per word, "జీతం" flashes gold. Small "ఉదాహరణ" tag. | zoom-through the phone screen | motion-effects #01 button→player style morph, kinetic text |
-| 2 | ఇది నేను కాదు, ఎలాన్ మస్క్ అంటున్నాడు. | 3.6 s: text-behind-subject: huge "ELON MUSK" (navy on paper), Musk cut-out (B&W, white sticker edge) rises in front; his head covers only the bottom third of "MUSK" so the name stays readable, 2.5D parallax (paper, subject, doodles drift at 3 speeds). 4.8 s: quote chip "X, ఏప్రిల్ 2026" + "govt checks" underline draws on. | match cut on his eyes into globe | TextBehindSubjectAccused template + meta.cutouts (rembg), vox-explainer label call-out |
-| 3 | IMF ప్రకారం… 40 శాతం… | 6.0 s: dark 3D tilted globe with glowing borders spins in. 7.0 s: 10x10 grid of worker icons in blue sweeps across; 40 of them turn red (fired) in a wave. 8.5 s: red counter 0→40% lands with shake; chip "IMF, 2024". | push | remotion-maps (textured globe), animated-chart counter |
-| 4 | కానీ ఒక్క నిమిషం ఆలోచించండి… | 10.5 s: freeze frame, desaturate to grey, record scratch; "ఒక్క నిమిషం" stamp; clock hand stops. | hard cut on beat (intentional) | pattern interrupt, vox-explainer kinetic statement |
-| 5 | ప్రభుత్వాలు నడిచేదే మనం కట్టే ట్యాక్సులతో. | 12.0 s: isometric city: worker figures → gold coin streams → a generic government dome building fills up (meter rises). | camera tilt down | IsoMoneyFlow template, motion-effects #15 flowing paths |
-| 6 | మరి ఉద్యోగాలే లేకపోతే… ఎక్కడి నుంచి? | 14.5 s: workers fade one by one (red ×), coin streams thin out, the meter drains to empty (red). 16.5 s: giant "?" drops and wobbles. | zoom-through the "?" | motion-effects #15 reversed, kinetic "?" |
-| 7a | దీనికి మస్క్ దగ్గర ఒక జవాబు ఉంది — | 18.0 s: Musk cut-out callback slides in with parallax, kinetic "మస్క్ జవాబు:" pops (about 1.5 s). | push-in to centre | vox-explainer cut-out, kinetic text |
-| 7b | యూనివర్సల్ బేసిక్ ఇన్కమ్, అంటే UBI | Max 3 s on screen (hard cap). 0.0 s: masked type "UBI" opens huge. 1.0 s: splits into "Universal / Basic / Income" per word. 2.0-3.0 s: hold, then cut on "UBI" to shot 8 even if the voice is still finishing. | mask wipe | motion-effects #09 masked type, #10 elastic type |
-| 8 | ప్రతి మనిషి బ్యాంక్ అకౌంట్లో… నెల నెలా | 22.0 s: calendar flips జనవరి→ఫిబ్రవరి→మార్చి, each flip = phone SMS "+₹" ding. 24.0 s: camera pulls back: a grid of 100s of phones light up gold together. | pull-back zoom | motion-effects #07 spring stack, #06 dashboard zoom |
-| 9 | రోబోట్లు, AI అన్ని పనులు చేస్తే… పని = ఆప్షన్ | 26.0 s: 3 panels slam in: robot arm in a factory, AI typing on a laptop, delivery drone (all original illustrations, cyan). 28.0 s: a toggle "పని చేయాలా?" flips to "ఆప్షన్" with click SFX. | whip right | motion-effects #04 tabs→panels, vox-explainer paper cards |
-| 10 | అమెరికాకు ఇది వర్కౌట్ అవ్వచ్చు… కంపెనీలన్నీ అక్కడే | 30.0 s: 3D tilted USA map (blue glow borders). 31.0 s: generic chip pins "AI కంపెనీ" drop on California, Washington, Texas, New York (no logos). | swoop | remotion-maps 3D tilt (DocTerritoryGlowMap) |
-| 11 | లాభాలు, ట్యాక్సులు అన్నీ అమెరికా గవర్నమెంట్కే | 33.0 s: gold arcs fly from pins to a vault labelled "US ట్రెజరీ"; counter ticks up. | riser, 0.3 s silence | motion-effects #15 flowing paths, animated-chart counter |
-| 12 | కానీ ఇక్కడే అసలు ట్విస్ట్! | Max 1.5 s on screen (hard cap). 0.3 s silence, then the gold money arc from shot 11 snaps and the screen SHATTERS like glass from the centre: shards fly toward camera, red light floods through the cracks, light streak flash, camera shake, bass drop + glass crack SFX. "ట్విస్ట్!" slams in as huge white 3D extruded type with red/cyan chromatic split, "కానీ ఇక్కడే అసలు" small above. | shards fly out to reveal the shot 13 map | shatter built in code (seeded shards), shorts-qa impact rules |
-| 13 | మన ఇండియాలో ఉద్యోగాలు AI లాగేసుకుంటే… ట్యాక్స్ అమెరికాలో | 36.5 s: camera flies over a 3D tilted globe from India (saffron glow) to USA. Job icons over Hyderabad/Bengaluru get pulled by a cyan beam. 38.5 s: one-way gold arrow India→USA; India side dims. | zoom-out | remotion-maps (route, labels with leader lines) |
-| 14 | 140 కోట్ల మందికి UBI డబ్బులు ఎక్కడి నుంచి? | 40.5 s: zoom-through into a sea of dots (people), counter 0→140 కోట్లు. 42.5 s: empty treasury box shakes, red "?" | push | animated-chart counter, particle field |
-| 15 | ఇండియాలో UBI నిజంగా సాధ్యమా? YES or NO | 44.0 s: split screen YES (green) / NO (red) tiles swing in on 3D hinges, finger cursor hovers between them, comment bubble arrow points down. Last 0.5 s: frame morphs back into the phone SMS of shot 1b (loop). | loop to frame 1 | pro_cta / SportsVersusClash split, title-sequence-3d hinge |
+| 0:00-0:02 | AI వల్ల మీ ఉద్యోగం పోతే… | Disappointed worker leaving with a box (photo H1-H8 after approval) as a Vox cut-out on the dark grid, fast speed-ramp punch-in then slow push. Badge gets a red "JOB LOST" stamp. | NO JOB = | vox-explainer cut-out + stamp, speed ramp |
+| 0:02-0:04 | గవర్నమెంటే మీకు నెల నెలా జీతం ఇస్తుందట! | Phone notification pops centre: "₹50,000 Credited from Govt" (gold glow, small "ఉదాహరణ" tag), cash-register sound. | FREE SALARY? (yellow) | motion-effects #01 morph, kinetic text |
+| 0:04-0:06 | ఇది నేను కాదు, ఎలాన్ మస్క్ అంటున్నాడు. | Musk photo (M1-M4 after approval) as text-behind-subject: big "ELON MUSK", his head covers only the bottom of "MUSK". 2.5D parallax. Chip "X పోస్ట్ · ఏప్రిల్ 2026". | ELON MUSK | TextBehindSubjectAccused + meta.cutouts (rembg) |
+| 0:06-0:10 | IMF ప్రకారం… 40 శాతం… | IMF/news headline card (web screenshot of the IMF Jan 2024 blog or CNBC article, captured in CI) on torn paper; yellow highlighter wipes across "40% of global employment". Then the worker grid: 40% turn blue → red, red counter 0→40%. | 40% JOBS AFFECTED | fetch_media web_screenshot + highlightText, animated-chart counter |
+| 0:10-0:13 | కానీ ఒక్క నిమిషం… ట్యాక్సులతో. | Quick freeze + record scratch on "ఒక్క నిమిషం", then office workers icon row → rupee notes / tax forms fly in a 2D arc to a government building. | | IsoMoneyFlow, motion-effects #15 flowing paths |
+| 0:13-0:16 | మరి ఉద్యోగాలే లేకపోతే… ఎక్కడి నుంచి? | Empty office chairs (E1/E2 after approval), slow push; money flow stops; big red "?" pops. | NO JOBS = NO TAX? | Vox photo card, kinetic "?" |
+| 0:16-0:19 | దీనికి మస్క్ దగ్గర ఒక జవాబు ఉంది — UBI | Max 3 s. "U.B.I." types on the dark grid letter by letter (typewriter, with a key click per letter), "Universal Basic Income" types underneath. Musk cut-out callback in a corner. | UBI | typewriter type-on (Ramakanth's choice) + motion-effects #09 mask on the last letter |
+| 0:19-0:24 | ప్రతి మనిషి బ్యాంక్ అకౌంట్లో… నెల నెలా | Dozens of phones in a grid get money-credit messages one after another (gold ripple), camera pulls back. | UBI = MONTHLY FREE MONEY | motion-effects #07 spring stack, #06 dashboard zoom |
+| 0:24-0:28 | రోబోట్లు, AI అన్ని పనులు చేస్తే… ఆప్షన్ | Split screen: robots working (R1-R4 after approval) on the left, a man relaxing at home (X1/X2) on the right; split line slides. | WORK = OPTIONAL | SplitWipeSlider, Vox photo cards |
+| 0:28-0:32 | అమెరికాకు ఇది వర్కౌట్ అవ్వచ్చు… అక్కడే | 3D tilted USA map with glow borders; OpenAI, Google, Nvidia, Tesla logos pop on one by one with a "pop" each (official logo files, L1-L4). | AI COMPANIES = IN USA | remotion-maps 3D tilt (DocTerritoryGlowMap) |
+| 0:32-0:36 | లాభాలు, ట్యాక్సులు అన్నీ అమెరికా గవర్నమెంట్కే | Dollar notes fly from the logos into the US Capitol (U1 cut-out); counter ticks up. | TAXES = TO US GOVT | motion-effects #15 flowing paths |
+| 0:36-0:37.5 | కానీ ఇక్కడే అసలు ట్విస్ట్! | Max 1.5 s. Screen goes black and the music stops; then the glass shatters from the centre, red light floods through the cracks, bass drop, shake. Big red/white 3D "THE TWIST!" (Telugu "ట్విస్ట్!" under it). | THE TWIST! | shatter built in code, shorts-qa impact rules |
+| 0:37.5-0:42 | మన ఇండియాలో ఉద్యోగాలు AI లాగేసుకుంటే… అమెరికాలో | 3D tilted map: India (saffron) → USA (blue), gold dashed arc one-way. Inset photo cards of Indian city streets / IT hubs (I1-I6 after approval) flick in over India. | JOBS: INDIA · TAX: USA | remotion-maps route + Vox photo cards |
+| 0:42-0:46 | 140 కోట్ల మందికి UBI డబ్బులు ఎక్కడి నుంచి? | Empty wallet / bank balance "₹0" graphic shakes, then "140 CRORE" zooms huge to the centre (counter). | 140 CRORE PEOPLE → WHERE IS THE MONEY? | animated-chart counter, zoom-through |
+| 0:46-0:50 | ఇండియాలో UBI నిజంగా సాధ్యమా? YES or NO… | Dark grid; top: "INDIA LO UBI SADHYAMA?"; pulsing green YES and red NO buttons, animated down arrow. Last 0.5 s morphs back into the phone of 0:02 (loop). | COMMENT YES OR NO 👇 | pro_cta split, loop |
 
-Real photos: only Musk (shots 2 and 7), from Wikimedia Commons, high resolution, credited once on screen. Everything else is original motion graphics built in code. No stock footage.
+Fixes from Ramakanth's comments that stay locked: fired 40% turn blue → red; UBI reveal ≤ 3 s; twist ≤ 1.5 s; disappointed worker in the hook; name never hidden in text-behind-subject.
 
 ## Never-repeat checklist hooks (.claude/skills/shorts-qa-checklist)
 
@@ -94,7 +91,7 @@ Real photos: only Musk (shots 2 and 7), from Wikimedia Commons, high resolution,
 - No circles on faces; cut-outs sized by height, head always in frame.
 - Text-behind-subject used (shot 2). Glitch + flash + bass on the twist (shot 12). Counters count up.
 - Maps: 3D tilt, glow borders, labels never overlap, all animation done 1 s before cut.
-- No company logos (pins say "AI కంపెనీ").
+- Company logos only in the USA shot, because Ramakanth asked for them (official public-domain logo files, never redrawn).
 - Ending loops into frame 1.
 - Frame-check every 0.5 s before sending; list any remaining flaw.
 
