@@ -36,6 +36,7 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] Subtitles clear of insets and stamps.
 
 ## Maps
+- [ ] INDIA: always draw India from `assets/maps/india_official.json` (Survey of India boundary, full J&K incl. Ladakh/Aksai Chin/Gilgit-Baltistan). NEVER use world-atlas / Natural Earth India (it cuts Kashmir; AI/UBI v1 shipped this). Check the northern border at full size before sending.
 - [ ] Every country named in the line is fully visible at the end of the shot, with readable, non-overlapping labels.
 - [ ] Map shot gets enough time: fly-in + draw + 1 s hold.
 

@@ -24,12 +24,7 @@ const usOnly0 = `<svg width="1500" height="1000"><defs><filter id="gu"><feGaussi
 const pins = [[-122.42, 37.77], [-122.08, 37.39], [-121.96, 37.35], [-97.74, 30.27]].map(p => usProj(p)); // OpenAI SF, Google MV, Nvidia Santa Clara, Tesla Austin
 const offs=[[ 120,-430],[ 400,-330],[ 360,-150],[ 260,-60]]; const chips=pins.map((p,i)=>[p[0]+offs[i][0],p[1]+offs[i][1]]);
 const usOnly = usOnly0.replace('__LINES__', pins.map((p,i)=>`<line class="lead" data-i="${i}" x1="${p[0]}" y1="${p[1]}" x2="${chips[i][0]}" y2="${chips[i][1]}" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#FFC531"/>`).join(''));
-const ind = mapSvg('inmap', [-10, 0], { 'India': '#FF9933', 'United States of America': '#4C7DFF' }, (proj) => {
-  const a = proj([78.5, 17.4]), b = proj([-98, 39]); const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 260;
-  return `<path id="arc" d="M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}" fill="none" stroke="#FFC531" stroke-width="12" stroke-linecap="round" stroke-dasharray="40 18" pathLength="1000"/>
-  <circle cx="${a[0]}" cy="${a[1]}" r="18" fill="#22E1FF"/><circle cx="${b[0]}" cy="${b[1]}" r="18" fill="#FFC531"/>`;
-});
-const inA = ind.proj([78.5, 17.4]);
+
 
 // ---------- shatter shards ----------
 let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -201,7 +196,7 @@ const html = `<!doctype html><meta charset=utf-8><style>
 
 <div id="sub"></div><div id="fx"></div><div class="vig"></div>
 <script src="file:///home/user/sf/node_modules/d3-array/dist/d3-array.min.js"></script><script src="file:///home/user/sf/node_modules/d3-geo/dist/d3-geo.min.js"></script><script src="file:///home/user/sf/node_modules/topojson-client/dist/topojson-client.min.js"></script>
-<script>const WORLD=${JSON.stringify(world)};</script>
+<script>const WORLD=${JSON.stringify(world)};const INDIA_OFFICIAL=${fs.readFileSync('/home/user/cloud-video-studio/assets/maps/india_official.json','utf8')};</script>
 <script>
 const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -243,7 +238,7 @@ window.f12=(lt)=>{$('usw').style.transform='scale('+(0.85+0.15*eo(lt/0.6)+0.01*l
 window.f13=(lt)=>{$('cap').style.transform='scale('+(1+0.04*lt)+')';document.querySelectorAll('.bill').forEach(b=>{const i=+b.dataset.i;const k=cl((lt-0.2-i*0.22)/0.9);const sx=(i%2?-200:1080),sy=1500-(i%4)*120,ex=470,ey=700;b.style.left=(sx+(ex-sx)*k)+'px';b.style.top=(sy+(ey-sy)*k-250*Math.sin(k*Math.PI))+'px';b.style.transform='rotate('+(k*360+i*30)+'deg)';b.style.opacity=k>0&&k<1?1:0});pops('p13',lt,0.3,0.15)};
 window.f14=(lt)=>{$('blk').style.opacity=lt<0.35?1:0;const k=cl((lt-0.35)/0.6);document.querySelectorAll('.shard').forEach(s=>{const p=eo(k)*120;s.setAttribute('transform','translate('+(s.dataset.dx*p)+','+(s.dataset.dy*p)+') rotate('+(s.dataset.r*k)+' 540 900)')});$('tw').style.transform='scale('+(lt<0.35?3:1+1.5*(1-eo((lt-0.35)/0.15)))+') rotate(-4deg)';$('tw').style.opacity=lt<0.35?0:1;return {shake:(lt>0.35&&lt<0.8)?22:0,flash:(lt>0.35&&lt<0.42)?1:0}};
 const W110=WORLD, LAND=topojson.feature(W110,W110.objects.land), CTRY=topojson.feature(W110,W110.objects.countries).features;
-const INDIA=CTRY.find(c=>c.properties.name==='India'), USA=CTRY.find(c=>c.properties.name==='United States of America');
+const INDIA=INDIA_OFFICIAL.features[0], USA=CTRY.find(c=>c.properties.name==='United States of America');
 const PA=[78.5,17.4], PB=[-98,39], GI=d3.geoInterpolate(PA,PB), MID=GI(0.5);
 window.f15=(lt)=>{
  const ph=cl((lt-0.9)/0.3); $('iph').style.opacity=1-ph; $('iph').style.transform='scale('+(1.05+0.06*lt+ph*0.8)+')';
@@ -257,7 +252,7 @@ window.f15=(lt)=>{
  const ak=eo(cl((lt-1.5)/1.6)); const pts=[];for(let j=0;j<=80;j++){pts.push(GI(ak*j/80))}
  $('garc').setAttribute('d',ak>0?P({type:'LineString',coordinates:pts}):'');
  let tv='';
- for(let j=0;j<6;j++){const q=cl((lt-1.2-j*0.08)/0.6);if(q<=0||q>=1||!vis(PA))continue;const p=[ip[0]+(j-2.5)*34,ip[1]-q*220];
+ for(let j=0;j<6;j++){const q=cl((lt-1.2-j*0.08)/0.6);if(q<=0||q>=1||!vis(PA))continue;const p=[ip[0]+150+(j-2.5)*30,ip[1]+80-q*200];
   tv+='<g opacity="'+(1-q)+'"><circle cx="'+p[0]+'" cy="'+(p[1]-10)+'" r="12" fill="#22E1FF"/><path d="M'+(p[0]-19)+' '+(p[1]+24)+' q19 -36 38 0z" fill="#22E1FF"/></g>';}
  const up=proj(PB);
  for(let j=0;j<7;j++){const q=cl((lt-3.0-j*0.12)/0.5);if(q<=0||!vis(PB))continue;const x=up[0]+(j-3)*44, y=up[1]-260*(1-eo(q));
