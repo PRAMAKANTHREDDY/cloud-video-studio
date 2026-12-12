@@ -1,0 +1,36 @@
+{
+ "aspect": "9:16",
+ "style": "photorealistic studio photograph, soft bright even lighting, subject fully in frame and isolated on a plain light grey seamless background (easy to cut out), sharp focus, high detail, natural colours, no text, no logos, vertical",
+ "images": [
+  {
+   "out": "ai_out/db_baby_hero.jpg",
+   "seed": 21,
+   "prompt": "A happy healthy 8-month-old baby sitting upright and looking straight into the camera with big bright eyes and a gentle smile, wearing a plain white onesie, full body visible."
+  },
+  {
+   "out": "ai_out/db_rich_kid.jpg",
+   "seed": 22,
+   "prompt": "A confident 10-year-old Indian boy in an expensive navy blazer school uniform with a gold crest, holding a shiny tablet, standing proudly, full body visible, rich premium look."
+  },
+  {
+   "out": "ai_out/db_middle_kid.jpg",
+   "seed": 23,
+   "prompt": "A 10-year-old Indian boy from a middle-class family in a simple worn white school shirt and khaki shorts, carrying an old school bag and a pile of textbooks, determined tired expression, full body visible."
+  },
+  {
+   "out": "ai_out/db_parents.jpg",
+   "seed": 24,
+   "prompt": "A young Indian couple in their early thirties standing side by side, the woman pointing forward as if choosing from a menu, the man looking curious, smart casual clothes, upper body visible."
+  },
+  {
+   "out": "ai_out/db_embryo_dish.jpg",
+   "seed": 25,
+   "prompt": "A single small glass petri dish held by a gloved hand with tweezers, top-down three-quarter view, clean laboratory style, the dish fully in frame."
+  },
+  {
+   "out": "ai_out/db_scientist.jpg",
+   "seed": 26,
+   "prompt": "An embryologist in a white lab coat, blue gloves, mask pulled down, looking into a microscope, three-quarter view, upper body and microscope fully visible."
+  }
+ ]
+}

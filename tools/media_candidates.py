@@ -23,8 +23,46 @@ def get(url):
             err = e; time.sleep(3)
     raise err
 
+
+LIC_OK = ("cc0", "public domain", "pd", "cc by", "cc-by")
+LIC_BAD = ("nc", "nd")
+
+def expand_queries(spec):
+    """Items with "query" are searched on Wikimedia Commons; the top `count` free-licence bitmaps become candidates."""
+    import urllib.parse
+    for g in spec["groups"]:
+        new = []
+        for it in g["items"]:
+            if "query" not in it:
+                new.append(it); continue
+            q = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrsearch": it["query"] + " filetype:bitmap",
+                 "gsrnamespace": "6", "gsrlimit": "25", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+                 "iiurlwidth": "1800", "format": "json"})
+            try:
+                data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+            except Exception as e:  # noqa: BLE001
+                print("search failed", it["query"], e); continue
+            pages = sorted(((data.get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 999))
+            k = 0
+            for pg in pages:
+                info = (pg.get("imageinfo") or [{}])[0]; em = info.get("extmetadata") or {}
+                lic = re.sub("<[^>]+>", "", str((em.get("LicenseShortName") or {}).get("value", "")))
+                ll = lic.lower()
+                if not any(x in ll for x in LIC_OK) or any(re.search(r"\b" + b + r"\b", ll) for b in LIC_BAD):
+                    continue
+                if int(info.get("width") or 0) < 900:
+                    continue
+                k += 1
+                artist = re.sub("<[^>]+>", "", str((em.get("Artist") or {}).get("value", ""))).strip()
+                new.append({"id": f"{it['id']}{k}", "label": pg.get("title", "")[5:60], "url": info.get("thumburl") or info["url"],
+                            "source": info.get("descriptionurl", ""), "license": lic, "credit": artist[:80]})
+                if k >= it.get("count", 4):
+                    break
+        g["items"] = new
+    return spec
+
 def main(path):
-    spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    spec = expand_queries(json.loads(Path(path).read_text(encoding="utf-8")))
     out = Path("cand_out"); (out / "full").mkdir(parents=True, exist_ok=True)
     f = ImageFont.truetype(FONT, 20); fb = ImageFont.truetype(FONTB, 26); ft = ImageFont.truetype(FONTB, 34)
     manifest = []
