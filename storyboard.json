@@ -15,7 +15,7 @@
     "height": 1920,
     "fps": 30,
     "theme": {
-      "background": "#0B0E14",
+      "background": "#0B1020",
       "surface": "#151B26",
       "accent": "#FACC15",
       "accentSecondary": "#DC2626",
@@ -68,6 +68,11 @@
           "anchor": "హెచ్‌డీఎంఐ"
         },
         {
+          "text": "SENT TO SERVER",
+          "key": "SERVER",
+          "anchor": "సర్వర్‌కు"
+        },
+        {
           "text": "ADS ON PHONE",
           "key": "PHONE",
           "anchor": "యాడ్స్"
@@ -112,461 +117,1299 @@
       "palette": "intense",
       "cutSfx": "beats"
     },
-    "media": [
-      {
-        "kind": "image_search",
-        "query": "flat screen television living room",
-        "out": "assets/fetched/tv_room_still.jpg",
-        "expect": "a modern flat-screen TV in a living room",
-        "minWidth": 900,
-        "optional": true
-      },
-      {
-        "kind": "image_search",
-        "query": "Samsung television",
-        "out": "assets/fetched/tv_samsung.jpg",
-        "expect": "a Samsung flat-screen television",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "LG OLED television",
-        "out": "assets/fetched/tv_lg.jpg",
-        "expect": "an LG flat-screen television",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Sony Bravia television",
-        "out": "assets/fetched/tv_sony.jpg",
-        "expect": "a Sony flat-screen television",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "Hisense television",
-        "out": "assets/fetched/tv_hisense.jpg",
-        "expect": "a Hisense flat-screen television",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "image_search",
-        "query": "TCL television",
-        "out": "assets/fetched/tv_tcl.jpg",
-        "expect": "a TCL flat-screen television",
-        "minWidth": 900,
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "watching movie on tv night",
-        "out": "assets/fetched/tv_movie.mp4",
-        "expect": "a TV screen showing a film at night, viewed from a sofa",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "cricket match on television",
-        "out": "assets/fetched/tv_cricket.mp4",
-        "expect": "a cricket match playing on a television screen",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "hdmi cable plug in tv",
-        "out": "assets/fetched/tv_hdmi.mp4",
-        "expect": "a hand plugging an HDMI cable into the back of a TV",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "data center server racks lights",
-        "out": "assets/fetched/server_room.mp4",
-        "expect": "rows of server racks with blinking lights in a data centre",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "scrolling phone social media ads",
-        "out": "assets/fetched/phone_ads.mp4",
-        "expect": "a hand scrolling a smartphone feed with ads",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "web_screenshot",
-        "url": "https://www.yahoo.com/news/articles/texas-just-put-smart-tv-121018611.html",
-        "out": "assets/fetched/news_texas.png",
-        "width": 1080,
-        "height": 1400,
-        "hideCookies": true,
-        "highlightText": "screenshots",
-        "allowText": true,
-        "scrollToText": "screenshots",
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news reporting and commentary under original Telugu narration",
-          "credit": "Yahoo News"
-        }
-      },
-      {
-        "kind": "web_screenshot",
-        "url": "https://www.fox4news.com/news/lg-smart-tv-acr-data-collection-texas-settlement",
-        "out": "assets/fetched/news_lg.png",
-        "width": 1080,
-        "height": 1400,
-        "hideCookies": true,
-        "highlightText": "settlement",
-        "allowText": true,
-        "scrollToText": "settlement",
-        "optional": true,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ],
-        "fairUse": {
-          "purpose": "news reporting and commentary under original Telugu narration",
-          "credit": "FOX 4 News"
-        }
-      }
-    ],
-    "_note": "Hidden Cost #1, smart TV ACR. Script by Ramakanth. Guide: docs/EDITING_GUIDE_smart_tv.md. Footage first (Pexels/Pixabay/Wikimedia), news pages as screenshots, no alarm.",
+    "media": [],
+    "_note": "Hidden Cost #1 v2, smart TV ACR. Script by Ramakanth (full script, 1.15x). Original SVG illustrations in assets/images/smarttv + 5 licensed photos. Guide: docs/EDITING_GUIDE_smart_tv.md.",
     "voiceover": "",
     "voicePartsDir": "assets/voice_parts",
     "voiceTrimSilence": true,
-    "voiceSpeed": 1.0,
+    "voiceSpeed": 1.15,
     "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.35,
-    "sources": {
-      "facts": [
-        "Texas suit vs Sony, Samsung, LG, Hisense, TCL, 15 Dec 2025; ACR screenshots every 500 ms (allegation): https://www.yahoo.com/news/articles/texas-just-put-smart-tv-121018611.html",
-        "Samsung settled 26 Feb 2026: https://stateofsurveillance.org/news/smart-tv-acr-lawsuits-samsung-settlement-roundup-2026/",
-        "LG settled with Texas: https://www.fox4news.com/news/lg-smart-tv-acr-data-collection-texas-settlement",
-        "LG standby mic risk on a compromised TV, LG denies: https://www.malwarebytes.com/blog/privacy/2026/09/lg-tv-flaws-could-let-attackers-listen-in-even-in-standby-mode",
-        "How to turn ACR off: https://www.malwarebytes.com/blog/news/2026/03/samsung-tvs-stop-spying-on-viewers-in-texas-heres-how-to-disable-acr-anywhere"
-      ]
-    }
+    "voiceMaxSilenceSec": 0.35
   },
   "scenes": [
     {
       "id": "s01_hook",
       "engine": "remotion",
-      "type": "pro_hook",
-      "durationSec": 3.0,
+      "type": "pro_cutout_stage",
+      "durationSec": 3.2,
       "anchorText": "మీరు టీవీ",
       "transition": "cut",
       "props": {
-        "image": "assets/fetched/tv_room_still.jpg",
-        "kicker": "HIDDEN COST #1",
-        "title": "YOUR TV SCREENSHOTS YOU",
-        "highlight": [
-          "SCREENSHOTS"
+        "bg": {
+          "image": "assets/images/smarttv/photo_tv_room_still.jpg",
+          "colors": [
+            "#0B1020",
+            "#0B1020"
+          ]
+        },
+        "flashAt": [
+          0.5,
+          1.0,
+          1.5,
+          2.0
         ],
-        "stat": "EVERY 0.5 SEC",
-        "statAtSec": 0.3,
-        "handheld": true
+        "texts": [
+          {
+            "text": "YOUR TV",
+            "x": 0.5,
+            "y": 0.09,
+            "size": 150,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "none",
+            "order": 90
+          },
+          {
+            "text": "SCREENSHOTS YOU",
+            "x": 0.5,
+            "y": 0.17,
+            "size": 112,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "none",
+            "order": 90
+          },
+          {
+            "text": "EVERY 0.5 SEC",
+            "x": 0.5,
+            "y": 0.255,
+            "size": 74,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "box": "#DC2626",
+            "font": "sans",
+            "in": "none",
+            "order": 91
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/shot_thumb.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.075,
+            "in": "pop",
+            "at": 0.5,
+            "order": 60,
+            "trail": 4,
+            "keys": [
+              {
+                "t": 0.55,
+                "s": 1.0
+              },
+              {
+                "t": 1.1,
+                "x": 0.18,
+                "y": 0.6,
+                "s": 1.25,
+                "r": -12
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb2.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.075,
+            "in": "pop",
+            "at": 1.0,
+            "order": 61,
+            "trail": 4,
+            "keys": [
+              {
+                "t": 1.05,
+                "s": 1.0
+              },
+              {
+                "t": 1.6,
+                "x": 0.82,
+                "y": 0.62,
+                "s": 1.25,
+                "r": 10
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.075,
+            "in": "pop",
+            "at": 1.5,
+            "order": 62,
+            "trail": 4,
+            "keys": [
+              {
+                "t": 1.55,
+                "s": 1.0
+              },
+              {
+                "t": 2.1,
+                "x": 0.2,
+                "y": 0.7,
+                "s": 1.25,
+                "r": -6
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb2.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.075,
+            "in": "pop",
+            "at": 2.0,
+            "order": 63,
+            "trail": 4,
+            "keys": [
+              {
+                "t": 2.05,
+                "s": 1.0
+              },
+              {
+                "t": 2.6,
+                "x": 0.8,
+                "y": 0.7,
+                "s": 1.25,
+                "r": 8
+              }
+            ]
+          }
+        ]
       },
       "beat": true
     },
     {
       "id": "s02_lawsuit",
       "engine": "remotion",
-      "type": "pro_news",
-      "durationSec": 2.6,
+      "type": "pro_cutout_stage",
+      "durationSec": 2.0,
       "anchorText": "ఇది పుకారు",
       "transition": "cut",
       "props": {
-        "image": "assets/fetched/news_texas.png",
-        "kicker": "NOT A RUMOUR",
-        "publication": "Texas lawsuit, Dec 2025",
-        "headline": "Texas sues 5 TV makers",
-        "highlight": [
-          "5 TV makers"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "NOT A RUMOUR",
+            "x": 0.5,
+            "y": 0.1,
+            "size": 120,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "none",
+            "order": 1
+          }
         ],
-        "zoomAtSec": 0.6
+        "layers": [
+          {
+            "image": "assets/images/smarttv/court_doc.svg",
+            "x": 0.5,
+            "y": 0.45,
+            "h": 0.52,
+            "in": "drop",
+            "order": 20,
+            "keys": [
+              {
+                "t": 1.6,
+                "s": 1.06
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/stamp_lawsuit.svg",
+            "x": 0.55,
+            "y": 0.5,
+            "h": 0.12,
+            "in": "pop",
+            "at": 0.7,
+            "order": 40,
+            "shadow": false
+          }
+        ]
       }
     },
     {
       "id": "s03_brands",
       "engine": "remotion",
-      "type": "pro_montage",
+      "type": "pro_cutout_stage",
       "durationSec": 3.0,
       "anchorText": "అమెరికాలో",
       "transition": "cut",
       "props": {
-        "media": [
-          "assets/fetched/tv_samsung.jpg",
-          "assets/fetched/tv_lg.jpg",
-          "assets/fetched/tv_sony.jpg",
-          "assets/fetched/tv_hisense.jpg",
-          "assets/fetched/tv_tcl.jpg"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "5 TV BRANDS",
+            "x": 0.5,
+            "y": 0.08,
+            "size": 120,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "none",
+            "order": 95
+          }
         ],
-        "words": [
-          "SAMSUNG",
-          "LG",
-          "SONY",
-          "HISENSE",
-          "TCL"
-        ],
-        "accelerate": true
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_brand_samsung.svg",
+            "x": 0.28,
+            "y": 0.25,
+            "h": 0.12,
+            "in": "drop",
+            "at": 0.0,
+            "order": 20,
+            "rotate": -2
+          },
+          {
+            "image": "assets/images/smarttv/photo_tv_lg.jpg",
+            "x": 0.74,
+            "y": 0.27,
+            "h": 0.17,
+            "in": "drop",
+            "at": 0.3,
+            "order": 21,
+            "rotate": 3
+          },
+          {
+            "image": "assets/images/smarttv/photo_tv_sony.jpg",
+            "x": 0.28,
+            "y": 0.45,
+            "h": 0.14,
+            "in": "drop",
+            "at": 0.6,
+            "order": 22,
+            "rotate": -3
+          },
+          {
+            "image": "assets/images/smarttv/photo_tv_hisense.jpg",
+            "x": 0.74,
+            "y": 0.5,
+            "h": 0.17,
+            "in": "drop",
+            "at": 0.9,
+            "order": 23,
+            "rotate": 2
+          },
+          {
+            "image": "assets/images/smarttv/photo_tv_tcl.jpg",
+            "x": 0.4,
+            "y": 0.65,
+            "h": 0.12,
+            "in": "drop",
+            "at": 1.2,
+            "order": 24,
+            "rotate": -2
+          }
+        ]
       }
     },
     {
       "id": "s04_acr",
       "engine": "remotion",
-      "type": "pro_hook",
+      "type": "pro_cutout_stage",
       "durationSec": 2.2,
       "anchorText": "దీనికి కారణం",
       "transition": "cut",
       "props": {
-        "image": "assets/fetched/tv_samsung.jpg",
-        "kicker": "THE CULPRIT",
-        "title": "ACR",
-        "highlight": [
-          "ACR"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "ACR",
+            "x": 0.5,
+            "y": 0.2,
+            "size": 420,
+            "color": "#FACC15",
+            "stroke": 0,
+            "in": "slam",
+            "order": 1
+          },
+          {
+            "text": "Automatic Content Recognition",
+            "x": 0.5,
+            "y": 0.63,
+            "size": 56,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "font": "sans",
+            "in": "rise",
+            "at": 0.4,
+            "order": 50
+          }
         ],
-        "subtitle": "Automatic Content Recognition"
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_scan.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.27,
+            "in": "rise",
+            "at": 0.1,
+            "order": 30,
+            "glow": "#22D3EE",
+            "glowPulse": true
+          }
+        ]
       },
       "beat": true
     },
     {
       "id": "s05_what",
       "engine": "remotion",
-      "type": "pro_montage",
-      "durationSec": 4.0,
+      "type": "pro_cutout_stage",
+      "durationSec": 3.8,
       "anchorText": "సినిమా చూసినా",
       "transition": "cut",
       "props": {
-        "media": [
-          "assets/fetched/tv_movie.mp4",
-          "assets/fetched/tv_cricket.mp4",
-          "assets/fetched/tv_hdmi.mp4"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "MOVIE",
+            "x": 0.5,
+            "y": 0.16,
+            "size": 190,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "slam",
+            "at": 0.0,
+            "order": 80,
+            "keys": [
+              {
+                "t": 1.2,
+                "o": 1
+              },
+              {
+                "t": 1.25,
+                "o": 0
+              }
+            ]
+          },
+          {
+            "text": "MATCH",
+            "x": 0.5,
+            "y": 0.16,
+            "size": 190,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "slam",
+            "at": 1.25,
+            "order": 81,
+            "keys": [
+              {
+                "t": 2.45,
+                "o": 1
+              },
+              {
+                "t": 2.5,
+                "o": 0
+              }
+            ]
+          },
+          {
+            "text": "HDMI",
+            "x": 0.5,
+            "y": 0.16,
+            "size": 190,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "slam",
+            "at": 2.5,
+            "order": 82,
+            "keys": []
+          }
         ],
-        "words": [
-          "MOVIE",
-          "MATCH",
-          "HDMI"
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_movie.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.3,
+            "in": "zoom",
+            "at": 0.0,
+            "order": 30,
+            "keys": [
+              {
+                "t": 1.2,
+                "o": 1
+              },
+              {
+                "t": 1.25,
+                "o": 0
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/tv_match.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.3,
+            "in": "zoom",
+            "at": 1.25,
+            "order": 31,
+            "keys": [
+              {
+                "t": 2.45,
+                "o": 1
+              },
+              {
+                "t": 2.5,
+                "o": 0
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/tv_hdmi.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.3,
+            "in": "zoom",
+            "at": 2.5,
+            "order": 32,
+            "keys": []
+          }
         ]
       }
     },
     {
       "id": "s06_server",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.6,
-      "anchorText": "స్కాన్ చేసి",
+      "type": "pro_cutout_stage",
+      "durationSec": 3.2,
+      "anchorText": "స్క్రీన్‌ని స్కాన్",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/server_room.mp4",
-        "alts": [
-          "assets/fetched/phone_ads.mp4"
-        ],
-        "kicker": "TV → SERVER → PHONE",
-        "sticker": "SAME ADS ON YOUR PHONE"
-      }
-    },
-    {
-      "id": "s07_mic",
-      "engine": "remotion",
-      "type": "pro_window",
-      "durationSec": 5.0,
-      "anchorText": "అంతేకాదు",
-      "transition": "cut",
-      "props": {
-        "media": "assets/fetched/tv_lg.jpg",
-        "kicker": "RESEARCH DEMO · HACKED TV",
-        "label": "MIC IN STANDBY? LG DENIES",
-        "focusX": 50
-      }
-    },
-    {
-      "id": "s08_settled",
-      "engine": "remotion",
-      "type": "pro_news",
-      "durationSec": 3.0,
-      "anchorText": "ఇప్పుడు శాంసంగ్",
-      "transition": "cut",
-      "props": {
-        "image": "assets/fetched/news_lg.png",
-        "kicker": "SETTLED",
-        "publication": "Fox 4, 2026",
-        "headline": "Samsung, LG settle with Texas",
-        "highlight": [
-          "Texas"
-        ],
-        "zoomAtSec": 0.5
-      }
-    },
-    {
-      "id": "s09_texas",
-      "engine": "remotion",
-      "type": "pro_map",
-      "durationSec": 2.2,
-      "anchorText": "కానీ అది",
-      "transition": "cut",
-      "beat": true,
-      "props": {
-        "outlines": [
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
           {
-            "name": "United States",
-            "kind": "country",
-            "label": "ONLY TEXAS",
-            "atSec": 0.1
+            "text": "TV",
+            "x": 0.27,
+            "y": 0.17,
+            "size": 110,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "none",
+            "order": 90
           },
           {
-            "name": "India",
-            "kind": "country",
-            "label": "INDIA: NO",
-            "atSec": 1.1
+            "text": "→ SERVER",
+            "x": 0.66,
+            "y": 0.17,
+            "size": 110,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "rise",
+            "at": 0.6,
+            "order": 90
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_scan.svg",
+            "x": 0.3,
+            "y": 0.34,
+            "h": 0.15,
+            "in": "none",
+            "order": 20
+          },
+          {
+            "image": "assets/images/smarttv/server.svg",
+            "x": 0.74,
+            "y": 0.5,
+            "h": 0.32,
+            "in": "right",
+            "at": 0.2,
+            "order": 20,
+            "glow": "#22D3EE",
+            "glowPulse": true
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb.svg",
+            "x": 0.3,
+            "y": 0.34,
+            "h": 0.05,
+            "in": "pop",
+            "at": 0.4,
+            "order": 40,
+            "trail": 5,
+            "keys": [
+              {
+                "t": 0.45,
+                "s": 1
+              },
+              {
+                "t": 1.0,
+                "x": 0.74,
+                "y": 0.48,
+                "s": 0.7
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb2.svg",
+            "x": 0.3,
+            "y": 0.34,
+            "h": 0.05,
+            "in": "pop",
+            "at": 0.75,
+            "order": 41,
+            "trail": 5,
+            "keys": [
+              {
+                "t": 0.8,
+                "s": 1
+              },
+              {
+                "t": 1.35,
+                "x": 0.74,
+                "y": 0.48,
+                "s": 0.7
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb.svg",
+            "x": 0.3,
+            "y": 0.34,
+            "h": 0.05,
+            "in": "pop",
+            "at": 1.1,
+            "order": 42,
+            "trail": 5,
+            "keys": [
+              {
+                "t": 1.15,
+                "s": 1
+              },
+              {
+                "t": 1.7,
+                "x": 0.74,
+                "y": 0.48,
+                "s": 0.7
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb2.svg",
+            "x": 0.3,
+            "y": 0.34,
+            "h": 0.05,
+            "in": "pop",
+            "at": 1.4499999999999997,
+            "order": 43,
+            "trail": 5,
+            "keys": [
+              {
+                "t": 1.4999999999999998,
+                "s": 1
+              },
+              {
+                "t": 2.05,
+                "x": 0.74,
+                "y": 0.48,
+                "s": 0.7
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb.svg",
+            "x": 0.3,
+            "y": 0.34,
+            "h": 0.05,
+            "in": "pop",
+            "at": 1.7999999999999998,
+            "order": 44,
+            "trail": 5,
+            "keys": [
+              {
+                "t": 1.8499999999999999,
+                "s": 1
+              },
+              {
+                "t": 2.4,
+                "x": 0.74,
+                "y": 0.48,
+                "s": 0.7
+              }
+            ]
           }
         ]
       }
     },
     {
-      "id": "s10_agree",
+      "id": "s06b_ads",
       "engine": "remotion",
-      "type": "pro_fullbleed",
+      "type": "pro_cutout_stage",
+      "durationSec": 2.6,
+      "anchorText": "అందుకే అవే",
+      "transition": "cut",
+      "props": {
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "SAME ADS",
+            "x": 0.5,
+            "y": 0.09,
+            "size": 130,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "none",
+            "order": 95
+          },
+          {
+            "text": "ON YOUR PHONE",
+            "x": 0.5,
+            "y": 0.16,
+            "size": 90,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "rise",
+            "at": 0.3,
+            "order": 95
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_match.svg",
+            "x": 0.3,
+            "y": 0.38,
+            "h": 0.14,
+            "in": "none",
+            "order": 20
+          },
+          {
+            "image": "assets/images/smarttv/phone_ad.svg",
+            "x": 0.68,
+            "y": 0.5,
+            "h": 0.36,
+            "in": "right",
+            "at": 0.15,
+            "order": 30,
+            "glow": "#FACC15",
+            "glowPulse": true,
+            "rotate": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06c_mic",
+      "engine": "remotion",
+      "type": "pro_cutout_stage",
+      "durationSec": 4.6,
+      "anchorText": "అంతేకాదు",
+      "transition": "cut",
+      "props": {
+        "bg": {
+          "colors": [
+            "#020617",
+            "#0B1020"
+          ],
+          "spot": "rgba(239,68,68,0.22)",
+          "spotY": 40
+        },
+        "texts": [
+          {
+            "text": "MIC IN STANDBY?",
+            "x": 0.5,
+            "y": 0.09,
+            "size": 110,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "none",
+            "order": 95
+          },
+          {
+            "text": "RESEARCH DEMO · HACKED TV",
+            "x": 0.5,
+            "y": 0.6,
+            "size": 52,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "box": "#DC2626",
+            "font": "sans",
+            "in": "none",
+            "order": 96
+          },
+          {
+            "text": "LG DENIES",
+            "x": 0.5,
+            "y": 0.67,
+            "size": 90,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "slam",
+            "at": 2.8,
+            "order": 97
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_standby.svg",
+            "x": 0.5,
+            "y": 0.33,
+            "h": 0.26,
+            "in": "none",
+            "order": 20,
+            "keys": [
+              {
+                "t": 4.4,
+                "s": 1.08
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/mic_wave.svg",
+            "x": 0.5,
+            "y": 0.33,
+            "h": 0.09,
+            "in": "pop",
+            "at": 0.5,
+            "order": 40,
+            "shadow": false,
+            "glow": "#EF4444",
+            "glowPulse": true,
+            "rings": "#EF4444"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07_settled",
+      "engine": "remotion",
+      "type": "pro_cutout_stage",
       "durationSec": 3.6,
+      "anchorText": "ఇప్పుడు శాంసంగ్",
+      "transition": "cut",
+      "props": {
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "SAMSUNG + LG",
+            "x": 0.5,
+            "y": 0.09,
+            "size": 110,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "none",
+            "order": 95
+          },
+          {
+            "text": "\"WE'LL ASK FIRST\"",
+            "x": 0.5,
+            "y": 0.68,
+            "size": 72,
+            "color": "#FACC15",
+            "stroke": 8,
+            "font": "sans",
+            "in": "rise",
+            "at": 1.4,
+            "order": 95
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/court_doc.svg",
+            "x": 0.5,
+            "y": 0.38,
+            "h": 0.44,
+            "in": "none",
+            "order": 20
+          },
+          {
+            "image": "assets/images/smarttv/stamp_settled.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.12,
+            "in": "pop",
+            "at": 0.5,
+            "order": 40,
+            "shadow": false
+          }
+        ]
+      },
+      "beat": true
+    },
+    {
+      "id": "s08_texas",
+      "engine": "remotion",
+      "type": "pro_cutout_stage",
+      "durationSec": 2.0,
+      "anchorText": "కానీ అది",
+      "transition": "cut",
+      "props": {
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "ONLY",
+            "x": 0.5,
+            "y": 0.1,
+            "size": 130,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "none",
+            "order": 95
+          },
+          {
+            "text": "TEXAS",
+            "x": 0.3,
+            "y": 0.5,
+            "size": 120,
+            "color": "#22C55E",
+            "stroke": 8,
+            "in": "slam",
+            "at": 0.1,
+            "order": 90
+          },
+          {
+            "text": "INDIA",
+            "x": 0.72,
+            "y": 0.5,
+            "size": 120,
+            "color": "#EF4444",
+            "stroke": 8,
+            "in": "slam",
+            "at": 0.8,
+            "order": 90
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/pin_yes.svg",
+            "x": 0.3,
+            "y": 0.33,
+            "h": 0.14,
+            "in": "drop",
+            "at": 0.0,
+            "order": 40
+          },
+          {
+            "image": "assets/images/smarttv/pin_no.svg",
+            "x": 0.72,
+            "y": 0.33,
+            "h": 0.14,
+            "in": "drop",
+            "at": 0.7,
+            "order": 41
+          }
+        ]
+      },
+      "beat": true
+    },
+    {
+      "id": "s09_agree",
+      "engine": "remotion",
+      "type": "pro_cutout_stage",
+      "durationSec": 3.4,
       "anchorText": "మనం టీవీ",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_tcl.jpg",
-        "alts": [
-          "assets/fetched/phone_ads.mp4"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "flashAt": [
+          1.5
         ],
-        "kicker": "DAY 1",
-        "sticker": "YOU CLICKED AGREE"
+        "texts": [
+          {
+            "text": "DAY 1",
+            "x": 0.5,
+            "y": 0.09,
+            "size": 100,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "box": "#DC2626",
+            "font": "sans",
+            "in": "none",
+            "order": 95
+          },
+          {
+            "text": "YOU CLICKED",
+            "x": 0.5,
+            "y": 0.62,
+            "size": 110,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "slam",
+            "at": 1.55,
+            "order": 95
+          },
+          {
+            "text": "AGREE",
+            "x": 0.5,
+            "y": 0.69,
+            "size": 150,
+            "color": "#22C55E",
+            "stroke": 8,
+            "in": "slam",
+            "at": 1.7,
+            "order": 96
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_agree.svg",
+            "x": 0.5,
+            "y": 0.38,
+            "h": 0.3,
+            "in": "none",
+            "order": 20,
+            "keys": [
+              {
+                "t": 1.5,
+                "s": 1.0
+              },
+              {
+                "t": 1.6,
+                "s": 1.04
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/hand.svg",
+            "x": 0.85,
+            "y": 0.62,
+            "h": 0.12,
+            "in": "right",
+            "at": 0.2,
+            "order": 50,
+            "keys": [
+              {
+                "t": 1.35,
+                "x": 0.69,
+                "y": 0.47
+              },
+              {
+                "t": 1.5,
+                "s": 0.9
+              },
+              {
+                "t": 1.65,
+                "s": 1.0
+              }
+            ]
+          }
+        ]
       }
     },
     {
-      "id": "s11_fix",
+      "id": "s10_fix",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.0,
+      "type": "pro_cutout_stage",
+      "durationSec": 2.6,
       "anchorText": "దీన్ని మీరు",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_room_still.jpg",
-        "motion": "push_in",
-        "kicker": "30 SECONDS FIX",
-        "sticker": "SETTINGS → PRIVACY"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "30",
+            "x": 0.5,
+            "y": 0.2,
+            "size": 420,
+            "color": "#FACC15",
+            "stroke": 0,
+            "in": "slam",
+            "order": 1
+          },
+          {
+            "text": "SECONDS FIX",
+            "x": 0.5,
+            "y": 0.33,
+            "size": 120,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "rise",
+            "at": 0.2,
+            "order": 2
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_settings.svg",
+            "x": 0.5,
+            "y": 0.52,
+            "h": 0.3,
+            "in": "rise",
+            "at": 0.15,
+            "order": 30
+          }
+        ]
       }
     },
     {
-      "id": "s11b_off",
+      "id": "s11_off",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 3.2,
+      "type": "pro_cutout_stage",
+      "durationSec": 3.4,
       "anchorText": "ఏసీఆర్, లైవ్",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_sony.jpg",
-        "alts": [
-          "assets/fetched/tv_samsung.jpg",
-          "assets/fetched/tv_lg.jpg"
+        "bg": {
+          "colors": [
+            "#0B1020",
+            "#1E3A8A"
+          ],
+          "spot": "rgba(34,211,238,0.30)",
+          "spotY": 45,
+          "grid": true
+        },
+        "texts": [
+          {
+            "text": "SETTINGS → PRIVACY",
+            "x": 0.5,
+            "y": 0.1,
+            "size": 84,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "font": "sans",
+            "in": "none",
+            "order": 95
+          },
+          {
+            "text": "TURN IT OFF",
+            "x": 0.5,
+            "y": 0.66,
+            "size": 140,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "slam",
+            "at": 1.3,
+            "order": 95
+          }
         ],
-        "kicker": "SAMSUNG · LG · SONY",
-        "sticker": "ACR / LIVE PLUS → OFF"
+        "layers": [
+          {
+            "image": "assets/images/smarttv/tv_settings.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.32,
+            "in": "none",
+            "order": 20
+          },
+          {
+            "image": "assets/images/smarttv/toggle_on.svg",
+            "x": 0.785,
+            "y": 0.37,
+            "h": 0.04,
+            "in": "none",
+            "order": 40,
+            "shadow": false,
+            "keys": [
+              {
+                "t": 1.15,
+                "o": 1
+              },
+              {
+                "t": 1.2,
+                "o": 0
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/toggle_off.svg",
+            "x": 0.785,
+            "y": 0.37,
+            "h": 0.04,
+            "in": "pop",
+            "at": 1.2,
+            "order": 41,
+            "shadow": false
+          },
+          {
+            "image": "assets/images/smarttv/hand.svg",
+            "x": 0.86,
+            "y": 0.6,
+            "h": 0.11,
+            "in": "rise",
+            "at": 0.2,
+            "order": 60,
+            "keys": [
+              {
+                "t": 1.0,
+                "x": 0.8,
+                "y": 0.42
+              },
+              {
+                "t": 1.15,
+                "s": 0.9
+              },
+              {
+                "t": 1.3,
+                "s": 1.0
+              }
+            ]
+          }
+        ]
       },
       "beat": true
     },
     {
       "id": "s12_loop",
       "engine": "remotion",
-      "type": "pro_fullbleed",
-      "durationSec": 2.2,
+      "type": "pro_cutout_stage",
+      "durationSec": 2.4,
       "anchorText": "ఇప్పుడే ఆపకపోతే",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_room_still.jpg",
-        "motion": "push_in",
-        "kicker": "HIDDEN COST #1",
-        "sticker": "TONIGHT TOO..."
+        "bg": {
+          "image": "assets/images/smarttv/photo_tv_room_still.jpg",
+          "colors": [
+            "#0B1020",
+            "#0B1020"
+          ]
+        },
+        "flashAt": [
+          0.6,
+          1.3
+        ],
+        "texts": [
+          {
+            "text": "TONIGHT",
+            "x": 0.5,
+            "y": 0.1,
+            "size": 160,
+            "color": "#FFFFFF",
+            "stroke": 8,
+            "in": "none",
+            "order": 90
+          },
+          {
+            "text": "TOO...",
+            "x": 0.5,
+            "y": 0.19,
+            "size": 160,
+            "color": "#FACC15",
+            "stroke": 8,
+            "in": "rise",
+            "at": 0.3,
+            "order": 90
+          }
+        ],
+        "layers": [
+          {
+            "image": "assets/images/smarttv/shot_thumb.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.075,
+            "in": "pop",
+            "at": 0.6,
+            "order": 60,
+            "trail": 4,
+            "keys": [
+              {
+                "t": 0.65,
+                "s": 1.0
+              },
+              {
+                "t": 1.2,
+                "x": 0.18,
+                "y": 0.6,
+                "s": 1.25,
+                "r": -12
+              }
+            ]
+          },
+          {
+            "image": "assets/images/smarttv/shot_thumb2.svg",
+            "x": 0.5,
+            "y": 0.42,
+            "h": 0.075,
+            "in": "pop",
+            "at": 1.1,
+            "order": 61,
+            "trail": 4,
+            "keys": [
+              {
+                "t": 1.1500000000000001,
+                "s": 1.0
+              },
+              {
+                "t": 1.7000000000000002,
+                "x": 0.82,
+                "y": 0.62,
+                "s": 1.25,
+                "r": 10
+              }
+            ]
+          }
+        ]
       }
     }
   ]
