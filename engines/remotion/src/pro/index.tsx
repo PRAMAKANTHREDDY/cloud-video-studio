@@ -19,6 +19,8 @@ import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHook
 import { ProArchiveCollage, ProAtlasZoom, ProColdOpen, ProFreezeIntro, ProGridPick, ProMarkerSpotlight, ProPollEnder, ProProofHeadline, ProRedacted, ProStatSlam, ProThenNow, ProTimelineScrub } from "./CreatorStyles";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
 import { STUDIO_TEMPLATES, withSkip } from "./StudioIndex";
+import { ProEditorialCollage } from "./EditorialCollage";
+import { FilmLook, REEL_TEMPLATES } from "./ReelCollage";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -68,6 +70,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_ticker: ProTicker,
   pro_typed: ProTyped,
   pro_map: ProMap,
+  pro_editorial_collage: ProEditorialCollage,
   // creator styles: real footage fills the frame, no subtitles/cards/tints (docs/CREATOR_TEMPLATES.md)
   pro_cold_open: withSkip(ProColdOpen), // skipIntroSec: frame 1 already complete (hook rule)
   pro_proof_headline: ProProofHeadline,
@@ -83,6 +86,8 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_grid_pick: ProGridPick,
   // studio styles from the "remotion styles" YouTube trend (docs/STUDIO_STYLES.md)
   ...STUDIO_TEMPLATES,
+  // viral documentary reel collage (docs/STUDIO_STYLES.md, round 5)
+  ...REEL_TEMPLATES,
 };
 
 export const ProRouter: React.FC<{
@@ -100,7 +105,13 @@ export const ProRouter: React.FC<{
   const credit = typeof props.credit === "string" ? props.credit : "";
   return (
     <AbsoluteFill>
-      <Comp props={props} theme={toProTheme(theme, props)} beats={beats} debugSafe={debugSafe} />
+      {props.filmLook && !type.startsWith("pro_reel_") ? (
+        <FilmLook grade={typeof props.filmLook === "string" ? props.filmLook : "base"}>
+          <Comp props={props} theme={toProTheme(theme, props)} beats={beats} debugSafe={debugSafe} />
+        </FilmLook>
+      ) : (
+        <Comp props={props} theme={toProTheme(theme, props)} beats={beats} debugSafe={debugSafe} />
+      )}
       {Array.isArray(props.fx) && props.fx.length ? <FxLayer fx={(props.fx as unknown[]).map(String)} /> : null}
       {props.subscribeBadge ? <SubscribeBellOverlay atSec={typeof props.subscribeAtSec === "number" ? props.subscribeAtSec : 0.45} /> : null}
       {credit ? <CreditTag text={credit} /> : null}

@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "title": "Reel collage demo (viral documentary look)",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": { "accent": "#E6B830", "filmGrain": false },
+  "hook": { "payoff": "A billion-dollar mistake." },
+  "captions": { "enabled": false },
+  "progressBar": false,
+  "_note": "Silent demo of the 5 reel styles. Use your own photos; pro_reel_ground_punch and pro_reel_offer look best with transparent PNG cut-outs (meta.cutouts / rembg). Text is placeholder."
+ },
+ "scenes": [
+  {
+   "id": "reel_portal",
+   "engine": "remotion",
+   "type": "pro_reel_portal",
+   "durationSec": 3.6,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "image": "assets/images/buddha_real_ntr.jpg",
+    "bg": "assets/images/bagger_real_293_hambach.jpg",
+    "plaque": "In 1985",
+    "zoomAtSec": 0.9,
+    "zoomSec": 1.2,
+    "captions": [{ "text": "one big dream", "highlight": ["dream"] }]
+   }
+  },
+  {
+   "id": "reel_offer",
+   "engine": "remotion",
+   "type": "pro_reel_offer",
+   "durationSec": 4.4,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "left": { "image": "assets/images/bagger_nb_power_reel.jpg", "label": "THE IDEA" },
+    "right": { "image": "assets/images/bagger_nb_coal_wagons.jpg", "label": "THE CASH" },
+    "word": "OFFER.",
+    "counterAtSec": 1.8,
+    "value": "50",
+    "unit": "MILLION",
+    "hero": "assets/images/singularity_real_kurzweil.jpg",
+    "caption": "they laughed",
+    "flickerAtSec": 3.6
+   }
+  },
+  {
+   "id": "reel_clippings",
+   "engine": "remotion",
+   "type": "pro_reel_clippings",
+   "durationSec": 3.4,
+   "transition": "cut",
+   "props": {
+    "clippings": [
+     { "headline": "No Stores", "date": "1999" },
+     { "headline": "Customer First", "image": "assets/images/bagger_real_288_wide.jpg", "date": "2002" }
+    ],
+    "caption": "they built the opposite",
+    "highlight": ["opposite"]
+   }
+  },
+  {
+   "id": "reel_ground_punch",
+   "engine": "remotion",
+   "type": "pro_reel_ground_punch",
+   "durationSec": 4.2,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "bg": "assets/images/bagger_nb_ghost_village.jpg",
+    "person": "assets/images/singularity_real_kurzweil.jpg",
+    "lines": ["closed", "1000", "stores"],
+    "right": "declared bankruptcy",
+    "underline": ["bankruptcy"],
+    "slideAtSec": 2.0
+   }
+  },
+  {
+   "id": "reel_lamp",
+   "engine": "remotion",
+   "type": "pro_reel_lamp",
+   "durationSec": 3.6,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "image": "assets/images/bagger_nb_cabin_crew.jpg",
+    "lines": ["Forty five", "billion", "dollars in revenue"],
+    "highlight": ["billion"],
+    "flicker": { "x": 0.1, "y": 0.72, "w": 0.8, "h": 0.2, "atSec": 0.8 }
+   }
+  }
+ ]
+}

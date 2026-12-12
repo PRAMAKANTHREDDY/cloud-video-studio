@@ -83,8 +83,15 @@ const PRO_TYPES = [
   "pro_post_stack",
   "pro_cutout_stage",
   "pro_footage_story",
+  "pro_editorial_collage",
+  // viral documentary reel collage (docs/STUDIO_STYLES.md, round 5)
+  "pro_reel_portal",
+  "pro_reel_offer",
+  "pro_reel_clippings",
+  "pro_reel_ground_punch",
+  "pro_reel_lamp",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_cutout_stage", "pro_footage_story", "pro_post_stack", "pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper", "pro_studio_white", "pro_benchmark", "pro_terminal", "pro_app_flow", "pro_paper_diorama", "pro_pixel", "pro_node_flow", "pro_editorial_serif", "pro_number_stack", "pro_keynote_glow", "pro_particle_network", "pro_ai_chat", "pro_vox_isotype", "pro_vox_stack", "pro_vox_line", "pro_vox_receipt", "pro_vox_rank", "pro_vox_strike", "pro_vox_stage", "pro_vox_flagmap"]);
+const MULTI_BEAT_TYPES = new Set(["pro_cutout_stage", "pro_footage_story", "pro_post_stack", "pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper", "pro_studio_white", "pro_benchmark", "pro_terminal", "pro_app_flow", "pro_paper_diorama", "pro_pixel", "pro_node_flow", "pro_editorial_serif", "pro_number_stack", "pro_keynote_glow", "pro_particle_network", "pro_ai_chat", "pro_vox_isotype", "pro_vox_stack", "pro_vox_line", "pro_vox_receipt", "pro_vox_rank", "pro_vox_strike", "pro_vox_stage", "pro_vox_flagmap", "pro_reel_portal", "pro_reel_offer", "pro_reel_clippings", "pro_reel_ground_punch", "pro_reel_lamp"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",

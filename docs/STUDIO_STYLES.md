@@ -94,3 +94,19 @@ The default for Shorts beats since the R19 "no plain slides" rule. Code: `engine
 - `layers[]{image, x, y, h, z, in (pop|rise|drop|left|right|zoom|none), at, order, rotate, flip, float, shadow, glow, glowPulse, rings, trail, holo, holoHue, circuits, circuitCount, keys[{t,x,y,s,r,o}]}`: cut-outs (rembg + white sticker edge) or photo cards. `holo` + `circuits` turn a real brain / object into an "AI" hologram with scan beam and circuit pulses.
 - `texts[]{text, x, y, size, color, stroke, box, font (anton|sans), order, at, in (slam|type|rise|none), rotate, keys}`: an `order` below a layer's puts the text BEHIND the subject.
 - `meters[]{label, x, y, w, from, to, at, dur, color}`, `flashAt[]`, `shakeAt[]`.
+
+## Viral documentary reel collage (round 5)
+
+Rebuilt from *"I Made This Viral Reel Using ONLY Remotion & Claude Code"* (MoSidd). Code:
+`engines/remotion/src/pro/ReelCollage.tsx`, demo `examples/reel_collage_demo.json`. Every template uses the shared
+aged-film engine (`FilmLook`: 12 fps posterized time, gate weave, vertical scan lines, procedural grain, vignette,
+warm/sombre grade). Any other `pro_*` scene can also opt into the same look with `props.filmLook: true` (or
+`"base" | "sombre" | "warm"`).
+
+| type | Looks like | Props |
+|---|---|---|
+| `pro_reel_portal` | Ornate gold picture frame on a crumpled paper wall; camera zooms through the frame portal into the background scene, with plaque & serif-italic captions | `image`, `bg`, `plaque`, `wall`, `zoomAtSec`, `zoomSec`, `captions[]`, `film`, `grade` |
+| `pro_reel_offer` | Crimson sunburst, props slide in inside dashed wireframe diamonds, slot-machine number reel (`BILLION`/`MILLION`), B&W hero rises with optional screen-blend smoke & invert flicker | `left{image, label, atSec}`, `right{...}`, `word`, `counterAtSec`, `value`, `unit`, `reel[]`, `hero`, `smoke`, `smokeX`, `smokeY`, `caption`, `flickerAtSec`, `eyesY` |
+| `pro_reel_clippings` | Vintage monochrome newspaper clippings slam onto a dark wood desk with 12 fps cutout boil and underlined serif caption | `clippings[]{headline, paper, date, image, sub, rotate, y}`, `atSec`, `gapSec`, `caption`, `highlight[]` |
+| `pro_reel_ground_punch` | Optional glowing logo intro, then 2.5D grounded parallax punch (person scales faster around feet than background) + skewed self-cast shadow, left line stack, slide reveal with hand-drawn underline | `intro{image, text, color, sec}`, `bg`, `person`, `feetX`, `feetY`, `personHeight`, `punch`, `lines[]`, `icon`, `iconAfter`, `right`, `underline[]`, `underlineColor`, `slideAtSec` |
+| `pro_reel_lamp` | Swinging pendulum overhead lamp lights a dark photo via screen-blend cone/pool, hold-keyframe chartreuse flicker box, and oval-circled serif headline | `image`, `lampX`, `lampY`, `swingHz`, `swingDeg`, `flicker{x, y, w, h, atSec}`, `lines[]`, `highlight[]`, `markAtSec`, `markColor` |
