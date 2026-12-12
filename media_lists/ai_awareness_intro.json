@@ -1,0 +1,23 @@
+{"groups": [
+ {"name": "S1 wheel", "items": [
+  {"id": "W", "query": "Ljubljana Marshes Wheel", "count": 3},
+  {"id": "WS", "query": "ancient stone wheel", "count": 3},
+  {"id": "F", "query": "campfire flames night", "count": 2}]},
+ {"name": "S2 transport history", "items": [
+  {"id": "BC", "query": "bullock cart India", "count": 3},
+  {"id": "LO", "query": "steam locomotive side view", "count": 3},
+  {"id": "MT", "query": "Ford Model T 1910", "count": 3}]},
+ {"name": "S3-S4 AI", "items": [
+  {"id": "SR", "query": "data center server racks", "count": 4},
+  {"id": "CH", "query": "microprocessor chip die closeup", "count": 3},
+  {"id": "HR", "query": "humanoid robot", "count": 4}]},
+ {"name": "S5 builders", "items": [
+  {"id": "GH", "query": "Geoffrey Hinton", "count": 3},
+  {"id": "DA", "query": "Dario Amodei", "count": 2},
+  {"id": "DH", "query": "Demis Hassabis", "count": 2}]},
+ {"name": "S7-S9 people", "items": [
+  {"id": "IS", "query": "Hyderabad street people", "count": 4},
+  {"id": "IC", "query": "crowd India street", "count": 4},
+  {"id": "EY", "query": "human eye macro", "count": 3},
+  {"id": "PH", "query": "man looking at smartphone India", "count": 3}]}
+]}
