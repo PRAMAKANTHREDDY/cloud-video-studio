@@ -12,6 +12,11 @@
   "మీకు కనిపించట్లేదు అంతే.",
   "మరి ఆ మార్పుకు… మనం సిద్ధంగా ఉన్నామా?"
  ],
- "only": "5,7,8",
- "timeoutSec": 180
+ "timeoutSec": 240,
+ "single": true,
+ "takes": [
+  0.4,
+  0.6
+ ],
+ "style": "Read this as a calm, serious documentary narrator in natural spoken Telangana Telugu. Keep one steady, even pitch and the same medium pace from the first line to the last. Neutral and grounded: no excitement, no sadness, no dramatic rises or drops, no whispering, no husky or breathy voice. Clear, natural and confident, like a thoughtful person explaining something important. Leave a short pause between paragraphs:"
 }

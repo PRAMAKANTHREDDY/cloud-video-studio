@@ -20,6 +20,26 @@ def main(spec_path: str) -> int:
     spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     out = Path("voice_out"); out.mkdir(exist_ok=True)
     cfg = {"voice": spec.get("voice", "Charon"), "temperature": spec.get("temperature", 0.85)}
+    if spec.get("style"):
+        cfg["style"] = spec["style"]
+    if spec.get("single"):
+        # One call for the whole script so pitch and tone stay the same across lines; split later on pauses.
+        text = "\n\n".join(spec["segments"])
+        for k, temp in enumerate(spec.get("takes", [cfg["temperature"]])):
+            c = dict(cfg, temperature=temp)
+            for attempt in range(4):
+                try:
+                    parts = synthesize_gemini_tts(text, c, out / f"_raw_take{k}")
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    print(f"take {k} attempt {attempt + 1} failed: {exc}", flush=True)
+                    time.sleep(20 * (attempt + 1))
+            else:
+                continue
+            wav = out / f"full_take{k}_t{temp}.wav"
+            parts[0].replace(wav)
+            print({"take": k, "temperature": temp, "file": wav.name, "dur": round(dur(wav), 3)}, flush=True)
+        return 0
     res = []
     only = {int(x) for x in str(spec.get("only", "")).split(",") if x.strip()}
 
