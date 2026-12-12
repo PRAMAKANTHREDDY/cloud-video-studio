@@ -1,0 +1,538 @@
+{
+ "meta": {
+  "title": "AI Singularity: who's the dog?",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#0B0E14",
+   "surface": "#151B26",
+   "accent": "#FACC15",
+   "accentSecondary": "#DC2626",
+   "textPrimary": "#F8FAFC",
+   "textMuted": "#CBD5E1",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "AI SINGULARITY? If your dog got smarter than you, would it still obey?"
+  },
+  "voiceSource": "tts",
+  "tts": {
+   "enabled": true,
+   "provider": "gemini",
+   "voice": "Charon",
+   "script": "మీ కుక్కకు మీకన్నా ఎక్కువ తెలివి, ఎక్కువ బలం ఉంటే... అది మీ మాట వింటుందా? మీ కంట్రోల్లో ఉంటుందా? సేమ్ ఇదే సిట్యుయేషన్ ఇప్పుడు ఏఐ డెవలప్మెంట్లో జరుగుతోంది. అదే 'ఏఐ సింగులారిటీ'! ప్రస్తుతం ఎక్స్ లో ఇదే హాట్ టాపిక్. కొంతమందైతే మనం ఆల్రెడీ సింగులారిటీలోకి ఎంటర్ అయిపోయాం అంటున్నారు. సింపుల్గా చెప్పాలంటే, ఇప్పటివరకు మనం ఏఐకి డేటా ఇచ్చి ట్రైన్ చేస్తున్నాం. కానీ ఒక పాయింట్లో, ఏఐ మనకన్నా స్మార్ట్ అయిపోయి... మనుషుల హెల్ప్ లేకుండా, అదే తనని తాను అప్గ్రేడ్ చేసుకోవడం స్టార్ట్ చేస్తుంది. అదే సూపర్ ఏఐ! ఊహించండి... అప్పుడు టెక్నాలజీ స్పీడ్ ఎలా ఉంటుందంటే... మనం ఒక కొత్త టెక్నాలజీ కనిపెట్టడానికి వంద ఏళ్లు పడితే, ఆ సూపర్ ఏఐ దాన్ని కేవలం వంద సెకండ్లలో ఫినిష్ చేసేయొచ్చు! అంతా బాగానే ఉంది అనుకుంటున్నారా? ఇక్కడే పెద్ద ట్విస్ట్ ఉంది! మనకు నేలపై ఉండే చీమలు ఎలా కనిపిస్తాయో... ఆ సూపర్ ఏఐకి మనం అలా కనిపిస్తాం. మనం దాన్ని 'స్విచ్ ఆఫ్' చేయాలన్నా కూడా, అది మనకన్నా పది స్టెప్స్ ముందు ఆలోచిస్తుంది. సో మీ ఒపీనియన్ ఏంటి? ఏఐ మన లైఫ్ని హెవెన్ చేస్తుందా, లేక టెర్మినేటర్ సినిమాని లైవ్లో చూపిస్తుందా? కామెంట్లో చెప్పండి! ఇంతకీ... ఆ కుక్క ఎవరు?"
+  },
+  "captions": {
+   "enabled": true,
+   "mode": "keywords",
+   "fontPx": 92,
+   "keywords": [
+    {
+     "text": "SMARTER DOG?",
+     "key": "SMARTER",
+     "anchor": "తెలివి"
+    },
+    {
+     "text": "AI SINGULARITY",
+     "key": "SINGULARITY",
+     "anchor": "సింగులారిటీ"
+    },
+    {
+     "text": "HOT on X",
+     "key": "HOT",
+     "anchor": "హాట్"
+    },
+    {
+     "text": "ALREADY inside?",
+     "key": "ALREADY",
+     "anchor": "ఆల్రెడీ"
+    },
+    {
+     "text": "WE train AI",
+     "key": "WE",
+     "anchor": "ట్రైన్"
+    },
+    {
+     "text": "NO human help",
+     "key": "NO",
+     "anchor": "హెల్ప్"
+    },
+    {
+     "text": "SELF upgrade",
+     "key": "SELF",
+     "anchor": "అప్గ్రేడ్"
+    },
+    {
+     "text": "SUPER AI",
+     "key": "SUPER",
+     "anchor": "సూపర్"
+    },
+    {
+     "text": "IMAGINE...",
+     "key": "IMAGINE",
+     "anchor": "ఊహించండి"
+    },
+    {
+     "text": "100 YEARS",
+     "key": "100",
+     "anchor": "వంద"
+    },
+    {
+     "text": "100 SECONDS",
+     "key": "SECONDS",
+     "anchor": "సెకండ్లలో"
+    },
+    {
+     "text": "BIG TWIST",
+     "key": "TWIST",
+     "anchor": "ట్విస్ట్"
+    },
+    {
+     "text": "we = ANTS",
+     "key": "ANTS",
+     "anchor": "చీమలు"
+    },
+    {
+     "text": "SWITCH OFF?",
+     "key": "OFF",
+     "anchor": "స్విచ్"
+    },
+    {
+     "text": "10 STEPS ahead",
+     "key": "10",
+     "anchor": "పది"
+    },
+    {
+     "text": "HEAVEN or TERMINATOR?",
+     "key": "TERMINATOR",
+     "anchor": "హెవెన్"
+    },
+    {
+     "text": "WHO's the DOG?",
+     "key": "DOG",
+     "anchor": "కుక్క ఎవరు"
+    }
+   ]
+  },
+  "progressBar": false,
+  "sound": {
+   "music": "auto",
+   "musicDb": -15,
+   "sfx": true,
+   "palette": "intense",
+   "cutSfx": "beats"
+  },
+  "_note": "AI singularity Short. Guide: docs/EDITING_GUIDE_ai_singularity.md. Original SVG illustrations only (assets/images/singularity_*.svg), no stock. Posts in s05 are real and dated, see the guide's fact sheet."
+ },
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "engine": "remotion",
+   "type": "pro_cold_open",
+   "durationSec": 3.2,
+   "anchorText": "మీ కుక్కకు",
+   "transition": "cut",
+   "props": {
+    "image": "assets/images/singularity_hook_dog_robot.png",
+    "title": "AI",
+    "title2": "SINGULARITY?",
+    "scale": 0.8,
+    "focusY": 60,
+    "skipIntroSec": 0.8
+   },
+   "beat": true
+  },
+  {
+   "id": "s02_sit",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 2.6,
+   "anchorText": "అది మీ మాట",
+   "transition": "cut",
+   "props": {
+    "mode": "morph",
+    "from": {
+     "text": "SIT!",
+     "bg": "#FDE68A",
+     "kicker": "YOU:",
+     "color": "#0F172A"
+    },
+    "to": {
+     "text": "SIT?",
+     "bg": "ink",
+     "kicker": "SMARTER DOG:",
+     "color": "#FACC15"
+    },
+    "matchAtSec": 0.9,
+    "matchSec": 0.45
+   }
+  },
+  {
+   "id": "s03_singularity",
+   "engine": "remotion",
+   "type": "pro_keynote_glow",
+   "durationSec": 3.0,
+   "anchorText": "సేమ్ ఇదే",
+   "transition": "cut",
+   "props": {
+    "kicker": "SAME STORY. NOW WITH AI.",
+    "lines": [
+     "AI",
+     "SINGULARITY"
+    ],
+    "accent": "#22D3EE",
+    "accent2": "#3B82F6"
+   },
+   "beat": true
+  },
+  {
+   "id": "s04_onx",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 2.4,
+   "anchorText": "ప్రస్తుతం",
+   "transition": "cut",
+   "props": {
+    "mode": "pages",
+    "phrase": "Singularity",
+    "size": "display",
+    "count": 10,
+    "pageSec": 0.2,
+    "accelerate": true,
+    "reveal": false,
+    "y": 0.4,
+    "pages": [
+     {
+      "title": "Tech Desk",
+      "text": "Why everyone online is suddenly talking about the Singularity this year"
+     },
+     {
+      "style": 1,
+      "text": "Trending in Technology: Singularity, 250K posts"
+     },
+     {
+      "style": 2,
+      "text": "Is the Singularity already here? Experts are split"
+     },
+     {
+      "style": 3,
+      "text": "> define Singularity: the point where AI improves itself"
+     },
+     {
+      "style": 4,
+      "text": "1993 essay: The coming technological Singularity"
+     },
+     {
+      "style": 0,
+      "text": "Podcast ep. 212: living through the Singularity"
+     },
+     {
+      "style": 2,
+      "text": "Markets, jobs and the Singularity: what changes"
+     },
+     {
+      "style": 1,
+      "text": "Search: are we in the Singularity right now"
+     },
+     {
+      "style": 3,
+      "text": "AI researchers debate the Singularity timeline"
+     },
+     {
+      "style": 0,
+      "text": "The Singularity: hype or the biggest moment in history?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05_posts",
+   "engine": "remotion",
+   "type": "pro_post_stack",
+   "durationSec": 5.2,
+   "anchorText": "కొంతమందైతే",
+   "transition": "cut",
+   "props": {
+    "kicker": "THEY SAID IT",
+    "highlight": [
+     "singularity"
+    ],
+    "atSec": 0.1,
+    "gapSec": 1.05,
+    "source": "X posts by @elonmusk (4 Jan, 3 Dec 2026); a16z podcast (6 Dec 2026); Tim Pool Show (7 Dec 2026)",
+    "posts": [
+     {
+      "name": "Elon Musk",
+      "handle": "@elonmusk",
+      "date": "4 Jan 2026",
+      "text": "We have entered the Singularity.",
+      "initials": "EM",
+      "color": "#111827"
+     },
+     {
+      "name": "Elon Musk",
+      "handle": "@elonmusk",
+      "date": "3 Dec 2026",
+      "text": "Welcome to the Singularity",
+      "initials": "EM",
+      "color": "#111827"
+     },
+     {
+      "name": "Sam Altman",
+      "handle": "OpenAI CEO · a16z podcast",
+      "date": "6 Dec 2026",
+      "text": "we are on the eve of the singularity.",
+      "initials": "SA",
+      "color": "#0EA5E9",
+      "kind": "podcast"
+     },
+     {
+      "name": "Elon Musk",
+      "handle": "Tim Pool Show",
+      "date": "7 Dec 2026",
+      "text": "Yeah, we're in the singularity, yeah.",
+      "initials": "EM",
+      "color": "#111827",
+      "kind": "interview"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06_train",
+   "engine": "remotion",
+   "type": "pro_node_flow",
+   "durationSec": 3.8,
+   "anchorText": "సింపుల్గా",
+   "transition": "cut",
+   "props": {
+    "kicker": "TODAY",
+    "prompt": "HUMANS train AI",
+    "nodes": [
+     {
+      "label": "DATA",
+      "sub": "we collect"
+     },
+     {
+      "label": "TRAINING",
+      "sub": "we run"
+     },
+     {
+      "label": "UPGRADE",
+      "sub": "we ship"
+     }
+    ],
+    "output": {
+     "label": "AI v1",
+     "sub": "made by humans"
+    },
+    "nodesAtSec": 0.6,
+    "outputAtSec": 2.4
+   }
+  },
+  {
+   "id": "s07_self",
+   "engine": "remotion",
+   "type": "pro_terminal",
+   "durationSec": 4.6,
+   "anchorText": "కానీ ఒక పాయింట్లో",
+   "transition": "cut",
+   "props": {
+    "title": "AI upgrades ITSELF",
+    "highlight": [
+     "ITSELF",
+     "0"
+    ],
+    "lines": [
+     "ai.train(self)",
+     "v1 -> v2 -> v5 -> v50",
+     "human_help = 0",
+     "status: SMARTER THAN YOU"
+    ],
+    "cps": 34,
+    "typeAtSec": 0.3,
+    "result": {
+     "text": "NO HUMANS NEEDED",
+     "atSec": 3.4
+    }
+   }
+  },
+  {
+   "id": "s08_super",
+   "engine": "remotion",
+   "type": "pro_keynote_glow",
+   "durationSec": 2.2,
+   "anchorText": "అదే సూపర్",
+   "transition": "cut",
+   "props": {
+    "lines": [
+     "SUPER",
+     "AI"
+    ],
+    "accent": "#FACC15",
+    "accent2": "#F97316"
+   },
+   "beat": true
+  },
+  {
+   "id": "s09_curve",
+   "engine": "remotion",
+   "type": "pro_vox_line",
+   "durationSec": 3.2,
+   "anchorText": "ఊహించండి",
+   "transition": "cut",
+   "props": {
+    "title": "IMAGINE the speed",
+    "highlight": [
+     "IMAGINE"
+    ],
+    "data": [
+     1,
+     1.1,
+     1.3,
+     1.6,
+     2.2,
+     3.4,
+     6,
+     12,
+     30
+    ],
+    "startLabel": "Humans",
+    "endLabel": "Super AI",
+    "endTag": "???",
+    "axisLabel": "Tech speed",
+    "note": {
+     "text": "And it keeps speeding up.",
+     "highlight": [
+      "speeding"
+     ],
+     "atSec": 2.0
+    },
+    "drawSec": 1.8,
+    "paper": "cream"
+   }
+  },
+  {
+   "id": "s10_100",
+   "engine": "remotion",
+   "type": "pro_text_match_cut",
+   "durationSec": 3.8,
+   "anchorText": "మనం ఒక కొత్త",
+   "transition": "cut",
+   "props": {
+    "mode": "morph",
+    "from": {
+     "text": "100 YEARS",
+     "bg": "paper",
+     "kicker": "HUMANS",
+     "color": "#0F172A"
+    },
+    "to": {
+     "text": "100 SECONDS",
+     "bg": "#2563EB",
+     "kicker": "SUPER AI (imagine)",
+     "color": "#FACC15"
+    },
+    "matchAtSec": 1.4,
+    "matchSec": 0.5
+   },
+   "beat": true
+  },
+  {
+   "id": "s11_twist",
+   "engine": "remotion",
+   "type": "pro_glitch",
+   "durationSec": 1.8,
+   "anchorText": "అంతా బాగానే",
+   "transition": "cut",
+   "props": {
+    "kicker": "BUT...",
+    "title": "BIG TWIST",
+    "highlight": [
+     "TWIST"
+    ]
+   },
+   "beat": true
+  },
+  {
+   "id": "s12_ants",
+   "engine": "remotion",
+   "type": "pro_split_reveal",
+   "durationSec": 4.4,
+   "anchorText": "మనకు నేలపై",
+   "transition": "cut",
+   "props": {
+    "image": "assets/images/singularity_ants.png",
+    "kicker": "TO SUPER AI",
+    "title": "WE = ANTS",
+    "highlight": [
+     "ANTS"
+    ]
+   }
+  },
+  {
+   "id": "s13_switch",
+   "engine": "remotion",
+   "type": "pro_vox_strike",
+   "durationSec": 4.6,
+   "anchorText": "మనం దాన్ని",
+   "transition": "cut",
+   "props": {
+    "lead": "We try to",
+    "word": "SWITCH OFF",
+    "replace": "10 STEPS AHEAD",
+    "tail": "It already knows.",
+    "strikeAtSec": 1.4,
+    "hourglass": false
+   },
+   "beat": true,
+   "sfxCues": [
+    {
+     "name": "alarm",
+     "at": 1.4,
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s14_cta",
+   "engine": "remotion",
+   "type": "pro_poll_ender",
+   "durationSec": 4.8,
+   "anchorText": "సో మీ ఒపీనియన్",
+   "transition": "cut",
+   "props": {
+    "question": "HEAVEN or",
+    "question2": "TERMINATOR?",
+    "yes": {
+     "image": "assets/images/singularity_heaven.png",
+     "label": "BOOM"
+    },
+    "no": {
+     "image": "assets/images/singularity_doom.png",
+     "label": "DOOM"
+    },
+    "prompt": "COMMENT cheyyandi"
+   }
+  },
+  {
+   "id": "s15_loop",
+   "engine": "remotion",
+   "type": "pro_cold_open",
+   "durationSec": 2.6,
+   "anchorText": "ఇంతకీ",
+   "transition": "cut",
+   "props": {
+    "image": "assets/images/singularity_hook_dog_robot.png",
+    "title": "SO... WHO'S",
+    "title2": "THE DOG?",
+    "scale": 0.8,
+    "focusY": 60,
+    "skipIntroSec": 0.4
+   },
+   "beat": true
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import { num, ProTemplateProps } from "./shared";
 import { ProAppFlow, ProBenchmark, ProPaperDiorama, ProPixel, ProStudioWhite, ProTerminal } from "./StudioStyles";
 import { ProVoxIsotype, ProVoxLine, ProVoxRank, ProVoxReceipt, ProVoxStack, ProVoxStrike } from "./VoxDesk";
 import { ProVoxFlagmap, ProVoxStage } from "./VoxStage";
+import { ProPostStack } from "./PostStack";
 import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberStack, ProParticleNetwork } from "./StudioStyles2";
 
 /**
@@ -11,7 +12,7 @@ import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberSta
  * so frame 1 is already complete and bright. Use it when a studio style opens the video (channel hook
  * rule: no empty or fading first frame).
  */
-const withSkip = (C: React.FC<ProTemplateProps>): React.FC<ProTemplateProps> => {
+export const withSkip = (C: React.FC<ProTemplateProps>): React.FC<ProTemplateProps> => {
   const Wrapped: React.FC<ProTemplateProps> = (p) => {
     const { fps } = useVideoConfig();
     const skip = Math.round(Math.max(0, num(p.props, "skipIntroSec", 0)) * fps);
@@ -47,4 +48,6 @@ export const STUDIO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_vox_strike: withSkip(ProVoxStrike),
   pro_vox_stage: withSkip(ProVoxStage),
   pro_vox_flagmap: withSkip(ProVoxFlagmap),
+  // real social posts as brand-free cards (AI singularity Short, Dec 2026)
+  pro_post_stack: withSkip(ProPostStack),
 };

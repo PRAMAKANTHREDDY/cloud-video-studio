@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F0508"/><stop offset="1" stop-color="#7F1D1D"/></linearGradient>
+    <radialGradient id="eye" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.3" stop-color="#FF3B47"/><stop offset="1" stop-color="#FF3B47" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#s)"/>
+  <g stroke="#FF3B47" stroke-width="3" opacity="0.35">
+    <line x1="0" y1="1500" x2="1080" y2="1500"/><line x1="0" y1="1600" x2="1080" y2="1600"/><line x1="0" y1="1720" x2="1080" y2="1720"/>
+    <line x1="540" y1="1400" x2="0" y2="1920"/><line x1="540" y1="1400" x2="1080" y2="1920"/><line x1="540" y1="1400" x2="300" y2="1920"/><line x1="540" y1="1400" x2="780" y2="1920"/>
+  </g>
+  <g fill="#0A0A0A" stroke="#3F3F46" stroke-width="6">
+    <rect x="300" y="560" width="480" height="440" rx="150"/>
+    <rect x="250" y="1000" width="580" height="560" rx="160"/>
+  </g>
+  <rect x="360" y="730" width="360" height="90" rx="45" fill="#140306"/>
+  <circle cx="540" cy="775" r="150" fill="url(#eye)"/>
+  <circle cx="540" cy="775" r="34" fill="#FF3B47"/><circle cx="540" cy="775" r="14" fill="#FFFFFF"/>
+  <circle cx="540" cy="1240" r="70" fill="url(#eye)" opacity="0.8"/>
+</svg>

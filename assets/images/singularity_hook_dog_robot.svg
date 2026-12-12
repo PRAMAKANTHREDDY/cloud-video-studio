@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/><stop offset="0.55" stop-color="#A5E8FF"/><stop offset="1" stop-color="#FFF3B0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.45" stop-color="#7DF9FF" stop-opacity="0.55"/><stop offset="1" stop-color="#7DF9FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#E2E8F0"/><stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.35" stop-color="#7DF9FF"/><stop offset="1" stop-color="#00B4FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <ellipse cx="540" cy="1930" rx="1000" ry="260" fill="#FDE68A"/>
+  <g transform="translate(108 384) scale(0.8)">
+  <!-- sunburst rays behind the robot -->
+  <g transform="translate(700 1000)" opacity="0.22" fill="#FFFFFF">
+    <path d="M0 0 L-90 -1100 L90 -1100Z"/><path d="M0 0 L-90 -1100 L90 -1100Z" transform="rotate(24)"/>
+    <path d="M0 0 L-90 -1100 L90 -1100Z" transform="rotate(48)"/><path d="M0 0 L-90 -1100 L90 -1100Z" transform="rotate(-24)"/>
+    <path d="M0 0 L-90 -1100 L90 -1100Z" transform="rotate(-48)"/><path d="M0 0 L-90 -1100 L90 -1100Z" transform="rotate(72)"/>
+    <path d="M0 0 L-90 -1100 L90 -1100Z" transform="rotate(-72)"/>
+  </g>
+  <circle cx="700" cy="1000" r="520" fill="url(#halo)"/>
+  <!-- ground -->
+  <ellipse cx="540" cy="1880" rx="900" ry="190" fill="#FDE68A"/>
+  <ellipse cx="700" cy="1800" rx="330" ry="44" fill="#0F172A" opacity="0.14"/>
+  <ellipse cx="250" cy="1760" rx="170" ry="26" fill="#0F172A" opacity="0.16"/>
+  <!-- ROBOT -->
+  <g>
+    <!-- legs -->
+    <rect x="590" y="1490" width="80" height="300" rx="36" fill="url(#metal)" stroke="#0F172A" stroke-width="8"/>
+    <rect x="730" y="1490" width="80" height="300" rx="36" fill="url(#metal)" stroke="#0F172A" stroke-width="8"/>
+    <rect x="565" y="1760" width="130" height="50" rx="24" fill="#334155"/>
+    <rect x="705" y="1760" width="130" height="50" rx="24" fill="#334155"/>
+    <!-- body -->
+    <rect x="520" y="1010" width="360" height="520" rx="110" fill="url(#metal)" stroke="#0F172A" stroke-width="10"/>
+    <circle cx="700" cy="1230" r="150" fill="url(#core)" filter="url(#soft)"/>
+    <circle cx="700" cy="1230" r="62" fill="#E0FCFF" stroke="#00D9FF" stroke-width="14"/>
+    <circle cx="700" cy="1230" r="26" fill="#FFFFFF"/>
+    <rect x="610" y="1380" width="180" height="16" rx="8" fill="#00D9FF" opacity="0.85"/>
+    <rect x="640" y="1415" width="120" height="16" rx="8" fill="#00D9FF" opacity="0.55"/>
+    <!-- right arm (raised slightly) -->
+    <path d="M870 1090 C 960 1120 990 1230 975 1360" fill="none" stroke="#0F172A" stroke-width="86" stroke-linecap="round"/>
+    <path d="M870 1090 C 960 1120 990 1230 975 1360" fill="none" stroke="#E2E8F0" stroke-width="66" stroke-linecap="round"/>
+    <!-- left arm holding the leash -->
+    <path d="M530 1090 C 440 1140 420 1260 450 1370" fill="none" stroke="#0F172A" stroke-width="86" stroke-linecap="round"/>
+    <path d="M530 1090 C 440 1140 420 1260 450 1370" fill="none" stroke="#F1F5F9" stroke-width="66" stroke-linecap="round"/>
+    <circle cx="452" cy="1385" r="48" fill="#CBD5E1" stroke="#0F172A" stroke-width="9"/>
+    <!-- neck + head -->
+    <rect x="660" y="960" width="80" height="70" rx="20" fill="#94A3B8" stroke="#0F172A" stroke-width="8"/>
+    <rect x="525" y="690" width="350" height="290" rx="120" fill="url(#metal)" stroke="#0F172A" stroke-width="10"/>
+    <rect x="565" y="770" width="270" height="110" rx="55" fill="#0B1220"/>
+    <rect x="565" y="770" width="270" height="110" rx="55" fill="url(#visor)" opacity="0.35" filter="url(#soft)"/>
+    <ellipse cx="645" cy="825" rx="30" ry="34" fill="#7DF9FF"/><ellipse cx="755" cy="825" rx="30" ry="34" fill="#7DF9FF"/>
+    <ellipse cx="645" cy="825" rx="13" ry="15" fill="#FFFFFF"/><ellipse cx="755" cy="825" rx="13" ry="15" fill="#FFFFFF"/>
+    <!-- antenna -->
+    <line x1="700" y1="690" x2="700" y2="600" stroke="#0F172A" stroke-width="12"/>
+    <circle cx="700" cy="585" r="60" fill="url(#core)" filter="url(#soft)"/>
+    <circle cx="700" cy="588" r="26" fill="#7DF9FF" stroke="#0F172A" stroke-width="8"/>
+  </g>
+  <!-- leash from robot hand to the dog's collar -->
+  <path d="M452 1395 C 470 1560 390 1640 318 1610" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
+  <!-- DOG (sitting, looking up at the robot) -->
+  <g>
+    <path d="M140 1700 C 120 1620 150 1560 180 1530" fill="none" stroke="#B45309" stroke-width="34" stroke-linecap="round"/>
+    <ellipse cx="245" cy="1660" rx="120" ry="110" fill="url(#fur)" stroke="#0F172A" stroke-width="9"/>
+    <ellipse cx="270" cy="1690" rx="60" ry="70" fill="#FEF3C7"/>
+    <rect x="200" y="1700" width="44" height="80" rx="20" fill="url(#fur)" stroke="#0F172A" stroke-width="8"/>
+    <rect x="280" y="1700" width="44" height="80" rx="20" fill="url(#fur)" stroke="#0F172A" stroke-width="8"/>
+    <!-- head tilted up -->
+    <g transform="rotate(-14 300 1520)">
+      <path d="M230 1450 L215 1355 L290 1420Z" fill="#B45309" stroke="#0F172A" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M335 1420 L385 1345 L390 1450Z" fill="#B45309" stroke="#0F172A" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="300" cy="1510" r="98" fill="url(#fur)" stroke="#0F172A" stroke-width="9"/>
+      <ellipse cx="345" cy="1550" rx="60" ry="44" fill="#FEF3C7" stroke="#0F172A" stroke-width="7"/>
+      <ellipse cx="385" cy="1535" rx="17" ry="13" fill="#0F172A"/>
+      <circle cx="280" cy="1485" r="17" fill="#0F172A"/><circle cx="285" cy="1479" r="6" fill="#FFFFFF"/>
+      <circle cx="340" cy="1478" r="15" fill="#0F172A"/><circle cx="344" cy="1472" r="5" fill="#FFFFFF"/>
+      <path d="M340 1575 Q 355 1590 372 1578" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M215 1580 Q 290 1612 362 1578" fill="none" stroke="#DC2626" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="318" cy="1600" r="13" fill="#FACC15" stroke="#0F172A" stroke-width="5"/>
+  </g>
+  <!-- question sparks -->
+  <text x="110" y="1420" font-family="Anton, Impact, sans-serif" font-size="110" fill="#0F172A" opacity="0.9">?</text>
+  </g>
+</svg>

@@ -110,13 +110,13 @@ const slam = (frame: number, fps: number, at: number, from = 1.7) => {
 };
 
 /* ─────────────────────────────────────── 1. pro_cold_open (MrBeast hook) */
-/** props: image|video, title, title2 (accent line), tag, focusY */
+/** props: image|video, title, title2 (accent line), tag, focusY, scale (1), skipIntroSec */
 export const ProColdOpen: React.FC<ProTemplateProps> = ({ props, theme, debugSafe }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const L = useLayout();
   useFontsReady();
-  const size = L.type.display * 1.1;
+  const size = L.type.display * 1.1 * num(props, "scale", 1); // scale: shrink long titles so they fit the width
   const t2 = str(props, "title2");
   const underline = interpolate(frame, [fps * 0.45, fps * 0.7], [0, 1], { ...clamp, easing: EASE_OUT });
   const tag = str(props, "tag");

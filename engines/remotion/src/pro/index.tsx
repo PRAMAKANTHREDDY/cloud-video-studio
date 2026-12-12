@@ -18,7 +18,7 @@ import { ProNewspaper } from "./NewspaperStyles";
 import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHooks";
 import { ProArchiveCollage, ProAtlasZoom, ProColdOpen, ProFreezeIntro, ProGridPick, ProMarkerSpotlight, ProPollEnder, ProProofHeadline, ProRedacted, ProStatSlam, ProThenNow, ProTimelineScrub } from "./CreatorStyles";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
-import { STUDIO_TEMPLATES } from "./StudioIndex";
+import { STUDIO_TEMPLATES, withSkip } from "./StudioIndex";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -69,7 +69,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_typed: ProTyped,
   pro_map: ProMap,
   // creator styles: real footage fills the frame, no subtitles/cards/tints (docs/CREATOR_TEMPLATES.md)
-  pro_cold_open: ProColdOpen,
+  pro_cold_open: withSkip(ProColdOpen), // skipIntroSec: frame 1 already complete (hook rule)
   pro_proof_headline: ProProofHeadline,
   pro_atlas_zoom: ProAtlasZoom,
   pro_stat_slam: ProStatSlam,
