@@ -1,0 +1,5 @@
+{"groups": [{"name": "Commute", "items": [
+  {"id": "CM", "query": "commuters walking to work India", "count": 6},
+  {"id": "OW", "query": "office workers walking street", "count": 6},
+  {"id": "MT", "query": "Mumbai local train commuters", "count": 4},
+  {"id": "HY", "query": "Hyderabad HITEC City employees", "count": 4}]}]}
