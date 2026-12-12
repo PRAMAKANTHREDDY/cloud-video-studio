@@ -1,35 +1,40 @@
-# Editing guide: AI awareness long video, intro (AI vs US #1)
+# Editing guide: AI awareness intro (v3, paper desk)
 
-Status: script approved by Ramakanth (12 Dec 2026, his own Telugu opening + one added line). Storyboard v2 approved with one change (last shot: people going to work, not the child). Build approved ("start making the video now").
+This replaces the wheel-morph version, which was rejected. Style: Johnny Harris / Vox paper desk. Cream paper texture, taped photo prints, red marker, typewriter labels, film grain, vignette, slow 4% camera push per scene, light parallax (`data-px`).
 
-- Format: 16:9, 1920x1080, 30 fps, ~52 s, intro of the 12-minute long video.
-- Voice: Charon, one Gemini TTS call per line (`scripts_in/ai_awareness_intro_segments.json`, workflow `voice-segments.yml`). Shot cuts land on the voice (segment starts).
-- Look: Johnny Harris / Vox documentary. Warm paper (`#f3ead6` + `assets/images/paper_texture.png` at 18%), film grain, vignette, Anton for big type, Permanent Marker for red hand notes, Oswald for labels. Real photos only, cut out with rembg (isnet-general-use), white sticker outline, drop shadow, parallax. Big word or number always **behind** the subject. Small red `AI vs US #1` series tag top-left on every shot (playbook section 9).
-- On screen: English keywords only, never Telugu script.
-- Photos: Wikimedia Commons, free licences only, fetched with `media-candidates.yml` (`media_lists/ai_awareness_*.json`). Credits go in the description.
+## Rules this build follows
+- Every cut-out is made with BiRefNet-general (`cut_bi.py`, one image per process to avoid running out of memory), then checked on a magenta background. People show the full upper body with nothing missing.
+- Sticker outline: a stack of 4 white `drop-shadow` filters plus a soft shadow. Big text sits behind the subject.
+- First frame is bright (min luma over first 3 s is 160). No black or fade frames. No Telugu script on screen.
+- Sound hits only on 3 beats: drum on "chakram", boom on the AI slam, drum on the final "?". No alarm in the intro.
+- Every scene starts with content on screen (no empty paper frames).
 
-Skills used: `vox-explainer` (paper, grain, motion on twos for hand-drawn marks), `cut-styles` (text match cut / shape match: wheel → wafer), `motion-effects` (masked type, parallax), `tech-shorts-playbook` (bright first frame, sound only on key beats, one alarm max), `shorts-qa-checklist` (frame check before preview).
+## Timeline (45.6 s, 30 fps)
+| Scene | Time (s) | Content |
+|---|---|---|
+| 1 | 0.00-5.64 | Fire then THE WHEEL |
+| 2 | 5.64-9.37 | 1853 first train on India map |
+| 3 | 9.37-16.10 | Timeline to AI slam |
+| 4 | 16.10-21.48 | FASTER than expected |
+| 5 | 21.48-26.80 | NOT SURE (Hinton, Altman, Musk) |
+| 6 | 26.80-34.06 | 5-10 YEARS |
+| 7 | 34.06-37.00 | ALREADY happening |
+| 8 | 37.00-39.37 | YOU CAN'T SEE IT |
+| 9 | 39.37-45.62 | ARE WE READY? |
 
-## Shot by shot
-
-| # | VO (segment) | Visual | Motion | Sound |
-|---|---|---|---|---|
-| 1 | seg 0: "నిప్పు తర్వాత... చక్రం!" | Bright paper. Real red wooden spoke wheel (Commons "Houten spaakwiel", CC BY-SA 4.0), `THE WHEEL` behind, FIRE polaroid (campfire photo) taped left, `~3500 BC` red marker. | Frame 1 complete and moving (wheel already spinning, slow push-in). Polaroid slaps in at "నిప్పు", red arcs draw on at "చక్రం". | Low drum hit on "చక్రం" **[HIT]** |
-| 2 | seg 1: "ఆ ఒక్క సృష్టితో..." | Bullock cart cut-out (Harnai bullock cart, CC BY 3.0), `LIFE CHANGED` behind. | The wheel from shot 1 scales down onto the cart's back wheel (position match), cart slides in from left, speed lines. | bed only |
-| 3 | (music) | Cart wheel → steam-train wheel morph, outline `18` / solid `30`. | Wheel keeps spinning; a light ring wipes cart → train (radial split). | soft tick |
-| 4 | (music) | Mysore NBL steam loco cut-out, `STEAM` behind, `1830s · India 1853`. | Train wheel pulls back into the loco, loco slides across with parallax. | soft tick |
-| 5 | (music) | Train wheel → Model T wheel, then the 1908 Model T cut-out, `1908` behind. | Morph ring, car drives in. | soft tick |
-| 6 | (music) | Modern alloy wheel, `TODAY` behind, blue motion arcs, cool grey bg. | Fastest spin, arcs rotate. | riser into shot 7 |
-| 7 | seg 2: "కానీ ఇప్పుడు... అదే ఏఐ!" | Dark data-centre hallway (Amravati data centre), real 12-inch silicon wafer (CC BY-SA 3.0) as the new "wheel", giant glowing `AI` behind, `the next wheel` note. | Alloy wheel ghost spins down and the wafer takes its place (shape match cut), light sweep across. | Bass drop on "ఏఐ" **[HIT]** |
-| 8 | seg 3: "నచ్చినా నచ్చకపోయినా..." | Graph paper, red line from 0 → vertical, cart / loco / Model T crawl along it, chip at the top. `FASTER THAN EXPECTED`. | Line draws left to right, then shoots up; small objects ride the line. | bed |
-| 9 | seg 4: "మంచికా కీడుకా..." | Corkboard: Sam Altman, Geoffrey Hinton, Elon Musk high-res cut-outs, red string, giant red `?` behind, clippings `GOOD FOR US?` / `...OR DANGEROUS?`. | Cut-outs pin in one by one, string draws, slow push. | bed |
-| 10 | seg 5: "5–10 సంవత్సరాల్లో..." | `2026` → `2036`, TOCABI humanoid robot cut-out, `5–10 YEARS` caption. | Robot walks across (parallax), arrow draws, 2036 slams in. | ticking clock bed |
-| 11 | seg 6: "ఇప్పటికే జరుగుతున్నాయి" | Black-and-white Kolkata street, man on phone cut-out, blue scan band revealing `FEED RANKED BY AI ✓` etc. | Scan band sweeps left to right; list ticks on. | bed |
-| 12 | seg 7: "మీకు కనిపించట్లేదు అంతే." | Giant eye macro, `YOU CAN'T SEE IT` on a black bar, redaction bars. | Hard cut, bars slam in. | music cuts out (silence) |
-| 13 | seg 8: "మనం సిద్ధంగా ఉన్నామా?" | Bright paper again, real commuters going to work cut-out, `ARE WE / READY?` behind them. | Slow push-in on the people, words stamp in. Then channel intro. | final hit + tail |
-
-Rules checked: bright first frame (luma ≥ 95), no black/fade frames in 0-3 s, sound only on the 3 marked hits, no alarm in the intro, no Telugu script on screen.
+## Shot notes
+1. **Fire then THE WHEEL**: taped campfire print, a red spoked wooden wheel cut-out spinning in front of THE WHEEL, red marker arc draws on, "#2 WHEEL" pops on the drum hit.
+2. **1853**: Natural Earth map of India, red circle on Bombay, typed label "16 APRIL 1853 - BOMBAY to THANE - 34 KM". Bullock cart marked "before...", loco cut-out slides in under a huge 1853.
+3. **Timeline**: fire, cart, loco, Model T on a ruler. A red marker "?" waits on the right. On "ఏఐ" a huge red AI slams in and the TOCABI robot rises in front, and the old items go sepia.
+4. **FASTER than expected**: data-centre print, a red exponential curve draws on, NVIDIA chip sticker. Note: "compute used to train top AI models ~4-5x more every year (Epoch AI, 2024)".
+5. **NOT SURE**: Hinton, Altman, Musk cut-outs rise in front of the text. Sourced 2023 quote strips.
+6. **5-10 YEARS**: man on phone cut-out, years 2026-2036 tick red one by one.
+7. **ALREADY**: Kolkata street print with Ken Burns; HAPPENING rubber stamp slams.
+8. **YOU CAN'T SEE IT**: full-bleed eye macro zoom; music drops out (silence beat).
+9. **ARE WE READY?**: Paul Strand, Wall Street 1915 (people going to work), red marker "?" on the final drum. Series tag "AI vs US #1".
 
 ## Build
-
-Frames are HTML pages driven by `window.seek(t)`, captured with Playwright + Chrome, encoded with ffmpeg (H.264, yuv420p, 30 fps), mixed with the Charon segments and a procedural music bed (original, generated in code). Source and photo credits: `media_lists/ai_awareness_*.json` + the candidate workflow manifest.
+- Code: `tools/ai_awareness_intro_v3/` (`anim.html` + `v3.js` with `window.seek(t)`, `timing.py`, `music.py`, `mix.py`, `render.mjs`).
+- Render: capture at a 1920x1300 viewport and clip to 1080 (avoids the Chrome bottom white-bar bug). 4 parallel workers take about 2.5 min.
+- Encode: libx264 crf 18, yuv420p, AAC 192k, loudnorm -14 LUFS.
+- Credits: see `intro_v3_credits.txt` in project files.
