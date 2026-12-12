@@ -18,6 +18,7 @@ import { ProNewspaper } from "./NewspaperStyles";
 import { ProMystery, ProRank, ProSlider, ProTicker, ProTyped } from "./BrainHooks";
 import { ProArchiveCollage, ProAtlasZoom, ProColdOpen, ProFreezeIntro, ProGridPick, ProMarkerSpotlight, ProPollEnder, ProProofHeadline, ProRedacted, ProStatSlam, ProThenNow, ProTimelineScrub } from "./CreatorStyles";
 import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./PhoneStyles";
+import { STUDIO_TEMPLATES } from "./StudioIndex";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -80,6 +81,8 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_timeline_scrub: ProTimelineScrub,
   pro_redacted: ProRedacted,
   pro_grid_pick: ProGridPick,
+  // studio styles from the "remotion styles" YouTube trend (docs/STUDIO_STYLES.md)
+  ...STUDIO_TEMPLATES,
 };
 
 export const ProRouter: React.FC<{

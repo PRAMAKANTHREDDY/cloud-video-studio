@@ -59,8 +59,21 @@ const PRO_TYPES = [
   "pro_supercut",
   "pro_text_match_cut",
   "pro_newspaper",
+  // studio styles (docs/STUDIO_STYLES.md)
+  "pro_studio_white",
+  "pro_benchmark",
+  "pro_terminal",
+  "pro_app_flow",
+  "pro_paper_diorama",
+  "pro_pixel",
+  "pro_node_flow",
+  "pro_editorial_serif",
+  "pro_number_stack",
+  "pro_keynote_glow",
+  "pro_particle_network",
+  "pro_ai_chat",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper"]);
+const MULTI_BEAT_TYPES = new Set(["pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper", "pro_studio_white", "pro_benchmark", "pro_terminal", "pro_app_flow", "pro_paper_diorama", "pro_pixel", "pro_node_flow", "pro_editorial_serif", "pro_number_stack", "pro_keynote_glow", "pro_particle_network", "pro_ai_chat"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
   "hook_title",

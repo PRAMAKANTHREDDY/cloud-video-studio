@@ -13,6 +13,7 @@ Claude Code picks them up automatically from `.claude/skills/` when you open thi
 | reel-export | same | MIT | Safe 1080x1920 H.264 export with ffprobe checks before upload. |
 | tech-shorts-playbook | this repo | — | Channel rules for tech Shorts: payoff-first hook, bright first frame, no black/fade in 0-3 s, English/Tenglish keyword captions, sound on key beats only with pleasant/intense palettes, one alarm max, premium motion craft bar (docs/TECH_SHORTS_PLAYBOOK.md). |
 | cut-styles | this repo | — | Supercut hook (`pro_supercut`), text match cut (`pro_text_match_cut`, incl. the locked-phrase `pages` trend) and newspaper transition (`pro_newspaper`) recipes and checks (docs/CUT_STYLES.md). |
+| studio-styles | this repo | — | 12 studio styles from the "remotion styles" YouTube trend (benchmark race, neon terminal, app flow, AI chat, node flow, number stack, keynote glow, particle network, paper diorama, pixel, studio white, editorial serif) for 9:16 and 16:9 (docs/STUDIO_STYLES.md). |
 
 Notes
 - The motion-graphics skills build each scene as one HTML file with `window.seek()`. They suggest HyperFrames for export; that is optional and they say to ask before installing anything. Our own Remotion/ffmpeg pipeline works too.

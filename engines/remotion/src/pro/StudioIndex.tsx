@@ -1,0 +1,39 @@
+import React from "react";
+import { Sequence, useVideoConfig } from "remotion";
+import { num, ProTemplateProps } from "./shared";
+import { ProAppFlow, ProBenchmark, ProPaperDiorama, ProPixel, ProStudioWhite, ProTerminal } from "./StudioStyles";
+import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberStack, ProParticleNetwork } from "./StudioStyles2";
+
+/**
+ * `props.skipIntroSec` (any studio style): start the scene that many seconds into its own animation,
+ * so frame 1 is already complete and bright. Use it when a studio style opens the video (channel hook
+ * rule: no empty or fading first frame).
+ */
+const withSkip = (C: React.FC<ProTemplateProps>): React.FC<ProTemplateProps> => {
+  const Wrapped: React.FC<ProTemplateProps> = (p) => {
+    const { fps } = useVideoConfig();
+    const skip = Math.round(Math.max(0, num(p.props, "skipIntroSec", 0)) * fps);
+    if (!skip) return <C {...p} />;
+    return (
+      <Sequence from={-skip} layout="none">
+        <C {...p} />
+      </Sequence>
+    );
+  };
+  return Wrapped;
+};
+
+export const STUDIO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
+  pro_studio_white: withSkip(ProStudioWhite),
+  pro_benchmark: withSkip(ProBenchmark),
+  pro_terminal: withSkip(ProTerminal),
+  pro_app_flow: withSkip(ProAppFlow),
+  pro_paper_diorama: withSkip(ProPaperDiorama),
+  pro_pixel: withSkip(ProPixel),
+  pro_node_flow: withSkip(ProNodeFlow),
+  pro_editorial_serif: withSkip(ProEditorialSerif),
+  pro_number_stack: withSkip(ProNumberStack),
+  pro_keynote_glow: withSkip(ProKeynoteGlow),
+  pro_particle_network: withSkip(ProParticleNetwork),
+  pro_ai_chat: withSkip(ProAiChat),
+};

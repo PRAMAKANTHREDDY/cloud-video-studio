@@ -20,6 +20,7 @@ This repository renders multi-engine videos **100% in GitHub Actions** using **c
 - Shorts pacing: a visual change every 1-3 s; hook <= 3 s; end on a comment-driving question (`pro_cta`).
 - After a render, read `qa-report-*` (black gaps, frozen frames, empty frames, loudness, captions).
 - Cut styles (`docs/CUT_STYLES.md`, skill `cut-styles`): `pro_supercut` for a repeated-word hook (clips 0.12-0.5 s, real clips via `clips[]` + `clipAudio`, illustrated speaker cards otherwise; never stock filler), `pro_text_match_cut` (`pages` = the Vox / Johnny Harris locked-phrase trend; morph / align / shape for story turns carried by a word) and `pro_newspaper` (Vox newspaper animation: typed headline, marker following the typing, focus-pull punch-in, rack-focus into the next clipping). Validator rules R14 / R15 / R16.
+- Studio styles (`docs/STUDIO_STYLES.md`, skill `studio-styles`): 12 trend styles for tech facts in 9:16 and 16:9 (`pro_benchmark`, `pro_terminal`, `pro_app_flow`, `pro_ai_chat`, `pro_node_flow`, `pro_number_stack`, `pro_keynote_glow`, `pro_particle_network`, `pro_paper_diorama`, `pro_pixel`, `pro_studio_white`, `pro_editorial_serif`). Set `skipIntroSec` when one opens the video.
 
 ---
 

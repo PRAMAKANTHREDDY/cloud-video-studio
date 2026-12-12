@@ -1,0 +1,325 @@
+{
+ "meta": {
+  "title": "Studio styles demo (from the 'remotion styles' YouTube trend)",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#0B0E14",
+   "surface": "#151B26",
+   "accent": "#FACC15",
+   "accentSecondary": "#DC2626",
+   "textPrimary": "#F8FAFC",
+   "textMuted": "#CBD5E1",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "Same video. 2x faster render."
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "sound": {
+   "music": "auto",
+   "musicDb": -15,
+   "sfx": true,
+   "palette": "pleasant"
+  },
+  "_note": "Silent template demo for docs/STUDIO_STYLES.md. Set width/height to 1920x1080 for the 16:9 version; every template adapts. No stock media."
+ },
+ "scenes": [
+  {
+   "id": "benchmark",
+   "engine": "remotion",
+   "type": "pro_benchmark",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "kicker": "Test 1: a simple chart",
+    "title": "Same video. Two renderers.",
+    "highlight": [
+     "Two"
+    ],
+    "a": {
+     "name": "Tool A",
+     "time": 7.2,
+     "cmd": "$ render chart.tsx",
+     "color": "#3B82F6"
+    },
+    "b": {
+     "name": "Tool B",
+     "time": 3.6,
+     "cmd": "$ render chart.html",
+     "color": "#F97316"
+    },
+    "raceAtSec": 0.9,
+    "raceSec": 2.2,
+    "skipIntroSec": 0.6
+   }
+  },
+  {
+   "id": "studio_white",
+   "engine": "remotion",
+   "type": "pro_studio_white",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "kicker": "No timeline. No keyframes.",
+    "title": "Motion design from one prompt",
+    "highlight": [
+     "prompt"
+    ],
+    "items": [
+     "No keyframes",
+     "No complex software",
+     "No learning curve"
+    ],
+    "screen": {
+     "label": "Render time",
+     "value": 3.6,
+     "suffix": "s",
+     "caption": "900 frames, 1080p"
+    }
+   }
+  },
+  {
+   "id": "terminal",
+   "engine": "remotion",
+   "type": "pro_terminal",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "title": "Code only animates what you describe",
+    "highlight": [
+     "describe",
+     "render"
+    ],
+    "lines": [
+     "npx remotion render Short",
+     "bundling 312 files...",
+     "rendering 900 frames",
+     "done in 41s"
+    ],
+    "result": {
+     "text": "0 keyframes"
+    }
+   }
+  },
+  {
+   "id": "app_flow",
+   "engine": "remotion",
+   "type": "pro_app_flow",
+   "durationSec": 6,
+   "transition": "cut",
+   "props": {
+    "title": "What do you need?",
+    "query": "fastest phone chip 2026",
+    "results": [
+     {
+      "label": "Chip A",
+      "sub": "3 nm"
+     },
+     {
+      "label": "Chip B",
+      "sub": "2 nm"
+     },
+     {
+      "label": "Chip C",
+      "sub": "4 nm"
+     }
+    ],
+    "status": {
+     "label": "Shipping in 10 min",
+     "done": "Delivered!"
+    },
+    "logo": {
+     "text": "chip",
+     "tagline": "Everything, in minutes"
+    },
+    "vehicle": "drone"
+   }
+  },
+  {
+   "id": "paper_diorama",
+   "engine": "remotion",
+   "type": "pro_paper_diorama",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "world": "sea",
+    "hero": "ship",
+    "title": "99% of the internet travels under the sea",
+    "tag": {
+     "text": "1.4M km",
+     "sub": "of cables",
+     "atSec": 1.2
+    }
+   }
+  },
+  {
+   "id": "pixel",
+   "engine": "remotion",
+   "type": "pro_pixel",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "title": "Pong made 1972 games cool",
+    "sub": "THE FIRST HIT ARCADE GAME",
+    "sprite": "robot",
+    "stat": {
+     "value": 8000,
+     "label": "CABINETS SOLD",
+     "atSec": 1.4
+    }
+   }
+  },
+  {
+   "id": "node_flow",
+   "engine": "remotion",
+   "type": "pro_node_flow",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "kicker": "HOW AN AI VIDEO GETS MADE",
+    "prompt": "Make a Short about 2 nm chips",
+    "nodes": [
+     {
+      "label": "Script",
+      "sub": "LLM"
+     },
+     {
+      "label": "Voice",
+      "sub": "TTS"
+     },
+     {
+      "label": "Visuals",
+      "sub": "Code"
+     }
+    ],
+    "output": {
+     "label": "Short ready",
+     "sub": "in 4 minutes"
+    }
+   }
+  },
+  {
+   "id": "editorial_serif",
+   "engine": "remotion",
+   "type": "pro_editorial_serif",
+   "durationSec": 5,
+   "transition": "cut",
+   "props": {
+    "kicker": "Chapter 2 · Renderers",
+    "title": "Browser or GPU? Pick your engine",
+    "highlight": [
+     "engine"
+    ],
+    "cards": [
+     {
+      "tag": "Browser",
+      "title": "HTML + CSS",
+      "points": [
+       "Any web font",
+       "Easy to edit",
+       "Slower on 3D"
+      ]
+     },
+     {
+      "tag": "GPU",
+      "title": "WebGL",
+      "points": [
+       "Real 3D",
+       "Millions of particles",
+       "Harder to write"
+      ]
+     }
+    ],
+    "footer": "Source: our own render tests"
+   }
+  },
+  {
+   "id": "number_stack",
+   "engine": "remotion",
+   "type": "pro_number_stack",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "title": "Inside one AI chip",
+    "items": [
+     {
+      "value": 208,
+      "suffix": "B",
+      "label": "transistors"
+     },
+     {
+      "value": 4,
+      "suffix": " nm",
+      "label": "process"
+     },
+     {
+      "value": 20,
+      "suffix": " PF",
+      "label": "AI compute"
+     }
+    ]
+   }
+  },
+  {
+   "id": "keynote_glow",
+   "engine": "remotion",
+   "type": "pro_keynote_glow",
+   "durationSec": 4,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "kicker": "The pitch",
+    "lines": [
+     "Think bigger.",
+     "Build faster."
+    ],
+    "sub": "One prompt. One render."
+   }
+  },
+  {
+   "id": "particle_network",
+   "engine": "remotion",
+   "type": "pro_particle_network",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "title": "websites online right now",
+    "stat": {
+     "value": 1100,
+     "suffix": "M+",
+     "label": "and about 200M are active"
+    },
+    "lights": 6
+   }
+  },
+  {
+   "id": "ai_chat",
+   "engine": "remotion",
+   "type": "pro_ai_chat",
+   "durationSec": 6,
+   "transition": "cut",
+   "props": {
+    "prompt": "How small is a 2 nm transistor?",
+    "answer": "About 10 atoms wide. You could fit 50,000 of them across one human hair.",
+    "highlight": [
+     "10",
+     "atoms",
+     "50,000"
+    ],
+    "result": {
+     "value": "50,000×",
+     "label": "thinner than a hair"
+    }
+   }
+  }
+ ]
+}

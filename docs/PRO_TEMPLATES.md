@@ -135,3 +135,10 @@ Any pro scene can add `props.fx`: `light_leak`, `letterbox`, `scanlines`, `rgb_p
 | `pro_newspaper` | Vox newspaper animation / transition: headline types on over crumpled newsprint, marker follows the typing, deck highlighted line by line, cut-out rises, focus-pull punch-in, next clipping racks in from blur | `clippings[{date, headline, highlight[], deck, deckHighlight, publication, image, cps, atSec}]`, `enter` |
 
 Full guide: `docs/CUT_STYLES.md`. Validator rules R14 (supercut), R15 (match cut), R16 (newspaper).
+
+
+## Studio styles (Dec 2026)
+Twelve templates from the "remotion styles" YouTube trend, for 9:16 and 16:9: `pro_studio_white`, `pro_benchmark`,
+`pro_terminal`, `pro_app_flow`, `pro_paper_diorama`, `pro_pixel`, `pro_node_flow`, `pro_editorial_serif`,
+`pro_number_stack`, `pro_keynote_glow`, `pro_particle_network`, `pro_ai_chat`. Any of them takes `skipIntroSec` to
+start fully drawn (hook rule). Full guide: `docs/STUDIO_STYLES.md`, skill `studio-styles`.

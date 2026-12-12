@@ -1,0 +1,55 @@
+# Studio styles (Dec 2026)
+
+Twelve `pro_*` templates rebuilt from the motion-graphics styles trending in the YouTube results for
+**"remotion styles"** (Claude Code + Remotion creators). They are original and brand-free: no stock images, no
+real logos, English / Tenglish text only. Every one works in **9:16 Shorts and 16:9 long videos** (sizes from
+`useLayout()`; the layout switches between stacked and side-by-side) and keeps moving on every frame.
+
+Code: `engines/remotion/src/pro/StudioStyles.tsx` (1-6), `StudioStyles2.tsx` (7-12), registry `StudioIndex.tsx`.
+Demo: `examples/studio_styles_demo.json` (set `meta.width/height` to 1920x1080 for the 16:9 version).
+Skill: `.claude/skills/studio-styles`.
+
+| # | type | Looks like | Use it for | Seen in (YouTube search "remotion styles") |
+|---|---|---|---|---|
+| 1 | `pro_studio_white` | Off-white keynote page, floating phone / laptop with soft shadow, keyword in a coloured pill, checklist slides in | Product or feature explainers, "no X, no Y, no Z" | "One skill and Claude Code becomes a full motion design studio" |
+| 2 | `pro_benchmark` | Two dark terminal cards (A vs B), commands type, race bars + live timers, winner stamp | "X is 2x faster than Y", any measured comparison | "I Timed Remotion vs HyperFrames" |
+| 3 | `pro_terminal` | Black dot grid, acid-lime accents, code types itself, keywords boxed in lime, result pill | Dev / AI / hacking facts, "one command does this" | "I Made 3 Animation Styles Using Only Claude and Remotion" |
+| 4 | `pro_app_flow` | Flat brand colour, search bar types, result cards pop, vehicle crosses a skyline with a progress bar, logo card | How an app or service works, step by step | "I Created a Blinkit Ad with Claude Code + Remotion" (rebuilt generic, no brand) |
+| 5 | `pro_paper_diorama` | Layered paper waves or hills in parallax, hero tucked between layers (sandwich trick), price-tag sticker, motion on twos | Infrastructure / scale facts (undersea cables, rockets, satellites) | "Claude Fable 5 + Remotion Built This $1,000 Collage Animation" |
+| 6 | `pro_pixel` | 8-bit pixel scene, in-house 5x7 pixel font, hopping sprite, score counter | Gaming and tech-history facts | "I Made 3 Animation Styles..." (8-bit chapter) |
+| 7 | `pro_node_flow` | Navy screen with soft light blobs, prompt pill, glowing connectors draw to node cards, merge into a lit output | How an AI or a pipeline works | "Motion Graphics like a Pro Editor" |
+| 8 | `pro_editorial_serif` | Cream paper, italic serif headline with an underlined accent word, two outlined cards whose points tick in | Calm comparisons, chapter openers in long videos | "Everything Claude Code + Remotion Can Do in 2026" |
+| 9 | `pro_number_stack` | 2-4 huge numbers rolling up like slot counters, labels, divider lines, last number in accent | "3 numbers you didn't know" | "Everything Claude Code + Remotion Can Do in 2026" |
+| 10 | `pro_keynote_glow` | Near-black, big statement letters blur in, light sweep across the type, last line in a warm gradient | Launch moments, the twist / payoff line | "Everything Claude Code + Remotion Can Do in 2026" |
+| 11 | `pro_particle_network` | Particles assemble and link into a network, key nodes light up with rings, glass stat card | Internet, AI model and data facts | "Motion Graphics like a Pro Editor" |
+| 12 | `pro_ai_chat` | Clean chat window: prompt types and sends, "Thinking..." shimmer, answer streams with highlighted words, result card | "I asked an AI...", explaining an answer | prompt-bar demos across the results |
+
+## Props
+
+Common to all: `motion` (camera move, see PRO_TEMPLATES), `accent` (main colour), **`skipIntroSec`** (start the
+scene that many seconds into its own animation so frame 1 is already complete; use it when a studio style is the
+**first scene**, because of the bright, complete first-frame hook rule).
+
+| type | Props |
+|---|---|
+| `pro_studio_white` | `kicker`, `title`, `highlight[]`, `items[]`, `itemsAtSec` (1.1), `itemGap` (0.45), `device` (`phone` \| `laptop`; default phone on 9:16, laptop on 16:9), `screen{label, value, prefix, suffix, decimals, caption, bars[]}`, `image` (picture on the screen instead) |
+| `pro_benchmark` | `kicker`, `title`, `highlight[]`, `a{name, time, cmd, color}`, `b{...}`, `unit` ("s"), `lowerIsBetter` (true), `raceAtSec` (0.8), `raceSec` (2.4), `stamp` (auto "B 2.0× FASTER") |
+| `pro_terminal` | `title`, `highlight[]` (boxed in title and code), `lines[]`, `cps` (38), `typeAtSec` (0.5), `prompt` ("$"), `result{text, atSec}`, `file` |
+| `pro_app_flow` | `brand` (#FFD60A), `ink`, `title`, `query`, `results[]{label, sub, color}`, `status{label, done}`, `logo{text, tagline}`, `vehicle` (`drone` \| `scooter`), `at{type, results, progress, logo}` (seconds) |
+| `pro_paper_diorama` | `world` (`sea` \| `hills`), `hero` (`ship` \| `rocket` \| `satellite`), `image` (transparent PNG hero instead), `title`, `tag{text, sub, atSec}`, `sky`, `palette[]` (back to front), `onTwos` (true) |
+| `pro_pixel` | `title`, `sub`, `stat{value, label, prefix, suffix, atSec}`, `sprite` (`robot` \| `chip` \| `rocket`), `palette{sky, ground, ink, accent}`. Font covers A-Z 0-9 . , ! ? : % $ + - / ' |
+| `pro_node_flow` | `kicker`, `prompt`, `nodes[]{label, sub}` (2-4), `output{label, sub}`, `nodesAtSec` (0.8), `outputAtSec` |
+| `pro_editorial_serif` | `kicker`, `title`, `highlight[]`, `cards[]{tag, title, points[], color}` (1-2), `footer` |
+| `pro_number_stack` | `title`, `highlight[]`, `items[]{value, label, prefix, suffix, decimals}` (2-4), `dark` (false) |
+| `pro_keynote_glow` | `lines[]` (1-3; on 9:16 long lines break one word per line), `kicker`, `sub`, `accent`, `accent2` |
+| `pro_particle_network` | `title`, `stat{value, prefix, suffix, label}`, `count` (70-80), `lights` (5) |
+| `pro_ai_chat` | `prompt`, `answer`, `highlight[]`, `result{value, label}`, `name` ("Assistant"), `sendAtSec`, `thinkSec` (0.8), `wps` (11) |
+
+## Rules that still apply
+
+- Hook rule: if a studio style is scene 1, set `skipIntroSec: 0.5-0.8` so the first frame is complete. The light
+  styles (studio white, benchmark, app flow, paper diorama, editorial serif, number stack, AI chat) are already bright.
+- Sound: these scenes are silent on the cut unless the scene has `"beat": true` (benchmark winner, keynote line and
+  diorama tag are good beats). Moods are set in `scripts/sound_design.py`.
+- One idea per shot: keep `items`, `nodes`, `cards` and `lines` short (3-5 words each).
+- Facts on screen must match the script; the demo numbers are placeholders.
