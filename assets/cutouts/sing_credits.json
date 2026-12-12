@@ -1,0 +1,83 @@
+[
+  {
+    "file": "dog.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_Reggy.jpg",
+    "author": "Звезда Севера",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 1680,
+    "height": 1960
+  },
+  {
+    "file": "dog2.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_medium-to-light-coat.jpg",
+    "author": "Morphdog",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 2071,
+    "height": 2726
+  },
+  {
+    "file": "man.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Young_man,_studio_portrait.jpg",
+    "author": "Dmitry Makeev",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 2706,
+    "height": 5300
+  },
+  {
+    "file": "brain.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Human_brain_01.jpg",
+    "author": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 2338,
+    "height": 3492
+  },
+  {
+    "file": "brain_alt_lobes.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Brain_model_12.jpg",
+    "author": "John Campbell",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "width": 3840,
+    "height": 2571
+  },
+  {
+    "file": "ant.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Close-up_photograph_of_Oecophylla_smaragdina_(Red_weaver_ant).jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 3840,
+    "height": 2880
+  },
+  {
+    "file": "musk.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Brazil_2022.png",
+    "author": "Ministério Das Comunicações",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "width": 3501,
+    "height": 4229
+  },
+  {
+    "file": "musk_alt_2011.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_2011_Shankbone.JPG",
+    "author": "David Shankbone",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "width": 2528,
+    "height": 4075
+  },
+  {
+    "file": "altman.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_(cropped).jpg",
+    "author": "TechCrunch",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "width": 2228,
+    "height": 2324
+  }
+]

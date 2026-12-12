@@ -1,6 +1,6 @@
 # AI singularity ("who's the dog?"): editing guide
 
-Status: script from Ramakanth with 4 agreed edits (hook on screen from frame 1, real dated posts only, "100 years → 100 seconds" framed as imagination, loop ending on the dog). Silent preview v1 built. **No voice or final render until Ramakanth says go. Never upload to YouTube.**
+Status (v2, 12 Dec): rebuilt after Ramakanth's feedback ("too minimal"). The hook, the 'same story' beat, the Musk and Altman beats, SUPER AI, ants and the loop now use real background-removed cut-outs in the new `pro_cutout_stage`. Source photos: Wikimedia Commons, see `assets/cutouts/sing_credits.json` (CC BY / BY-SA / public domain: credit the authors in the description). Earlier status: script from Ramakanth with 4 agreed edits (hook on screen from frame 1, real dated posts only, "100 years → 100 seconds" framed as imagination, loop ending on the dog). Silent preview v1 built. **No voice or final render until Ramakanth says go. Never upload to YouTube.**
 
 Format 1080x1920, 30 fps, about 50-52 s. Voice: Gemini TTS `Charon`, same style as earlier Shorts (`TELUGU_VOICE_GUIDE.md`). Storyboard: `storyboards_archive/ai_singularity.json`. Rules: `docs/TECH_SHORTS_PLAYBOOK.md` (bright frame 1, no black or fade frame in 0-3 s, English / Tenglish only on screen, sound on beats only, one alarm).
 
@@ -77,3 +77,17 @@ python scripts/qa_video.py out/final_video_vertical.mp4
 ```
 
 QA must show no `hook` error (frame 1 luma ≈ 150 in the preview) and no `sound` error (one alarm, sounds on beats only). Look at frame 0 at full size before sending.
+
+## v2: cut-out scenes (`pro_cutout_stage`, `engines/remotion/src/pro/CutoutStage.tsx`)
+
+Layered stage: real cut-outs (rembg isnet + white sticker outline, `assets/cutouts/sing_*.png`), per-layer keyframes `keys[{t,x,y,s,r,o}]` with eased moves, depth blur and parallax (`z`), glow + pulse rings, ghost trails, text placed BEHIND a subject by `order`, animated meters, flash and shake on beats.
+
+| Scene | What happens |
+|---|---|
+| s01 hook (0-5.8 s) | Bright sky rays, "AI / SINGULARITY?" behind a real man and a golden retriever from frame 1. A glowing brain lifts off the man's head and flies to the dog with a ghost trail; the MAN TELIVI meter drops 92 → 31, DOG TELIVI climbs 18 → 99. On "ఎక్కువ బలం" the dog grows (flash + shake, STRONGER). Man: "SIT!", dog: "NO.", the man shrinks. |
+| s03 same story | Navy grid, "AI SINGULARITY", the brain zooms in and swells with cyan rings over a small man. |
+| s05a Musk | "SINGULARITY" behind Musk's cut-out; his two real posts pop in as quote cards with date labels. |
+| s05b Altman | Same layout on blue with the a16z quote. |
+| s08 SUPER AI | Purple rays, the brain glows gold and pulses between "SUPER" and "AI" (flash + shake). |
+| s12 ants | Real weaver-ant macro cut-out under "WE = ANTS", a row of tiny people marching below. |
+| s15 loop | Big happy golden retriever with the glowing brain on its head, the small man labelled "YOU?", "WHO'S THE DOG?". |

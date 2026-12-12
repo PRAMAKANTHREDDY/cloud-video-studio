@@ -5,6 +5,7 @@ import { ProAppFlow, ProBenchmark, ProPaperDiorama, ProPixel, ProStudioWhite, Pr
 import { ProVoxIsotype, ProVoxLine, ProVoxRank, ProVoxReceipt, ProVoxStack, ProVoxStrike } from "./VoxDesk";
 import { ProVoxFlagmap, ProVoxStage } from "./VoxStage";
 import { ProPostStack } from "./PostStack";
+import { ProCutoutStage } from "./CutoutStage";
 import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberStack, ProParticleNetwork } from "./StudioStyles2";
 
 /**
@@ -50,4 +51,6 @@ export const STUDIO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_vox_flagmap: withSkip(ProVoxFlagmap),
   // real social posts as brand-free cards (AI singularity Short, Dec 2026)
   pro_post_stack: withSkip(ProPostStack),
+  // layered cut-out motion stage: real cut-outs, keyframes, depth, text behind subject, meters
+  pro_cutout_stage: withSkip(ProCutoutStage),
 };

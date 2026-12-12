@@ -130,62 +130,260 @@
   {
    "id": "s01_hook",
    "engine": "remotion",
-   "type": "pro_cold_open",
-   "durationSec": 3.2,
+   "type": "pro_cutout_stage",
+   "durationSec": 5.8,
    "anchorText": "మీ కుక్కకు",
    "transition": "cut",
+   "beat": true,
    "props": {
-    "image": "assets/images/singularity_hook_dog_robot.png",
-    "title": "AI",
-    "title2": "SINGULARITY?",
-    "scale": 0.8,
-    "focusY": 60,
-    "skipIntroSec": 0.8
-   },
-   "beat": true
-  },
-  {
-   "id": "s02_sit",
-   "engine": "remotion",
-   "type": "pro_text_match_cut",
-   "durationSec": 2.6,
-   "anchorText": "అది మీ మాట",
-   "transition": "cut",
-   "props": {
-    "mode": "morph",
-    "from": {
-     "text": "SIT!",
-     "bg": "#FDE68A",
-     "kicker": "YOU:",
-     "color": "#0F172A"
+    "bg": {
+     "colors": [
+      "#0EA5E9",
+      "#BAE6FD"
+     ],
+     "rays": "rgba(255,255,255,0.55)",
+     "raysY": 62,
+     "spot": "rgba(255,255,255,0.55)",
+     "spotY": 60
     },
-    "to": {
-     "text": "SIT?",
-     "bg": "ink",
-     "kicker": "SMARTER DOG:",
-     "color": "#FACC15"
-    },
-    "matchAtSec": 0.9,
-    "matchSec": 0.45
+    "flashAt": [
+     2.45
+    ],
+    "shakeAt": [
+     2.45
+    ],
+    "texts": [
+     {
+      "text": "AI",
+      "x": 0.5,
+      "y": 0.105,
+      "size": 190,
+      "color": "#FACC15",
+      "stroke": 10,
+      "order": 5,
+      "in": "none"
+     },
+     {
+      "text": "SINGULARITY?",
+      "x": 0.5,
+      "y": 0.2,
+      "size": 168,
+      "color": "#FFFFFF",
+      "stroke": 10,
+      "order": 5,
+      "in": "none"
+     },
+     {
+      "text": "STRONGER",
+      "x": 0.74,
+      "y": 0.5,
+      "size": 70,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "rotate": -4,
+      "at": 2.5,
+      "order": 1100,
+      "keys": [
+       {
+        "t": 3.7,
+        "o": 0
+       }
+      ]
+     },
+     {
+      "text": "SIT!",
+      "x": 0.28,
+      "y": 0.47,
+      "size": 90,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "rotate": -5,
+      "at": 3.7,
+      "order": 1100
+     },
+     {
+      "text": "NO.",
+      "x": 0.56,
+      "y": 0.53,
+      "size": 110,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "rotate": 5,
+      "at": 4.6,
+      "order": 1100
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.29,
+      "y": 0.66,
+      "h": 0.5,
+      "in": "none",
+      "order": 20,
+      "keys": [
+       {
+        "t": 4.9,
+        "s": 0.86
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_dog.png",
+      "x": 0.72,
+      "y": 0.75,
+      "h": 0.33,
+      "in": "none",
+      "order": 30,
+      "float": 5,
+      "keys": [
+       {
+        "t": 2.45,
+        "s": 1.3,
+        "y": 0.7,
+        "x": 0.7
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.29,
+      "y": 0.415,
+      "h": 0.085,
+      "in": "none",
+      "order": 40,
+      "glow": "#22D3EE",
+      "glowPulse": true,
+      "rings": "#22D3EE",
+      "trail": 6,
+      "keys": [
+       {
+        "t": 0.75,
+        "y": 0.39,
+        "s": 1.15
+       },
+       {
+        "t": 1.7,
+        "x": 0.73,
+        "y": 0.5,
+        "s": 1.5
+       },
+       {
+        "t": 2.45,
+        "y": 0.42
+       }
+      ]
+     }
+    ],
+    "meters": [
+     {
+      "label": "MAN TELIVI",
+      "x": 0.27,
+      "y": 0.27,
+      "w": 0.4,
+      "from": 92,
+      "to": 31,
+      "at": 1.0,
+      "dur": 1.0,
+      "color": "#F97316"
+     },
+     {
+      "label": "DOG TELIVI",
+      "x": 0.73,
+      "y": 0.27,
+      "w": 0.4,
+      "from": 18,
+      "to": 99,
+      "at": 1.0,
+      "dur": 1.0,
+      "color": "#22D3EE"
+     }
+    ]
    }
   },
   {
    "id": "s03_singularity",
    "engine": "remotion",
-   "type": "pro_keynote_glow",
+   "type": "pro_cutout_stage",
    "durationSec": 3.0,
    "anchorText": "సేమ్ ఇదే",
    "transition": "cut",
+   "beat": true,
    "props": {
-    "kicker": "SAME STORY. NOW WITH AI.",
-    "lines": [
-     "AI",
-     "SINGULARITY"
+    "bg": {
+     "colors": [
+      "#020617",
+      "#1E3A8A"
+     ],
+     "grid": true,
+     "spot": "rgba(34,211,238,0.35)",
+     "spotY": 42
+    },
+    "flashAt": [
+     0.0
     ],
-    "accent": "#22D3EE",
-    "accent2": "#3B82F6"
-   },
-   "beat": true
+    "texts": [
+     {
+      "text": "SAME STORY. NOW:",
+      "x": 0.5,
+      "y": 0.13,
+      "size": 60,
+      "color": "#94A3B8",
+      "font": "sans",
+      "tracking": 0.12,
+      "in": "rise",
+      "order": 1
+     },
+     {
+      "text": "AI",
+      "x": 0.5,
+      "y": 0.24,
+      "size": 230,
+      "color": "#22D3EE",
+      "order": 5,
+      "at": 0.1
+     },
+     {
+      "text": "SINGULARITY",
+      "x": 0.5,
+      "y": 0.36,
+      "size": 170,
+      "color": "#FFFFFF",
+      "order": 5,
+      "at": 0.25
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.5,
+      "y": 0.55,
+      "h": 0.2,
+      "in": "zoom",
+      "order": 30,
+      "glow": "#22D3EE",
+      "glowPulse": true,
+      "rings": "#22D3EE",
+      "keys": [
+       {
+        "t": 2.4,
+        "s": 1.35,
+        "y": 0.56
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.5,
+      "y": 0.86,
+      "h": 0.3,
+      "in": "rise",
+      "at": 0.3,
+      "order": 40,
+      "z": 0
+     }
+    ]
+   }
   },
   {
    "id": "s04_onx",
@@ -248,54 +446,168 @@
    }
   },
   {
-   "id": "s05_posts",
+   "id": "s05a_musk",
    "engine": "remotion",
-   "type": "pro_post_stack",
-   "durationSec": 5.2,
+   "type": "pro_cutout_stage",
+   "durationSec": 3.1,
    "anchorText": "కొంతమందైతే",
    "transition": "cut",
    "props": {
-    "kicker": "THEY SAID IT",
-    "highlight": [
-     "singularity"
+    "bg": {
+     "colors": [
+      "#F8FAFC",
+      "#CBD5E1"
+     ],
+     "dots": false,
+     "spot": "rgba(59,130,246,0.25)",
+     "spotY": 70
+    },
+    "texts": [
+     {
+      "text": "SINGULARITY",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 210,
+      "color": "#E2E8F0",
+      "stroke": 0,
+      "order": 5,
+      "in": "none",
+      "keys": [
+       {
+        "t": 3.0,
+        "x": 0.45
+       }
+      ]
+     },
+     {
+      "text": "“We have entered\nthe Singularity.”",
+      "x": 0.5,
+      "y": 0.2,
+      "size": 72,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.05,
+      "order": 1100,
+      "rotate": -1.5
+     },
+     {
+      "text": "ELON MUSK on X · 4 JAN 2026",
+      "x": 0.5,
+      "y": 0.315,
+      "size": 34,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "at": 0.25,
+      "order": 1101
+     },
+     {
+      "text": "“Welcome to the\nSingularity”",
+      "x": 0.5,
+      "y": 0.425,
+      "size": 78,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "at": 1.45,
+      "order": 1102,
+      "rotate": 1.5
+     },
+     {
+      "text": "ELON MUSK on X · 3 DEC 2026",
+      "x": 0.5,
+      "y": 0.54,
+      "size": 34,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "at": 1.6,
+      "order": 1103
+     }
     ],
-    "atSec": 0.1,
-    "gapSec": 1.05,
-    "source": "X posts by @elonmusk (4 Jan, 3 Dec 2026); a16z podcast (6 Dec 2026); Tim Pool Show (7 Dec 2026)",
-    "posts": [
+    "layers": [
      {
-      "name": "Elon Musk",
-      "handle": "@elonmusk",
-      "date": "4 Jan 2026",
-      "text": "We have entered the Singularity.",
-      "initials": "EM",
-      "color": "#111827"
+      "image": "assets/cutouts/sing_musk_alt_2011.png",
+      "x": 0.5,
+      "y": 0.8,
+      "h": 0.5,
+      "in": "rise",
+      "order": 20,
+      "keys": [
+       {
+        "t": 3.0,
+        "s": 1.05
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05b_altman",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 2.1,
+   "anchorText": "ఎంటర్ అయిపోయాం",
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#0EA5E9",
+      "#E0F2FE"
+     ],
+     "spot": "rgba(255,255,255,0.5)",
+     "spotY": 70
+    },
+    "texts": [
+     {
+      "text": "SINGULARITY",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 210,
+      "color": "rgba(255,255,255,0.55)",
+      "order": 5,
+      "in": "none"
      },
      {
-      "name": "Elon Musk",
-      "handle": "@elonmusk",
-      "date": "3 Dec 2026",
-      "text": "Welcome to the Singularity",
-      "initials": "EM",
-      "color": "#111827"
+      "text": "“we are on the eve\nof the singularity”",
+      "x": 0.5,
+      "y": 0.26,
+      "size": 72,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.05,
+      "order": 1100,
+      "rotate": -1.2
      },
      {
-      "name": "Sam Altman",
-      "handle": "OpenAI CEO · a16z podcast",
-      "date": "6 Dec 2026",
-      "text": "we are on the eve of the singularity.",
-      "initials": "SA",
-      "color": "#0EA5E9",
-      "kind": "podcast"
-     },
+      "text": "SAM ALTMAN · a16z PODCAST · 6 DEC 2026",
+      "x": 0.5,
+      "y": 0.375,
+      "size": 32,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "at": 0.25,
+      "order": 1101
+     }
+    ],
+    "layers": [
      {
-      "name": "Elon Musk",
-      "handle": "Tim Pool Show",
-      "date": "7 Dec 2026",
-      "text": "Yeah, we're in the singularity, yeah.",
-      "initials": "EM",
-      "color": "#111827",
-      "kind": "interview"
+      "image": "assets/cutouts/sing_altman.png",
+      "x": 0.5,
+      "y": 0.8,
+      "h": 0.42,
+      "in": "rise",
+      "order": 20,
+      "keys": [
+       {
+        "t": 2.0,
+        "s": 1.05
+       }
+      ]
      }
     ]
    }
@@ -362,19 +674,69 @@
   {
    "id": "s08_super",
    "engine": "remotion",
-   "type": "pro_keynote_glow",
+   "type": "pro_cutout_stage",
    "durationSec": 2.2,
    "anchorText": "అదే సూపర్",
    "transition": "cut",
+   "beat": true,
    "props": {
-    "lines": [
-     "SUPER",
-     "AI"
+    "bg": {
+     "colors": [
+      "#1E1B4B",
+      "#7C3AED"
+     ],
+     "rays": "rgba(250,204,21,0.25)",
+     "raysY": 52,
+     "spot": "rgba(250,204,21,0.35)",
+     "spotY": 52
+    },
+    "flashAt": [
+     0.0
     ],
-    "accent": "#FACC15",
-    "accent2": "#F97316"
-   },
-   "beat": true
+    "shakeAt": [
+     0.05
+    ],
+    "texts": [
+     {
+      "text": "SUPER",
+      "x": 0.5,
+      "y": 0.27,
+      "size": 250,
+      "color": "#FFFFFF",
+      "order": 5,
+      "in": "none"
+     },
+     {
+      "text": "AI",
+      "x": 0.5,
+      "y": 0.77,
+      "size": 300,
+      "color": "#FACC15",
+      "order": 50,
+      "at": 0.15,
+      "stroke": 8
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.5,
+      "y": 0.52,
+      "h": 0.26,
+      "in": "zoom",
+      "order": 30,
+      "glow": "#FACC15",
+      "glowPulse": true,
+      "rings": "#FACC15",
+      "keys": [
+       {
+        "t": 2.1,
+        "s": 1.15
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "s09_curve",
@@ -459,16 +821,211 @@
   {
    "id": "s12_ants",
    "engine": "remotion",
-   "type": "pro_split_reveal",
+   "type": "pro_cutout_stage",
    "durationSec": 4.4,
    "anchorText": "మనకు నేలపై",
    "transition": "cut",
    "props": {
-    "image": "assets/images/singularity_ants.png",
-    "kicker": "TO SUPER AI",
-    "title": "WE = ANTS",
-    "highlight": [
-     "ANTS"
+    "bg": {
+     "colors": [
+      "#1C1917",
+      "#B45309"
+     ],
+     "spot": "rgba(251,191,36,0.4)",
+     "spotY": 85
+    },
+    "texts": [
+     {
+      "text": "TO SUPER AI",
+      "x": 0.5,
+      "y": 0.1,
+      "size": 70,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "font": "sans",
+      "order": 1100,
+      "at": 0.1
+     },
+     {
+      "text": "WE",
+      "x": 0.5,
+      "y": 0.23,
+      "size": 260,
+      "color": "#FACC15",
+      "order": 5,
+      "at": 0.3
+     },
+     {
+      "text": "= ANTS",
+      "x": 0.5,
+      "y": 0.37,
+      "size": 220,
+      "color": "#FFFFFF",
+      "order": 5,
+      "at": 0.6
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_ant.png",
+      "x": 0.5,
+      "y": 0.64,
+      "h": 0.25,
+      "in": "left",
+      "at": 0.0,
+      "order": 20,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.56,
+        "s": 1.08
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.06,
+      "y": 0.9,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.12
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.16999999999999998,
+      "y": 0.912,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.22999999999999998
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.28,
+      "y": 0.9,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.34
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.39,
+      "y": 0.912,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.45
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.5,
+      "y": 0.9,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.56
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.6100000000000001,
+      "y": 0.912,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.6700000000000002
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.72,
+      "y": 0.9,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.78
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.8300000000000001,
+      "y": 0.912,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 0.8900000000000001
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.94,
+      "y": 0.9,
+      "h": 0.07,
+      "in": "none",
+      "float": 2,
+      "shadow": false,
+      "order": 25,
+      "keys": [
+       {
+        "t": 4.3,
+        "x": 1.0
+       }
+      ]
+     }
     ]
    }
   },
@@ -520,19 +1077,92 @@
   {
    "id": "s15_loop",
    "engine": "remotion",
-   "type": "pro_cold_open",
+   "type": "pro_cutout_stage",
    "durationSec": 2.6,
    "anchorText": "ఇంతకీ",
    "transition": "cut",
+   "beat": true,
    "props": {
-    "image": "assets/images/singularity_hook_dog_robot.png",
-    "title": "SO... WHO'S",
-    "title2": "THE DOG?",
-    "scale": 0.8,
-    "focusY": 60,
-    "skipIntroSec": 0.4
-   },
-   "beat": true
+    "bg": {
+     "colors": [
+      "#0EA5E9",
+      "#BAE6FD"
+     ],
+     "rays": "rgba(255,255,255,0.55)",
+     "raysY": 62,
+     "spot": "rgba(255,255,255,0.55)",
+     "spotY": 60
+    },
+    "texts": [
+     {
+      "text": "WHO'S",
+      "x": 0.5,
+      "y": 0.12,
+      "size": 200,
+      "color": "#FFFFFF",
+      "stroke": 10,
+      "order": 5,
+      "in": "none"
+     },
+     {
+      "text": "THE DOG?",
+      "x": 0.5,
+      "y": 0.25,
+      "size": 200,
+      "color": "#FACC15",
+      "stroke": 10,
+      "order": 5,
+      "at": 0.2
+     },
+     {
+      "text": "YOU?",
+      "x": 0.25,
+      "y": 0.665,
+      "size": 90,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "rotate": -6,
+      "at": 1.2,
+      "order": 1100
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_dog2.png",
+      "x": 0.6,
+      "y": 0.6,
+      "h": 0.5,
+      "in": "none",
+      "order": 20,
+      "keys": [
+       {
+        "t": 2.5,
+        "s": 1.06
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.62,
+      "y": 0.33,
+      "h": 0.08,
+      "in": "none",
+      "order": 25,
+      "glow": "#22D3EE",
+      "glowPulse": true,
+      "rings": "#22D3EE"
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.25,
+      "y": 0.83,
+      "h": 0.24,
+      "in": "rise",
+      "at": 0.5,
+      "order": 30
+     }
+    ]
+   }
   }
  ]
 }
