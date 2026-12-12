@@ -1,0 +1,78 @@
+{
+ "groups": [
+  {
+   "name": "1. He Jiankui (real photo)",
+   "items": [
+    {
+     "id": "J",
+     "label": "He Jiankui",
+     "query": "He Jiankui",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "2. Embryos / IVF (real micrographs)",
+   "items": [
+    {
+     "id": "E",
+     "label": "human embryo blastocyst microscope",
+     "query": "human embryo blastocyst microscope",
+     "count": 4
+    },
+    {
+     "id": "I",
+     "label": "ICSI intracytoplasmic sperm injection",
+     "query": "ICSI intracytoplasmic sperm injection",
+     "count": 4
+    },
+    {
+     "id": "C",
+     "label": "8-cell embryo",
+     "query": "8-cell embryo",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "3. Lab + DNA",
+   "items": [
+    {
+     "id": "L",
+     "label": "IVF laboratory embryologist",
+     "query": "IVF laboratory embryologist",
+     "count": 4
+    },
+    {
+     "id": "D",
+     "label": "DNA double helix model",
+     "query": "DNA double helix model",
+     "count": 4
+    },
+    {
+     "id": "P",
+     "label": "pipette petri dish laboratory",
+     "query": "pipette petri dish laboratory",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "4. Babies",
+   "items": [
+    {
+     "id": "B",
+     "label": "newborn baby sleeping",
+     "query": "newborn baby sleeping",
+     "count": 4
+    },
+    {
+     "id": "N",
+     "label": "baby smiling portrait",
+     "query": "baby smiling portrait",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}
