@@ -1,0 +1,21 @@
+{
+ "voice": "Charon",
+ "temperature": 0.85,
+ "segments": [
+  "నిప్పు తర్వాత మనిషి సృష్టించిన అత్యంత గొప్ప ఆవిష్కరణ… చక్రం!",
+  "ఆ ఒక్క సృష్టితో మనిషి జీవన విధానం పూర్తిగా మారిపోయింది.",
+  "కానీ ఇప్పుడు… మనిషి చరిత్రలో అలాంటి మరో అతిపెద్ద మలుపు వచ్చింది — అదే ఏఐ!",
+  "మనకు నచ్చినా నచ్చకపోయినా, ఏఐ ఎక్స్పెక్ట్ చేసినదానికంటే చాలా ఫాస్ట్‌గా డెవలప్ అవుతోంది.",
+  "ఇది మంచికా లేదా మన కీడుకా అన్న విషయం… దాన్ని డెవలప్ చేస్తున్నవారికే క్లారిటీ లేదు.",
+  "కానీ రాబోయే ఐదు నుంచి పది సంవత్సరాల్లో మీరు ఎప్పుడూ ఊహించలేని కొత్త మార్పులు, ఆవిష్కరణలు చూడబోతున్నారు.",
+  "అందులో చాలా మార్పులు… ఇప్పటికే జరుగుతున్నాయి.",
+  "మీకు కనిపించట్లేదు అంతే.",
+  "మరి ఆ మార్పుకు… మనం సిద్ధంగా ఉన్నామా?"
+ ],
+ "timeoutSec": 150,
+ "single": true,
+ "takes": [
+  0.6
+ ],
+ "style": "Read this as a calm, serious documentary narrator in natural spoken Telangana Telugu. Keep one steady, even pitch and the same medium pace from the first line to the last. Neutral and grounded: no excitement, no sadness, no dramatic rises or drops, no whispering, no husky or breathy voice. Clear, natural and confident, like a thoughtful person explaining something important. Leave a short pause between paragraphs:"
+}

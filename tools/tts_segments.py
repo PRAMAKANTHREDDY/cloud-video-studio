@@ -22,6 +22,11 @@ def main(spec_path: str) -> int:
     cfg = {"voice": spec.get("voice", "Charon"), "temperature": spec.get("temperature", 0.85)}
     if spec.get("style"):
         cfg["style"] = spec["style"]
+    limit = int(spec.get("timeoutSec", 90))
+
+    def _t(*_):
+        raise TimeoutError(f"TTS call took longer than {limit} s")
+    signal.signal(signal.SIGALRM, _t)
     if spec.get("single"):
         # One call for the whole script so pitch and tone stay the same across lines; split later on pauses.
         text = "\n\n".join(spec["segments"])
@@ -29,9 +34,12 @@ def main(spec_path: str) -> int:
             c = dict(cfg, temperature=temp)
             for attempt in range(4):
                 try:
+                    signal.alarm(limit)
                     parts = synthesize_gemini_tts(text, c, out / f"_raw_take{k}")
+                    signal.alarm(0)
                     break
                 except Exception as exc:  # noqa: BLE001
+                    signal.alarm(0)
                     print(f"take {k} attempt {attempt + 1} failed: {exc}", flush=True)
                     time.sleep(20 * (attempt + 1))
             else:
