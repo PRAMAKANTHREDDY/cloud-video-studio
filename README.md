@@ -2,6 +2,8 @@
 
 A **zero-laptop-load**, clip-level parallel video rendering pipeline built for GitHub Actions. Edit `storyboard.json` locally on an 8 GB non-GPU laptop, push to GitHub, and let up to 20 concurrent cloud runners render every scene in parallel, cache unchanged clips automatically, stitch transitions + auto-ducked audio + animated captions, and deliver `final_video.mp4`, a 5-second QA `contact_sheet.jpg`, and thumbnails.
 
+> **Channel rules for new Shorts:** `docs/TECH_SHORTS_PLAYBOOK.md` (tech focus, payoff-first bright hook, English/Tenglish keyword captions, sound on key beats only, one alarm max, premium motion craft bar).
+
 ## Engines Included
 
 | Engine | Best For | Cloud Execution |
@@ -16,7 +18,7 @@ A **zero-laptop-load**, clip-level parallel video rendering pipeline built for G
 - **Per-Clip SHA256 Caching (`actions/cache@v4`)**: Re-editing 1 scene out of 15 only re-renders that 1 clip; the other 14 restore in seconds.
 - **Dual Format Support (`16:9` & `9:16`)**: Trigger `landscape` (1920×1080), `vertical` (1080×1920 Shorts/Reels), or `both` from GitHub Actions `workflow_dispatch`.
 - **Optional CI Voiceover + Word-Level Captions**: Auto-generate voiceover with **Edge-TTS** (English, Telugu, Hindi, 100+ voices) and extract word-level timestamps with **faster-whisper** to render kinetic karaoke `.ass` subtitles.
-- **Smooth `xfade` Transitions + Auto-Paired SFX**: Supports `fade`, `fadeblack`, `wipeleft`, `slideleft`, `smoothleft`, `zoomin`, `dissolve`, or `cut`.
+- **Smooth `xfade` Transitions + Key-Beat SFX**: Supports `fade`, `fadeblack`, `wipeleft`, `slideleft`, `smoothleft`, `zoomin`, `dissolve`, or `cut` (no fade/black in a Short's first 3 s). Sounds play only on scenes marked `"beat": true`, from a pleasant or intense palette, with at most one alarm per video.
 - **Broadcast Audio Mastering**: Automatic music **sidechain auto-ducking** under voiceover + YouTube `-14 LUFS` `loudnorm`.
 - **5-Second Visual QA Contact Sheet**: Inspect every scene frame + audio waveform in `contact_sheet.jpg` before downloading the full MP4.
 - **Pre-Baked Docker Image (`docker/Dockerfile.render`)**: Optional GHCR workflow cuts Remotion/Map runner setup down to ~15 seconds.

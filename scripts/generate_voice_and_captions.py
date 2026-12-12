@@ -723,7 +723,7 @@ def main() -> int:
 
     cap_cfg = meta.get("captions") or {}
     caption_mode = str(cap_cfg.get("mode", "script")).lower()
-    script_captions = bool(cap_cfg.get("enabled")) and caption_mode == "script"
+    script_captions = bool(cap_cfg.get("enabled")) and caption_mode in ("script", "keywords")
     if script_captions and voice_path and voice_path.exists():
         # Telugu-safe captions: exact script text, timed to the voice (no Whisper transcription).
         cmd = [

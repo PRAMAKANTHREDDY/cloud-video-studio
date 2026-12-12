@@ -8,6 +8,10 @@ Automatic QA for a finished video. Catches the recurring problems BEFORE you upl
   loudness   integrated loudness far from YouTube's -14 LUFS
   duration   Shorts longer than YouTube's 3 min limit
   captions   captions were enabled but no caption file was burned
+  hook       first 3 s (tech-channel rules): first frame bright, no black / dark / fade frame,
+             checked on EVERY frame (the SpaceX Short had one black frame at 2.9 s that the
+             0.25 s blackdetect above cannot see)
+  sound      with out/_sound/sound_cues.json: at most one alarm, sound not on every cut
 
 Only needs ffmpeg + Python stdlib. Writes a JSON report and a readable summary; exits 1 with
 --strict when any ERROR is found (CI uses this to stop bad videos from being "finished").
@@ -57,6 +61,42 @@ def frame_flatness(video: Path, t: float, w: int = 96) -> tuple[float, float]:
     return near / len(raw), sum(raw) / len(raw)
 
 
+def frame_lumas(video: Path, seconds: float) -> list[tuple[float, float]]:
+    """(time, mean luma 0-255) for every frame in the first `seconds`."""
+    err = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-t", f"{seconds + 0.05:.2f}", "-i", str(video), "-an",
+         "-vf", "scale=72:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    times = [float(x) for x in re.findall(r"pts_time:([\d.]+)", err)]
+    vals = [float(x) for x in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", err)]
+    return [(t, v) for t, v in zip(times, vals) if t <= seconds + 1e-3]
+
+
+def hook_issues(video: Path, seconds: float = 3.0, first_min: float = 70.0, first_warn: float = 95.0,
+                black_max: float = 28.0) -> list[tuple[str, str, str, float | None]]:
+    """The first 3 s decide the swipe (SpaceX: 55% swiped away). Frame 1 must be bright and no frame
+    in the window may be black, near black or a fade dip."""
+    out: list[tuple[str, str, str, float | None]] = []
+    lum = frame_lumas(video, seconds)
+    if not lum:
+        return [("WARN", "hook", "Could not read the first frames", None)]
+    t0, y0 = lum[0]
+    if y0 < first_min:
+        out.append(("ERROR", "hook", f"First frame is dark (luma {y0:.0f}/255, need >= {first_min:.0f}). Open on a bright, full picture with the payoff on it", t0))
+    elif y0 < first_warn:
+        out.append(("WARN", "hook", f"First frame is dim (luma {y0:.0f}/255); brighter stops more thumbs (>= {first_warn:.0f})", t0))
+    blacks = [(t, y) for t, y in lum if y < black_max]
+    if blacks:
+        out.append(("ERROR", "hook", f"{len(blacks)} black / near-black frame(s) in the first {seconds:.0f}s (first at {blacks[0][0]:.2f}s, luma {blacks[0][1]:.0f}). Use a hard cut, never a dip to black", blacks[0][0]))
+    srt = sorted(y for _, y in lum)
+    med = srt[len(srt) // 2]
+    dips = [(t, y) for t, y in lum if y >= black_max and y < 0.45 * med and y < 60]
+    if dips:
+        out.append(("ERROR", "hook", f"Fade / dark dip in the first {seconds:.0f}s at {dips[0][0]:.2f}s (luma {dips[0][1]:.0f} vs median {med:.0f})", dips[0][0]))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True)
@@ -66,6 +106,8 @@ def main() -> int:
     ap.add_argument("--report", default="")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--freeze-sec", type=float, default=0.9)
+    ap.add_argument("--hook-sec", type=float, default=3.0, help="window checked frame by frame for dark / black / fade frames")
+    ap.add_argument("--sound-cues", default="", help="sound_cues.json from sound_design.py (default: <video dir>/_sound/sound_cues.json)")
     args = ap.parse_args()
 
     video = Path(args.video)
@@ -144,6 +186,20 @@ def main() -> int:
         meta = (json.loads(Path(args.storyboard).read_text(encoding="utf-8")).get("meta") or {})
         if (meta.get("captions") or {}).get("burn") and not (args.captions and Path(args.captions).exists()):
             add("ERROR", "captions", "Captions are enabled in the storyboard but no caption file was produced")
+
+    # 7: hook — first frame bright, no black / fade frame in the first 3 s (every frame)
+    for lvl, kind, msg, at in hook_issues(video, args.hook_sec):
+        add(lvl, kind, msg, at, scene_at(at) if at is not None else None)
+
+    # 8: sound rules (key beats only, one alarm max)
+    cues_path = Path(args.sound_cues) if args.sound_cues else video.parent / "_sound" / "sound_cues.json"
+    if cues_path.exists():
+        sc = json.loads(cues_path.read_text(encoding="utf-8"))
+        if int(sc.get("alerts", 0)) > 1:
+            add("ERROR", "sound", f"{sc['alerts']} alarm/alert sounds; use at most one per video")
+        cuts, on = int(sc.get("cuts", 0)), int(sc.get("cutsWithSound", 0))
+        if cuts >= 6 and on > 0.5 * cuts:
+            add("WARN", "sound", f"{on}/{cuts} slide changes have a sound; keep sounds for the key beats only")
 
     errors = [i for i in issues if i["level"] == "ERROR"]
     report = {"video": str(video), "duration": duration, "width": width, "height": height, "errors": len(errors), "warnings": len(issues) - len(errors), "issues": issues}

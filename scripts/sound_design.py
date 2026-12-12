@@ -14,9 +14,25 @@ Situation-aware sound design (no copyrighted audio, only ffmpeg).
    Events closer than 0.35s are thinned so it never gets busy, and each effect has 2-3
    variations so nothing repeats identically.
 
+3. KEY BEATS ONLY (tech-channel rules, docs/TECH_SHORTS_PLAYBOOK.md). A plain slide change is
+   silent. A cut gets a sound only when the incoming scene has `"beat": true` (or a flash/glitch
+   transition). Mark 3-6 beats in a 45 s Short: the hook, the big number, the twist, the payoff.
+
+4. CURATED PALETTES picked by topic mood. Every logical cue (whoosh, hit, boom, riser, pop, ding ...)
+   is played through a palette:
+     pleasant  soft swells, clean risers, subtle clicks, glass chimes (explainers, wow facts, products)
+     intense   sub drops, slams, tension risers (danger, collapse, war, scams, twists)
+     auto      per scene: tension / heartbeat moods -> intense, everything else -> pleasant (default)
+   Per scene override: `"sfxPalette": "pleasant" | "intense"`.
+
+5. ONE ALARM MAX. `alarm` (or any alert/siren cue) plays at most once per video; extra ones are
+   dropped and reported. The validator (R18) fails a storyboard that asks for more.
+
 Called by engines/ffmpeg/stitch_final.py when `meta.sound` is present:
   "sound": { "music": "auto" | "path/to/royalty_free.mp3" | "none", "musicDb": -15,
-             "sfx": true, "sfxLevel": 1.0 }
+             "sfx": true, "sfxLevel": 1.0, "palette": "auto" | "pleasant" | "intense",
+             "cutSfx": "beats" | "all" }
+Writes <work>/sound_cues.json (every cue with its time) so qa_video.py can check the sound rules.
 
 CLI test:  python3 scripts/sound_design.py --storyboard sb.json --timeline out/x.timeline.json --out-dir out/sound
 """
@@ -87,14 +103,81 @@ SFX_RECIPES: dict[str, list[tuple[float, str, str]]] = {
     "notify": [
         (0.5, "0.4*sin(2*PI*1568*t)*exp(-9*t)*lt(t,0.18)+0.4*sin(2*PI*2093*(t-0.16))*exp(-8*(t-0.16))*gte(t,0.16)", "aecho=0.5:0.3:60:0.15"),
     ],
+    # ---- curated PLEASANT palette: soft, clean, premium (tech explainers, wow facts) ----
+    # soft airy swell into a key slide (replaces the whoosh)
+    "swell": [
+        (0.9, "(0.22*sin(2*PI*440*t)+0.16*sin(2*PI*659.25*t)+0.10*sin(2*PI*880*t)+0.22*(random(0)*2-1))*sin(PI*min(t/0.62,1)/2)^2*(1-gte(t,0.62)*(t-0.62)/0.28)", "lowpass=f=2600,highpass=f=220,aecho=0.6:0.5:110|190:0.3|0.18"),
+        (0.8, "(0.22*sin(2*PI*392*t)+0.16*sin(2*PI*587.33*t)+0.20*(random(0)*2-1))*sin(PI*min(t/0.55,1)/2)^2*(1-gte(t,0.55)*(t-0.55)/0.25)", "lowpass=f=2400,highpass=f=220,aecho=0.6:0.5:110|190:0.3|0.18"),
+    ],
+    # clean riser: a pure glide with a little air, no harsh noise
+    "softriser": [
+        (1.1, "0.32*sin(2*PI*(330*t+190*t*t))*(t/1.1)^2+0.12*(random(0)*2-1)*(t/1.1)^3", "lowpass=f=3600,highpass=f=240,aecho=0.5:0.4:90:0.25"),
+    ],
+    # subtle UI click for word pops and list items
+    "click": [
+        (0.05, "0.55*sin(2*PI*1750*t)*exp(-170*t)+0.18*(random(0)*2-1)*exp(-420*t)", "highpass=f=700,lowpass=f=9000"),
+        (0.05, "0.55*sin(2*PI*2050*t)*exp(-180*t)+0.18*(random(0)*2-1)*exp(-420*t)", "highpass=f=700,lowpass=f=9000"),
+    ],
+    # glass chime when a number or fact lands
+    "chime": [
+        (1.3, "0.28*sin(2*PI*1046.5*t)*exp(-3.2*t)+0.2*sin(2*PI*1568*(t-0.08))*exp(-3.2*(t-0.08))*gte(t,0.08)+0.06*sin(2*PI*3136*t)*exp(-6*t)", "aecho=0.6:0.45:120|210:0.3|0.18"),
+    ],
+    # warm, round thump (no crack) for a clean beat
+    "softhit": [
+        (0.7, "0.75*sin(2*PI*(92*t-34*t*t))*exp(-8*t)+0.08*(random(0)*2-1)*exp(-60*t)", "lowpass=f=1400,aecho=0.6:0.4:90:0.22"),
+    ],
+    # very soft air pass (only for designed whip/slide moves on a beat)
+    "airwhoosh": [
+        (0.5, "(random(0)*2-1)*sin(PI*t/0.5)^3", "lowpass=f=1500,highpass=f=200,volume=1.2"),
+    ],
+    # ---- curated INTENSE palette: dramatic topics (danger, twist, collapse) ----
+    "subdrop": [
+        (1.6, "0.95*sin(2*PI*(32*t+19.3*(1-exp(-3*t))))*exp(-1.7*t)+0.25*(random(0)*2-1)*exp(-40*t)", "lowpass=f=900,aecho=0.7:0.5:140:0.25"),
+    ],
+    "slam": [
+        (0.9, "0.9*sin(2*PI*(62*t-22*t*t))*exp(-6*t)+0.4*(random(0)*2-1)*exp(-32*t)+0.12*sin(2*PI*1870*t)*exp(-11*t)", "lowpass=f=5200,aecho=0.7:0.5:70:0.25"),
+    ],
+    "tensionriser": [
+        (1.4, "0.38*sin(2*PI*(110*t+300*t*t))*(t/1.4)^2+0.3*(random(0)*2-1)*(t/1.4)^3+0.22*sin(2*PI*55*t)*(t/1.4)", "highpass=f=60,lowpass=f=6500"),
+    ],
+    # ALERT: two-tone alarm. At most ONCE per video (enforced in plan_cues + validator R18).
+    "alarm": [
+        (1.0, "0.32*sin(2*PI*880*t)*lt(mod(t,0.5),0.25)+0.32*sin(2*PI*660*t)*gte(mod(t,0.5),0.25)", "highpass=f=300,lowpass=f=3500,afade=t=out:st=0.7:d=0.3"),
+    ],
     "glitch": [
         (0.35, "(random(0)*2-1)*gt(sin(2*PI*31*t),0.2)*exp(-4*t)+0.4*sin(2*PI*880*t)*gt(sin(2*PI*13*t),0.6)", "highpass=f=300,volume=0.9"),
     ],
 }
 
 # default loudness of each effect (linear gain before the global sfxLevel)
-SFX_GAIN = {"whoosh": 0.42, "hit": 0.55, "boom": 0.6, "riser": 0.34, "pop": 0.32, "tick": 0.25, "ding": 0.3, "shutter": 0.3, "scribble": 0.28, "glitch": 0.35, "ring": 0.45, "hangup": 0.4, "heartbeat": 0.6, "notify": 0.35}
+SFX_GAIN = {"swell": 0.34, "softriser": 0.3, "click": 0.2, "chime": 0.26, "softhit": 0.45, "airwhoosh": 0.22,
+            "subdrop": 0.62, "slam": 0.55, "tensionriser": 0.36, "alarm": 0.3,
+            "whoosh": 0.42, "hit": 0.55, "boom": 0.6, "riser": 0.34, "pop": 0.32, "tick": 0.25, "ding": 0.3, "shutter": 0.3, "scribble": 0.28, "glitch": 0.35, "ring": 0.45, "hangup": 0.4, "heartbeat": 0.6, "notify": 0.35}
 
+
+# Logical cue -> recipe, per palette. Templates ask for logical cues ("hit", "pop" ...); the palette
+# decides how they sound. Anything not listed plays as itself.
+PALETTES: dict[str, dict[str, str]] = {
+    "pleasant": {"beat": "swell", "whoosh": "airwhoosh", "hit": "softhit", "boom": "chime", "riser": "softriser", "pop": "click",
+                 "tick": "click", "ding": "chime", "bell": "chime", "glitch": "click", "shutter": "click", "notify": "chime"},
+    "intense": {"beat": "slam", "whoosh": "whoosh", "hit": "slam", "boom": "subdrop", "riser": "tensionriser", "pop": "pop",
+                "tick": "tick", "ding": "ding"},
+}
+INTENSE_MOODS = {"tension", "heartbeat"}
+# recipes that build up to their peak: start them early so the peak lands on the cue time
+PEAK_OFFSET = {"swell": 0.6}
+# alert / alarm style sounds: at most ONE per video (the user found 3 alarms in one Short irritating)
+ALERT_CUES = {"alarm", "siren", "alert"}
+MAX_ALERTS = 1
+# small, frequent "detail" cues; everything else is a KEY-BEAT cue
+DETAIL_CUES = {"tick", "pop", "click", "scribble", "shutter"}
+
+
+def palette_for(scene: dict[str, Any], mood: str, default: str) -> str:
+    p = str(scene.get("sfxPalette") or (scene.get("props") or {}).get("sfxPalette") or default or "auto").lower()
+    if p in PALETTES:
+        return p
+    return "intense" if mood in INTENSE_MOODS else "pleasant"
 
 def ff(args: list[str]) -> None:
     proc = subprocess.run(["ffmpeg", "-y", "-v", "error", "-nostdin", *args], capture_output=True, text=True, stdin=subprocess.DEVNULL)
@@ -252,24 +335,33 @@ def build_music(scenes: list[dict[str, Any]], starts: list[float], total: float,
     return out
 
 
-def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[float], fps: int) -> list[tuple[str, float, float]]:
-    cues: list[tuple[str, float, float]] = []  # (name, time, gain-multiplier)
+def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[float], fps: int,
+              cfg: dict[str, Any] | None = None, report: dict[str, Any] | None = None) -> list[tuple[str, float, float]]:
+    cfg = cfg or {}
+    raw: list[tuple[str, float, float, int]] = []  # (logical name, time, gain-multiplier, scene index)
     moods = scene_moods(scenes)
+    every_cut = str(cfg.get("cutSfx", "beats")).lower() == "all"
+    cur = [0]
 
     def add(name: str, t: float, g: float = 1.0) -> None:
         if t >= 0:
-            cues.append((name, t, g))
+            raw.append((name, t, g, cur[0]))
 
     for i, s in enumerate(scenes):
+        cur[0] = i
         t0, d = starts[i], durs[i]
         typ = str(s.get("type", ""))
         tr = str(s.get("transition", "cut") or "cut").lower()
         props = s.get("props") or {}
-        if i > 0:
+        # KEY BEATS ONLY: a slide change is silent unless the incoming scene is marked "beat": true
+        # (flash / glitch transitions are impact moments by design and count as beats).
+        if i > 0 and (every_cut or s.get("beat") or tr in {"flash", "glitch"}):
             if tr.startswith("whip") or tr.startswith("smooth") or tr.startswith("slide") or tr in {"wipeleft", "wiperight", "hblur", "blur"}:
                 add("whoosh", t0 - 0.18)
             elif tr in {"flash", "fadewhite", "glitch", "pixelize"}:
                 add("hit", t0, 0.9)
+            else:  # a hard cut on a beat: pleasant = soft swell that peaks on the cut, intense = slam
+                add("beat", t0, 0.9)
         # rising into a reveal from a different mood
         if i > 0 and moods[i] in ("reveal", "proud") and moods[i - 1] not in ("reveal", "proud"):
             add("riser", t0 - 1.6, 0.8)   # rises, then the music drops out for 0.5 s ...
@@ -446,15 +538,41 @@ def plan_cues(scenes: list[dict[str, Any]], starts: list[float], durs: list[floa
             if isinstance(c, dict) and c.get("name") in SFX_RECIPES:
                 add(str(c["name"]), t0 + float(c.get("at", 0)), float(c.get("gain", 1.0)))
 
+    # A slide change that is NOT a key beat stays silent: drop template entrance sounds that sit on
+    # the cut of a non-beat scene (small detail cues such as ticks / pops later in the shot stay).
+    if not every_cut:
+        silent_cuts = [starts[i] for i in range(1, len(scenes)) if not scenes[i].get("beat")
+                       and str(scenes[i].get("transition", "cut") or "cut").lower() not in {"flash", "glitch"}]
+        raw = [c for c in raw if c[0] in DETAIL_CUES or c[0] in ALERT_CUES or c[3] == 0
+               or not any(-0.3 <= c[1] - sc <= 0.3 for sc in silent_cuts)]
+
+    # ONE ALARM MAX: keep the first alert-type cue, drop the rest (and say so)
+    alerts = [c for c in sorted(raw, key=lambda c: c[1]) if c[0] in ALERT_CUES]
+    dropped = alerts[MAX_ALERTS:]
+    for c in dropped:
+        raw.remove(c)
+        print(f"[sound] dropped extra alert '{c[0]}' at {c[1]:.2f}s (max {MAX_ALERTS} alarm per video)")
+    # palette: logical cue -> curated recipe, chosen by the scene's mood / topic
+    default_pal = str(cfg.get("palette", "auto")).lower()
+    cues: list[tuple[str, float, float]] = []
+    for name, t, g, si in raw:
+        pal = palette_for(scenes[si], moods[si], default_pal)
+        rec = PALETTES.get(pal, {}).get(name, name)
+        if rec not in SFX_RECIPES:
+            rec = {"beat": "hit"}.get(rec, rec)
+        cues.append((rec, max(0.0, t - PEAK_OFFSET.get(rec, 0.0)), g))
+    if report is not None:
+        report["droppedAlerts"] = [{"name": c[0], "at": round(c[1], 3)} for c in dropped]
+
     # thin: keep at most one cue per 0.35s window (prefer the heavier effect)
-    weight = {"ring": 6, "hangup": 6, "notify": 3, "heartbeat": 2, "boom": 5, "hit": 4, "riser": 3, "glitch": 3, "whoosh": 2, "ding": 2, "scribble": 2, "shutter": 1, "pop": 1, "tick": 0}
+    weight = {"alarm": 6, "subdrop": 5, "slam": 4, "softhit": 4, "swell": 3, "chime": 2, "softriser": 3, "tensionriser": 3, "airwhoosh": 2, "click": 1, "ring": 6, "hangup": 6, "notify": 3, "heartbeat": 2, "boom": 5, "hit": 4, "riser": 3, "glitch": 3, "whoosh": 2, "ding": 2, "scribble": 2, "shutter": 1, "pop": 1, "tick": 0}
     cues.sort(key=lambda c: c[1])
     kept: list[tuple[str, float, float]] = []
     for c in cues:
-        if c[0] == "riser":  # risers are long and soft; they may overlap
+        if c[0] in {"riser", "softriser", "tensionriser"} | ALERT_CUES:  # risers / the one alarm layer over a hit
             kept.append(c)
             continue
-        clash = [k for k in kept if k[0] != "riser" and abs(k[1] - c[1]) < 0.35]
+        clash = [k for k in kept if k[0] not in {"riser", "softriser", "tensionriser"} | ALERT_CUES and abs(k[1] - c[1]) < 0.35]
         if not clash:
             kept.append(c)
         elif weight.get(c[0], 0) > max(weight.get(k[0], 0) for k in clash):
@@ -489,6 +607,24 @@ def build_sfx_track(cues: list[tuple[str, float, float]], lib: dict[str, list[Pa
     return out
 
 
+def write_cue_report(cues: list[tuple[str, float, float]], scenes: list[dict[str, Any]], starts: list[float], rep: dict[str, Any], out: Path) -> None:
+    """sound_cues.json: every cue + the counts qa_video.py checks (alarms, sounds on cuts, density)."""
+    cuts = starts[1:]
+    on_cut = sum(1 for c in cuts if any(abs(t - c) <= 0.25 and n not in DETAIL_CUES for n, t, _ in cues))
+    key = [c for c in cues if c[0] not in DETAIL_CUES]
+    data = {
+        "cues": [{"name": n, "at": round(t, 3), "gain": round(g, 3)} for n, t, g in cues],
+        "alerts": sum(1 for n, _, _ in cues if n in ALERT_CUES),
+        "cuts": len(cuts),
+        "cutsWithSound": on_cut,
+        "keyBeatCues": len(key),
+        "droppedAlerts": rep.get("droppedAlerts", []),
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    print(f"[sound] cue report: {on_cut}/{len(cuts)} cuts have a sound, {data['alerts']} alarm(s), {len(key)} key-beat cues")
+
+
 def design(meta: dict[str, Any], scenes: list[dict[str, Any]], starts: list[float], durs: list[float], total: float, work: Path) -> dict[str, Any]:
     cfg = meta.get("sound") if isinstance(meta.get("sound"), dict) else {}
     fps = int(meta.get("fps", 30))
@@ -500,8 +636,10 @@ def design(meta: dict[str, Any], scenes: list[dict[str, Any]], starts: list[floa
         result["music"] = Path(music)
     if cfg.get("sfx", True):
         lib = build_sfx_library(work / "_sfx_lib")
-        cues = plan_cues(scenes, starts, durs, fps)
+        rep: dict[str, Any] = {}
+        cues = plan_cues(scenes, starts, durs, fps, cfg, rep)
         result["sfx"] = build_sfx_track(cues, lib, total, float(cfg.get("sfxLevel", 1.0)), work / "sfx_track.wav")
+        write_cue_report(cues, scenes, starts, rep, work / "sound_cues.json")
     return result
 
 

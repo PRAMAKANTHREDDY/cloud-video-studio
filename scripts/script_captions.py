@@ -14,6 +14,15 @@ We already know every word (meta.tts.script), so we only need timing:
      .ass subtitle in the trending Shorts style: big bold text, thick outline, the word being
      spoken highlighted in the accent color with a small pop.
 
+KEYWORD MODE (default for the tech channel, docs/TECH_SHORTS_PLAYBOOK.md): no Telugu script on
+screen. `meta.captions.mode = "keywords"` shows big English / Tenglish keyword captions instead
+(2-3 words, bold, ~92 px, thick outline, the key word in yellow), each one timed to the moment the
+voice says its anchor word:
+  "captions": { "enabled": true, "mode": "keywords", "fontPx": 92,
+                "keywords": [ { "text": "10 LAKH satellites", "key": "10 LAKH", "anchor": "పది" },
+                              { "text": "SPACE lo DATA CENTRE", "key": "SPACE", "atSec": 2.4 } ] }
+The voice is still aligned word by word (for scene anchors); only the keyword pages are drawn.
+
 Light enough to run anywhere (only ffmpeg + Python stdlib). Used by CI before stitching.
 
 Usage:
@@ -291,6 +300,97 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return len(lines)
 
 
+TELUGU_ANY = re.compile(r"[\u0C00-\u0C7F]")
+KEY_YELLOW = "#FFD60A"
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^\wఀ-౿]", "", w.replace("\u200c", "")).lower()
+
+
+def keyword_pages(words: list[dict], keywords: list, total: float, hold: float = 1.6) -> list[dict]:
+    """Keyword list -> timed pages. Each keyword starts on its anchor word (searched forward from the
+    previous keyword) or at atSec, and stays until the next one (min 0.8 s, max `hold` s)."""
+    out: list[dict] = []
+    k0 = 0
+    for kw in keywords:
+        if isinstance(kw, str):
+            kw = {"text": kw}
+        text = str(kw.get("text", "")).strip()
+        if not text:
+            continue
+        if TELUGU_ANY.search(text):
+            raise SystemExit(f"[captions] keyword '{text}' has Telugu script. On-screen text must be English or Tenglish (Latin letters).")
+        start = None
+        if isinstance(kw.get("atSec"), (int, float)):
+            start = float(kw["atSec"])
+        elif kw.get("anchor"):
+            target = _norm(str(kw["anchor"]))
+            for j in range(k0, len(words)):
+                if target and target in _norm(words[j]["text"]):
+                    start, k0 = words[j]["start"], j + 1
+                    break
+            if start is None:
+                print(f"[captions] WARN anchor '{kw['anchor']}' for '{text}' not found after word {k0}; placed after the previous keyword", file=sys.stderr)
+        if start is None:
+            start = (out[-1]["end"] if out else 0.0)
+        n_words = len(text.split())
+        if n_words > 3:
+            print(f"[captions] WARN keyword '{text}' has {n_words} words; keep 2-3 so it stays big", file=sys.stderr)
+        out.append({"text": text, "key": str(kw.get("key", "")).strip(), "start": max(0.0, start), "end": 0.0,
+                    "hold": float(kw.get("holdSec", hold))})
+    out.sort(key=lambda x: x["start"])
+    for i, pg in enumerate(out):
+        nxt = out[i + 1]["start"] if i + 1 < len(out) else total
+        pg["end"] = max(pg["start"] + 0.8, min(nxt, pg["start"] + pg["hold"]))
+        if i + 1 < len(out):
+            pg["end"] = min(pg["end"], max(nxt, pg["start"] + 0.3))
+    return out
+
+
+def write_keywords_ass(pg: list[dict], out: Path, width: int, height: int, accent: str, font: str,
+                       size_px: int = 0, margin_px: int = 0) -> int:
+    """Big, bold, outlined English / Tenglish keywords. Key word in yellow, others white, pop-in."""
+    u = min(width, height) / 1080
+    vertical = height > width
+    size = size_px or round((92 if vertical else 72) * u)
+    size = max(round(80 * u), min(round(100 * u), size)) if vertical else size
+    outline = round(8 * u)
+    margin_v = margin_px or round((620 if vertical else 120) * u)
+    margin_lr = round(70 * u)
+    acc = ass_color(accent or KEY_YELLOW)
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {width}
+PlayResY: {height}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Key,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,1,0,1,{outline},{round(4 * u)},2,{margin_lr},{margin_lr},{margin_v},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = []
+    for p in pg:
+        text = p["text"].upper().replace("{", "(").replace("}", ")")
+        key = p["key"].upper()
+        if key and key in text:
+            a = text.index(key)
+            text = text[:a] + "{\\c" + acc + "&}" + key + "{\\c&H00FFFFFF&}" + text[a + len(key):]
+        elif not key:  # no key given: the first word is the key word
+            first, _, rest = text.partition(" ")
+            text = "{\\c" + acc + "&}" + first + "{\\c&H00FFFFFF&}" + (" " + rest if rest else "")
+        # frame 1 of the video must be complete (hook rule): the first keyword is already full size
+        pop = "" if p["start"] < 0.05 else "{\\fscx72\\fscy72\\t(0,110,\\fscx106\\fscy106)\\t(110,190,\\fscx100\\fscy100)}"
+        lines.append(f"Dialogue: 0,{ass_time(p['start'])},{ass_time(p['end'])},Key,,0,0,0,,{pop}{text}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+    return len(lines)
+
+
 def load_script(args: argparse.Namespace) -> tuple[str, dict]:
     meta: dict = {}
     if args.storyboard:
@@ -335,6 +435,24 @@ def main() -> int:
         print(f"[captions] Could not read duration of {args.voice}", file=sys.stderr)
         return 1
     timed = align(words, pauses, total)
+    mode = str(cap.get("mode", "script")).lower()
+    if mode == "keywords":
+        kws = cap.get("keywords") or []
+        if not kws:
+            print("[captions] mode 'keywords' needs meta.captions.keywords (2-3 word English/Tenglish pages).", file=sys.stderr)
+            return 2
+        pg = keyword_pages(timed, kws, total, float(cap.get("holdSec", 1.6) or 1.6))
+        n = write_keywords_ass(pg, Path(args.out), width, height, str(cap.get("accent") or KEY_YELLOW),
+                               str(cap.get("font") or "Noto Sans Black"), int(cap.get("fontPx", 0) or 0),
+                               int(cap.get("marginBottomPx", 0) or 0))
+        if args.words_json:
+            Path(args.words_json).write_text(json.dumps(timed, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[captions] keywords: {n} pages over {total:.2f}s -> {args.out}")
+        return 0
+    if TELUGU_ANY.search(script) and not cap.get("allowTeluguScript"):
+        print("[captions] The script is Telugu, and the channel rule is NO Telugu script on screen. "
+              "Use \"mode\": \"keywords\" with English/Tenglish keyword pages (or set allowTeluguScript: true).", file=sys.stderr)
+        return 2
     n = write_ass(timed, Path(args.out), width, height, per_page, accent, args.font,
                   float(cap.get("minPageSec", 0) or 0), int(cap.get("fontPx", 0) or 0),
                   int(cap.get("marginBottomPx", 0) or 0))

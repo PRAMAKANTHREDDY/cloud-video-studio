@@ -1,6 +1,6 @@
 ---
 name: shorts-qa-checklist
-description: Mistakes that already reached the user on past Shorts (Canada MAID, Neuralink v1-v4) and the check that stops each one. Use before every push of a storyboard and before sending any preview.
+description: Mistakes that already reached the user on past Shorts (Canada MAID, Neuralink v1-v5, SpaceX space data centre) and the check that stops each one. Use before every push of a storyboard and before sending any preview.
 ---
 
 # Shorts QA: mistakes never to repeat
@@ -38,9 +38,10 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] Listened to every "word gap" cut and every warning in `qa_voice.json`, and checked the frame at each of those cuts against the word being said.
 - [ ] Gap between lines in the mix is about 0.06 s. Listen across every shot cut: no dead air, no voice change.
 
-## Captions / subtitles
-- [ ] Subtitles small (about 60 px) at the bottom (marginBottomPx ~400), 3-4 words, each page at least 1.2 s. Never big and centred.
-- [ ] Subtitles clear of insets and stamps.
+## Captions / subtitles (changed Dec 2026, see docs/TECH_SHORTS_PLAYBOOK.md)
+- [ ] NO Telugu script on screen, in captions or in template text. Big English / Tenglish keywords only (`captions.mode: "keywords"`).
+- [ ] Keyword pages: 2-3 words, bold, 80-100 px, thick outline, key word in yellow, each page 0.8-1.6 s, timed to the spoken word (`anchor`).
+- [ ] Captions clear of insets, stamps, stats and faces.
 
 ## Maps
 - [ ] INDIA: always draw India from `assets/maps/india_official.json` (Survey of India boundary, full J&K incl. Ladakh/Aksai Chin/Gilgit-Baltistan). NEVER use world-atlas / Natural Earth India (it cuts Kashmir; AI/UBI v1 shipped this). Check the northern border at full size before sending.
@@ -75,3 +76,12 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] The match lands on the narration: `matchAtSec` = the moment the voice says word B.
 - [ ] Text match cut, pages mode: the highlighted phrase sits on exactly the same pixels on every page (frame-step across 3 swaps); 8+ different pages, none repeated back to back; screenshots have a measured `focus` box; real articles credited.
 - [ ] Newspaper: the headline finishes typing and the marker + deck highlights finish before the focus pull; the clipping holds ~1 s after that; no deck line wraps onto an orphan word; the cut-out never covers text; headline is our own short summary (no copied paragraph, no real masthead logo); the person is a cut-out PNG (or the drawn fallback), never a boxed photo; no validator R16 warning left.
+
+## Learned from the SpaceX space data centre Short (1.2K views, 55% swiped away in 3 s)
+- [ ] Line 1 of the script is the payoff / shock, not the problem. `meta.hook.payoff` is set and frame 1 shows it.
+- [ ] Frame 1 is bright (QA `hook`: luma >= 70/255) and complete: no fade-in, no empty box, no caption pop-in.
+- [ ] No black, dark or fade frame anywhere in 0-3 s. QA checks every frame; one black frame at 2.9 s is a fail.
+- [ ] Sound only on the 3-6 key beats (`"beat": true`); plain slide changes are silent. No whoosh on every cut.
+- [ ] One alarm per video at most (the SpaceX Short had 3 and it irritated the viewer). Other danger beats get a slam or sub drop.
+- [ ] Palette fits the topic: pleasant (swell, soft riser, click, chime) for wow facts and explainers, intense (slam, sub drop, tension riser) for danger and twists.
+- [ ] Every animated shot passes the craft bar: one idea, <= 3 moving groups, big elements, expo-out easing with staggers, one palette, one font. Busy city grids and rows of tiny icons are out.

@@ -80,3 +80,7 @@ Checked one frame every 0.5 s (`preview_frames_every_0.5s.jpg`). Fixed before se
 1. Voice: `.github/workflows/voice-segments.yml` (Charon, one take per shot), then re-time `S[]` start/end in `tools/spacex_space_dc/main.js` to the real voice.
 2. Render the frames (30 fps) with `render.mjs`, mix the voice + SFX + music with ffmpeg, -14 LUFS, reel-export rules (H.264, yuv420p, bt709).
 3. QA every 0.5 s again. No YouTube upload.
+
+## Post-mortem (Dec 2026): 1.2K views, 55% swiped away in the first 3 s
+
+Average viewed was 70%, so the body worked; the opening didn't. The line opened on the problem ("power and water on Earth aren't enough") instead of the payoff, the first frame was dark space, and the twist dip left a black frame at 2.9 s. The mix also had a whoosh on every cut and the alarm 3 times. All of this is now a rule and a check: `docs/TECH_SHORTS_PLAYBOOK.md` (validator R17 / R18, `qa_video.py` hook and sound checks). The subtitles and sound plan above are the old style: don't copy them for new videos.

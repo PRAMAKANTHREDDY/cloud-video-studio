@@ -326,8 +326,14 @@ def build_mastered_audio(
         sfx_events.extend(extra_sfx)
 
     if transition_sfx:
+        # Sound on KEY BEATS only (docs/TECH_SHORTS_PLAYBOOK.md): a transition sound plays only into a
+        # scene marked "beat": true, unless meta.sound.cutSfx == "all" (legacy, not recommended).
+        every_cut = str((meta.get("sound") or {}).get("cutSfx", "beats")).lower() == "all"
         for t in transition_times:
-            sfx_events.append((transition_sfx, max(0.0, t - 0.08), transition_sfx_vol))
+            idx = min(range(len(scene_starts)), key=lambda k: abs(scene_starts[k] - t)) if scene_starts else -1
+            is_beat = 0 <= idx < len(scenes_meta) and bool(scenes_meta[idx].get("beat"))
+            if every_cut or is_beat:
+                sfx_events.append((transition_sfx, max(0.0, t - 0.08), transition_sfx_vol))
 
     if not voice_path and not music_path and not sfx_events:
         run_cmd(

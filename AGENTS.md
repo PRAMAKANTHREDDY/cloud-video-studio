@@ -2,11 +2,20 @@
 
 This repository renders multi-engine videos **100% in GitHub Actions** using **clip-level matrix parallelism** (`plan-clips` → parallel `render-clip` / `render-manim` → `stitch-video`). It is specifically designed for an **8 GB non-GPU laptop** where local rendering is strictly forbidden.
 
+## 00. Channel rules (read first — `docs/TECH_SHORTS_PLAYBOOK.md`, skill `tech-shorts-playbook`)
+
+- Channel focus: **tech and interesting tech facts** for viewers into tech.
+- **Hook:** the payoff / shock is the first spoken line and is on the first frame (`meta.hook.payoff`). Frame 1 is bright and complete. No black, dark or fade frame in the first 3 s (validator R17, `qa_video.py` `hook` check on every frame).
+- **On screen: English or Tenglish only.** No Telugu script in captions or template text (R17). Captions are `mode: "keywords"`: 2-3 words, bold, 80-100 px, outlined, key word in yellow. The voice stays Telangana Telugu (Charon).
+- **Sound on key beats only:** mark 3-6 scenes `"beat": true`; every other slide change is silent. Palette by topic mood (`meta.sound.palette`: auto / pleasant / intense). **At most one alarm per video** (R18, `sound_design.py` drops extras, QA `sound`).
+- **Animation:** stylish, clean, premium: one idea per shot, at most 3 moving groups, expo-out easing with staggers, one palette and one type family (craft bar in the playbook).
+- Storyboards made before these rules carry `meta.legacy: true`, which turns the R17 hook / language errors into warnings. Never set it on a new video.
+
 ## 0. Pro templates + QA (read first — `docs/PRO_TEMPLATES.md`)
 
 - New scenes MUST use the `pro_*` templates (built on `engines/remotion/src/core`). Legacy templates trigger validator warning R4.
 - New templates MUST take sizes from `useLayout()` and motion from `core/motion.ts`; never hard-code px font sizes.
-- Telugu captions: `meta.captions = { enabled: true, mode: "script" }` (script-timed, no Whisper).
+- Captions: `meta.captions = { enabled: true, mode: "keywords", keywords: [...] }` (English / Tenglish keyword pages timed to the Telugu voice, no Whisper). The old `mode: "script"` writes Telugu script and is refused for Telugu voices.
 - Always set `meta.voiceSource` ("tts" | "parts" | "file") when voice parts exist.
 - Shorts pacing: a visual change every 1-3 s; hook <= 3 s; end on a comment-driving question (`pro_cta`).
 - After a render, read `qa-report-*` (black gaps, frozen frames, empty frames, loudness, captions).
@@ -98,8 +107,8 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
    - **NEVER** silently fall back to robotic Edge-TTS when `meta.tts.provider === "gemini"`.
 5. **Typography, Mixed-Media Vox Design & Captions (Read `VOX_MOTION_BIBLE.md`!):**
    - Before authoring or editing any `storyboard.json` or Remotion template (for both **9:16 Shorts** and **16:9 Long-Form videos**), follow **`VOX_MOTION_BIBLE.md`** and `docs/style_references/`.
-   - **NEVER enable Whisper auto-captions on Telugu** (`meta.burnCaptions: false` by default)—Whisper hallucinates Devanagari Hindi on Telugu speech. Use crisp, hand-written Telugu editorial overlays instead.
-   - Always keep `Noto Sans Telugu` first in font stacks with generous vertical ascender spacing (`gap >= 32px`, `lineHeight >= 1.24`) so badges and Telugu vowels never collide.
+   - **NEVER enable Whisper auto-captions on Telugu** (`meta.burnCaptions: false` by default)—Whisper hallucinates Devanagari Hindi on Telugu speech. Use `captions.mode: "keywords"` (big English / Tenglish keywords) instead. **No Telugu script on screen** (channel rule, Dec 2026).
+   - Font stacks may keep `Noto Sans Telugu` as a fallback for old storyboards with generous vertical ascender spacing (`gap >= 32px`, `lineHeight >= 1.24`) so badges and Telugu vowels never collide.
    - Use `meta.cutouts` (`scripts/prepare_cutouts.py` via free `rembg` in CI) to generate transparent PNG subject cutouts for `vox_color_band`, `vox_grid_portrait`, `vox_red_circle_news`, and `vox_sticker_collage`.
 
 ---

@@ -1,5 +1,6 @@
 {
  "meta": {
+    "legacy": true,
   "title": "Cut styles demo: supercut hook + text match cuts (9:16 Short)",
   "language": "te",
   "width": 1080,

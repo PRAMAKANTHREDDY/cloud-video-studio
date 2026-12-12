@@ -461,6 +461,111 @@ function lintQuality(sb, errors, warnings, plannedOutputs) {
   });
 }
 
+// R17 hook + on-screen language (tech channel, docs/TECH_SHORTS_PLAYBOOK.md)
+// R18 sound: key beats only, one alarm max
+const TELUGU_RE = /[ఀ-౿]/;
+const VOICE_ONLY_KEYS = new Set(["anchorText", "notes", "note", "comment", "say", "voiceLine", "script", "spoken", "alt"]);
+const DARK_TRANSITIONS = new Set(["fade", "fadeblack", "fadegrays", "dip", "dipblack", "dip_to_black", "iris", "circleclose", "circleopen", "fade_from_black"]);
+const ALERT_RE = /(alarm|siren|alert)/i;
+
+function hexLuma(c) {
+  const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(String(c || "").trim());
+  if (!m) return null;
+  let h = m[1];
+  if (h.length === 3) h = h.split("").map((x) => x + x).join("");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function teluguStrings(obj, path, out) {
+  if (out.length >= 3 || obj == null) return out;
+  if (typeof obj === "string") {
+    if (TELUGU_RE.test(obj)) out.push(`${path}='${obj.slice(0, 24)}'`);
+  } else if (Array.isArray(obj)) {
+    obj.forEach((v, i) => teluguStrings(v, `${path}[${i}]`, out));
+  } else if (typeof obj === "object") {
+    for (const [k, v] of Object.entries(obj)) if (!VOICE_ONLY_KEYS.has(k)) teluguStrings(v, `${path}.${k}`, out);
+  }
+  return out;
+}
+
+function lintTechRules(sb, errors, warnings) {
+  const meta = sb.meta || {};
+  const scenes = sb.scenes || [];
+  const vertical = Number(meta.height) > Number(meta.width);
+  // meta.legacy: true marks an already-shipped storyboard made before these rules; they only warn there.
+  const fail = meta.legacy ? warnings : errors;
+
+  // --- on-screen language: no Telugu script, big English / Tenglish keywords
+  scenes.forEach((s, i) => {
+    const hits = teluguStrings(s.props, "props", []);
+    if (hits.length) fail.push(`[R17 on-screen text] scenes[${i}] (${s.id}): Telugu script on screen (${hits.join(", ")}). Use big English or Tenglish keywords (Latin letters); the Telugu stays in the voice.`);
+  });
+  const cap = meta.captions || {};
+  const spoken = String(cap.script || (meta.tts && meta.tts.script) || "");
+  if (cap.enabled) {
+    const mode = String(cap.mode || "script").toLowerCase();
+    if (mode === "keywords") {
+      const kws = Array.isArray(cap.keywords) ? cap.keywords : [];
+      if (!kws.length) errors.push('[R17 captions] mode "keywords" needs meta.captions.keywords: [{ "text": "10 LAKH satellites", "key": "10 LAKH", "anchor": "<spoken word>" }].');
+      kws.forEach((k, j) => {
+        const t = String(typeof k === "string" ? k : (k && k.text) || "");
+        if (TELUGU_RE.test(t)) errors.push(`[R17 captions] keywords[${j}] '${t}' is Telugu script; write it in English or Tenglish.`);
+        const n = t.split(/\s+/).filter(Boolean).length;
+        if (n > 3) warnings.push(`[R17 captions] keywords[${j}] '${t}' has ${n} words; keep 2-3 so it stays big.`);
+        if (k && typeof k === "object" && k.anchor == null && k.atSec == null) warnings.push(`[R17 captions] keywords[${j}] '${t}' has no anchor (spoken word) or atSec; it will follow the previous keyword.`);
+      });
+      const px = Number(cap.fontPx || 92);
+      if (vertical && (px < 80 || px > 100)) warnings.push(`[R17 captions] keyword fontPx ${px}; the channel size is 80-100 px.`);
+    } else if (TELUGU_RE.test(spoken) && !cap.allowTeluguScript) {
+      fail.push('[R17 captions] captions would put the Telugu script on screen. Use "mode": "keywords" with 2-3 word English / Tenglish pages (bold, ~92 px, outlined, key word in yellow).');
+    }
+  }
+
+  // --- hook: payoff on the first frame, bright, no black / fade frames in the first 3 s
+  if (vertical && scenes.length) {
+    const first = scenes[0];
+    const fp = first.props || {};
+    if (!meta.hook || !meta.hook.payoff) warnings.push('[R17 hook] Add meta.hook.payoff: the shock / payoff in one English line. The first spoken line and the first frame must both say it (not the problem).');
+    const hasText = ["title", "text", "lines", "headline", "claim", "hook", "kicker", "stat", "number", "value", "big", "strips", "masked", "words"].some((k) => fp[k] != null && fp[k] !== "");
+    if (!hasText) warnings.push(`[R17 hook] scenes[0] (${first.id}) has no on-screen claim (title / text / lines / stat). Frame 1 must show the payoff in big words.`);
+    const bgs = ["bg", "background", "bgColor", "backgroundColor", "paper"].map((k) => fp[k]).filter((v) => typeof v === "string");
+    if (!bgs.length && meta.theme && typeof meta.theme.bg === "string") bgs.push(meta.theme.bg);
+    for (const c of bgs) {
+      const l = hexLuma(c);
+      if (l != null && l < 0.3) fail.push(`[R17 hook] scenes[0] (${first.id}) background ${c} is dark (luma ${l.toFixed(2)}). The first frame must be bright (luma >= 0.3); dark-space looks lose 55% of viewers in 3 s.`);
+    }
+    if (fp.fadeIn || fp.fadeFromBlack || DARK_TRANSITIONS.has(String(first.transition || "").toLowerCase())) fail.push(`[R17 hook] scenes[0] (${first.id}) fades in. Frame 1 must be a full, bright picture (no fade from black).`);
+    let t = 0;
+    scenes.forEach((s, i) => {
+      if (i > 0 && t < 3.0 && DARK_TRANSITIONS.has(String(s.transition || "").toLowerCase())) {
+        fail.push(`[R17 hook] scenes[${i}] (${s.id}) uses '${s.transition}' at ~${t.toFixed(1)}s. No black or fade frames in the first 3 s (SpaceX Short: a black frame at 2.9 s). Use a hard cut, a whip or a match cut.`);
+      }
+      t += Number(s.durationSec) || 0;
+    });
+  }
+
+  // --- sound: key beats only, curated palette, one alarm max
+  const snd = meta.sound && typeof meta.sound === "object" ? meta.sound : null;
+  let alerts = 0;
+  const alertAt = [];
+  scenes.forEach((s, i) => {
+    for (const c of Array.isArray(s.sfxCues) ? s.sfxCues : []) if (c && ALERT_RE.test(String(c.name || ""))) { alerts++; alertAt.push(`scenes[${i}]`); }
+    if (s.sfx && ALERT_RE.test(String(s.sfx))) { alerts++; alertAt.push(`scenes[${i}].sfx`); }
+  });
+  if (alerts > 1) errors.push(`[R18 sound] ${alerts} alarm / alert sounds (${alertAt.join(", ")}). Use an alarm at most ONCE per video; give the other moments a slam, sub drop or chime.`);
+  if (snd && String(snd.cutSfx || "beats").toLowerCase() === "all") warnings.push('[R18 sound] meta.sound.cutSfx "all" plays a sound on every slide change. Use "beats" and mark the 3-6 key scenes with "beat": true.');
+  if (snd && snd.palette && !["auto", "pleasant", "intense"].includes(String(snd.palette))) errors.push('[R18 sound] meta.sound.palette must be "auto", "pleasant" or "intense".');
+  if (meta.transitionSfx && !(snd && snd.cutSfx === "all") && !scenes.some((s) => s.beat)) warnings.push("[R18 sound] meta.transitionSfx is set but no scene has \"beat\": true, so it will never play (sounds only play on key beats).");
+  const nBeats = scenes.filter((s, i) => i > 0 && s.beat).length;
+  if (vertical && snd && scenes.length > 6) {
+    if (nBeats === 0) warnings.push('[R18 sound] No scene is marked "beat": true. Mark the 3-6 key moments (big number, twist, payoff) so they get a sound; every other cut stays silent.');
+    else if (nBeats > Math.max(6, Math.ceil(scenes.length * 0.35))) warnings.push(`[R18 sound] ${nBeats}/${scenes.length - 1} cuts are marked "beat". Sound on every other slide reads as noise; keep it to the 3-6 key moments.`);
+  }
+  const perScene = scenes.filter((s) => s.sfx).length;
+  if (scenes.length > 6 && perScene > scenes.length * 0.4) warnings.push(`[R18 sound] ${perScene}/${scenes.length} scenes carry their own sfx file. Keep sounds for the key beats only.`);
+}
+
 // R16 newspaper: headline short enough to stay big, every clipping gets time for its edit beats
 function lintNewspaper(sb, errors, warnings) {
   (sb.scenes || []).forEach((s, i) => {
@@ -720,6 +825,7 @@ function main() {
 
     lintQuality(sb, errors, warnings, plannedOutputs);
     lintNewspaper(sb, errors, warnings);
+    lintTechRules(sb, errors, warnings);
 
     if (errors.length === 0) {
       const counts = sb.scenes.reduce((acc, s) => {

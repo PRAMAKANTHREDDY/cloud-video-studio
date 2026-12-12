@@ -4,6 +4,8 @@ This document permanently defines the visual language, animation choreography, t
 
 Visual references are archived in `docs/style_references/`.
 
+> **Tech channel (Dec 2026):** for new Shorts, `docs/TECH_SHORTS_PLAYBOOK.md` wins where it differs from this bible: bright payoff-first hook, no black/fade in 0-3 s, English/Tenglish keywords only, sound on key beats only, and the premium craft bar (section 6 below).
+
 ---
 
 ## 1. Core Visual DNA (What Makes It True Vox / Mixed-Media Editorial)
@@ -20,9 +22,9 @@ Visual references are archived in `docs/style_references/`.
    - Animate subtle paper grain, halftone dot overlays, and `8 fps` micro-jitter (`posterizeTime` feel) so frames feel handcrafted like After Effects mixed-media motion graphics rather than sterile CSS slides.
 3. **White Sticker Outlines & Solid Color Drop-Shadows:**
    - Cutout subjects either carry a **crisp white paper-sticker border** (multi-directional `drop-shadow` white ring) OR a **hard editorial color shadow** (e.g. `drop-shadow(-14px 10px 0 #E85002)`).
-4. **Never Burn Hallucinated ASR Captions on Telugu:**
+4. **Never Burn Hallucinated ASR Captions on Telugu, and no Telugu script on screen:**
    - `faster-whisper` (`small`/`base`) frequently hallucinates Devanagari Hindi or broken spellings on spoken Telugu.
-   - **Rule:** Keep `meta.burnCaptions: false` (and `generate_captions: false`) by default for Telugu episodes. Use crisp, hand-written Telugu editorial typography inside the Remotion templates instead!
+   - **Rule:** Keep `meta.burnCaptions: false` (and `generate_captions: false`) by default for Telugu episodes. Since Dec 2026 all on-screen text is **English or Tenglish keywords** (`captions.mode: "keywords"`, 2-3 words, 80-100 px, key word yellow). See `docs/TECH_SHORTS_PLAYBOOK.md`.
 5. **Telugu Typography & Ascender Clearance (Zero Touching Text):**
    - Telugu glyphs (`ఏ`, `ఓ`, `ౌ`, subscript `ొ` / `్త`) require taller vertical breathing room than Latin text.
    - **Mandatory rule:** Always use `lineHeight >= 1.24`, `gap >= 32px` between badges and headlines, and `paddingTop >= 10px` on oversized display numerals/stats so boxes and Telugu vowels **never collide**.
@@ -220,3 +222,24 @@ When a storyboard needs real internet photos, news/archival/web video footage, o
 - **Chaining fetched media → `rembg` cutouts:** Set `meta.cutouts[].src` to `"assets/fetched/portrait.jpg"` and `out` to `"assets/cutouts/portrait_cutout.png"`.
 - **News footage in 9:16 Shorts:** Use `"engine": "ffmpeg", "type": "raw_clip", "input": "assets/fetched/news_clip.mp4", "props": { "fit": "blur_pad", "sourceCredit": "Source: News Archive" }` OR Remotion `"type": "doc_web_footage_card"` (`props.video` / `props.image`, `props.urlLabel`, `props.headline`, `props.badge`).
 - **Optional faster stock B-roll:** Add GitHub repository secrets `PEXELS_API_KEY` or `PIXABAY_API_KEY`; otherwise `provider: "auto"` uses keyless Wikimedia Commons, Wikipedia, Openverse, Internet Archive, and `yt-dlp`. Never target paywalled, DRM, or CAPTCHA-gated URLs.
+
+
+---
+
+## 6. Premium Craft Bar (Dec 2026: "stylish and clean", not "good but not great")
+
+The power-grid city shot in the SpaceX Short was "good, not great": many small buildings and lines all animating the same way, mixed styles, and moves that started and stopped together. Every new shot must pass this bar (full version in `docs/TECH_SHORTS_PLAYBOOK.md` section 5):
+
+| Rule | Do | Don't |
+|---|---|---|
+| Focus | one idea, one focal point, <= 3 moving groups | a city grid of 30 buildings + lines + labels + particles |
+| Scale | the main element fills 50-70% of the free area | rows of tiny icons |
+| Easing | `EASE_OUT` (expo-out, 0.35-0.7 s) to enter, `EASE_IN_OUT` between states | linear moves, bouncy springs on serious beats |
+| Rhythm | 60-120 ms staggers in reading order | everything popping in on the same frame |
+| Life | one slow camera drift (3-8%) under the shot | shake, wobble, flashing, a frozen frame |
+| Colour | paper `#F6F7FB`, ink `#0B1020`, blue `#2F6BFF`, yellow `#FFD60A`, red `#FF3B30` (twist only) | a new colour per shot, glow on everything |
+| Type | one family (Noto Sans Black / ExtraBold / Bold) | mixed fonts, outline + shadow + gradient on one word |
+| Lines | 5-8 px ink outlines, 10-24 px radii, flat fills, one soft shadow | hairlines, noisy textures under text |
+| Transitions | designed (match cut, mask wipe, zoom-through) only on the 3-6 key beats | a designed transition on every cut |
+
+Before calling a shot done, put 3 of its frames next to 3 frames from a top tech Short. If ours is busier or flatter, simplify first, then add depth.

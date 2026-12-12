@@ -1,6 +1,7 @@
 {
   "$schema": "./storyboard.schema.json",
   "meta": {
+    "legacy": true,
     "title": "చైనా మిలిటరీ హ్యూమనాయిడ్ రోబో & రోబో తోడేళ్లు — Zhuhai Airshow 2026",
     "language": "te",
     "burnCaptions": false,
