@@ -6,7 +6,8 @@ const p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('pageerror',e=>console.log('ERR',e.message));
 await p.goto('file:///home/user/pv/preview.html'); await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(800);
 const dir=only?'chk':'fr'; fs.mkdirSync(dir,{recursive:true});
-const times = only ? only.split(',').map(Number) : Array.from({length:Math.round(dur*fps)},(_,i)=>i/fps);
-let n=0;
-for(const t of times){ await p.evaluate(t=>window.seek(t),t); await p.screenshot({path:only?`chk/t_${t}.jpg`:`fr/${String(n++).padStart(5,'0')}.jpg`,type:'jpeg',quality:85}); }
+const D=await p.evaluate(()=>window.DUR);
+const times = only ? only.split(',').map(Number) : Array.from({length:Math.round(D*fps)},(_,i)=>i/fps);
+let n=0; const rng=process.argv[4]?process.argv[4].split('-').map(Number):null;
+for(const t of times){ if(rng&&(n<rng[0]||n>rng[1])){n++;continue;} await p.evaluate(t=>window.seek(t),t); await p.screenshot({path:only?`chk/t_${t}.jpg`:`fr/${String(n++).padStart(5,'0')}.jpg`,type:'jpeg',quality:85}); }
 await b.close();

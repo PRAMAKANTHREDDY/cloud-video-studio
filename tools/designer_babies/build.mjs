@@ -1,6 +1,7 @@
 // Designer babies Short: one HTML timeline, window.seek(t). Build: node build.mjs -> preview.html
 import fs from 'fs';
 const maps = JSON.parse(fs.readFileSync('/home/user/pv/maps.json'));
+const KN = fs.existsSync('/home/user/pv/knots.json') ? JSON.parse(fs.readFileSync('/home/user/pv/knots.json')) : null;
 const F = 'file:///home/user/fonts/', C = 'file:///home/user/pv/cut/', I = 'file:///home/user/pv/img/';
 
 // ---------- DNA helix rungs (positions computed in JS each frame) ----------
@@ -347,7 +348,7 @@ R.s5=(lt,d)=>{const sel=lt-3.4; // selection phase starts at 14.6
   r.style.top=y+'px';tf(r,{x,o,s});
   const bars=r.querySelectorAll('.tk i');bars.forEach((b,j)=>{b.style.width=(VALS[i][j]*k(lt,.6+j*.15+i*.05,2.2+j*.15,IO))+'%';});
   r.querySelector('.sc').textContent=Math.round(SC[i]*k(lt,.6,2.6,IO));
-  r.querySelector('.sc').style.background=(i===1&&lt>2.6)?'#FFD400':'#fff';}
+  r.querySelector('.sc').style.background=(i===1&&lt>2.6)?'#FFD400':'#fff';if(i===1&&lt>2.6)r.querySelector('.sc').style.transform=\`scale(\${1+0.08*Math.abs(Math.sin((lt-2.6)*5))})\`;}
  // winner embryo grows
  const g=k(sel,.6,1.2,BO);const r1=$('#r1 .emb');r1.style.transform=\`scale(\${1+g*1.6}) translate(\${g*120}px,\${g*40}px)\`;
  place('#crownW',360,330);tf('#crownW',{y:L(-700,0,k(sel,1.0,1.3,BO)),r:-8,o:sel>1.0&&sel<1.9?1:0});
@@ -404,7 +405,10 @@ R.s13=(lt,d)=>{helixDraw($('#h13'),lt,{R:230,tilt:-10,spin:1.6});
  tf('#vs',{s:k(lt,.2,.5,BO)*(1+.06*Math.sin(lt*8)),r:Math.sin(lt*2)*6});tf('#cm',{y:(1-k(lt,.6,.9,BO))*-300});
  $$('#R13 .leaf').forEach((e,i)=>{e.style.transform=\`rotate(\${-20+i*40+Math.sin(lt*2+i)*8}deg)\`;});};
 // ---------- master seek ----------
-window.seek=(t)=>{let cx=0,cy=0;
+const KN=${JSON.stringify(KN)};
+function toDesign(t){if(!KN)return t;const a=KN.a,d=KN.d;if(t<=a[0])return d[0];for(let i=1;i<a.length;i++){if(t<=a[i])return d[i-1]+(d[i]-d[i-1])*(t-a[i-1])/(a[i]-a[i-1]);}return d[d.length-1];}
+window.DUR=KN?KN.a[KN.a.length-1]:44;
+window.seek=(ta)=>{const t=Math.min(toDesign(ta),43.999);let cx=0,cy=0;
  ids.forEach((id,i)=>{const [a,b]=S[i];const el=$('#'+id);const tr=TR[i+1],trIn=TR[i];
   const vis=t>=a-(i>0?0:0)&&t<b+(tr?TD/2:0);el.style.display=vis?'block':'none';if(!vis)return;
   const lt=t-a;R[id](lt,b-a,t);
@@ -426,6 +430,7 @@ window.seek=(t)=>{let cx=0,cy=0;
   if(t>=b)el.style.zIndex=1;else el.style.zIndex=2;
   const base=el.style.transform||'';
   if(x||y||s!==null){el.style.transform=\`translate(\${x}px,\${y}px) scale(\${s??1}) \`+(id==='s1'?'':'');}
+  else if(id==='s5')el.style.transform=\`scale(\${1+0.012*lt})\`;
   else if(id!=='s1')el.style.transform='';
   el.style.filter=bl>0.5?\`blur(\${bl}px)\`:(id==='s7'?el.style.filter:'');
  });

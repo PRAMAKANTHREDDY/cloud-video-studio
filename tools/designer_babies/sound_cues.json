@@ -1,0 +1,38 @@
+[
+ {
+  "cue": "softhit",
+  "t": 0.0
+ },
+ {
+  "cue": "chime",
+  "t": 18.72
+ },
+ {
+  "cue": "slam",
+  "t": 23.7
+ },
+ {
+  "cue": "subdrop",
+  "t": 23.7
+ },
+ {
+  "cue": "slam",
+  "t": 29.9
+ },
+ {
+  "cue": "subdrop",
+  "t": 31.21
+ },
+ {
+  "cue": "tensionriser",
+  "t": 40.4
+ },
+ {
+  "cue": "slam",
+  "t": 41.8
+ },
+ {
+  "cue": "chime",
+  "t": 46.14
+ }
+]
