@@ -134,6 +134,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -151,6 +154,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -223,6 +229,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -240,6 +249,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -257,6 +269,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -274,6 +289,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -291,6 +309,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -308,6 +329,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -363,6 +387,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_room_still.jpg"
         ]
@@ -380,6 +407,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_closeup_remote.mp4",
           "assets/fetched/tv_room_still.jpg"
@@ -398,6 +428,9 @@
           "logo",
           "subtitle"
         ],
+        "provider": "pixabay,wikimedia,archive",
+        "maxSourceDurationSec": 90,
+        "searchResults": 2,
         "fallback": [
           "assets/fetched/tv_living_room.mp4",
           "assets/fetched/tv_room_still.jpg"
