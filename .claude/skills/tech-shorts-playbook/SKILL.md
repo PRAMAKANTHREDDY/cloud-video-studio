@@ -25,7 +25,8 @@ Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a
 2. **Real cut-outs, not clip-art:** licensed photos (Wikimedia Commons PD / CC0 / CC BY / BY-SA, credited) cut out with rembg + white sticker edge (`scripts/prepare_cutouts.py`).
 3. **Build beats in `pro_cutout_stage`:** layered cut-outs, keyframes, depth, glow / rings / circuits / `holo`, text behind the subject, meters. Show a story action, not a caption on a background.
 4. **Vox collage for numbers:** the giant number goes behind cut-outs of the people or things it is about.
-5. **Clean frames:** no full-screen animated CSS conic / repeating gradients (they corrupt frames in Chrome); `qa_video.py` glitch check must pass.
+5. **Full upper body, nothing missing:** every person cut-out shows head, hair, both shoulders, chest and the arms/hands in the photo; nothing cut by the photo edge, no detached pieces, no holes. `scripts/prepare_cutouts.py` rejects failures (`kind`: person/object, `src` may list candidates; `allowPartial` only for a deliberate close-up). Look at every cut-out on a coloured background before using it.
+6. **Clean frames:** no full-screen animated CSS conic / repeating gradients (they corrupt frames in Chrome); `qa_video.py` glitch check must pass.
 
 ## Checks
 - `node scripts/validate_storyboard.mjs`: no R17 / R18 / R19 errors.

@@ -11,6 +11,9 @@ into `assets/cutouts/` with:
   - tight alpha bounding-box crop
   - optional high-contrast archival B&W monochrome grading (`grayscale: true`)
   - optional crisp hand-cut white paper sticker outline (`stickerBorder: 14`)
+  - QUALITY GATE (`kind`: "person" default | "object" | "none"): a person must show the full upper body
+    (head, hair, both shoulders, chest, arms/hands in the photo) with nothing cut by the photo edge, no dropped
+    pieces and no holes. Failing cut-outs are rejected (exit 1); `src` may be a list of candidates.
 """
 
 from __future__ import annotations
@@ -23,6 +26,9 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+
+
+REJECTED: list[str] = []
 
 
 def remove_disconnected_alpha_islands(img: Image.Image) -> Image.Image:
@@ -95,6 +101,68 @@ def add_white_sticker_border(img: Image.Image, border_px: int) -> Image.Image:
     return sticker
 
 
+def _mask(img: Image.Image, w: int = 240) -> tuple[list[list[bool]], int, int]:
+    a = img.getchannel("A")
+    h = max(1, int(round(a.height * w / max(1, a.width))))
+    a = a.resize((w, h), Image.Resampling.BILINEAR)
+    px = a.load()
+    return [[px[x, y] > 64 for x in range(w)] for y in range(h)], w, h
+
+
+def cutout_problems(raw: Image.Image, clean: Image.Image, kind: str = "person") -> list[str]:
+    """Quality gate (Ramakanth, 12 Dec 2026): a person cut-out must show the FULL upper body (head, hair,
+    both shoulders, arms / hands that are in the photo) with nothing missing, no holes and no bites.
+    Returns human-readable problems; empty list = OK. Checks:
+      - the subject is cut by the photo's top / left / right edge (part of head, shoulder or arm missing)
+      - a part of the subject was dropped as a separate island (e.g. a hand or arm that rembg detached)
+      - holes inside the subject (background showing through the body / face)
+      - (person) too little below the shoulders: the cut-out must reach down to at least mid-chest
+    """
+    probs: list[str] = []
+    m, w, h = _mask(clean)
+    area = sum(sum(r) for r in m)
+    if area < 0.02 * w * h:
+        return ["almost nothing was cut out (subject not found)"]
+    # 1. touching the photo frame (only meaningful when the frame was kept, i.e. before tight crop)
+    rm, rw, rh = _mask(raw)
+    top = sum(rm[0]) / rw
+    left = sum(r[0] for r in rm) / rh
+    right = sum(r[-1] for r in rm) / rh
+    if top > 0.03:
+        probs.append(f"the subject is cut by the TOP edge of the photo ({top:.0%} of the edge): head or hair missing. Use a wider photo or a cropBox with room above the head")
+    if left > 0.06 or right > 0.06:
+        side = "LEFT" if left >= right else "RIGHT"
+        probs.append(f"the subject is cut by the {side} edge of the photo: a shoulder or arm is missing. Use a photo that shows both shoulders fully")
+    # 2. parts dropped by the island clean-up
+    raw_area = sum(sum(r) for r in rm)
+    lost = (raw_area - area) / max(1, raw_area)
+    if lost > 0.04:
+        probs.append(f"{lost:.0%} of the subject was removed as separate pieces (a hand / arm / part of the body detached). Pick another photo or a better model (isnet-general-use / u2net_human_seg)")
+    # 3. holes: transparent pixels inside the subject that the outside background cannot reach
+    seen = [[False] * w for _ in range(h)]
+    stack = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while stack:
+        x, y = stack.pop()
+        if 0 <= x < w and 0 <= y < h and not seen[y][x] and not m[y][x]:
+            seen[y][x] = True
+            stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    holes = sum(1 for y in range(h) for x in range(w) if not m[y][x] and not seen[y][x])
+    if holes > 0.015 * area:
+        probs.append(f"holes inside the subject ({holes / area:.1%} of its area): background shows through the body. Pick another photo or model")
+    # 4. person: full upper body = head + shoulders + chest at least
+    if kind == "person":
+        ys = [y for y in range(h) if any(m[y])]
+        widths = [sum(m[y]) for y in ys]
+        if ys:
+            n = len(widths)
+            top = sorted(widths[: max(1, n * 8 // 100)])
+            head_w = top[len(top) // 2]  # median width of the top 8% of rows (the head)
+            body_w = max(widths[n // 10: max(n // 10 + 1, n * 60 // 100)])  # widest row in the upper body band
+            if body_w < 1.6 * head_w:
+                probs.append("only the head / neck is visible: the cut-out must show the full upper body (both shoulders and chest)")
+    return probs
+
+
 def process_cutout(item: dict[str, Any], session: Any) -> None:
     from rembg import remove
 
@@ -122,9 +190,22 @@ def process_cutout(item: dict[str, Any], session: Any) -> None:
     src_img.save(buf, format="PNG")
     cut_bytes = remove(buf.getvalue(), session=session)
     img = Image.open(io.BytesIO(cut_bytes)).convert("RGBA")
+    raw_cut = img.copy()
 
     # Strip disconnected background speckles/islands
     img = remove_disconnected_alpha_islands(img)
+
+    # Quality gate: full upper body, nothing missing (see cutout_problems)
+    kind = str(item.get("kind", "person"))
+    probs = cutout_problems(raw_cut, img, kind) if kind != "none" else []
+    if probs:
+        msg = f"[cutout] REJECTED {src.name} -> {out.name}:\n  - " + "\n  - ".join(probs)
+        if item.get("allowPartial"):
+            print(msg.replace("REJECTED", "WARN (allowPartial)"))
+        else:
+            REJECTED.append(msg)
+            print(msg)
+            return
 
     keep_frame = bool(item.get("keepFrame"))  # pro_popout: same size as the photo so it lines up exactly
     if not keep_frame:
@@ -167,7 +248,20 @@ def main() -> int:
     # u2net runs on the CPU (no graphics card needed, ~1 GB RAM, a few seconds per picture)
     session = new_session(str((sb.get("meta") or {}).get("cutoutModel", "u2net")))
     for item in cutouts:
-        process_cutout(item, session)
+        srcs = item.get("src") if isinstance(item.get("src"), list) else [item.get("src")]
+        # "src" may be a list of candidate photos: the first one that passes the quality gate is used
+        for cand in srcs:
+            before = len(REJECTED)
+            process_cutout({**item, "src": cand}, session)
+            if len(REJECTED) == before:
+                break
+            if cand != srcs[-1]:
+                REJECTED.pop()
+                print("[cutout] trying the next candidate photo")
+    if REJECTED:
+        print(f"[cutout] {len(REJECTED)} cut-out(s) failed the full-upper-body check. Fix them before rendering "
+              "(another photo, a cropBox with room around the person, or \"allowPartial\": true only for a deliberate close-up).")
+        return 1
     return 0
 
 
