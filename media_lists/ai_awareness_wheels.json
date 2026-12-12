@@ -1,0 +1,7 @@
+{"groups": [
+ {"name": "Wheels", "items": [
+  {"id": "WW", "query": "wooden cart wheel spokes", "count": 6},
+  {"id": "TW", "query": "steam locomotive driving wheel", "count": 6},
+  {"id": "VW", "query": "Ford Model T wheel", "count": 4},
+  {"id": "CW", "query": "car alloy wheel tire", "count": 6}]}
+]}
