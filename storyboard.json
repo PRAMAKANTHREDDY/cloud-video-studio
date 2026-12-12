@@ -26,7 +26,7 @@
     "hook": {
       "payoff": "Your smart TV screenshots what you watch every 0.5 seconds"
     },
-    "voiceSource": "tts",
+    "voiceSource": "file",
     "tts": {
       "enabled": true,
       "provider": "gemini",
@@ -120,10 +120,10 @@
     },
     "media": [],
     "_note": "Hidden Cost #1 v2, smart TV ACR. Script by Ramakanth (full script, 1.15x). Original SVG illustrations in assets/images/smarttv + 5 licensed photos. Guide: docs/EDITING_GUIDE_smart_tv.md.",
-    "voiceover": "",
+    "voiceover": "assets/voice/smart_tv_v2_charon_1.15x.wav",
     "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": true,
-    "voiceSpeed": 1.15,
+    "voiceTrimSilence": false,
+    "voiceSpeed": 1.0,
     "voiceTargetRmsDb": -16.0,
     "voiceMaxSilenceSec": 0.35
   },
