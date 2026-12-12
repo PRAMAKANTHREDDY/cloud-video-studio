@@ -325,14 +325,20 @@ def keyword_pages(words: list[dict], keywords: list, total: float, hold: float =
         if isinstance(kw.get("atSec"), (int, float)):
             start = float(kw["atSec"])
         elif kw.get("anchor"):
-            target = _norm(str(kw["anchor"]))
-            for j in range(k0, len(words)):
-                if target and target in _norm(words[j]["text"]):
-                    start, k0 = words[j]["start"], j + 1
+            # an anchor may be several spoken words ("కుక్క ఎవరు"): match them as a run of consecutive words
+            parts = [_norm(x) for x in str(kw["anchor"]).split() if _norm(x)]
+            n = len(parts)
+            for j in range(k0, len(words) - max(0, n - 1)):
+                if parts and all(parts[q] in _norm(words[j + q]["text"]) for q in range(n)):
+                    start, k0 = words[j]["start"], j + n
                     break
             if start is None:
                 print(f"[captions] WARN anchor '{kw['anchor']}' for '{text}' not found after word {k0}; placed after the previous keyword", file=sys.stderr)
         if start is None:
+            if not out and kw.get("anchor"):
+                # never let a missed anchor drop a late caption onto the first frame (hook rule)
+                print(f"[captions] WARN skipping '{text}': its anchor was not found and it would land on 0:00", file=sys.stderr)
+                continue
             start = (out[-1]["end"] if out else 0.0)
         n_words = len(text.split())
         if n_words > 3:
