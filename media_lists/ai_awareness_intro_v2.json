@@ -1,0 +1,8 @@
+{"groups": [
+ {"name": "Musk", "items": [{"id": "EM", "query": "Elon Musk portrait", "count": 8}]},
+ {"name": "Altman", "items": [{"id": "SA", "query": "Sam Altman", "count": 8}]},
+ {"name": "Hinton and cart", "items": [{"id": "GH", "query": "Geoffrey Hinton portrait", "count": 4},
+   {"id": "BC", "query": "bullock cart wheel village", "count": 6}]},
+ {"name": "People", "items": [{"id": "PP", "query": "Indian man standing portrait full body", "count": 6},
+   {"id": "PG", "query": "group of people India street walking", "count": 6}]}
+]}
