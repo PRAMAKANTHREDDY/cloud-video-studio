@@ -1,0 +1,3 @@
+{"groups": [{"name": "Wafer", "items": [
+  {"id": "SW", "query": "silicon wafer", "count": 8},
+  {"id": "GP", "query": "Nvidia GPU chip", "count": 4}]}]}
