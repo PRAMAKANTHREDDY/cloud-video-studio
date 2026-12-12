@@ -1,0 +1,34 @@
+[
+ {
+  "file": "hejiankui.png",
+  "source": "https://commons.wikimedia.org/wiki/File:He_Jiankui_(cropped).jpg",
+  "author": "The He Lab",
+  "license": "CC BY 3.0",
+  "note": "background removed"
+ },
+ {
+  "file": "hjk_summit.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:He_Jiankui_at_Second_International_Summit_on_Human_Genome_Editing.jpg",
+  "author": "VOA - Iris Tong",
+  "license": "Public domain",
+  "note": "cropped"
+ },
+ {
+  "file": "embryo0-5.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Where_a_Human_Life_Begins.png",
+  "author": "LorenzoLorenzo01",
+  "license": "CC BY-SA 4.0",
+  "note": "round crops"
+ },
+ {
+  "file": "icsi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:ICSI_intracytoplasmic_sperm_injection.png",
+  "author": "Dr Elena Kontogianni",
+  "license": "CC0"
+ },
+ {
+  "file": "baby.png, richkid.png, midkid.png, parents.png, scientist.png",
+  "source": "original AI images made for this video (media_lists/designer_babies_ai.json, ai-images.yml, Pollinations fallback)",
+  "license": "own"
+ }
+]
