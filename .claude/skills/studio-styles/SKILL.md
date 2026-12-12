@@ -1,6 +1,6 @@
 ---
 name: studio-styles
-description: Build any of the 12 studio styles from the "remotion styles" YouTube trend (pro_studio_white, pro_benchmark, pro_terminal, pro_app_flow, pro_paper_diorama, pro_pixel, pro_node_flow, pro_editorial_serif, pro_number_stack, pro_keynote_glow, pro_particle_network, pro_ai_chat) for 9:16 Shorts or 16:9 videos. Use when a tech script needs an A vs B speed test, code or terminal, app walkthrough, AI chat, AI pipeline, big-number stack, keynote line, network or data shot, pixel-art gaming fact, or a paper-collage scale fact.
+description: Build any of the 12 studio styles from the "remotion styles" YouTube trend (pro_studio_white, pro_benchmark, pro_terminal, pro_app_flow, pro_paper_diorama, pro_pixel, pro_node_flow, pro_editorial_serif, pro_number_stack, pro_keynote_glow, pro_particle_network, pro_ai_chat) and the Vox data desk (pro_vox_isotype, pro_vox_stack, pro_vox_line, pro_vox_receipt, pro_vox_rank, pro_vox_strike) for 9:16 Shorts or 16:9 videos. Use when a tech script needs an A vs B speed test, code or terminal, app walkthrough, AI chat, AI pipeline, big-number stack, keynote line, network or data shot, pixel-art gaming fact, or a paper-collage scale fact.
 ---
 
 # Studio styles
@@ -19,6 +19,7 @@ Example storyboard: `examples/studio_styles_demo.json`.
 - Internet, servers, model size, users online → `pro_particle_network`.
 - Physical scale (cables, rockets, satellites, ships) → `pro_paper_diorama`.
 - Gaming or old-tech history → `pro_pixel`. Feature list with a device → `pro_studio_white`.
+- Per-person number → `pro_vox_isotype`. Money / chips / servers piling up → `pro_vox_stack`. A trend that is "speeding up" → `pro_vox_line`. Cost breakdown → `pro_vox_receipt`. Biggest of several → `pro_vox_rank`. Myth vs truth word swap → `pro_vox_strike`. Add `corner` for a live ticking counter.
 - Calm A/B comparison or chapter opener (long videos) → `pro_editorial_serif`.
 
 ## Checks before pushing

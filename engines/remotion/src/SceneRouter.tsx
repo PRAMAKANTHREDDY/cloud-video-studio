@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
 import { PRO_TEMPLATES, ProRouter } from "./pro";
+import { STUDIO_TEMPLATES } from "./pro/StudioIndex"; // studio + vox desk styles carry their own clean look (no mood vignette)
 import { CREATOR_TYPES } from "./pro/CreatorStyles";
 import { ArcadeGamingHud } from "./templates/ArcadeGamingHud";
 import { BlueHubVerifiedNodes } from "./templates/BlueHubVerifiedNodes";
@@ -158,7 +159,7 @@ export const SceneRouter: React.FC<ClipInputProps> = (input) => {
     const m = meta as unknown as Record<string, unknown>;
     const preview = (m.preview ?? {}) as Record<string, unknown>;
     const sc = scene as unknown as Record<string, unknown>;
-    const grade = String((props as Record<string, unknown>).grade ?? sc.grade ?? (CREATOR_TYPES.has(sceneType) ? "none" : GRADE_FOR_MOOD[String(sc.mood ?? "")]) ?? "");
+    const grade = String((props as Record<string, unknown>).grade ?? sc.grade ?? (CREATOR_TYPES.has(sceneType) || STUDIO_TEMPLATES[sceneType] ? "none" : GRADE_FOR_MOOD[String(sc.mood ?? "")]) ?? "");
     return (
       <AbsoluteFill style={{ filter: "contrast(1.07) saturate(1.05)" }}>
         <ProRouter

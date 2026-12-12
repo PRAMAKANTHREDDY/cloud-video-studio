@@ -53,3 +53,23 @@ scene that many seconds into its own animation so frame 1 is already complete; u
   diorama tag are good beats). Moods are set in `scripts/sound_design.py`.
 - One idea per shot: keep `items`, `nodes`, `cards` and `lines` short (3-5 words each).
 - Facts on screen must match the script; the demo numbers are placeholders.
+
+## Vox data desk (round 3)
+
+Six data layouts on cream newsprint (dot texture, italic serif headlines with yellow marker words, footnote, motion
+on twos), rebuilt from the demo in "Claude Opus 5.5 Is INSANE at Vox-Style Motion Graphics". The grey-paper option
+with orange edge bars comes from "I Made Vox-Style Motion Graphics Using Only Claude Code & Remotion" (its other
+looks, ship on sea / price tag / cut-outs / map, are already covered by `pro_paper_diorama`, `pro_cutout` and `pro_map`).
+Code: `engines/remotion/src/pro/VoxDesk.tsx`. Demo: `examples/vox_desk_demo.json`. These scenes skip the mood vignette.
+
+| type | Looks like | Props |
+|---|---|---|
+| `pro_vox_isotype` | Rows of icons (person / phone / chip), big red per-person number counts up, one icon turns red with a marker circle | `value`, `prefix`, `suffix`, `decimals`, `caption`, `icon`, `rows`, `cols`, `highlightIndex`, `valueAtSec` |
+| `pro_vox_stack` | Illustrated bricks (cash / chip / server) pile up layer by layer while the number climbs | `value`, `prefix`, `suffix`, `label`, `item`, `stacks` (5), `layers` (7), `fillSec` (2.2) |
+| `pro_vox_line` | Red line chart draws, pulsing end dot, end label + black year tag, note with marker ("And it's speeding up.") | `data[]`, `startLabel`, `endLabel`, `endTag`, `axisLabel`, `note{text, highlight[], atSec}`, `drawSec` |
+| `pro_vox_receipt` | Paper bill prints line by line, one row highlighted yellow, tall red bar rises with a big red word | `header`, `items[]{label, value}`, `highlightIndex`, `total{label, value}`, `bar{label, height}`, `printSec` |
+| `pro_vox_rank` | Redaction-style black bars grow, the biggest turns red, "BIGGEST" stamp | `items[]{label, value, display}`, `unit`, `stamp`, `growSec` |
+| `pro_vox_strike` | Dark slide: a big word is crossed out in red, the real word types in, hourglass drains | `lead`, `word`, `replace`, `tail`, `strikeAtSec`, `hourglass` (true) |
+
+Shared desk props: `title`, `highlight[]`, `source` (footnote), `paper` (`cream` \| `grey`), and
+`corner{label, from, perSec, prefix, suffix}`: a live counter box in the top corner that keeps ticking (debt-clock look).

@@ -1,0 +1,214 @@
+{
+ "meta": {
+  "title": "Vox data desk demo (from 'Claude Opus 5.5 Is INSANE at Vox-Style Motion Graphics')",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#EEEAE0",
+   "surface": "#F7F4EC",
+   "accent": "#FFE14D",
+   "accentSecondary": "#D7261E",
+   "textPrimary": "#1D1D1B",
+   "textMuted": "#5A5750",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "Every phone owner pays for 3 data centers."
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "sound": {
+   "music": "auto",
+   "musicDb": -15,
+   "sfx": true,
+   "palette": "pleasant"
+  },
+  "_note": "Silent template demo for docs/STUDIO_STYLES.md (Vox data desk). Numbers are placeholders, not checked facts. Set width/height to 1920x1080 for 16:9."
+ },
+ "scenes": [
+  {
+   "id": "vox_isotype",
+   "engine": "remotion",
+   "type": "pro_vox_isotype",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "skipIntroSec": 0.4,
+    "title": "Data stored for every person on Earth",
+    "highlight": [
+     "every"
+    ],
+    "value": 25,
+    "suffix": " GB",
+    "caption": "and it doubles every 3 years",
+    "icon": "phone",
+    "corner": {
+     "label": "Data made today (TB)",
+     "from": 4021550,
+     "perSec": 1800
+    },
+    "source": "Source: placeholder for the demo"
+   }
+  },
+  {
+   "id": "vox_stack",
+   "engine": "remotion",
+   "type": "pro_vox_stack",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "title": "What big tech spends on AI chips",
+    "highlight": [
+     "AI",
+     "chips"
+    ],
+    "value": 300000000000,
+    "prefix": "$",
+    "label": "in one year",
+    "item": "chip",
+    "stacks": 5,
+    "layers": 7,
+    "corner": {
+     "label": "Spent while you watch ($)",
+     "from": 9512000,
+     "perSec": 9500
+    },
+    "source": "Source: placeholder for the demo",
+    "paper": "grey"
+   }
+  },
+  {
+   "id": "vox_line",
+   "engine": "remotion",
+   "type": "pro_vox_line",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "title": "AI model size, 2018 to 2026",
+    "data": [
+     0.1,
+     0.3,
+     0.5,
+     1,
+     1.5,
+     3,
+     6,
+     12,
+     25,
+     50,
+     90
+    ],
+    "startLabel": "0.1B",
+    "endLabel": "1.8T",
+    "endTag": "2026",
+    "axisLabel": "2018 → 2026",
+    "note": {
+     "text": "And it's speeding up.",
+     "highlight": [
+      "speeding",
+      "up."
+     ]
+    },
+    "source": "Source: placeholder for the demo"
+   }
+  },
+  {
+   "id": "vox_receipt",
+   "engine": "remotion",
+   "type": "pro_vox_receipt",
+   "durationSec": 5,
+   "transition": "cut",
+   "props": {
+    "title": "The real cost of one AI answer",
+    "highlight": [
+     "real"
+    ],
+    "header": "One chatbot reply",
+    "items": [
+     {
+      "label": "Chips",
+      "value": "$0.002"
+     },
+     {
+      "label": "Power",
+      "value": "$0.001"
+     },
+     {
+      "label": "Cooling",
+      "value": "$0.0004"
+     },
+     {
+      "label": "Water",
+      "value": "500 ml"
+     }
+    ],
+    "highlightIndex": 3,
+    "total": {
+     "label": "Per 20 replies",
+     "value": "1 bottle"
+    },
+    "bar": {
+     "label": "Water",
+     "height": 0.8
+    },
+    "source": "Source: placeholder for the demo"
+   }
+  },
+  {
+   "id": "vox_rank",
+   "engine": "remotion",
+   "type": "pro_vox_rank",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "title": "Where a data center's power goes",
+    "highlight": [
+     "power"
+    ],
+    "unit": "%",
+    "items": [
+     {
+      "label": "Servers",
+      "value": 40
+     },
+     {
+      "label": "Cooling",
+      "value": 38
+     },
+     {
+      "label": "Storage",
+      "value": 12
+     },
+     {
+      "label": "Network",
+      "value": 10
+     }
+    ],
+    "stamp": "Biggest bill",
+    "source": "Source: placeholder for the demo",
+    "paper": "grey"
+   }
+  },
+  {
+   "id": "vox_strike",
+   "engine": "remotion",
+   "type": "pro_vox_strike",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "lead": "Your old phone isn't",
+    "word": "TRASH",
+    "replace": "gold",
+    "tail": "about 0.03 g of it inside.",
+    "source": "Source: placeholder for the demo"
+   }
+  }
+ ]
+}

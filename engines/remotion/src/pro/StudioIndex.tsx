@@ -2,6 +2,7 @@ import React from "react";
 import { Sequence, useVideoConfig } from "remotion";
 import { num, ProTemplateProps } from "./shared";
 import { ProAppFlow, ProBenchmark, ProPaperDiorama, ProPixel, ProStudioWhite, ProTerminal } from "./StudioStyles";
+import { ProVoxIsotype, ProVoxLine, ProVoxRank, ProVoxReceipt, ProVoxStack, ProVoxStrike } from "./VoxDesk";
 import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberStack, ProParticleNetwork } from "./StudioStyles2";
 
 /**
@@ -36,4 +37,11 @@ export const STUDIO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_keynote_glow: withSkip(ProKeynoteGlow),
   pro_particle_network: withSkip(ProParticleNetwork),
   pro_ai_chat: withSkip(ProAiChat),
+  // Vox data desk (docs/STUDIO_STYLES.md, round 3)
+  pro_vox_isotype: withSkip(ProVoxIsotype),
+  pro_vox_stack: withSkip(ProVoxStack),
+  pro_vox_line: withSkip(ProVoxLine),
+  pro_vox_receipt: withSkip(ProVoxReceipt),
+  pro_vox_rank: withSkip(ProVoxRank),
+  pro_vox_strike: withSkip(ProVoxStrike),
 };
