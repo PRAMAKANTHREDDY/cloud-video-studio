@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "title": "Visual Match-Cut Demo (pro_match_cut)",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#06080C",
+   "accent": "#FACC15",
+   "accentSecondary": "#E50914",
+   "textPrimary": "#F8FAFC",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "MACHINES BUILT TO SCALE."
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false
+ },
+ "scenes": [
+  {
+   "id": "match_cut_anchor_demo",
+   "engine": "remotion",
+   "type": "pro_match_cut",
+   "durationSec": 3.8,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "mode": "iris",
+    "cutSec": 0.30,
+    "accelerate": true,
+    "holdLastSec": 1.15,
+    "anchorX": 0.5,
+    "anchorY": 0.45,
+    "guide": "ring",
+    "flash": true,
+    "filmLook": "base",
+    "kicker": "VISUAL MATCH-CUT",
+    "title": "LOCKED ON TARGET",
+    "highlight": ["TARGET"],
+    "shots": [
+     { "src": "assets/images/singularity_nb_brain_silicon.jpg", "focusX": 0.5, "focusY": 0.46, "label": "NEURAL CORE" },
+     { "src": "assets/images/singularity_real_supercomputer.jpg", "focusX": 0.5, "focusY": 0.50, "label": "EXASCALE GPU" },
+     { "src": "assets/images/singularity_nb_monolith.jpg", "focusX": 0.5, "focusY": 0.48, "label": "AI MONOLITH" },
+     { "src": "assets/images/bagger_nb_hero_scale.jpg", "focusX": 0.52, "focusY": 0.46, "label": "14,200 TONS" },
+     { "src": "assets/images/bagger_real_293_hambach.jpg", "focusX": 0.5, "focusY": 0.5, "label": "MEGA SCALE", "monochrome": true },
+     { "src": "assets/images/bagger_nb_power_reel.jpg", "focusX": 0.5, "focusY": 0.48, "label": "16.5 MEGAWATTS" },
+     { "src": "assets/images/bagger_nb_golden_pit.jpg", "focusX": 0.5, "focusY": 0.5, "label": "INDUSTRIAL ERA" },
+     { "src": "assets/images/singularity_real_kurzweil.jpg", "focusX": 0.5, "focusY": 0.42, "label": "2045 FORECAST", "monochrome": true },
+     { "src": "assets/images/singularity_nb_brain_silicon.jpg", "focusX": 0.5, "focusY": 0.46, "scale": 1.24, "label": "SINGULARITY" }
+    ]
+   }
+  }
+ ]
+}

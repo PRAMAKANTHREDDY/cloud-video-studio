@@ -21,6 +21,7 @@ import { ProCodeWord, ProPayment, ProPhone, ProShare, ProVoiceClone } from "./Ph
 import { STUDIO_TEMPLATES, withSkip } from "./StudioIndex";
 import { ProEditorialCollage } from "./EditorialCollage";
 import { FilmLook, REEL_TEMPLATES } from "./ReelCollage";
+import { ProMatchCut } from "./MatchCut";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -88,6 +89,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   ...STUDIO_TEMPLATES,
   // viral documentary reel collage (docs/STUDIO_STYLES.md, round 5)
   ...REEL_TEMPLATES,
+  pro_match_cut: ProMatchCut,
 };
 
 export const ProRouter: React.FC<{

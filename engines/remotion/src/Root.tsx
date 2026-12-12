@@ -1,10 +1,12 @@
 import React from "react";
 import { Composition } from "remotion";
 import { SceneRouter } from "./SceneRouter";
+import { ChannelIntro } from "./ChannelIntro";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
 
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
     <Composition
       id="SceneRouter"
       component={SceneRouter}
@@ -43,5 +45,14 @@ export const RemotionRoot: React.FC = () => {
         };
       }}
     />
+    <Composition
+      id="ChannelIntro"
+      component={ChannelIntro}
+      durationInFrames={150}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    </>
   );
 };
