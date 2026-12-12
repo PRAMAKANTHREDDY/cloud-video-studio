@@ -9,8 +9,8 @@
   },
   {
    "out": "ai_out/db_rich_kid.jpg",
-   "seed": 22,
-   "prompt": "A confident 10-year-old Indian boy in an expensive navy blazer school uniform with a gold crest, holding a shiny tablet, standing proudly, full body visible, rich premium look."
+   "seed": 31,
+   "prompt": "A smiling confident 10-year-old Indian boy from a very rich family, wearing a crisp white shirt, navy sweater vest, tailored trousers and shiny shoes, gold wristwatch, holding a new laptop under his arm, standing tall, full body visible, modern private-school look."
   },
   {
    "out": "ai_out/db_middle_kid.jpg",
@@ -29,8 +29,8 @@
   },
   {
    "out": "ai_out/db_scientist.jpg",
-   "seed": 26,
-   "prompt": "An embryologist in a white lab coat, blue gloves, mask pulled down, looking into a microscope, three-quarter view, upper body and microscope fully visible."
+   "seed": 32,
+   "prompt": "A young Indian male embryologist in a white lab coat and blue nitrile gloves, holding a small glass petri dish up and looking at it closely, three-quarter view, upper body visible, modern clean look."
   }
  ]
 }
