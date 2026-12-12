@@ -21,7 +21,10 @@
   "tts": {
    "enabled": true,
    "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
    "voice": "Charon",
+   "temperature": 1.1,
+   "style": "Speak like a curious, energetic 28-year-old Hyderabadi / Telangana urban tech creator telling friends a mind-blowing AI fact: conversational, punchy on the hook, wonder on the 100 seconds line, a little tense and serious on the twist, playful on the last question, natural pauses, natural and human:",
    "script": "మీ కుక్కకు మీకన్నా ఎక్కువ తెలివి, ఎక్కువ బలం ఉంటే... అది మీ మాట వింటుందా? మీ కంట్రోల్లో ఉంటుందా? సేమ్ ఇదే సిట్యుయేషన్ ఇప్పుడు ఏఐ డెవలప్మెంట్లో జరుగుతోంది. అదే 'ఏఐ సింగులారిటీ'! ప్రస్తుతం ఎక్స్ లో ఇదే హాట్ టాపిక్. కొంతమందైతే మనం ఆల్రెడీ సింగులారిటీలోకి ఎంటర్ అయిపోయాం అంటున్నారు. సింపుల్గా చెప్పాలంటే, ఇప్పటివరకు మనం ఏఐకి డేటా ఇచ్చి ట్రైన్ చేస్తున్నాం. కానీ ఒక పాయింట్లో, ఏఐ మనకన్నా స్మార్ట్ అయిపోయి... మనుషుల హెల్ప్ లేకుండా, అదే తనని తాను అప్గ్రేడ్ చేసుకోవడం స్టార్ట్ చేస్తుంది. అదే సూపర్ ఏఐ! ఊహించండి... అప్పుడు టెక్నాలజీ స్పీడ్ ఎలా ఉంటుందంటే... మనం ఒక కొత్త టెక్నాలజీ కనిపెట్టడానికి వంద ఏళ్లు పడితే, ఆ సూపర్ ఏఐ దాన్ని కేవలం వంద సెకండ్లలో ఫినిష్ చేసేయొచ్చు! అంతా బాగానే ఉంది అనుకుంటున్నారా? ఇక్కడే పెద్ద ట్విస్ట్ ఉంది! మనకు నేలపై ఉండే చీమలు ఎలా కనిపిస్తాయో... ఆ సూపర్ ఏఐకి మనం అలా కనిపిస్తాం. మనం దాన్ని 'స్విచ్ ఆఫ్' చేయాలన్నా కూడా, అది మనకన్నా పది స్టెప్స్ ముందు ఆలోచిస్తుంది. సో మీ ఒపీనియన్ ఏంటి? ఏఐ మన లైఫ్ని హెవెన్ చేస్తుందా, లేక టెర్మినేటర్ సినిమాని లైవ్లో చూపిస్తుందా? కామెంట్లో చెప్పండి! ఇంతకీ... ఆ కుక్క ఎవరు?"
   },
   "captions": {
@@ -114,7 +117,8 @@
      "key": "DOG",
      "anchor": "కుక్క ఎవరు"
     }
-   ]
+   ],
+   "burn": true
   },
   "progressBar": false,
   "sound": {
@@ -124,7 +128,13 @@
    "palette": "intense",
    "cutSfx": "beats"
   },
-  "_note": "AI singularity Short. Guide: docs/EDITING_GUIDE_ai_singularity.md. Original SVG illustrations only (assets/images/singularity_*.svg), no stock. Posts in s05 are real and dated, see the guide's fact sheet."
+  "_note": "AI singularity Short. Guide: docs/EDITING_GUIDE_ai_singularity.md. Original SVG illustrations only (assets/images/singularity_*.svg), no stock. Posts in s05 are real and dated, see the guide's fact sheet.",
+  "voiceover": "",
+  "voicePartsDir": "assets/voice_parts",
+  "voiceTrimSilence": true,
+  "voiceSpeed": 1.0,
+  "voiceTargetRmsDb": -16.0,
+  "voiceMaxSilenceSec": 0.35
  },
  "scenes": [
   {
