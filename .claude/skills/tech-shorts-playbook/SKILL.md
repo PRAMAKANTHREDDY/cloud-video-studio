@@ -40,3 +40,6 @@ Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a
 - After the render: `scripts/qa_video.py` has no `hook` error (bright frame 1, no black / fade frame in 0-3 s, every frame checked) no `glitch` error (no single broken frame anywhere) and no `sound` error (`out/_sound/sound_cues.json`: one alarm max, not a sound on every cut).
 - Look at frame 0 at full size before sending anything.
 - Reference: `python3 tools/demos/tech_hook_sound_demo.py --out out/demo` renders an 11 s "after" that passes QA and a SpaceX-style "before" that fails it.
+
+## Subs and likes (since 12 Dec 2026)
+Every Short is a numbered series episode (top-left tag). One <= 2 s subscribe line naming the series goes right after the payoff/fix, never in the first 15 s or as the loop line. A like cue only on a useful takeaway (`SAVE THIS`). End with an easy yes/no comment question (description + pinned comment) and tease the next episode in the pinned comment. Details: `docs/TECH_SHORTS_PLAYBOOK.md` section 9.
