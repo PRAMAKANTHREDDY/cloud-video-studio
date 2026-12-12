@@ -122,46 +122,6 @@
         "optional": true
       },
       {
-        "kind": "video_search",
-        "query": "family watching tv living room",
-        "out": "assets/fetched/tv_living_room.mp4",
-        "expect": "people on a sofa watching a big flat-screen TV in a bright living room",
-        "durationSec": 5,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "hand remote control smart tv",
-        "out": "assets/fetched/tv_closeup_remote.mp4",
-        "expect": "close-up of a hand pointing a remote at a smart TV screen",
-        "durationSec": 4,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
         "kind": "image_search",
         "query": "Samsung television",
         "out": "assets/fetched/tv_samsung.jpg",
@@ -317,26 +277,6 @@
         ]
       },
       {
-        "kind": "video_search",
-        "query": "tv turned off dark room",
-        "out": "assets/fetched/tv_standby.mp4",
-        "expect": "a switched-off TV in a dark room, small standby light",
-        "durationSec": 5,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
         "kind": "web_screenshot",
         "url": "https://www.yahoo.com/news/articles/texas-just-put-smart-tv-121018611.html",
         "out": "assets/fetched/news_texas.png",
@@ -373,68 +313,6 @@
           "purpose": "news reporting and commentary under original Telugu narration",
           "credit": "FOX 4 News"
         }
-      },
-      {
-        "kind": "video_search",
-        "query": "clicking accept terms and conditions",
-        "out": "assets/fetched/agree_click.mp4",
-        "expect": "a finger tapping an accept or agree button on a screen",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "tv settings menu remote",
-        "out": "assets/fetched/tv_settings.mp4",
-        "expect": "a TV settings menu being navigated with a remote",
-        "durationSec": 5,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_closeup_remote.mp4",
-          "assets/fetched/tv_room_still.jpg"
-        ]
-      },
-      {
-        "kind": "video_search",
-        "query": "watching tv at night dark room glow",
-        "out": "assets/fetched/tv_night.mp4",
-        "expect": "a TV glowing in a dark living room at night",
-        "durationSec": 3,
-        "pickBest": true,
-        "maxHeight": 1080,
-        "optional": true,
-        "avoid": [
-          "logo",
-          "subtitle"
-        ],
-        "provider": "pixabay,wikimedia,archive",
-        "maxSourceDurationSec": 90,
-        "searchResults": 2,
-        "fallback": [
-          "assets/fetched/tv_living_room.mp4",
-          "assets/fetched/tv_room_still.jpg"
-        ]
       }
     ],
     "_note": "Hidden Cost #1, smart TV ACR. Script by Ramakanth. Guide: docs/EDITING_GUIDE_smart_tv.md. Footage first (Pexels/Pixabay/Wikimedia), news pages as screenshots, no alarm.",
@@ -463,7 +341,7 @@
       "anchorText": "మీరు టీవీ",
       "transition": "cut",
       "props": {
-        "video": "assets/fetched/tv_living_room.mp4",
+        "image": "assets/fetched/tv_room_still.jpg",
         "kicker": "HIDDEN COST #1",
         "title": "YOUR TV SCREENSHOTS YOU",
         "highlight": [
@@ -526,7 +404,7 @@
       "anchorText": "దీనికి కారణం",
       "transition": "cut",
       "props": {
-        "video": "assets/fetched/tv_closeup_remote.mp4",
+        "image": "assets/fetched/tv_samsung.jpg",
         "kicker": "THE CULPRIT",
         "title": "ACR",
         "highlight": [
@@ -580,7 +458,7 @@
       "anchorText": "అంతేకాదు",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_standby.mp4",
+        "media": "assets/fetched/tv_lg.jpg",
         "kicker": "RESEARCH DEMO · HACKED TV",
         "label": "MIC IN STANDBY? LG DENIES",
         "focusX": 50
@@ -637,7 +515,10 @@
       "anchorText": "మనం టీవీ",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/agree_click.mp4",
+        "media": "assets/fetched/tv_tcl.jpg",
+        "alts": [
+          "assets/fetched/phone_ads.mp4"
+        ],
         "kicker": "DAY 1",
         "sticker": "YOU CLICKED AGREE"
       }
@@ -650,7 +531,8 @@
       "anchorText": "దీన్ని మీరు",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_settings.mp4",
+        "media": "assets/fetched/tv_room_still.jpg",
+        "motion": "push_in",
         "kicker": "30 SECONDS FIX",
         "sticker": "SETTINGS → PRIVACY"
       }
@@ -663,8 +545,11 @@
       "anchorText": "ఏసీఆర్, లైవ్",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_closeup_remote.mp4",
-        "startSec": 1.5,
+        "media": "assets/fetched/tv_sony.jpg",
+        "alts": [
+          "assets/fetched/tv_samsung.jpg",
+          "assets/fetched/tv_lg.jpg"
+        ],
         "kicker": "SAMSUNG · LG · SONY",
         "sticker": "ACR / LIVE PLUS → OFF"
       },
@@ -678,7 +563,9 @@
       "anchorText": "ఇప్పుడే ఆపకపోతే",
       "transition": "cut",
       "props": {
-        "media": "assets/fetched/tv_night.mp4",
+        "media": "assets/fetched/tv_room_still.jpg",
+        "motion": "push_in",
+        "kicker": "HIDDEN COST #1",
         "sticker": "TONIGHT TOO..."
       }
     }
