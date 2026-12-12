@@ -22,18 +22,18 @@ import { clamp, color, MONO, obj, SANS, sp, Stage } from "./StudioStyles";
  *  corner { label, from, perSec, prefix?, suffix? }  live counter box that keeps ticking (debt-clock look)
  */
 
-const SERIF = "'Noto Serif', Georgia, serif";
-const DISPLAY = "'Anton', 'Oswald', 'Noto Sans', sans-serif";
-const INK = "#1D1D1B";
-const RED = "#D7261E";
+export const SERIF = "'Noto Serif', Georgia, serif";
+export const DISPLAY = "'Anton', 'Oswald', 'Noto Sans', sans-serif";
+export const INK = "#1D1D1B";
+export const RED = "#D7261E";
 const MARK = "#FFE14D";
 const CREAM = "#EEEAE0";
 
-const fmt = (v: number, dec = 0) => v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+export const fmt = (v: number, dec = 0) => v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 /** Vox motion on twos: poses hold for 2 frames. */
 const useTwos = () => Math.floor(useCurrentFrame() / 2) * 2;
 
-const DeskBg: React.FC<{ dark?: boolean; grey?: boolean }> = ({ dark, grey }) => {
+export const DeskBg: React.FC<{ dark?: boolean; grey?: boolean }> = ({ dark, grey }) => {
   const L = useLayout();
   const fr = useCurrentFrame();
   const bar = interpolate(fr, [0, 12], [0, 1], { ...clamp, easing: EASE_OUT });
@@ -43,6 +43,7 @@ const DeskBg: React.FC<{ dark?: boolean; grey?: boolean }> = ({ dark, grey }) =>
         <>
           <div style={{ position: "absolute", left: 0, bottom: L.height * 0.06, height: 10 * L.u, width: L.width * 0.28 * bar, background: "#F26A1B" }} />
           <div style={{ position: "absolute", right: 0, top: L.height * 0.06, height: 10 * L.u, width: L.width * 0.22 * bar, background: "#F26A1B" }} />
+          <div style={{ position: "absolute", left: 0, bottom: 0, height: 12 * L.u, width: L.width * interpolate(fr, [0, L.durationInFrames], [0.02, 1]), background: "#F26A1B" }} />
         </>
       ) : null}
       <AbsoluteFill style={{ opacity: dark ? 0.15 : 0.22, mixBlendMode: dark ? "screen" : "multiply" }}>
@@ -66,7 +67,7 @@ const DeskBg: React.FC<{ dark?: boolean; grey?: boolean }> = ({ dark, grey }) =>
 };
 
 /** Italic serif headline; words in `hl` get a yellow highlighter that sweeps in. */
-const SerifHead: React.FC<{ text: string; hl: string[]; size: number; at?: number; dark?: boolean; align?: "center" | "left"; width: number }> = ({ text, hl, size, at = 0, dark, align = "center", width }) => {
+export const SerifHead: React.FC<{ text: string; hl: string[]; size: number; at?: number; dark?: boolean; align?: "center" | "left"; width: number }> = ({ text, hl, size, at = 0, dark, align = "center", width }) => {
   const frame = useTwos();
   const { fps } = useVideoConfig();
   const hs = hl.map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
@@ -90,7 +91,7 @@ const SerifHead: React.FC<{ text: string; hl: string[]; size: number; at?: numbe
 };
 
 /** Live counter box (top right), ticking every frame from `from` at `perSec`. */
-const CornerCounter: React.FC<{ c: Record<string, unknown>; dark?: boolean }> = ({ c, dark }) => {
+export const CornerCounter: React.FC<{ c: Record<string, unknown>; dark?: boolean }> = ({ c, dark }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const L = useLayout();
@@ -105,7 +106,7 @@ const CornerCounter: React.FC<{ c: Record<string, unknown>; dark?: boolean }> = 
   );
 };
 
-const Footnote: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => {
+export const Footnote: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => {
   const L = useLayout();
   if (!text) return null;
   return <div style={{ position: "absolute", left: L.safe.left, bottom: L.height - L.safe.bottom - 4 * L.u, fontFamily: MONO, fontSize: L.type.min * 0.6, color: dark ? "#8E897E" : "#6E6A61", maxWidth: L.safe.right - L.safe.left }}>{text}</div>;

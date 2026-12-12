@@ -3,6 +3,7 @@ import { Sequence, useVideoConfig } from "remotion";
 import { num, ProTemplateProps } from "./shared";
 import { ProAppFlow, ProBenchmark, ProPaperDiorama, ProPixel, ProStudioWhite, ProTerminal } from "./StudioStyles";
 import { ProVoxIsotype, ProVoxLine, ProVoxRank, ProVoxReceipt, ProVoxStack, ProVoxStrike } from "./VoxDesk";
+import { ProVoxFlagmap, ProVoxStage } from "./VoxStage";
 import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberStack, ProParticleNetwork } from "./StudioStyles2";
 
 /**
@@ -44,4 +45,6 @@ export const STUDIO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_vox_receipt: withSkip(ProVoxReceipt),
   pro_vox_rank: withSkip(ProVoxRank),
   pro_vox_strike: withSkip(ProVoxStrike),
+  pro_vox_stage: withSkip(ProVoxStage),
+  pro_vox_flagmap: withSkip(ProVoxFlagmap),
 };

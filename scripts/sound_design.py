@@ -266,6 +266,8 @@ TYPE_MOOD = {
     "pro_vox_receipt": "tension",
     "pro_vox_rank": "reveal",
     "pro_vox_strike": "tension",
+    "pro_vox_stage": "drive",
+    "pro_vox_flagmap": "reveal",
     "pro_cards": "drive",
     "pro_phone": "tension",
     "pro_voiceclone": "tension",

@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "title": "Vox stage presets demo (grey paper)",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#DEDDD8",
+   "accent": "#F26A1B",
+   "textPrimary": "#1D1D1B",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "Two countries, one chip deal."
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "_note": "Silent demo. People are illustrated stand-ins; put your own transparent PNG cut-outs in people[].image. Numbers are placeholders."
+ },
+ "scenes": [
+  {
+   "id": "vox_stage_landmark",
+   "engine": "remotion",
+   "type": "pro_vox_stage",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "landmark": "civic",
+    "people": [
+     {
+      "kind": "suit",
+      "side": "left"
+     },
+     {
+      "kind": "suit",
+      "side": "right"
+     }
+    ],
+    "source": "Illustrated stand-ins"
+   }
+  },
+  {
+   "id": "vox_stage_bubbles",
+   "engine": "remotion",
+   "type": "pro_vox_stage",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "landmark": "gate",
+    "people": [
+     {
+      "kind": "suit",
+      "side": "left",
+      "bubble": "Let's trade chips!"
+     },
+     {
+      "kind": "suit",
+      "side": "right",
+      "bubble": "OK, deal!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vox_stage_sea",
+   "engine": "remotion",
+   "type": "pro_vox_stage",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "props": {
+    "sea": true,
+    "hero": "ship",
+    "tag": {
+     "text": "$2.4B",
+     "sub": "chips per ship",
+     "icon": "◆",
+     "atSec": 0.9
+    }
+   }
+  },
+  {
+   "id": "vox_flagmap",
+   "engine": "remotion",
+   "type": "pro_vox_flagmap",
+   "durationSec": 4.5,
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "country": "India",
+    "headline": "$10B CHIP PLAN",
+    "sub": "5 fabs by 2030",
+    "people": [
+     {
+      "kind": "worker",
+      "side": "left"
+     }
+    ]
+   }
+  }
+ ]
+}

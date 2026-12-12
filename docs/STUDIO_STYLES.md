@@ -73,3 +73,15 @@ Code: `engines/remotion/src/pro/VoxDesk.tsx`. Demo: `examples/vox_desk_demo.json
 
 Shared desk props: `title`, `highlight[]`, `source` (footnote), `paper` (`cream` \| `grey`), and
 `corner{label, from, perSec, prefix, suffix}`: a live counter box in the top corner that keeps ticking (debt-clock look).
+
+## Vox stage presets (round 4, grey paper)
+
+From the second Vox demo ("I Made Vox-Style Motion Graphics Using Only Claude Code & Remotion"). Code:
+`engines/remotion/src/pro/VoxStage.tsx`, demo `examples/vox_stage_demo.json`. Grey paper also adds an orange progress
+bar that grows along the bottom edge over the scene. People default to illustrated stand-ins; pass your own
+transparent PNG cut-outs (`meta.cutouts` / rembg) in `people[].image` to get the photo cut-out look.
+
+| type | Looks like | Props |
+|---|---|---|
+| `pro_vox_stage` | Landmark low in frame; people rise from behind it one after another (left, then right) with an orange offset sticker outline; comic speech bubbles pop; or a halftone sea with a ship and a pop-in stat tag | `landmark` (`civic` \| `gate` \| `datacenter` \| `none`), `landmarkImage`, `people[]{image, kind (suit \| worker), side, atSec, bubble}`, `sea`, `hero` (`ship` or a PNG path), `tag{text, sub, icon, atSec}`, `title`, `paper`, `corner`, `source` |
+| `pro_vox_flagmap` | Bold headline over a 3D extruded country map filled with flag stripes, sub-stat below, optional cut-outs at the sides | `country` (India uses the official boundary), `stripes[]`, `headline`, `sub`, `depth`, `people[]`, `paper`, `corner`, `source` |
