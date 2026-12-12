@@ -1,549 +1,653 @@
 {
   "meta": {
-    "legacy": true,
-    "title": "మెదడులో చిప్! ఆలోచనతోనే చెస్ | Neuralink",
+    "title": "Smart TV ACR: your TV is watching you",
+    "publish": {
+      "keywords": [
+        "Smart TV ACR",
+        "Samsung",
+        "LG",
+        "Sony",
+        "Smart TV privacy"
+      ]
+    },
     "language": "te",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "voiceSource": "tts",
-    "voiceover": "",
-    "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": true,
-    "voiceSpeed": 1.0,
-    "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.35,
-    "bgMusic": "",
-    "bgMusicDb": -24.0,
-    "autoDarkBgm": false,
-    "transitionSfx": "",
-    "transitionSfxVolume": 0.3,
-    "captions": {
-      "enabled": true,
-      "mode": "script",
-      "wordsPerPage": 4,
-      "burn": true,
-      "minPageSec": 1.2,
-      "fontPx": 60,
-      "marginBottomPx": 400
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#FACC15",
+      "accentSecondary": "#DC2626",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#CBD5E1",
+      "filmGrain": false
     },
-    "progressBar": true,
-    "burnCaptions": false,
-    "media": [],
-    "cutouts": [
-      {
-        "src": "assets/images/nl_noland_face_src.jpg",
-        "out": "assets/cutouts/nl_noland_face.png",
-        "grayscale": true,
-        "contrast": 1.25,
-        "stickerBorder": 16
-      },
-      {
-        "src": "assets/images/nl_noland_smile_src.jpg",
-        "out": "assets/cutouts/nl_noland_smile.png",
-        "grayscale": true,
-        "contrast": 1.25,
-        "stickerBorder": 16
-      }
-    ],
+    "hook": {
+      "payoff": "Your smart TV screenshots what you watch every 0.5 seconds"
+    },
+    "voiceSource": "tts",
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.1,
-      "style": "Speak like a sharp, warm 28-year-old Telangana / Hyderabadi YouTube creator telling a friend something mind-blowing: punchy hook, genuine amazement, a clear beat before the twist, steady clear pace so every word is easy to follow, a curious open question at the end (no outro tone, let it hang so it loops), never robotic:",
-      "script": "ఈ మనిషి ఒక్క వేలు కూడా కదపలేడు. కానీ... ఆలోచనతోనే చెస్ ఆడుతున్నడు!\n\nపేరు నోలాండ్ ఆర్బా. రెండువేల పదహారులో ఈత కొడుతుంటే ప్రమాదం. భుజాల కింద మొత్తం పక్షవాతం.\n\nఎనిమిదేళ్ల తర్వాత, ఎలాన్ మస్క్ కంపెనీ న్యూరాలింక్, ఆయన మెదడులో ఒక చిప్ పెట్టింది. దానికి వెంట్రుక కంటే సన్నటి అరవై నాలుగు దారాలు.\n\nఆ దారాలను మెదడులోకి గుచ్చింది డాక్టర్ కాదు, రోబో! మొత్తం వెయ్యికి పైగా ఎలక్ట్రోడ్లు.\n\nమెదడు సిగ్నల్స్‌ని చదివి, ఆలోచనతోనే కంప్యూటర్‌ని నడిపిస్తది. దీని పేరు టెలిపతీ.\n\nకానీ, ఇక్కడే ఒక ట్విస్ట్! నెల రోజుల్లోనే చాలా దారాలు మెదడు నుంచి జారిపోయినయ్. పదిహేను శాతమే మిగిలినయ్.\n\nసాఫ్ట్‌వేర్ మార్చి మళ్లీ నడిపించిండ్రు. ఇప్పుడు అమెరికా, కెనడా, బ్రిటన్‌లో ముప్పై మందికి పైగా ఈ చిప్ ఉంది.\n\nఈ నవంబర్‌లో, ఏఎల్‌ఎస్ పేషెంట్ల కోసం పెద్ద ట్రయల్‌కి ఎఫ్‌డీఏ ఓకే చెప్పింది.\n\nకానీ దీని వెనకాల, దాదాపు పదిహేను వందల జంతువులు చనిపోయినయ్ అని రాయిటర్స్ రిపోర్ట్.\n\nనోలాండ్ ఇప్పుడు మళ్లీ కాలేజీకి పోతున్నడు. మరి మీరు? మీ మెదడులో చిప్ పెట్టుకుంటరా?"
+      "style": "Speak like a warm, sharp 28-year-old Hyderabadi / Telangana tech creator telling a friend something creepy he just found out: quietly amused, conversational, punchy on the first line, natural pauses, natural and human:",
+      "script": "మీరు టీవీ చూస్తుంటే, మీ టీవీ మిమ్మల్ని చూస్తుంది — ప్రతి అర సెకనుకు ఒక స్క్రీన్‌షాట్ తీస్తుంది! ఇది పుకారు కాదు. అమెరికాలో శాంసంగ్, ఎల్‌జీ, సోనీ సహా ఐదు టీవీ కంపెనీల మీద ఆల్రెడీ కోర్టు కేసే కూడా పడింది. దీనికి కారణం టీవీలోని ఏసీఆర్ టెక్నాలజీ. మీరు సినిమా చూసినా, మ్యాచ్ చూసినా, హెచ్‌డీఎంఐ కనెక్ట్ చేసి ఏం చూసినా… టీవీ ఆ స్క్రీన్‌ని స్కాన్ చేసి సర్వర్‌కు పంపుతుంది. అందుకే అవే యాడ్స్ మీ ఫోన్‌లో వస్తాయి. అంతేకాదు — ఎల్‌జీ టీవీలు స్టాండ్‌బైలో ఉన్నా మైక్ ద్వారా ఆడియో రికార్డ్ చేసే రిస్క్ ఉందని రీసెర్చర్లు చూపించారు; అయితే ఎల్‌జీ దీన్ని ఖండించింది. ఇప్పుడు శాంసంగ్, ఎల్‌జీ కేసు సెటిల్ చేసుకుని, ఇకపై పర్మిషన్ అడుగుతామని చెప్పాయి. కానీ అది టెక్సాస్ వాళ్లకు మాత్రమే! మనం టీవీ కొన్న రోజే చదవకుండా అగ్రీ నొక్కేశాం కాబట్టి, ఆ పర్మిషన్ మనమే ఇచ్చేశాం. దీన్ని మీరు ఆపడానికి ముప్ఫై సెకన్లు చాలు. టీవీ సెట్టింగ్స్ లో ప్రైవసీ కి వెళ్లి, ఏసీఆర్, లైవ్ ప్లస్ లేదా వ్యూయింగ్ ఇన్ఫర్మేషన్ ఆఫ్ చేయండి. ఇప్పుడే ఆపకపోతే, ఇవాళ రాత్రి కూడా…"
     },
-    "thumbnail": {
-      "badge": "NEURALINK",
-      "headline": "మెదడులో చిప్!",
-      "stat": "30+ PEOPLE • 2026",
-      "image": "assets/images/bg_dark.png"
+    "captions": {
+      "enabled": true,
+      "mode": "keywords",
+      "fontPx": 92,
+      "burn": true,
+      "keywords": [
+        {
+          "text": "EVERY 0.5 SEC",
+          "key": "0.5",
+          "anchor": "అర"
+        },
+        {
+          "text": "5 TV BRANDS",
+          "key": "5",
+          "anchor": "ఐదు"
+        },
+        {
+          "text": "ACR",
+          "key": "ACR",
+          "anchor": "ఏసీఆర్"
+        },
+        {
+          "text": "MOVIE, MATCH",
+          "key": "MATCH",
+          "anchor": "సినిమా"
+        },
+        {
+          "text": "HDMI TOO",
+          "key": "HDMI",
+          "anchor": "హెచ్‌డీఎంఐ"
+        },
+        {
+          "text": "ADS ON PHONE",
+          "key": "PHONE",
+          "anchor": "యాడ్స్"
+        },
+        {
+          "text": "MIC IN STANDBY?",
+          "key": "MIC",
+          "anchor": "మైక్"
+        },
+        {
+          "text": "SETTLED",
+          "key": "SETTLED",
+          "anchor": "సెటిల్"
+        },
+        {
+          "text": "ONLY TEXAS",
+          "key": "TEXAS",
+          "anchor": "టెక్సాస్"
+        },
+        {
+          "text": "YOU CLICKED AGREE",
+          "key": "AGREE",
+          "anchor": "అగ్రీ"
+        },
+        {
+          "text": "30 SECONDS",
+          "key": "30",
+          "anchor": "ముప్ఫై"
+        },
+        {
+          "text": "TURN IT OFF",
+          "key": "OFF",
+          "anchor": "ఆఫ్"
+        }
+      ]
     },
-    "theme": {
-      "background": "#0B1020",
-      "surface": "#14213D",
-      "accent": "#F2C230",
-      "accentSecondary": "#B8312A",
-      "textPrimary": "#FBF7EE",
-      "textMuted": "#CBD5E1",
-      "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
-      "filmGrain": true
-    },
-    "sources": {
-      "facts": [
-        "Noland Arbaugh: 2016 swimming accident, paralysed below shoulders; chess livestream 20 Mar 2024; back in college classes (Fortune, Aug 2025): https://en.wikipedia.org/wiki/Noland_Arbaugh",
-        "First implant Jan 2024: https://en.wikipedia.org/wiki/Neuralink",
-        "Robot inserts threads; 1,024 electrodes on 64 threads; Telepathy: https://www.npr.org/2024/01/30/1227850900/elon-musk-neuralink-implant-clinical-trial",
-        "Threads retracted, ~15% left: https://www.nbcnews.com/science/science-news/implant-elon-musks-neuralink-suffers-setback-threads-retract-patients-rcna151443",
-        "30+ participants US/Canada/UK; FDA OK for LINK pivotal ALS study 25 Nov 2026: https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
-        "~1,500 animals killed since 2018 (Reuters, Dec 2022): https://fortune.com/2022/12/06/elon-musk-neuralink-staff-claim-rushed-brain-implant-trials-led-to-needless-deaths-1500-animals/"
-      ],
-      "media": "Short clips from Neuralink's official YouTube channel for news commentary, credited on screen. Graphics made in code."
-    },
+    "progressBar": false,
     "sound": {
       "music": "auto",
-      "musicDb": -15,
-      "sfx": true
+      "musicDb": -18,
+      "sfx": true,
+      "palette": "intense",
+      "cutSfx": "beats"
     },
-    "pacing": "calm",
-    "textScale": 0.6,
-    "textPlacement": "high",
-    "fairUse": {
-      "maxSharePct": 90,
-      "maxClipSec": 5
+    "media": [
+      {
+        "kind": "image_search",
+        "query": "flat screen television living room",
+        "out": "assets/fetched/tv_room_still.jpg",
+        "expect": "a modern flat-screen TV in a living room",
+        "minWidth": 900,
+        "optional": true
+      },
+      {
+        "kind": "video_search",
+        "query": "family watching tv living room",
+        "out": "assets/fetched/tv_living_room.mp4",
+        "expect": "people on a sofa watching a big flat-screen TV in a bright living room",
+        "durationSec": 5,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "hand remote control smart tv",
+        "out": "assets/fetched/tv_closeup_remote.mp4",
+        "expect": "close-up of a hand pointing a remote at a smart TV screen",
+        "durationSec": 4,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Samsung television",
+        "out": "assets/fetched/tv_samsung.jpg",
+        "expect": "a Samsung flat-screen television",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "LG OLED television",
+        "out": "assets/fetched/tv_lg.jpg",
+        "expect": "an LG flat-screen television",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Sony Bravia television",
+        "out": "assets/fetched/tv_sony.jpg",
+        "expect": "a Sony flat-screen television",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "Hisense television",
+        "out": "assets/fetched/tv_hisense.jpg",
+        "expect": "a Hisense flat-screen television",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "image_search",
+        "query": "TCL television",
+        "out": "assets/fetched/tv_tcl.jpg",
+        "expect": "a TCL flat-screen television",
+        "minWidth": 900,
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "watching movie on tv night",
+        "out": "assets/fetched/tv_movie.mp4",
+        "expect": "a TV screen showing a film at night, viewed from a sofa",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "cricket match on television",
+        "out": "assets/fetched/tv_cricket.mp4",
+        "expect": "a cricket match playing on a television screen",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "hdmi cable plug in tv",
+        "out": "assets/fetched/tv_hdmi.mp4",
+        "expect": "a hand plugging an HDMI cable into the back of a TV",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "data center server racks lights",
+        "out": "assets/fetched/server_room.mp4",
+        "expect": "rows of server racks with blinking lights in a data centre",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "scrolling phone social media ads",
+        "out": "assets/fetched/phone_ads.mp4",
+        "expect": "a hand scrolling a smartphone feed with ads",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "tv turned off dark room",
+        "out": "assets/fetched/tv_standby.mp4",
+        "expect": "a switched-off TV in a dark room, small standby light",
+        "durationSec": 5,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "web_screenshot",
+        "url": "https://www.yahoo.com/news/articles/texas-just-put-smart-tv-121018611.html",
+        "out": "assets/fetched/news_texas.png",
+        "width": 1080,
+        "height": 1400,
+        "hideCookies": true,
+        "highlightText": "screenshots",
+        "allowText": true,
+        "scrollToText": "screenshots",
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ],
+        "fairUse": {
+          "purpose": "news reporting and commentary under original Telugu narration",
+          "credit": "Yahoo News"
+        }
+      },
+      {
+        "kind": "web_screenshot",
+        "url": "https://www.fox4news.com/news/lg-smart-tv-acr-data-collection-texas-settlement",
+        "out": "assets/fetched/news_lg.png",
+        "width": 1080,
+        "height": 1400,
+        "hideCookies": true,
+        "highlightText": "settlement",
+        "allowText": true,
+        "scrollToText": "settlement",
+        "optional": true,
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ],
+        "fairUse": {
+          "purpose": "news reporting and commentary under original Telugu narration",
+          "credit": "FOX 4 News"
+        }
+      },
+      {
+        "kind": "video_search",
+        "query": "clicking accept terms and conditions",
+        "out": "assets/fetched/agree_click.mp4",
+        "expect": "a finger tapping an accept or agree button on a screen",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "tv settings menu remote",
+        "out": "assets/fetched/tv_settings.mp4",
+        "expect": "a TV settings menu being navigated with a remote",
+        "durationSec": 5,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_closeup_remote.mp4",
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      },
+      {
+        "kind": "video_search",
+        "query": "watching tv at night dark room glow",
+        "out": "assets/fetched/tv_night.mp4",
+        "expect": "a TV glowing in a dark living room at night",
+        "durationSec": 3,
+        "pickBest": true,
+        "maxHeight": 1080,
+        "optional": true,
+        "avoid": [
+          "logo",
+          "subtitle"
+        ],
+        "fallback": [
+          "assets/fetched/tv_living_room.mp4",
+          "assets/fetched/tv_room_still.jpg"
+        ]
+      }
+    ],
+    "_note": "Hidden Cost #1, smart TV ACR. Script by Ramakanth. Guide: docs/EDITING_GUIDE_smart_tv.md. Footage first (Pexels/Pixabay/Wikimedia), news pages as screenshots, no alarm.",
+    "voiceover": "",
+    "voicePartsDir": "assets/voice_parts",
+    "voiceTrimSilence": true,
+    "voiceSpeed": 1.0,
+    "voiceTargetRmsDb": -16.0,
+    "voiceMaxSilenceSec": 0.35,
+    "sources": {
+      "facts": [
+        "Texas suit vs Sony, Samsung, LG, Hisense, TCL, 15 Dec 2025; ACR screenshots every 500 ms (allegation): https://www.yahoo.com/news/articles/texas-just-put-smart-tv-121018611.html",
+        "Samsung settled 26 Feb 2026: https://stateofsurveillance.org/news/smart-tv-acr-lawsuits-samsung-settlement-roundup-2026/",
+        "LG settled with Texas: https://www.fox4news.com/news/lg-smart-tv-acr-data-collection-texas-settlement",
+        "LG standby mic risk on a compromised TV, LG denies: https://www.malwarebytes.com/blog/privacy/2026/09/lg-tv-flaws-could-let-attackers-listen-in-even-in-standby-mode",
+        "How to turn ACR off: https://www.malwarebytes.com/blog/news/2026/03/samsung-tvs-stop-spying-on-viewers-in-texas-heres-how-to-disable-acr-anywhere"
+      ]
     }
   },
   "scenes": [
     {
       "id": "s01_hook",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_hook",
+      "durationSec": 3.0,
+      "anchorText": "మీరు టీవీ",
       "transition": "cut",
-      "mood": "tension",
       "props": {
-        "video": "assets/videos/nl_chess_hd.mp4",
-        "credit": "Video: Neuralink",
-        "stripTop": 0.09,
-        "strips": [
-          {
-            "text": "ఆలోచనతోనే చెస్!",
-            "atSec": 0.05,
-            "highlight": [
-              "చెస్!"
-            ]
-          }
+        "video": "assets/fetched/tv_living_room.mp4",
+        "kicker": "HIDDEN COST #1",
+        "title": "YOUR TV SCREENSHOTS YOU",
+        "highlight": [
+          "SCREENSHOTS"
         ],
-        "punch": [
-          {
-            "atSec": 1.4,
-            "scale": 1.12
-          }
+        "stat": "EVERY 0.5 SEC",
+        "statAtSec": 0.3,
+        "handheld": true
+      },
+      "beat": true
+    },
+    {
+      "id": "s02_lawsuit",
+      "engine": "remotion",
+      "type": "pro_news",
+      "durationSec": 2.6,
+      "anchorText": "ఇది పుకారు",
+      "transition": "cut",
+      "props": {
+        "image": "assets/fetched/news_texas.png",
+        "kicker": "NOT A RUMOUR",
+        "publication": "Texas lawsuit, Dec 2025",
+        "headline": "Texas sues 5 TV makers",
+        "highlight": [
+          "5 TV makers"
         ],
-        "circle": {
-          "x": 0.45,
-          "y": 0.27,
-          "r": 0.17,
-          "atSec": 1.0,
-          "label": "మౌస్ లేదు!"
-        }
+        "zoomAtSec": 0.6
       }
     },
     {
-      "id": "s02_noland",
+      "id": "s03_brands",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_montage",
+      "durationSec": 3.0,
+      "anchorText": "అమెరికాలో",
       "transition": "cut",
-      "mood": "calm",
       "props": {
-        "cutout": "assets/cutouts/nl_noland_face.png",
-        "arrowAtSec": 1.0,
-        "strips": [
-          {
-            "text": "నోలాండ్ ఆర్బా",
-            "atSec": 0.15
-          },
-          {
-            "text": "2016: పక్షవాతం",
-            "atSec": 2.6,
-            "highlight": [
-              "2016:"
-            ],
-            "color": "#FBF7EE"
-          }
+        "media": [
+          "assets/fetched/tv_samsung.jpg",
+          "assets/fetched/tv_lg.jpg",
+          "assets/fetched/tv_sony.jpg",
+          "assets/fetched/tv_hisense.jpg",
+          "assets/fetched/tv_tcl.jpg"
         ],
-        "stripTop": 0.1,
-        "cutoutHeight": 0.42
-      },
-      "anchorText": "పేరు నోలాండ్"
+        "words": [
+          "SAMSUNG",
+          "LG",
+          "SONY",
+          "HISENSE",
+          "TCL"
+        ],
+        "accelerate": true
+      }
     },
     {
-      "id": "s03_neuralink",
+      "id": "s04_acr",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_hook",
+      "durationSec": 2.2,
+      "anchorText": "దీనికి కారణం",
       "transition": "cut",
-      "mood": "reveal",
-      "anchorText": "ఎనిమిదేళ్ల తర్వాత",
       "props": {
-        "video": "assets/videos/nl_chip.mp4",
-        "speed": 0.5,
-        "credit": "Video: Neuralink",
-        "strips": [
-          {
-            "text": "8 ఏళ్ల తర్వాత...",
-            "atSec": 0.15,
-            "color": "#FBF7EE"
-          },
-          {
-            "text": "జనవరి 2024: మెదడులో చిప్",
-            "atSec": 1.8,
-            "highlight": [
-              "చిప్"
-            ]
-          }
+        "video": "assets/fetched/tv_closeup_remote.mp4",
+        "kicker": "THE CULPRIT",
+        "title": "ACR",
+        "highlight": [
+          "ACR"
         ],
-        "punch": [
-          {
-            "atSec": 1.8,
-            "scale": 1.1
-          }
+        "subtitle": "Automatic Content Recognition"
+      },
+      "beat": true
+    },
+    {
+      "id": "s05_what",
+      "engine": "remotion",
+      "type": "pro_montage",
+      "durationSec": 4.0,
+      "anchorText": "సినిమా చూసినా",
+      "transition": "cut",
+      "props": {
+        "media": [
+          "assets/fetched/tv_movie.mp4",
+          "assets/fetched/tv_cricket.mp4",
+          "assets/fetched/tv_hdmi.mp4"
+        ],
+        "words": [
+          "MOVIE",
+          "MATCH",
+          "HDMI"
         ]
       }
     },
     {
-      "id": "s03_chip",
+      "id": "s06_server",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_fullbleed",
+      "durationSec": 3.6,
+      "anchorText": "స్కాన్ చేసి",
       "transition": "cut",
-      "mood": "reveal",
       "props": {
-        "video": "assets/videos/nl_chip_still.mp4",
-        "credit": "Video: Neuralink",
-        "strips": [
-          {
-            "text": "64 దారాలు",
-            "atSec": 0.2,
-            "highlight": [
-              "64"
-            ]
-          }
+        "media": "assets/fetched/server_room.mp4",
+        "alts": [
+          "assets/fetched/phone_ads.mp4"
         ],
-        "threads": {
-          "x": 0.5,
-          "y": 0.46,
-          "count": 64,
-          "atSec": 0.3,
-          "len": 0.9
-        },
-        "punch": [
-          {
-            "atSec": 1.6,
-            "scale": 1.12
-          }
-        ]
-      },
-      "anchorText": "దానికి వెంట్రుక"
+        "kicker": "TV → SERVER → PHONE",
+        "sticker": "SAME ADS ON YOUR PHONE"
+      }
     },
     {
-      "id": "s04_robot",
+      "id": "s07_mic",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_window",
+      "durationSec": 5.0,
+      "anchorText": "అంతేకాదు",
       "transition": "cut",
-      "mood": "drive",
       "props": {
-        "video": "assets/videos/nl_robot_inset2.mp4",
-        "credit": "Video: Neuralink",
-        "strips": [
-          {
-            "text": "డాక్టర్ కాదు, రోబో!",
-            "atSec": 0.9,
-            "highlight": [
-              "రోబో!"
-            ]
-          },
-          {
-            "text": "1,024 ఎలక్ట్రోడ్లు",
-            "atSec": 3.0,
-            "highlight": [
-              "1,024"
-            ],
-            "color": "#FBF7EE"
-          }
-        ],
-        "punch": [
-          {
-            "atSec": 0.9,
-            "scale": 1.12
-          }
-        ]
-      },
-      "anchorText": "ఆ దారాలను"
+        "media": "assets/fetched/tv_standby.mp4",
+        "kicker": "RESEARCH DEMO · HACKED TV",
+        "label": "MIC IN STANDBY? LG DENIES",
+        "focusX": 50
+      }
     },
     {
-      "id": "s05_telepathy",
+      "id": "s08_settled",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_news",
+      "durationSec": 3.0,
+      "anchorText": "ఇప్పుడు శాంసంగ్",
       "transition": "cut",
-      "mood": "reveal",
       "props": {
-        "video": "assets/videos/nl_chess_screen_hd.mp4",
-        "credit": "Video: Neuralink",
-        "punch": [
-          {
-            "atSec": 0.1,
-            "scale": 1.08
-          }
+        "image": "assets/fetched/news_lg.png",
+        "kicker": "SETTLED",
+        "publication": "Fox 4, 2026",
+        "headline": "Samsung, LG settle with Texas",
+        "highlight": [
+          "Texas"
         ],
-        "masked": {
-          "text": "TELEPATHY",
-          "atSec": 2.4,
-          "sub": "ఆలోచనే మౌస్"
-        }
-      },
-      "anchorText": "మెదడు సిగ్నల్స్‌ని"
+        "zoomAtSec": 0.5
+      }
     },
     {
-      "id": "s06_twist",
-      "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
-      "transition": "glitch",
-      "mood": "tension",
-      "props": {
-        "video": "assets/videos/nl_chip_still.mp4",
-        "grayscaleAtSec": 0,
-        "darken": 0.55,
-        "stripTop": 0.08,
-        "strips": [
-          {
-            "text": "కానీ... ట్విస్ట్!",
-            "atSec": 0.05,
-            "color": "#B8312A",
-            "highlight": [
-              "ట్విస్ట్!"
-            ]
-          }
-        ],
-        "threads": {
-          "x": 0.5,
-          "y": 0.25,
-          "count": 40,
-          "atSec": 0.0,
-          "retractAtSec": 1.6,
-          "keep": 0.15,
-          "len": 0.6
-        },
-        "bar": {
-          "from": 100,
-          "to": 15,
-          "atSec": 2.6,
-          "label": "మిగిలిన దారాలు"
-        },
-        "punch": [
-          {
-            "atSec": 3.6,
-            "scale": 1.1
-          }
-        ]
-      },
-      "anchorText": "కానీ, ఇక్కడే"
-    },
-    {
-      "id": "s07_map",
+      "id": "s09_texas",
       "engine": "remotion",
       "type": "pro_map",
-      "durationSec": 4.5,
+      "durationSec": 2.2,
+      "anchorText": "కానీ అది",
       "transition": "cut",
-      "mood": "drive",
-      "anchorText": "సాఫ్ట్‌వేర్ మార్చి",
+      "beat": true,
       "props": {
-        "look": "paper",
-        "kicker": "30+ మంది",
-        "sticker": "30+",
-        "camera": [
-          {
-            "lon": 78,
-            "lat": 20,
-            "zoom": 1.0,
-            "atSec": 0
-          },
-          {
-            "lon": -98,
-            "lat": 40,
-            "zoom": 1.55,
-            "atSec": 1.1
-          },
-          {
-            "lon": -60,
-            "lat": 45,
-            "zoom": 1.0,
-            "atSec": 2.7
-          }
-        ],
         "outlines": [
           {
-            "name": "United States of America",
+            "name": "United States",
             "kind": "country",
-            "label": "అమెరికా",
-            "atSec": 0.9,
-            "fit": false,
-            "color": "#F2C230"
+            "label": "ONLY TEXAS",
+            "atSec": 0.1
           },
           {
-            "name": "Canada",
+            "name": "India",
             "kind": "country",
-            "label": "కెనడా",
-            "atSec": 1.5,
-            "fit": false,
-            "color": "#B8312A"
-          },
-          {
-            "name": "United Kingdom",
-            "kind": "country",
-            "label": "బ్రిటన్",
-            "atSec": 2.1,
-            "fit": false,
-            "color": "#14213D"
-          }
-        ],
-        "pins": [
-          {
-            "lon": -112.07,
-            "lat": 33.45,
+            "label": "INDIA: NO",
             "atSec": 1.1
-          },
-          {
-            "lon": -79.39,
-            "lat": 43.66,
-            "atSec": 1.7
-          },
-          {
-            "lon": -0.13,
-            "lat": 51.52,
-            "atSec": 2.3
-          }
-        ],
-        "routes": [
-          {
-            "from": [
-              -112.07,
-              33.45
-            ],
-            "to": [
-              -79.39,
-              43.66
-            ],
-            "atSec": 1.3,
-            "durSec": 0.6,
-            "color": "#B8312A"
-          },
-          {
-            "from": [
-              -79.39,
-              43.66
-            ],
-            "to": [
-              -0.13,
-              51.52
-            ],
-            "atSec": 1.9,
-            "durSec": 0.7,
-            "color": "#14213D"
           }
         ]
       }
     },
     {
-      "id": "s08_fda",
+      "id": "s10_agree",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_fullbleed",
+      "durationSec": 3.6,
+      "anchorText": "మనం టీవీ",
       "transition": "cut",
-      "mood": "reveal",
       "props": {
-        "video": "assets/videos/nl_participant_crop.mp4",
-        "credit": "Video: Neuralink",
-        "speed": 0.9,
-        "strips": [
-          {
-            "text": "నవంబర్ 2026",
-            "atSec": 0.1,
-            "color": "#FBF7EE"
-          }
-        ],
-        "stamp": {
-          "text": "FDA OK",
-          "atSec": 1.2,
-          "sub": "ALS పెద్ద ట్రయల్"
-        }
-      },
-      "anchorText": "ఈ నవంబర్‌లో"
+        "media": "assets/fetched/agree_click.mp4",
+        "kicker": "DAY 1",
+        "sticker": "YOU CLICKED AGREE"
+      }
     },
     {
-      "id": "s09_animals",
+      "id": "s11_fix",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_fullbleed",
+      "durationSec": 3.0,
+      "anchorText": "దీన్ని మీరు",
       "transition": "cut",
-      "mood": "tension",
       "props": {
-        "video": "assets/videos/nl_monkey.mp4",
-        "credit": "Video: Neuralink",
-        "speed": 0.8,
-        "grayscaleAtSec": 0.6,
-        "darken": 0.35,
-        "strips": [
-          {
-            "text": "1,500 జంతువులు చనిపోయినయ్",
-            "atSec": 0.3,
-            "highlight": [
-              "1,500"
-            ]
-          },
-          {
-            "text": "రాయిటర్స్ రిపోర్ట్, 2022",
-            "atSec": 1.0,
-            "color": "#FBF7EE"
-          }
-        ],
-        "grid": {
-          "rows": 10,
-          "cols": 10,
-          "atSec": 1.4,
-          "fadeSec": 3.0,
-          "label": "ఒక్క చుక్క = 15 జంతువులు"
-        }
-      },
-      "anchorText": "కానీ దీని వెనకాల"
+        "media": "assets/fetched/tv_settings.mp4",
+        "kicker": "30 SECONDS FIX",
+        "sticker": "SETTINGS → PRIVACY"
+      }
     },
     {
-      "id": "s10_cta",
+      "id": "s11b_off",
       "engine": "remotion",
-      "type": "pro_vox",
-      "durationSec": 4.5,
+      "type": "pro_fullbleed",
+      "durationSec": 3.2,
+      "anchorText": "ఏసీఆర్, లైవ్",
       "transition": "cut",
-      "mood": "calm",
       "props": {
-        "cutout": "assets/cutouts/nl_noland_smile.png",
-        "arrowAtSec": 0.8,
-        "stripTop": 0.1,
-        "strips": [
-          {
-            "text": "మళ్లీ కాలేజీకి!",
-            "atSec": 0.2,
-            "highlight": [
-              "కాలేజీకి!"
-            ]
-          },
-          {
-            "text": "మీ మెదడులో చిప్",
-            "atSec": 2.3,
-            "highlight": [
-              "చిప్"
-            ],
-            "color": "#FBF7EE"
-          },
-          {
-            "text": "పెట్టుకుంటరా?",
-            "atSec": 2.6,
-            "color": "#FBF7EE"
-          }
-        ],
-        "split": {
-          "left": "YES",
-          "right": "NO",
-          "atSec": 3.2
-        },
-        "cutoutHeight": 0.42
+        "media": "assets/fetched/tv_closeup_remote.mp4",
+        "startSec": 1.5,
+        "kicker": "SAMSUNG · LG · SONY",
+        "sticker": "ACR / LIVE PLUS → OFF"
       },
-      "anchorText": "నోలాండ్ ఇప్పుడు"
+      "beat": true
+    },
+    {
+      "id": "s12_loop",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 2.2,
+      "anchorText": "ఇప్పుడే ఆపకపోతే",
+      "transition": "cut",
+      "props": {
+        "media": "assets/fetched/tv_night.mp4",
+        "sticker": "TONIGHT TOO..."
+      }
     }
   ]
 }
