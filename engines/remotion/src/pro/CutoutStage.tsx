@@ -21,7 +21,8 @@ import { clamp } from "./StudioStyles";
  *    rings? (colour: radar pulse rings), float? (px of idle bob, default 8), shadow? (bool, default true),
  *    in? ("pop" | "rise" | "drop" | "left" | "right" | "zoom" | "none"), at? (sec), order? (z-order, default index*10),
  *    keys?: [{ t, x?, y?, s?, r?, o? }]  // seconds; eased (expo-out) between keys; s = scale multiplier
- *    trail?: number (ghost copies while moving)
+ *    trail?: number (ghost copies while moving), holo? (AI hologram tint + scan beam), holoHue? (150 = cyan),
+ *    circuits? (colour: circuit traces with light pulses), circuitCount? (12)
  *  }
  *  texts[]: { text, x, y, size (px at 1080 wide), color?, stroke?, font? ("anton" | "sans"),
  *             order? (put it below a layer's order to sit BEHIND it), at?, in? ("slam" | "type" | "rise"),
@@ -88,10 +89,10 @@ export const ProCutoutStage: React.FC<ProTemplateProps> = ({ props }) => {
   let shx = 0, shy = 0;
   shakeAt.forEach((s) => {
     const d = frame - s * fps;
-    if (d >= 0 && d < 10) { const a = (1 - d / 10) * 16 * u; shx += Math.sin(d * 2.7) * a; shy += Math.cos(d * 3.1) * a; }
+    if (d >= 0 && d < 10) { const a = (1 - d / 10) * 8 * u; shx += Math.sin(d * 2.7) * a; shy += Math.cos(d * 3.1) * a; }
   });
   const flashAt = Array.isArray(props.flashAt) ? (props.flashAt as number[]) : [];
-  const flash = flashAt.reduce((m, s) => Math.max(m, interpolate(frame - s * fps, [0, 1, 7], [0, 0.85, 0], clamp)), 0);
+  const flash = flashAt.reduce((m, s) => Math.max(m, interpolate(frame - s * fps, [0, 1, 7], [0, 0.45, 0], clamp)), 0);
 
   const layers = objs(props, "layers");
   const texts = objs(props, "texts");
@@ -117,6 +118,9 @@ export const ProCutoutStage: React.FC<ProTemplateProps> = ({ props }) => {
     const glow = str(ly, "glow");
     const glowA = ly.glowPulse ? 0.55 + 0.45 * Math.sin(frame / 6) : 1;
     const flip = ly.flip ? -1 : 1;
+    const holo = !!ly.holo;
+    const holoHue = num(ly, "holoHue", 150);
+    const scan = ((frame * 2.2) % 140) - 20;
     const shadow = ly.shadow === false ? "" : `drop-shadow(0 ${18 * u}px ${26 * u}px rgba(0,0,0,0.28))`;
     const filt = [shadow, glow ? `drop-shadow(0 0 ${28 * u * glowA}px ${glow}) drop-shadow(0 0 ${60 * u * glowA}px ${glow})` : "", z > 0.05 ? `blur(${z * 7 * u}px)` : ""].join(" ").trim();
     const place = (kk: { x: number; y: number; s: number; r: number; o: number }, extraO = 1, key?: string) => (
@@ -125,10 +129,48 @@ export const ProCutoutStage: React.FC<ProTemplateProps> = ({ props }) => {
         transform: `translate(-50%, -50%) scale(${kk.s * e.s * flip}, ${kk.s * e.s}) rotate(${kk.r}deg)`,
         opacity: kk.o * e.o * extraO, filter: filt || undefined,
       }}>
-        <Img src={resolveAsset(str(ly, "image"))} style={{ height: "100%", width: "auto", display: "block" }} />
+        <Img src={resolveAsset(str(ly, "image"))} style={{ height: "100%", width: "auto", display: "block", filter: holo ? `grayscale(1) sepia(1) hue-rotate(${holoHue}deg) saturate(3.5) brightness(1.15) contrast(1.1)` : undefined }} />
+        {holo ? (
+          <div style={{ position: "absolute", inset: 0, WebkitMaskImage: `url(${resolveAsset(str(ly, "image"))})`, maskImage: `url(${resolveAsset(str(ly, "image"))})`, WebkitMaskSize: "100% 100%", maskSize: "100% 100%",
+            background: `linear-gradient(180deg, transparent ${scan - 12}%, rgba(255,255,255,0.85) ${scan}%, transparent ${scan + 12}%), repeating-linear-gradient(0deg, rgba(255,255,255,0.16) 0 ${3 * u}px, transparent ${3 * u}px ${9 * u}px)` }} />
+        ) : null}
       </div>
     );
     const order = num(ly, "order", i * 10);
+    // circuit traces with travelling light pulses (the "AI brain" look)
+    const circ = str(ly, "circuits");
+    if (circ) {
+      const cx = k.x * W + camX * par, cy = k.y * H + bob + camY * par, R = hPx * k.s * 0.55;
+      const n = num(ly, "circuitCount", 12);
+      items.push({
+        order: order - 2,
+        node: (
+          <svg key={`c${i}`} width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: p * k.o }}>
+            {Array.from({ length: n }).map((_, j) => {
+              const a = (j / n) * Math.PI * 2 + 0.2;
+              const len1 = R * (1.15 + ((j * 37) % 5) * 0.12), len2 = R * (1.7 + ((j * 53) % 4) * 0.22);
+              const bend = a + (j % 2 ? 0.35 : -0.35);
+              const x1 = cx + Math.cos(a) * R * 0.7, y1 = cy + Math.sin(a) * R * 0.7;
+              const x2 = cx + Math.cos(a) * len1, y2 = cy + Math.sin(a) * len1;
+              const x3 = x2 + Math.cos(bend) * (len2 - len1), y3 = y2 + Math.sin(bend) * (len2 - len1);
+              const draw = interpolate(frame, [at + j * 1.5, at + j * 1.5 + 14], [0, 1], { ...clamp, easing: EASE_OUT });
+              const ph = ((frame * 1.6 + j * 17) % 60) / 60;
+              const seg = ph < 0.5 ? ph * 2 : (ph - 0.5) * 2;
+              const px = ph < 0.5 ? x1 + (x2 - x1) * seg : x2 + (x3 - x2) * seg;
+              const py = ph < 0.5 ? y1 + (y2 - y1) * seg : y2 + (y3 - y2) * seg;
+              const total = Math.hypot(x2 - x1, y2 - y1) + Math.hypot(x3 - x2, y3 - y2);
+              return (
+                <g key={j}>
+                  <path d={`M${x1} ${y1} L${x2} ${y2} L${x3} ${y3}`} fill="none" stroke={circ} strokeWidth={4 * u} strokeOpacity={0.75} strokeDasharray={total} strokeDashoffset={total * (1 - draw)} strokeLinecap="round" />
+                  <circle cx={x3} cy={y3} r={9 * u * draw} fill="none" stroke={circ} strokeWidth={4 * u} />
+                  {draw > 0.95 ? <circle cx={px} cy={py} r={8 * u} fill="#FFFFFF" style={{ filter: `drop-shadow(0 0 ${10 * u}px ${circ})` }} /> : null}
+                </g>
+              );
+            })}
+          </svg>
+        ),
+      });
+    }
     // radar rings behind the layer
     const rings = str(ly, "rings");
     if (rings) {
@@ -150,7 +192,7 @@ export const ProCutoutStage: React.FC<ProTemplateProps> = ({ props }) => {
       for (let g = trail; g >= 1; g--) {
         const kg = pose(frame - g * 2);
         const moving = Math.hypot(kg.x - k.x, kg.y - k.y) > 0.004;
-        if (moving) items.push({ order: order - 0.5, node: place(kg, 0.12 + 0.5 * (1 - g / (trail + 1)), `t${i}_${g}`) });
+        if (moving) items.push({ order: order - 0.5, node: <div key={`tw${i}_${g}`} style={{ filter: `blur(${(4 + g * 3) * u}px)` }}>{place(kg, 0.35 * (1 - g / (trail + 1)), `t${i}_${g}`)}</div> });
       }
     }
     items.push({ order, node: place(k, 1, `l${i}`) });
@@ -218,7 +260,15 @@ export const ProCutoutStage: React.FC<ProTemplateProps> = ({ props }) => {
     <AbsoluteFill style={{ overflow: "hidden", background: `linear-gradient(180deg, ${colors[0]} 0%, ${colors[1] ?? colors[0]} 100%)` }}>
       {str(bg, "image") ? <AbsoluteFill><Img src={resolveAsset(str(bg, "image"))} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.08 + (camS - 1)})` }} /></AbsoluteFill> : null}
       {rays ? (
-        <AbsoluteFill style={{ opacity: 0.35, transform: `rotate(${frame * 0.15}deg) scale(2.2)`, background: `repeating-conic-gradient(from 0deg at 50% ${num(bg, "raysY", 55)}%, ${rays} 0deg 9deg, transparent 9deg 24deg)` }} />
+        // static SVG wedges in one rotating group (a huge animated conic-gradient corrupted frames in Chrome)
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.35 }}>
+          <g transform={`translate(${W / 2} ${H * num(bg, "raysY", 55) / 100}) rotate(${frame * 0.12})`}>
+            {Array.from({ length: 16 }).map((_, j) => {
+              const a0 = (j / 16) * Math.PI * 2, a1 = a0 + (Math.PI * 2) / 16 * 0.42, R = H * 1.3;
+              return <path key={j} d={`M0 0 L${Math.cos(a0) * R} ${Math.sin(a0) * R} L${Math.cos(a1) * R} ${Math.sin(a1) * R}Z`} fill={rays} />;
+            })}
+          </g>
+        </svg>
       ) : null}
       {spot ? <AbsoluteFill style={{ background: `radial-gradient(circle at 50% ${num(bg, "spotY", 55)}%, ${spot} 0%, transparent 55%)` }} /> : null}
       {bg.dots ? <AbsoluteFill style={{ backgroundImage: `radial-gradient(rgba(255,255,255,0.22) ${2.4 * u}px, transparent ${2.6 * u}px)`, backgroundSize: `${40 * u}px ${40 * u}px`, backgroundPosition: `0 ${-frame * 0.5}px` }} /> : null}

@@ -96,3 +96,21 @@ The power-grid city shot was "good, not great": too many small elements doing si
 - [ ] At most one `alarm` in the whole storyboard.
 - [ ] Every shot passes the craft bar (one idea, <= 3 moving groups, palette, type, easing).
 - [ ] `node scripts/validate_storyboard.mjs` has no R17 / R18 errors, and after the render `qa_video.py` has no `hook` or `sound` error.
+
+---
+
+## 7. Visual richness and clean frames (from the AI singularity Short, 12 Dec 2026)
+
+Ramakanth's review of v1/v2: "low effort, no understanding of the framework", "plain, no images, boring", and a visible glitch in the first seconds. These are now hard rules:
+
+| What went wrong | Rule now | Enforced by |
+|---|---|---|
+| Scenes were text on a flat or dark background (node flow, terminal, keynote, strike, curve) | **Every scene shows a real picture, cut-out or footage.** Text-only scenes only as punctuation (<= 1.2 s), never two in a row, and at least 80% of scenes have images | validator **R19** (ERROR); `meta.allowTextSlides: true` only for template demos |
+| Clip-art illustrations instead of real subjects | **Real background-removed cut-outs** (rembg + white sticker edge) of the actual subjects: people, animals, objects, the named public figures. Licensed sources only (Wikimedia Commons PD / CC0 / CC BY / CC BY-SA, credited), never NC / ND | review; credits file next to the cut-outs |
+| Templates used as slides | Build the beat in **`pro_cutout_stage`**: layered cut-outs with keyframed moves, depth blur, glow / rings / circuits / hologram looks, text behind the subject, meters. One story action per shot (the brain flies from the man to the dog), not a caption on a background | review + `shorts-qa-checklist` |
+| A number / claim shown as plain text ("100 YEARS") | **Vox collage:** the giant number sits *behind* cut-outs of the people or things it is about (inventors and engineers behind "100 YEARS", a hologram AI brain over "100 SECONDS") | review |
+| A broken tiled frame at 1.6 s (huge animated `repeating-conic-gradient` rays) | **No full-screen animated CSS conic / repeating gradients.** Draw rays as SVG wedges in one rotating group. **Every frame is checked** for single broken frames | `CutoutStage` uses SVG rays; `qa_video.py` **glitch** check (ERROR) |
+| 42 tiled / broken frames when rendering with desktop Google Chrome in new-headless mode | Render with Remotion's **chrome-headless-shell** (default download, or Chrome for Testing `chrome-headless-shell` via `REMOTION_BROWSER`), never the desktop Chrome binary | `qa_video.py` glitch check |
+| Messy ghost copies on a moving cut-out | Motion trails are few (<= 4), blurred and faint, never full-opacity copies | `pro_cutout_stage` `trail` |
+
+**Before sending any preview:** run `node scripts/validate_storyboard.mjs` (no R17 / R18 / R19 errors), run `qa_video.py` (no hook, glitch or sound errors), and look at a contact sheet of one frame every 0.5 s. If a frame looks like a slide, rebuild it with images first.

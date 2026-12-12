@@ -91,3 +91,9 @@ Layered stage: real cut-outs (rembg isnet + white sticker outline, `assets/cutou
 | s08 SUPER AI | Purple rays, the brain glows gold and pulses between "SUPER" and "AI" (flash + shake). |
 | s12 ants | Real weaver-ant macro cut-out under "WE = ANTS", a row of tiny people marching below. |
 | s15 loop | Big happy golden retriever with the glowing brain on its head, the small man labelled "YOU?", "WHO'S THE DOG?". |
+
+## v3 (12 Dec): every scene has images, every frame checked
+
+All 16 scenes now carry real pictures (R19). New since v2: "HOT ON X" collage (Musk, Altman and the man under flying #Singularity chips), WE TRAIN AI (data pills fly from the man into a hologram brain, AI v1 meter), AI UPGRADES ITSELF (the brain clones v2 / v5 / v20 / v50 with circuit pulses, the man is pushed out, HUMAN HELP = 0), IMAGINE tech speed (the brain rockets past the man), **100 YEARS** Vox collage (Edison, Wright 1903, ENIAC, NASA Mission Control, JPL clean room, a coder, behind/around a giant 100 YEARS), **100 SECONDS** (cyan hologram brain with scan beam and circuits over a giant 100 SECONDS), BIG TWIST over a red-glowing brain, SWITCH OFF? → TOO LATE / 10 STEPS AHEAD with a red hologram brain (the one alarm), and a real-photo HEAVEN (happy dog + brain) vs DOOM (red brain + ant) poll.
+
+QA: `qa_video.py` 0 errors, including the new every-frame **glitch** check. Render with Chrome **headless-shell** (`REMOTION_BROWSER=.../chrome-headless-shell`); the full desktop Chrome in new-headless mode produced 42 tiled/broken frames in this video.

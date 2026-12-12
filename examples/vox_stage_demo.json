@@ -18,7 +18,8 @@
    "enabled": false
   },
   "progressBar": false,
-  "_note": "Silent demo. People are illustrated stand-ins; put your own transparent PNG cut-outs in people[].image. Numbers are placeholders."
+  "_note": "Silent demo. People are illustrated stand-ins; put your own transparent PNG cut-outs in people[].image. Numbers are placeholders.",
+  "allowTextSlides": true
  },
  "scenes": [
   {

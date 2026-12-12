@@ -319,9 +319,6 @@
      "spot": "rgba(34,211,238,0.35)",
      "spotY": 42
     },
-    "flashAt": [
-     0.0
-    ],
     "texts": [
      {
       "text": "SAME STORY. NOW:",
@@ -370,7 +367,10 @@
         "s": 1.35,
         "y": 0.56
        }
-      ]
+      ],
+      "holo": true,
+      "holoHue": 150,
+      "circuits": "#22D3EE"
      },
      {
       "image": "assets/cutouts/sing_man.png",
@@ -388,59 +388,160 @@
   {
    "id": "s04_onx",
    "engine": "remotion",
-   "type": "pro_text_match_cut",
+   "type": "pro_cutout_stage",
    "durationSec": 2.4,
    "anchorText": "ప్రస్తుతం",
    "transition": "cut",
    "props": {
-    "mode": "pages",
-    "phrase": "Singularity",
-    "size": "display",
-    "count": 10,
-    "pageSec": 0.2,
-    "accelerate": true,
-    "reveal": false,
-    "y": 0.4,
-    "pages": [
+    "bg": {
+     "colors": [
+      "#0F172A",
+      "#1D4ED8"
+     ],
+     "dots": true,
+     "spot": "rgba(96,165,250,0.45)",
+     "spotY": 55
+    },
+    "texts": [
      {
-      "title": "Tech Desk",
-      "text": "Why everyone online is suddenly talking about the Singularity this year"
+      "text": "HOT ON X",
+      "x": 0.5,
+      "y": 0.1,
+      "size": 170,
+      "color": "#FFFFFF",
+      "in": "none",
+      "order": 1
      },
      {
-      "style": 1,
-      "text": "Trending in Technology: Singularity, 250K posts"
+      "text": "TRENDING NOW",
+      "x": 0.5,
+      "y": 0.18,
+      "size": 50,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "in": "none",
+      "order": 2
      },
      {
-      "style": 2,
-      "text": "Is the Singularity already here? Experts are split"
+      "text": "#Singularity",
+      "x": 0.22,
+      "y": 0.3,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.1,
+      "rotate": -6,
+      "in": "slam",
+      "order": 1100
      },
      {
-      "style": 3,
-      "text": "> define Singularity: the point where AI improves itself"
+      "text": "AGI is here?",
+      "x": 0.75,
+      "y": 0.26,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.3,
+      "rotate": 5,
+      "in": "slam",
+      "order": 1101
      },
      {
-      "style": 4,
-      "text": "1993 essay: The coming technological Singularity"
+      "text": "#AI",
+      "x": 0.2,
+      "y": 0.56,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.5,
+      "rotate": 4,
+      "in": "slam",
+      "order": 1102
      },
      {
-      "style": 0,
-      "text": "Podcast ep. 212: living through the Singularity"
+      "text": "Self-improving AI",
+      "x": 0.72,
+      "y": 0.52,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.7,
+      "rotate": -4,
+      "in": "slam",
+      "order": 1103
      },
      {
-      "style": 2,
-      "text": "Markets, jobs and the Singularity: what changes"
+      "text": "#Singularity",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 0.9,
+      "rotate": 2,
+      "in": "slam",
+      "order": 1104
      },
      {
-      "style": 1,
-      "text": "Search: are we in the Singularity right now"
+      "text": "ASI soon?",
+      "x": 0.3,
+      "y": 0.7,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 1.1,
+      "rotate": -3,
+      "in": "slam",
+      "order": 1105
      },
      {
-      "style": 3,
-      "text": "AI researchers debate the Singularity timeline"
+      "text": "#Singularity",
+      "x": 0.74,
+      "y": 0.74,
+      "size": 52,
+      "color": "#0F172A",
+      "box": "#FFFFFF",
+      "font": "sans",
+      "at": 1.3,
+      "rotate": 6,
+      "in": "slam",
+      "order": 1106
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_musk_alt_2011.png",
+      "x": 0.22,
+      "y": 0.86,
+      "h": 0.3,
+      "in": "rise",
+      "at": 0.0,
+      "order": 20
      },
      {
-      "style": 0,
-      "text": "The Singularity: hype or the biggest moment in history?"
+      "image": "assets/cutouts/sing_altman.png",
+      "x": 0.78,
+      "y": 0.87,
+      "h": 0.26,
+      "in": "rise",
+      "at": 0.15,
+      "order": 21
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.5,
+      "y": 0.9,
+      "h": 0.3,
+      "in": "rise",
+      "at": 0.3,
+      "order": 22
      }
     ]
    }
@@ -615,60 +716,389 @@
   {
    "id": "s06_train",
    "engine": "remotion",
-   "type": "pro_node_flow",
+   "type": "pro_cutout_stage",
    "durationSec": 3.8,
    "anchorText": "సింపుల్గా",
    "transition": "cut",
    "props": {
-    "kicker": "TODAY",
-    "prompt": "HUMANS train AI",
-    "nodes": [
+    "bg": {
+     "colors": [
+      "#E0F2FE",
+      "#7DD3FC"
+     ],
+     "rays": "rgba(255,255,255,0.5)",
+     "raysY": 45
+    },
+    "texts": [
      {
-      "label": "DATA",
-      "sub": "we collect"
+      "text": "TODAY:",
+      "x": 0.5,
+      "y": 0.09,
+      "size": 60,
+      "color": "#0F172A",
+      "font": "sans",
+      "tracking": 0.1,
+      "in": "none",
+      "order": 1
      },
      {
-      "label": "TRAINING",
-      "sub": "we run"
+      "text": "WE TRAIN AI",
+      "x": 0.5,
+      "y": 0.17,
+      "size": 150,
+      "color": "#FFFFFF",
+      "stroke": 9,
+      "in": "none",
+      "order": 2
      },
      {
-      "label": "UPGRADE",
-      "sub": "we ship"
+      "text": "PHOTOS",
+      "x": 0.36,
+      "y": 0.42,
+      "size": 54,
+      "color": "#FFFFFF",
+      "box": "#2563EB",
+      "font": "sans",
+      "at": 0.5,
+      "in": "rise",
+      "order": 1100,
+      "keys": [
+       {
+        "t": 1.25,
+        "x": 0.72,
+        "y": 0.47,
+        "s": 0.4
+       },
+       {
+        "t": 1.45,
+        "o": 0
+       }
+      ]
+     },
+     {
+      "text": "TEXT",
+      "x": 0.36,
+      "y": 0.5,
+      "size": 54,
+      "color": "#FFFFFF",
+      "box": "#7C3AED",
+      "font": "sans",
+      "at": 1.0,
+      "in": "rise",
+      "order": 1100,
+      "keys": [
+       {
+        "t": 1.75,
+        "x": 0.72,
+        "y": 0.47,
+        "s": 0.4
+       },
+       {
+        "t": 1.95,
+        "o": 0
+       }
+      ]
+     },
+     {
+      "text": "VIDEOS",
+      "x": 0.36,
+      "y": 0.44,
+      "size": 54,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "font": "sans",
+      "at": 1.5,
+      "in": "rise",
+      "order": 1100,
+      "keys": [
+       {
+        "t": 2.25,
+        "x": 0.72,
+        "y": 0.47,
+        "s": 0.4
+       },
+       {
+        "t": 2.45,
+        "o": 0
+       }
+      ]
+     },
+     {
+      "text": "CODE",
+      "x": 0.36,
+      "y": 0.52,
+      "size": 54,
+      "color": "#FFFFFF",
+      "box": "#059669",
+      "font": "sans",
+      "at": 2.0,
+      "in": "rise",
+      "order": 1100,
+      "keys": [
+       {
+        "t": 2.75,
+        "x": 0.72,
+        "y": 0.47,
+        "s": 0.4
+       },
+       {
+        "t": 2.95,
+        "o": 0
+       }
+      ]
      }
     ],
-    "output": {
-     "label": "AI v1",
-     "sub": "made by humans"
-    },
-    "nodesAtSec": 0.6,
-    "outputAtSec": 2.4
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.27,
+      "y": 0.68,
+      "h": 0.5,
+      "in": "left",
+      "order": 20
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.72,
+      "y": 0.47,
+      "h": 0.1,
+      "in": "pop",
+      "at": 0.2,
+      "order": 30,
+      "glow": "#22D3EE",
+      "rings": "#22D3EE",
+      "keys": [
+       {
+        "t": 1.4,
+        "s": 1.25
+       },
+       {
+        "t": 2.0,
+        "s": 1.5
+       },
+       {
+        "t": 2.6,
+        "s": 1.8
+       },
+       {
+        "t": 3.2,
+        "s": 2.0
+       }
+      ],
+      "holo": true,
+      "holoHue": 150,
+      "circuits": "#22D3EE"
+     }
+    ],
+    "meters": [
+     {
+      "label": "AI v1",
+      "x": 0.72,
+      "y": 0.72,
+      "w": 0.4,
+      "from": 5,
+      "to": 40,
+      "at": 0.8,
+      "dur": 2.4,
+      "color": "#22D3EE"
+     }
+    ]
    }
   },
   {
    "id": "s07_self",
    "engine": "remotion",
-   "type": "pro_terminal",
+   "type": "pro_cutout_stage",
    "durationSec": 4.6,
    "anchorText": "కానీ ఒక పాయింట్లో",
    "transition": "cut",
    "props": {
-    "title": "AI upgrades ITSELF",
-    "highlight": [
-     "ITSELF",
-     "0"
+    "bg": {
+     "colors": [
+      "#0B1026",
+      "#312E81"
+     ],
+     "grid": true,
+     "spot": "rgba(167,139,250,0.4)",
+     "spotY": 50
+    },
+    "shakeAt": [
+     3.0
     ],
-    "lines": [
-     "ai.train(self)",
-     "v1 -> v2 -> v5 -> v50",
-     "human_help = 0",
-     "status: SMARTER THAN YOU"
+    "texts": [
+     {
+      "text": "AI UPGRADES",
+      "x": 0.5,
+      "y": 0.1,
+      "size": 130,
+      "color": "#FFFFFF",
+      "in": "none",
+      "order": 1
+     },
+     {
+      "text": "ITSELF",
+      "x": 0.5,
+      "y": 0.19,
+      "size": 150,
+      "color": "#0F172A",
+      "box": "#A3E635",
+      "at": 0.2,
+      "order": 2
+     },
+     {
+      "text": "HUMAN HELP = 0",
+      "x": 0.5,
+      "y": 0.86,
+      "size": 80,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "at": 3.0,
+      "order": 1200,
+      "rotate": -3
+     },
+     {
+      "text": "v2",
+      "x": 0.2,
+      "y": 0.45,
+      "size": 48,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "at": 0.7999999999999999,
+      "order": 1100
+     },
+     {
+      "text": "v5",
+      "x": 0.8,
+      "y": 0.45,
+      "size": 48,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "at": 1.2000000000000002,
+      "order": 1100
+     },
+     {
+      "text": "v20",
+      "x": 0.2,
+      "y": 0.69,
+      "size": 48,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "at": 1.6,
+      "order": 1100
+     },
+     {
+      "text": "v50",
+      "x": 0.8,
+      "y": 0.69,
+      "size": 48,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "at": 2.0,
+      "order": 1100
+     }
     ],
-    "cps": 34,
-    "typeAtSec": 0.3,
-    "result": {
-     "text": "NO HUMANS NEEDED",
-     "atSec": 3.4
-    }
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.2,
+      "y": 0.38,
+      "h": 0.11,
+      "in": "zoom",
+      "at": 0.7,
+      "order": 25,
+      "glow": "#A78BFA",
+      "z": 0.15,
+      "holo": true,
+      "holoHue": 200,
+      "circuits": "#A78BFA"
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.8,
+      "y": 0.38,
+      "h": 0.11,
+      "in": "zoom",
+      "at": 1.1,
+      "order": 25,
+      "glow": "#A78BFA",
+      "z": 0.15,
+      "holo": true,
+      "holoHue": 200,
+      "circuits": "#A78BFA"
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.2,
+      "y": 0.62,
+      "h": 0.11,
+      "in": "zoom",
+      "at": 1.5,
+      "order": 25,
+      "glow": "#A78BFA",
+      "z": 0.15,
+      "holo": true,
+      "holoHue": 200,
+      "circuits": "#A78BFA"
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.8,
+      "y": 0.62,
+      "h": 0.11,
+      "in": "zoom",
+      "at": 1.9,
+      "order": 25,
+      "glow": "#A78BFA",
+      "z": 0.15,
+      "holo": true,
+      "holoHue": 200,
+      "circuits": "#A78BFA"
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.16,
+      "in": "zoom",
+      "order": 30,
+      "glow": "#A78BFA",
+      "glowPulse": true,
+      "rings": "#A78BFA",
+      "keys": [
+       {
+        "t": 2.4,
+        "s": 1.5
+       },
+       {
+        "t": 4.5,
+        "s": 1.65
+       }
+      ],
+      "holo": true,
+      "holoHue": 200,
+      "circuits": "#A78BFA"
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.5,
+      "y": 0.86,
+      "h": 0.28,
+      "in": "rise",
+      "at": 0.1,
+      "order": 40,
+      "keys": [
+       {
+        "t": 3.0,
+        "x": -0.25,
+        "r": -25
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -690,12 +1120,6 @@
      "spot": "rgba(250,204,21,0.35)",
      "spotY": 52
     },
-    "flashAt": [
-     0.0
-    ],
-    "shakeAt": [
-     0.05
-    ],
     "texts": [
      {
       "text": "SUPER",
@@ -733,7 +1157,10 @@
         "t": 2.1,
         "s": 1.15
        }
-      ]
+      ],
+      "holo": true,
+      "holoHue": 0,
+      "circuits": "#FACC15"
      }
     ]
    }
@@ -741,66 +1168,320 @@
   {
    "id": "s09_curve",
    "engine": "remotion",
-   "type": "pro_vox_line",
+   "type": "pro_cutout_stage",
    "durationSec": 3.2,
    "anchorText": "ఊహించండి",
    "transition": "cut",
    "props": {
-    "title": "IMAGINE the speed",
-    "highlight": [
-     "IMAGINE"
-    ],
-    "data": [
-     1,
-     1.1,
-     1.3,
-     1.6,
-     2.2,
-     3.4,
-     6,
-     12,
-     30
-    ],
-    "startLabel": "Humans",
-    "endLabel": "Super AI",
-    "endTag": "???",
-    "axisLabel": "Tech speed",
-    "note": {
-     "text": "And it keeps speeding up.",
-     "highlight": [
-      "speeding"
+    "bg": {
+     "colors": [
+      "#FEF3C7",
+      "#FDBA74"
      ],
-     "atSec": 2.0
+     "rays": "rgba(255,255,255,0.45)",
+     "raysY": 30
     },
-    "drawSec": 1.8,
-    "paper": "cream"
+    "texts": [
+     {
+      "text": "IMAGINE...",
+      "x": 0.5,
+      "y": 0.1,
+      "size": 160,
+      "color": "#FFFFFF",
+      "stroke": 9,
+      "in": "none",
+      "order": 1
+     },
+     {
+      "text": "TECH SPEED",
+      "x": 0.5,
+      "y": 0.19,
+      "size": 70,
+      "color": "#0F172A",
+      "font": "sans",
+      "tracking": 0.08,
+      "in": "rise",
+      "order": 2
+     },
+     {
+      "text": "HUMANS",
+      "x": 0.22,
+      "y": 0.93,
+      "size": 50,
+      "color": "#FFFFFF",
+      "box": "#0F172A",
+      "font": "sans",
+      "at": 0.3,
+      "order": 1100
+     },
+     {
+      "text": "SUPER AI",
+      "x": 0.72,
+      "y": 0.35,
+      "size": 56,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "at": 1.6,
+      "order": 1100
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.22,
+      "y": 0.75,
+      "h": 0.3,
+      "in": "none",
+      "order": 20,
+      "keys": [
+       {
+        "t": 3.1,
+        "x": 0.27
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.35,
+      "y": 0.85,
+      "h": 0.07,
+      "in": "pop",
+      "at": 0.4,
+      "order": 30,
+      "glow": "#F97316",
+      "trail": 4,
+      "keys": [
+       {
+        "t": 1.5,
+        "x": 0.72,
+        "y": 0.5,
+        "s": 2.6,
+        "r": -10
+       },
+       {
+        "t": 3.1,
+        "y": 0.47,
+        "s": 2.8
+       }
+      ]
+     }
+    ]
    }
   },
   {
-   "id": "s10_100",
+   "id": "s10a_years",
    "engine": "remotion",
-   "type": "pro_text_match_cut",
-   "durationSec": 3.8,
+   "type": "pro_cutout_stage",
+   "durationSec": 1.9,
    "anchorText": "మనం ఒక కొత్త",
    "transition": "cut",
    "props": {
-    "mode": "morph",
-    "from": {
-     "text": "100 YEARS",
-     "bg": "paper",
-     "kicker": "HUMANS",
-     "color": "#0F172A"
+    "bg": {
+     "colors": [
+      "#F5EBDD",
+      "#E7D3B5"
+     ],
+     "spot": "rgba(255,255,255,0.6)",
+     "spotY": 40
     },
-    "to": {
-     "text": "100 SECONDS",
-     "bg": "#2563EB",
-     "kicker": "SUPER AI (imagine)",
-     "color": "#FACC15"
+    "texts": [
+     {
+      "text": "100",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 520,
+      "color": "#C2410C",
+      "order": 1,
+      "in": "none",
+      "keys": [
+       {
+        "t": 1.9,
+        "s": 1.08
+       }
+      ]
+     },
+     {
+      "text": "YEARS",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 300,
+      "color": "#1C1917",
+      "order": 2,
+      "in": "none",
+      "keys": [
+       {
+        "t": 1.9,
+        "s": 1.06
+       }
+      ]
+     },
+     {
+      "text": "HUMANS: 1 BIG INVENTION",
+      "x": 0.5,
+      "y": 0.08,
+      "size": 50,
+      "color": "#FFFFFF",
+      "box": "#1C1917",
+      "font": "sans",
+      "in": "none",
+      "order": 1500
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_tech_wright.png",
+      "x": 0.3,
+      "y": 0.2,
+      "h": 0.13,
+      "in": "none",
+      "at": 0.0,
+      "rotate": -6,
+      "order": 10,
+      "z": 0.25,
+      "float": 5
+     },
+     {
+      "image": "assets/cutouts/sing_tech_eniac.png",
+      "x": 0.74,
+      "y": 0.7,
+      "h": 0.15,
+      "in": "right",
+      "at": 0.1,
+      "rotate": 5,
+      "order": 12,
+      "z": 0.1,
+      "float": 5
+     },
+     {
+      "image": "assets/cutouts/sing_tech_lab.png",
+      "x": 0.26,
+      "y": 0.74,
+      "h": 0.13,
+      "in": "left",
+      "at": 0.2,
+      "rotate": -4,
+      "order": 14,
+      "z": 0.1,
+      "float": 5
+     },
+     {
+      "image": "assets/cutouts/sing_tech_edison.png",
+      "x": 0.2,
+      "y": 0.62,
+      "h": 0.42,
+      "in": "none",
+      "at": 0.0,
+      "rotate": 0,
+      "order": 30,
+      "z": 0.0,
+      "float": 5
+     },
+     {
+      "image": "assets/cutouts/sing_tech_nasa.png",
+      "x": 0.76,
+      "y": 0.5,
+      "h": 0.33,
+      "in": "right",
+      "at": 0.25,
+      "rotate": 0,
+      "order": 31,
+      "z": 0.0,
+      "float": 5
+     },
+     {
+      "image": "assets/cutouts/sing_tech_coder.png",
+      "x": 0.6,
+      "y": 0.88,
+      "h": 0.12,
+      "in": "rise",
+      "at": 0.45,
+      "rotate": 3,
+      "order": 40,
+      "z": 0.0,
+      "float": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10b_seconds",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 1.9,
+   "anchorText": "ఆ సూపర్ ఏఐ దాన్ని",
+   "transition": "cut",
+   "beat": true,
+   "props": {
+    "bg": {
+     "colors": [
+      "#020617",
+      "#0E7490"
+     ],
+     "grid": true,
+     "spot": "rgba(34,211,238,0.45)",
+     "spotY": 50
     },
-    "matchAtSec": 1.4,
-    "matchSec": 0.5
-   },
-   "beat": true
+    "texts": [
+     {
+      "text": "100",
+      "x": 0.5,
+      "y": 0.27,
+      "size": 520,
+      "color": "#22D3EE",
+      "order": 1,
+      "in": "none",
+      "keys": [
+       {
+        "t": 1.9,
+        "s": 1.08
+       }
+      ]
+     },
+     {
+      "text": "SECONDS",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 240,
+      "color": "#FFFFFF",
+      "order": 2,
+      "in": "none"
+     },
+     {
+      "text": "SUPER AI (imagine)",
+      "x": 0.5,
+      "y": 0.08,
+      "size": 50,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "font": "sans",
+      "in": "none",
+      "order": 1500
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.5,
+      "y": 0.76,
+      "h": 0.2,
+      "in": "zoom",
+      "order": 30,
+      "glow": "#22D3EE",
+      "glowPulse": true,
+      "rings": "#22D3EE",
+      "keys": [
+       {
+        "t": 1.9,
+        "s": 1.15
+       }
+      ],
+      "holo": true,
+      "holoHue": 150,
+      "circuits": "#22D3EE"
+     }
+    ]
+   }
   },
   {
    "id": "s11_twist",
@@ -814,7 +1495,8 @@
     "title": "BIG TWIST",
     "highlight": [
      "TWIST"
-    ]
+    ],
+    "image": "assets/images/singularity_twist_photo.jpg"
    },
    "beat": true
   },
@@ -1032,18 +1714,10 @@
   {
    "id": "s13_switch",
    "engine": "remotion",
-   "type": "pro_vox_strike",
+   "type": "pro_cutout_stage",
    "durationSec": 4.6,
    "anchorText": "మనం దాన్ని",
    "transition": "cut",
-   "props": {
-    "lead": "We try to",
-    "word": "SWITCH OFF",
-    "replace": "10 STEPS AHEAD",
-    "tail": "It already knows.",
-    "strikeAtSec": 1.4,
-    "hourglass": false
-   },
    "beat": true,
    "sfxCues": [
     {
@@ -1051,7 +1725,100 @@
      "at": 1.4,
      "gain": 0.8
     }
-   ]
+   ],
+   "props": {
+    "bg": {
+     "colors": [
+      "#1F0508",
+      "#7F1D1D"
+     ],
+     "grid": true,
+     "spot": "rgba(255,59,71,0.35)",
+     "spotY": 35
+    },
+    "shakeAt": [
+     2.1
+    ],
+    "texts": [
+     {
+      "text": "SWITCH OFF?",
+      "x": 0.33,
+      "y": 0.47,
+      "size": 90,
+      "color": "#FFFFFF",
+      "box": "#DC2626",
+      "rotate": -4,
+      "at": 0.3,
+      "order": 1100,
+      "keys": [
+       {
+        "t": 2.1,
+        "o": 0.35,
+        "s": 0.85
+       }
+      ]
+     },
+     {
+      "text": "TOO LATE",
+      "x": 0.5,
+      "y": 0.1,
+      "size": 120,
+      "color": "#FFFFFF",
+      "at": 2.1,
+      "order": 1200
+     },
+     {
+      "text": "10 STEPS AHEAD",
+      "x": 0.5,
+      "y": 0.19,
+      "size": 110,
+      "color": "#0F172A",
+      "box": "#FACC15",
+      "at": 2.3,
+      "order": 1201,
+      "rotate": 2
+     }
+    ],
+    "layers": [
+     {
+      "image": "assets/cutouts/sing_brain_alt_lobes.png",
+      "x": 0.66,
+      "y": 0.42,
+      "h": 0.2,
+      "in": "zoom",
+      "order": 20,
+      "glow": "#FF3B47",
+      "glowPulse": true,
+      "rings": "#FF3B47",
+      "keys": [
+       {
+        "t": 2.1,
+        "s": 1.5,
+        "x": 0.6,
+        "y": 0.4
+       }
+      ],
+      "holo": true,
+      "holoHue": -35,
+      "circuits": "#FF3B47"
+     },
+     {
+      "image": "assets/cutouts/sing_man.png",
+      "x": 0.3,
+      "y": 0.75,
+      "h": 0.46,
+      "in": "left",
+      "order": 30,
+      "keys": [
+       {
+        "t": 2.1,
+        "s": 0.8,
+        "y": 0.8
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "s14_cta",
@@ -1064,11 +1831,11 @@
     "question": "HEAVEN or",
     "question2": "TERMINATOR?",
     "yes": {
-     "image": "assets/images/singularity_heaven.png",
+     "image": "assets/images/singularity_heaven_photo.jpg",
      "label": "BOOM"
     },
     "no": {
-     "image": "assets/images/singularity_doom.png",
+     "image": "assets/images/singularity_doom_photo.jpg",
      "label": "DOOM"
     },
     "prompt": "COMMENT cheyyandi"

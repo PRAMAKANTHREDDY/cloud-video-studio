@@ -1,6 +1,6 @@
 {
  "meta": {
-    "legacy": true,
+  "legacy": true,
   "title": "Cut styles demo: supercut hook + text match cuts (9:16 Short)",
   "language": "te",
   "width": 1080,
@@ -24,7 +24,8 @@
    "musicDb": -15,
    "sfx": true
   },
-  "_note": "Silent template demo (docs/CUT_STYLES.md). The supercut uses the illustrated fallback cards; swap in real clips with props.clips[]. No stock media anywhere."
+  "_note": "Silent template demo (docs/CUT_STYLES.md). The supercut uses the illustrated fallback cards; swap in real clips with props.clips[]. No stock media anywhere.",
+  "allowTextSlides": true
  },
  "scenes": [
   {

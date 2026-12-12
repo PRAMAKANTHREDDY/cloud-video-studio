@@ -589,6 +589,37 @@ function lintTechRules(sb, errors, warnings) {
   if (scenes.length > 6 && perScene > scenes.length * 0.4) warnings.push(`[R18 sound] ${perScene}/${scenes.length} scenes carry their own sfx file. Keep sounds for the key beats only.`);
 }
 
+// R19 visuals: no plain text slides (Ramakanth, 12 Dec 2026: "plain, no images, boring")
+// Every Short scene must carry a real picture, cut-out or footage. Text-only template scenes are allowed
+// only as short punctuation (<= 1.2 s) and never two in a row.
+const VISUAL_KEYS = /\.(png|jpe?g|webp|gif|mp4|mov|webm|m4v|svg)$/i;
+function hasVisual(v) {
+  if (typeof v === "string") return VISUAL_KEYS.test(v);
+  if (Array.isArray(v)) return v.some(hasVisual);
+  if (v && typeof v === "object") return Object.values(v).some(hasVisual);
+  return false;
+}
+// drawn-world templates that are full pictures by themselves (maps, dioramas) count as visual
+const VISUAL_TYPES = new Set(["pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "pro_paper_diorama", "map"]);
+function lintVisuals(sb, errors, warnings) {
+  const meta = sb.meta || {};
+  const vertical = Number(meta.height || 1920) > Number(meta.width || 1080);
+  if (!vertical || meta.allowTextSlides === true) return;
+  const scenes = sb.scenes || [];
+  let run = 0;
+  const plain = [];
+  scenes.forEach((s, i) => {
+    const visual = hasVisual(s.props || {}) || hasVisual(s.media || {}) || s.engine !== "remotion" || VISUAL_TYPES.has(s.type);
+    if (visual) { run = 0; return; }
+    run += 1;
+    plain.push(`${s.id || i}`);
+    const d = Number(s.durationSec || 0);
+    if (d > 1.2) errors.push(`[R19 visuals] scenes[${i}] (${s.id}) is ${d}s of text / template with no picture, cut-out or footage. Use real cut-outs (pro_cutout_stage, pro_cutout, pro_popout) or photos; plain text slides read as boring.`);
+    if (run >= 2) errors.push(`[R19 visuals] scenes[${i}] (${s.id}) is the 2nd text-only scene in a row. Never two plain slides back to back.`);
+  });
+  if (scenes.length && plain.length / scenes.length > 0.2) errors.push(`[R19 visuals] ${plain.length}/${scenes.length} scenes have no picture (${plain.slice(0, 6).join(", ")}). At least 80% of a Short's scenes need real images, cut-outs or footage.`);
+}
+
 // R16 newspaper: headline short enough to stay big, every clipping gets time for its edit beats
 function lintNewspaper(sb, errors, warnings) {
   (sb.scenes || []).forEach((s, i) => {
@@ -848,6 +879,7 @@ function main() {
 
     lintQuality(sb, errors, warnings, plannedOutputs);
     lintNewspaper(sb, errors, warnings);
+    lintVisuals(sb, errors, warnings);
     lintTechRules(sb, errors, warnings);
 
     if (errors.length === 0) {

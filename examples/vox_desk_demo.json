@@ -27,7 +27,8 @@
    "sfx": true,
    "palette": "pleasant"
   },
-  "_note": "Silent template demo for docs/STUDIO_STYLES.md (Vox data desk). Numbers are placeholders, not checked facts. Set width/height to 1920x1080 for 16:9."
+  "_note": "Silent template demo for docs/STUDIO_STYLES.md (Vox data desk). Numbers are placeholders, not checked facts. Set width/height to 1920x1080 for 16:9.",
+  "allowTextSlides": true
  },
  "scenes": [
   {

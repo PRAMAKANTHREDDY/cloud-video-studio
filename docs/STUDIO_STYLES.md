@@ -85,3 +85,12 @@ transparent PNG cut-outs (`meta.cutouts` / rembg) in `people[].image` to get the
 |---|---|---|
 | `pro_vox_stage` | Landmark low in frame; people rise from behind it one after another (left, then right) with an orange offset sticker outline; comic speech bubbles pop; or a halftone sea with a ship and a pop-in stat tag | `landmark` (`civic` \| `gate` \| `datacenter` \| `none`), `landmarkImage`, `people[]{image, kind (suit \| worker), side, atSec, bubble}`, `sea`, `hero` (`ship` or a PNG path), `tag{text, sub, icon, atSec}`, `title`, `paper`, `corner`, `source` |
 | `pro_vox_flagmap` | Bold headline over a 3D extruded country map filled with flag stripes, sub-stat below, optional cut-outs at the sides | `country` (India uses the official boundary), `stripes[]`, `headline`, `sub`, `depth`, `people[]`, `paper`, `corner`, `source` |
+
+## Cut-out stage (`pro_cutout_stage`, Dec 2026)
+
+The default for Shorts beats since the R19 "no plain slides" rule. Code: `engines/remotion/src/pro/CutoutStage.tsx`. Example: `storyboards_archive/ai_singularity.json`.
+
+- `bg{colors[2], rays, raysY, spot, spotY, grid, dots, image}`: rays are SVG wedges (never an animated conic gradient).
+- `layers[]{image, x, y, h, z, in (pop|rise|drop|left|right|zoom|none), at, order, rotate, flip, float, shadow, glow, glowPulse, rings, trail, holo, holoHue, circuits, circuitCount, keys[{t,x,y,s,r,o}]}`: cut-outs (rembg + white sticker edge) or photo cards. `holo` + `circuits` turn a real brain / object into an "AI" hologram with scan beam and circuit pulses.
+- `texts[]{text, x, y, size, color, stroke, box, font (anton|sans), order, at, in (slam|type|rise|none), rotate, keys}`: an `order` below a layer's puts the text BEHIND the subject.
+- `meters[]{label, x, y, w, from, to, at, dur, color}`, `flashAt[]`, `shakeAt[]`.

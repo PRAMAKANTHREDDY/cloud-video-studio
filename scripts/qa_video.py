@@ -8,6 +8,7 @@ Automatic QA for a finished video. Catches the recurring problems BEFORE you upl
   loudness   integrated loudness far from YouTube's -14 LUFS
   duration   Shorts longer than YouTube's 3 min limit
   captions   captions were enabled but no caption file was burned
+  glitch     every frame: a single frame that differs from both neighbours (render glitch) is an ERROR
   hook       first 3 s (tech-channel rules): first frame bright, no black / dark / fade frame,
              checked on EVERY frame (the SpaceX Short had one black frame at 2.9 s that the
              0.25 s blackdetect above cannot see)
@@ -71,6 +72,32 @@ def frame_lumas(video: Path, seconds: float) -> list[tuple[float, float]]:
     times = [float(x) for x in re.findall(r"pts_time:([\d.]+)", err)]
     vals = [float(x) for x in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", err)]
     return [(t, v) for t, v in zip(times, vals) if t <= seconds + 1e-3]
+
+
+def glitch_frames(video: Path, w: int = 64) -> list[float]:
+    """Times of single broken frames anywhere in the video: a frame that differs a lot from BOTH neighbours
+    while the neighbours match each other (e.g. a Chrome tiling glitch, a stray black or white frame)."""
+    import numpy as np  # local import: only this check needs numpy
+    info = probe(video)
+    vs = next((s for s in info.get("streams", []) if s.get("codec_type") == "video"), {})
+    W0, H0 = int(vs.get("width", 1080)), int(vs.get("height", 1920))
+    h = max(2, int(round(H0 * w / W0 / 2)) * 2)
+    fps_s = str(vs.get("avg_frame_rate", "30/1")).split("/")
+    fps = float(fps_s[0]) / float(fps_s[1] or 1) if len(fps_s) == 2 and float(fps_s[1] or 0) else 30.0
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-an", "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True).stdout
+    n = len(raw) // (w * h)
+    if n < 3:
+        return []
+    fr = np.frombuffer(raw[: n * w * h], dtype=np.uint8).reshape(n, h, w).astype(np.float32)
+    out = []
+    for i in range(1, n - 1):
+        a = np.abs(fr[i] - fr[i - 1]).mean()
+        b = np.abs(fr[i] - fr[i + 1]).mean()
+        c = np.abs(fr[i + 1] - fr[i - 1]).mean()
+        if a > 18 and b > 18 and c < 0.45 * min(a, b):
+            out.append(i / fps)
+    return out
 
 
 def hook_issues(video: Path, seconds: float = 3.0, first_min: float = 70.0, first_warn: float = 95.0,
@@ -190,6 +217,15 @@ def main() -> int:
     # 7: hook — first frame bright, no black / fade frame in the first 3 s (every frame)
     for lvl, kind, msg, at in hook_issues(video, args.hook_sec):
         add(lvl, kind, msg, at, scene_at(at) if at is not None else None)
+
+    # 7b: broken single frames anywhere (render glitch, stray black / white frame), every frame checked
+    try:
+        gl = glitch_frames(video)
+    except Exception as e:  # noqa: BLE001
+        gl = []
+        add("WARN", "glitch", f"Could not run the broken-frame check: {e}")
+    if gl:
+        add("ERROR", "glitch", f"{len(gl)} broken single frame(s), first at {gl[0]:.2f}s ({', '.join(f'{t:.2f}' for t in gl[:6])}). Re-render those scenes and look at them", gl[0], scene_at(gl[0]))
 
     # 8: sound rules (key beats only, one alarm max)
     cues_path = Path(args.sound_cues) if args.sound_cues else video.parent / "_sound" / "sound_cues.json"

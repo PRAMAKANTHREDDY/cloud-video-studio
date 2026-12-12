@@ -20,8 +20,15 @@ Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a
 5. **At most one** `alarm` cue in the whole video (validator R18 error).
 6. Craft bar: one idea and one focal point per shot, at most 3 moving groups, expo-out easing (`EASE_OUT`) with 60-120 ms staggers, the 5-colour palette, one type family, slow camera drift, nothing busy.
 
+## Visuals (hard rule since 12 Dec 2026, see playbook section 7)
+1. **No plain text slides.** Every scene shows real pictures, cut-outs or footage; text-only only as <= 1.2 s punctuation, never two in a row, >= 80% of scenes with images (validator R19).
+2. **Real cut-outs, not clip-art:** licensed photos (Wikimedia Commons PD / CC0 / CC BY / BY-SA, credited) cut out with rembg + white sticker edge (`scripts/prepare_cutouts.py`).
+3. **Build beats in `pro_cutout_stage`:** layered cut-outs, keyframes, depth, glow / rings / circuits / `holo`, text behind the subject, meters. Show a story action, not a caption on a background.
+4. **Vox collage for numbers:** the giant number goes behind cut-outs of the people or things it is about.
+5. **Clean frames:** no full-screen animated CSS conic / repeating gradients (they corrupt frames in Chrome); `qa_video.py` glitch check must pass.
+
 ## Checks
-- `node scripts/validate_storyboard.mjs`: no R17 / R18 errors.
-- After the render: `scripts/qa_video.py` has no `hook` error (bright frame 1, no black / fade frame in 0-3 s, every frame checked) and no `sound` error (`out/_sound/sound_cues.json`: one alarm max, not a sound on every cut).
+- `node scripts/validate_storyboard.mjs`: no R17 / R18 / R19 errors.
+- After the render: `scripts/qa_video.py` has no `hook` error (bright frame 1, no black / fade frame in 0-3 s, every frame checked) no `glitch` error (no single broken frame anywhere) and no `sound` error (`out/_sound/sound_cues.json`: one alarm max, not a sound on every cut).
 - Look at frame 0 at full size before sending anything.
 - Reference: `python3 tools/demos/tech_hook_sound_demo.py --out out/demo` renders an 11 s "after" that passes QA and a SpaceX-style "before" that fails it.

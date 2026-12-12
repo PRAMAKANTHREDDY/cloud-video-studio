@@ -27,7 +27,8 @@
    "sfx": true,
    "palette": "pleasant"
   },
-  "_note": "Silent template demo for docs/STUDIO_STYLES.md. Set width/height to 1920x1080 for the 16:9 version; every template adapts. No stock media."
+  "_note": "Silent template demo for docs/STUDIO_STYLES.md. Set width/height to 1920x1080 for the 16:9 version; every template adapts. No stock media.",
+  "allowTextSlides": true
  },
  "scenes": [
   {

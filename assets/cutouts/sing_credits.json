@@ -79,5 +79,59 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "width": 2228,
     "height": 2324
+  },
+  {
+    "file": "tech_edison.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Thomas_Alva_Edison_on_24_February_1911_in_a_chemistry_laboratory,_from-_T.A._Edison_LCCN93500814_(cropped).jpg",
+    "author": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 2696,
+    "height": 3409
+  },
+  {
+    "file": "tech_eniac.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+    "author": "Unidentified U.S. Army photographer",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 3840,
+    "height": 2635
+  },
+  {
+    "file": "tech_nasa.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Eugene_F._Kranz_at_his_console_at_the_NASA_Mission_Control_Center.jpg",
+    "author": "NASA (restoration: Adam Cuerden)",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 3840,
+    "height": 3041
+  },
+  {
+    "file": "tech_wright.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+    "author": "John T. Daniels",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 3840,
+    "height": 2489
+  },
+  {
+    "file": "tech_lab.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:JPL_Engineers_Work_on_Carbon_Mapper_Imaging_Spectrometer_(PIA25869).jpg",
+    "author": "NASA Jet Propulsion Laboratory / Carbon Mapper/JPL-Caltech",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 3840,
+    "height": 2560
+  },
+  {
+    "file": "tech_coder.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Programmer_at_work_(Unsplash).jpg",
+    "author": "Crew crew",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 3840,
+    "height": 2782
   }
 ]

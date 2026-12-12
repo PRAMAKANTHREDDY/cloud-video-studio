@@ -1,6 +1,6 @@
 {
  "meta": {
-    "legacy": true,
+  "legacy": true,
   "title": "Creator-style templates demo — AI cinema (9:16 Short)",
   "language": "te",
   "width": 1080,
@@ -140,7 +140,8 @@
     "license": "CC BY-SA 2.0",
     "credit": "Envision Studio / Wikimedia Commons"
    }
-  ]
+  ],
+  "allowTextSlides": true
  },
  "scenes": [
   {
