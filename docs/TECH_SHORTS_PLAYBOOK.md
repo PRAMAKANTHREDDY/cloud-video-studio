@@ -115,3 +115,36 @@ Ramakanth's review of v1/v2: "low effort, no understanding of the framework", "p
 | Messy ghost copies on a moving cut-out | Motion trails are few (<= 4), blurred and faint, never full-opacity copies | `pro_cutout_stage` `trail` |
 
 **Before sending any preview:** run `node scripts/validate_storyboard.mjs` (no R17 / R18 / R19 errors), run `qa_video.py` (no hook, glitch or sound errors), and look at a contact sheet of one frame every 0.5 s. If a frame looks like a slide, rebuild it with images first.
+
+---
+
+## 8. One title, one description, keywords first (from the AI singularity Short, 12 Dec 2026)
+
+The AI singularity Short was delivered with three title options led by a Telugu teaser (`100 ఏళ్ల పని 100 సెకండ్లలో? | AI Singularity in Telugu`) and a Telugu description with almost no English tech keywords and only a few hashtags at the end. YouTube search then matched it to non-tech searches ("sheru bhai photos", "charizard"). Ramakanth: "next time I need only one refined title and one refined description".
+
+| What went wrong | Rule now | Enforced by |
+|---|---|---|
+| 3 title options, user had to pick | **Exactly ONE refined title and ONE refined description** in `title_and_description.txt`: a `TITLE` section (one line) and a `DESCRIPTION` section, nothing else | `scripts/check_publish_text.py` (P1, exit 1) |
+| Title started with a Telugu teaser | **Title = English tech keyword first** (`meta.publish.keywords[0]`), then a short Telugu / Tenglish hook, then `\| Telugu Tech`. Under ~70 characters, no emoji | P2; validator **R20** needs `meta.publish.keywords` |
+| Description had no searchable English words | **Line 1 is English keywords and names** (every `meta.publish.keywords` entry), then a 2-3 line Telugu / Tenglish summary, real sources and dated quotes, credits, `Send this to a friend in tech` (once), the closing question | P3 |
+| Few, mixed hashtags | **Last line: 5-7 hashtags**, always `#TeluguTech #Tech #Shorts` plus topic tags (`#AI #ElonMusk`), at least one for a keyword, none elsewhere | P4 |
+| Emoji and a teaser at the top | No emoji in the title or the first 3 description lines | P2 / P3 |
+
+Shape of the file (full example: `examples/title_and_description_ai_singularity.txt`):
+
+```
+TITLE
+AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు | Telugu Tech
+
+DESCRIPTION
+AI Singularity explained in Telugu: Elon Musk, Sam Altman, Super AI, AGI, Artificial Intelligence
+<2-3 lines Telugu / Tenglish summary>
+- Elon Musk (X, 4 Jan 2026): "We have entered the Singularity."
+Sources: <real URLs>
+Photo credits: <...>
+Send this to a friend in tech
+<closing question?>
+#AISingularity #AI #ElonMusk #SamAltman #TeluguTech #Tech #Shorts
+```
+
+Check: `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>` must print `passed` before delivery.

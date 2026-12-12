@@ -85,3 +85,10 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] One alarm per video at most (the SpaceX Short had 3 and it irritated the viewer). Other danger beats get a slam or sub drop.
 - [ ] Palette fits the topic: pleasant (swell, soft riser, click, chime) for wow facts and explainers, intense (slam, sub drop, tension riser) for danger and twists.
 - [ ] Every animated shot passes the craft bar: one idea, <= 3 moving groups, big elements, expo-out easing with staggers, one palette, one font. Busy city grids and rows of tiny icons are out.
+
+## Learned from the AI singularity Short's search traffic (title / description, 12 Dec 2026)
+- [ ] `title_and_description.txt` has exactly ONE title and ONE description (no options, no numbered list). Show both in the delivery message.
+- [ ] `meta.publish.keywords` is set (English, primary first). No R20 error.
+- [ ] Title starts with the English keyword, has a short Telugu / Tenglish hook, ends with `| Telugu Tech`, under ~70 characters.
+- [ ] Description line 1 = English keywords and names; last line = 5-7 hashtags with `#TeluguTech #Tech #Shorts`; `Send this to a friend in tech` once; closing question above the hashtags; quotes dated and sourced.
+- [ ] `python scripts/check_publish_text.py <file> --storyboard <storyboard.json>` passes.

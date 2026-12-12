@@ -138,5 +138,13 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
 
 Fetched images in `assets/fetched/` can chain directly into `meta.cutouts` (`rembg`), `photo_pan`, `doc_web_footage_card`, or any Remotion template; fetched video clips feed directly into `raw_clip` or `doc_web_footage_card`. Never attempt to bypass paywalls, logins, DRM, or CAPTCHAs/anti-bot gates.
 
-## Delivery: title and description with every final video
-Every final video goes to the project folder together with `title_and_description.txt` in the same folder: 2-3 title options (under 100 characters, Telugu hook first), a description in the video's language that matches the script's claims, a one-paragraph English summary, and hashtags. Attach both files in the delivery message.
+## Delivery: ONE title and ONE description with every final video (rule since 12 Dec 2026)
+Every final video goes to the project folder together with `title_and_description.txt` in the same folder. Why: the AI singularity Short shipped with three Telugu-first title options and a description with almost no English tech keywords, so YouTube search sent it to non-tech viewers ("sheru bhai photos", "charizard"). See `docs/TECH_SHORTS_PLAYBOOK.md` section 8 and the example `examples/title_and_description_ai_singularity.txt`.
+
+1. **Exactly one title and one description.** The file has only a `TITLE` section (one line) and a `DESCRIPTION` section. No options, no numbered lists, no alternatives, no separate English summary / sources / hashtags sections.
+2. **Keywords first:** the storyboard sets `meta.publish.keywords` (English, primary first, e.g. `["AI Singularity", "Elon Musk", "Sam Altman"]`; validator **R20**).
+3. **Title:** starts with `keywords[0]`, then a short Telugu / Tenglish hook, ends with `| Telugu Tech`. Under ~70 characters, no emoji. Example: `AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు | Telugu Tech`.
+4. **Description, in this order:** line 1 = English keywords and names (all of `meta.publish.keywords`); a 2-3 line Telugu / Tenglish summary that matches the script; real dated quotes (`Name (where, date): "quote"`) and source URLs where used; photo credits; `Send this to a friend in tech` (exactly once); the closing comment question; last line = 5-7 hashtags, always `#TeluguTech #Tech #Shorts` plus topic tags (`#AI`, `#ElonMusk`, ...). No emoji at the top, no hashtags elsewhere.
+5. **Check before delivery (fails with exit 1):** `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>`. `scripts/make_video.py` writes the file and runs this check after the render, and returns 1 if it still fails. Never deliver a file that fails it.
+
+Attach the video and the file in the delivery message, and show the one title and description in the message text.

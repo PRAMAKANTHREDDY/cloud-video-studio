@@ -620,6 +620,24 @@ function lintVisuals(sb, errors, warnings) {
   if (scenes.length && plain.length / scenes.length > 0.2) errors.push(`[R19 visuals] ${plain.length}/${scenes.length} scenes have no picture (${plain.slice(0, 6).join(", ")}). At least 80% of a Short's scenes need real images, cut-outs or footage.`);
 }
 
+// R20 publish keywords (Ramakanth, 12 Dec 2026): the AI singularity Short had a Telugu-only title and no English
+// tech keywords in the description, so YouTube search sent non-tech viewers. Every new video declares its English
+// search keywords up front; scripts/check_publish_text.py uses them to check title_and_description.txt.
+const TELUGU_ANY = /[\u0C00-\u0C7F]/;
+function lintPublish(sb, errors, warnings) {
+  const meta = sb.meta || {};
+  const fail = meta.legacy ? warnings : errors;
+  const kws = meta.publish && Array.isArray(meta.publish.keywords) ? meta.publish.keywords.map((k) => String(k).trim()).filter(Boolean) : [];
+  if (!kws.length) {
+    fail.push('[R20 publish] Set meta.publish.keywords: the English tech keywords people search, primary first (e.g. ["AI Singularity", "Elon Musk", "Sam Altman"]). The one title starts with keywords[0]; check with scripts/check_publish_text.py.');
+    return;
+  }
+  kws.forEach((k, j) => {
+    if (TELUGU_ANY.test(k) || !/^[A-Za-z0-9]/.test(k)) errors.push(`[R20 publish] meta.publish.keywords[${j}] '${k}' must be English (what people type in YouTube search).`);
+  });
+  if (kws.length > 6) warnings.push(`[R20 publish] ${kws.length} keywords; keep 2-5 (the description's first line has to carry all of them).`);
+}
+
 // R16 newspaper: headline short enough to stay big, every clipping gets time for its edit beats
 function lintNewspaper(sb, errors, warnings) {
   (sb.scenes || []).forEach((s, i) => {
@@ -881,6 +899,7 @@ function main() {
     lintNewspaper(sb, errors, warnings);
     lintVisuals(sb, errors, warnings);
     lintTechRules(sb, errors, warnings);
+    lintPublish(sb, errors, warnings);
 
     if (errors.length === 0) {
       const counts = sb.scenes.reduce((acc, s) => {

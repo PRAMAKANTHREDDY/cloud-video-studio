@@ -74,6 +74,7 @@ SCRIPT:
 Return ONLY JSON in this shape:
 {{
   "title": "short Telugu title for the video",
+  "keywords": ["2-5 ENGLISH tech keywords and names people type in YouTube search, primary first, e.g. AI Singularity, Elon Musk"],
   "voiceStyle": "one English sentence: how the narrator should sound for this topic",
   "scenes": [
     {{
@@ -196,17 +197,10 @@ science) get views WITHOUT clickbait lies. Use Google Search to check the facts.
 A table: | Claim in the script | Verdict (✅ correct / ⚠️ needs fix / ❓ could not verify) | Source (title + URL) |
 One row per factual claim (numbers, dates, names, events). Be strict. If something is wrong, say what the correct fact is.
 
-## Titles (pick one)
-3 YouTube Shorts titles, max 60 characters each, Telugu with English keywords people search, curiosity + a number when the
-script has one. Every title must be true to the script.
+(The title and description are NOT written here: they go to title_and_description.txt, one of each.)
 
 ## Cover text
 2 options of 2-4 big words for the thumbnail / first frame.
-
-## Description
-3-4 lines in Telugu+English, then "Sources:" with the URLs from the fact check, then the credits block:
-{credits}
-then 8-12 hashtags (#telugu #telanganatelugu plus topic tags).
 
 ## Pinned comment
 One question that makes people comment (opinion or experience), in Telangana Telugu.
@@ -249,10 +243,67 @@ def gemini_text(prompt: str, search: bool = False) -> str:
     return resp.text
 
 
+TITLE_DESC_PROMPT = """Write the YouTube title and description for this Telugu tech Short. Use Google Search to check every
+fact and to find the real sources. Write EXACTLY ONE title and EXACTLY ONE description: no options, no numbering,
+no alternatives, no extra sections. Return only this text, nothing before or after it:
+
+TITLE
+<keywords[0] first, then a short Telugu / Tenglish hook, then " | Telugu Tech". Under 70 characters. No emoji.>
+
+DESCRIPTION
+<line 1: English only, every keyword below and the main names, e.g. "AI Singularity explained in Telugu: Elon Musk, Sam Altman, AGI">
+<2-3 lines: Telugu / Tenglish summary that matches the script's claims>
+<if people are quoted: one line each, "Name (where, date): \"exact quote\"", only real dated quotes>
+<"Sources:" then the real URLs, one per line>
+<the credits block below, if any>
+Send this to a friend in tech
+<the closing comment question from the script, one line ending in ?>
+<last line: 5-7 hashtags, always #TeluguTech #Tech #Shorts plus topic tags such as #AI #ElonMusk>
+
+No emoji at the top. No hashtags anywhere except the last line.
+
+KEYWORDS (English, primary first): {keywords}
+
+CREDITS:
+{credits}
+
+SCRIPT:
+<<<
+{script}
+>>>
+"""
+
+
+def write_title_and_description(vdir: Path, script: str, credits: str, sb_path: Path) -> bool:
+    """ONE title + ONE description in title_and_description.txt, checked by scripts/check_publish_text.py.
+    Returns False when the file still fails the check (the build then fails)."""
+    meta = json.loads(sb_path.read_text(encoding="utf-8")).get("meta", {})
+    kws = (meta.get("publish") or {}).get("keywords") or []
+    out = vdir / "title_and_description.txt"
+    prompt = TITLE_DESC_PROMPT.format(keywords=", ".join(kws), credits=credits or "(none)", script=script)
+    for attempt in range(2):
+        try:
+            text = gemini_text(prompt, search=True).strip().strip("`").strip()
+        except Exception as exc:  # noqa: BLE001
+            log(f"title/description: Gemini failed ({exc})")
+            break
+        out.write_text(text + "\n", encoding="utf-8")
+        chk = subprocess.run([PY, "scripts/check_publish_text.py", str(out), "--storyboard", str(sb_path)],
+                             cwd=ROOT, capture_output=True, text=True)
+        print(chk.stdout, end="")
+        if chk.returncode == 0:
+            log(f"title + description: {out.relative_to(ROOT)} (one of each, check passed)")
+            return True
+        prompt += "\n\nYour last answer failed these checks; fix every one:\n" + chk.stdout
+    log(f"title/description check FAILED: fix {out.relative_to(ROOT)} by hand, then run python scripts/check_publish_text.py "
+        f"{out.relative_to(ROOT)} --storyboard {sb_path.relative_to(ROOT)}")
+    return False
+
+
 def write_publish_kit(vdir: Path, script: str, credits: str) -> None:
-    """Fact check with sources, 3 titles, cover text, description + hashtags, pinned comment, hook check."""
+    """Fact check with sources, cover text, pinned comment, hook check (title + description: write_title_and_description)."""
     try:
-        text = gemini_text(PUBLISH_PROMPT.format(script=script, credits=credits or "(credits.txt is written after the render)"), search=True)
+        text = gemini_text(PUBLISH_PROMPT.format(script=script), search=True)
         (vdir / "publish.md").write_text(text, encoding="utf-8")
         log(f"publish kit: {(vdir / 'publish.md').relative_to(ROOT)} (fact check, titles, description, hashtags)")
         if "⚠️" in text:
@@ -577,6 +628,8 @@ def build_storyboard(name: str, script: str, plan: dict[str, Any], voice_style: 
     base = json.loads((ROOT / "examples" / "ai_voice_scam.json").read_text(encoding="utf-8"))
     meta = {k: v for k, v in base["meta"].items() if k not in ("media", "thumbnail", "sources", "cutouts")}
     meta["title"] = str(plan.get("title") or name)
+    kws = [str(k).strip() for k in (plan.get("keywords") or []) if str(k).strip()]
+    meta["publish"] = {"keywords": kws[:5]}  # validator R20; scripts/check_publish_text.py checks the title / description
     meta["tts"] = {**meta["tts"], "script": script,
                    "style": voice_style or ("Speak like a friendly 28-year-old Hyderabadi / Telangana urban creator: " + str(plan.get("voiceStyle", "conversational, clear, natural pauses")) + ", natural and human:")}
     meta["fairUse"] = {"maxClipSec": 4, "maxSharePct": 50,
@@ -720,7 +773,13 @@ def main() -> int:
                 shutil.copy2(ROOT / out_dir / extra, vdir / extra)
         if not args.no_publish_kit and os.environ.get("GEMINI_API_KEY") and (vdir / "credits.txt").exists():
             write_publish_kit(vdir, script, (vdir / "credits.txt").read_text(encoding="utf-8"))
-        log(f"done: videos/{name}/{name}.mp4  (titles, description, hashtags and fact check: videos/{name}/publish.md)")
+        if not args.no_publish_kit:
+            credits = (vdir / "credits.txt").read_text(encoding="utf-8") if (vdir / "credits.txt").exists() else ""
+            if not os.environ.get("GEMINI_API_KEY"):
+                log(f"write videos/{name}/title_and_description.txt by hand (one title, one description) and run scripts/check_publish_text.py on it")
+            elif not write_title_and_description(vdir, script, credits, sb_path):
+                return 1
+        log(f"done: videos/{name}/{name}.mp4  (title + description: videos/{name}/title_and_description.txt; fact check: videos/{name}/publish.md)")
     return 0
 
 

@@ -28,7 +28,14 @@ Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a
 5. **Full upper body, nothing missing:** every person cut-out shows head, hair, both shoulders, chest and the arms/hands in the photo; nothing cut by the photo edge, no detached pieces, no holes. `scripts/prepare_cutouts.py` rejects failures (`kind`: person/object, `src` may list candidates; `allowPartial` only for a deliberate close-up). Look at every cut-out on a coloured background before using it.
 6. **Clean frames:** no full-screen animated CSS conic / repeating gradients (they corrupt frames in Chrome); `qa_video.py` glitch check must pass.
 
+## Title and description (since 12 Dec 2026, playbook section 8)
+- Exactly ONE title and ONE description in `title_and_description.txt` (`TITLE` + `DESCRIPTION` sections only, no options).
+- Storyboard sets `meta.publish.keywords` (English, primary first; validator R20).
+- Title: `<English keyword> <Telugu / Tenglish hook> | Telugu Tech`, under ~70 characters, no emoji.
+- Description: line 1 English keywords + names; 2-3 line Telugu / Tenglish summary; real sources and dated quotes; credits; `Send this to a friend in tech`; closing question; last line 5-7 hashtags incl. `#TeluguTech #Tech #Shorts` + topic tags.
+
 ## Checks
+- `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>` passes (exit 0) before delivery.
 - `node scripts/validate_storyboard.mjs`: no R17 / R18 / R19 errors.
 - After the render: `scripts/qa_video.py` has no `hook` error (bright frame 1, no black / fade frame in 0-3 s, every frame checked) no `glitch` error (no single broken frame anywhere) and no `sound` error (`out/_sound/sound_cues.json`: one alarm max, not a sound on every cut).
 - Look at frame 0 at full size before sending anything.

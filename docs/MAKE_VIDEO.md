@@ -28,8 +28,10 @@ python scripts/make_video.py scripts_in/ai_scam.txt
 - **Tease and reveal:** early stickers raise the question, the reveal scene gets the "reveal" music and effects.
 - **Loop ending:** the last scene shows the hook's picture again, so a replay flows straight on.
 - **No subtitles:** many viewers can't read Telugu, so the picture gets the whole screen.
-- **`videos/<name>/publish.md`:** a fact check of every claim with sources (Google Search), 3 titles, cover text,
-  description with sources + credits + hashtags, a pinned-comment question, and a hook score with a stronger first line
+- **`videos/<name>/title_and_description.txt`:** ONE title and ONE description (keyword first, `| Telugu Tech`, hashtags with
+  `#TeluguTech #Tech #Shorts`), checked by `scripts/check_publish_text.py`; the run fails if it does not pass.
+- **`videos/<name>/publish.md`:** a fact check of every claim with sources (Google Search), cover text,
+  a pinned-comment question, and a hook score with a stronger first line
   if yours scores below 8. Read the fact check before you upload. ⚠️ means a claim needs a fix.
 - **`--improve`:** writes a stronger draft of your script (same facts, better hook, tease, loop and comment question)
   to `videos/<name>/script_suggested.txt`. It is never used automatically; copy what you like into your own .txt.
