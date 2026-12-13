@@ -171,7 +171,42 @@ export const FilterLook: React.FC<{ filter: string; children: React.ReactNode }>
           }}
         />
       ) : null}
+
+      {f === "light_sweep" ? <LightSweep /> : null}
     </AbsoluteFill>
+  );
+};
+
+/**
+ * Reusable diagonal specular Light Sweep overlay (use on ANY pro_* scene via
+ * `props.lightSweep: true` or `props.filter: "light_sweep"`, or inside any component).
+ */
+export const LightSweep: React.FC<{
+  angle?: number;
+  color?: string;
+  atSec?: number;
+  durationSec?: number;
+  opacity?: number;
+}> = ({ angle = 112, color = "rgba(255,250,235,0.88)", atSec = 0.25, durationSec = 1.15, opacity = 0.72 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const f0 = Math.round(atSec * fps);
+  const f1 = f0 + Math.max(8, Math.round(durationSec * fps));
+  const pos = interpolate(frame, [f0, f1], [-35, 135], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE_OUT,
+  });
+  if (frame < f0 || frame > f1) return null;
+  return (
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        mixBlendMode: "screen",
+        opacity,
+        background: `linear-gradient(${angle}deg, transparent ${pos - 22}%, ${color} ${pos}%, #FFFFFF ${pos + 2.5}%, ${color} ${pos + 5}%, transparent ${pos + 24}%)`,
+      }}
+    />
   );
 };
 
@@ -275,6 +310,47 @@ export const TransitionWrap: React.FC<{
           }}
         />
       ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * WindowShadowOverlay — Sunlit diagonal window-blind / gobo shadow overlay
+ * seen across viral minimal reel edits (MJHpo7pOaLg 0:32-0:40).
+ */
+export const WindowShadowOverlay: React.FC<{ opacity?: number; angle?: number }> = ({
+  opacity = 0.14,
+  angle = -28,
+}) => {
+  const frame = useCurrentFrame();
+  const drift = Math.sin(frame / 45) * 14;
+  return (
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        opacity,
+        overflow: "hidden",
+        mixBlendMode: "multiply",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          inset: "-30%",
+          transform: `rotate(${angle}deg) translateY(${drift}px)`,
+          backgroundImage:
+            "repeating-linear-gradient(180deg, rgba(15,23,42,0.75) 0px, rgba(15,23,42,0.75) 56px, transparent 56px, transparent 150px)",
+          filter: "blur(18px)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(ellipse at 18% 12%, rgba(255,255,255,0.45), transparent 55%), radial-gradient(ellipse at 85% 88%, rgba(15,23,42,0.35), transparent 60%)",
+        }}
+      />
     </AbsoluteFill>
   );
 };

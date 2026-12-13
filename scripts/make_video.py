@@ -62,6 +62,10 @@ STYLES = {
     "montage": "3-5 very fast cuts that speed up toward the climax (3-5 media). For lists of examples or the build-up before a reveal.",
     "map": "paper-look animated map: flies from the globe into the place, the real outline of the country/state/district/city draws itself in and glows while everything else dims, plus pins, glowing routes/arrows and range circles (set \"map\"). For any place, distance, route or range in the script. No media needed.",
     "popout": "the subject pops out of its photo with a glow (1 photo with ONE clear subject: a robot, a weapon, a person). Use it for the 1-2 strongest moments only.",
+    "article": "Vox news article on warm crumpled paper: red date badge, serif headline with a yellow marker sweep over the key words, the photo below (set \"headline\": the headline in short Telugu/English, optional \"date\"). For news, reports, court cases, announcements.",
+    "odometer": "one big number rolls in on vertical scrolling digits with a light sweep (value, prefix, suffix, label in \"stat\"). Alternative to stat for money / big numbers.",
+    "character": "minimal pop-out: the PERSON is cut out and stands in a coloured rounded box with the head breaking out of the top, name + role below (1 clear photo of ONE person). For introducing a person / founder.",
+    "hero": "faceless steady character: big bold word + red cross on top, the person's photo framed in the middle, 2-3 floating stat badges (set \"badges\": max 3 short labels). For a person with key facts.",
 }
 
 PLAN_PROMPT = """You are the editor of a Telugu YouTube Shorts channel (spoken Telangana Telugu, vertical 9:16).
@@ -606,6 +610,30 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
         sc["_cutout"] = {"src": p0, "out": cut, "keepFrame": True, "fallback": p0}
     elif style == "share":
         typ, props = "pro_share", {"group": "ఫ్యామిలీ ❤️", "sticker": sticker, "bg": p0}
+    elif style == "article":
+        head = norm(str(sc.get("headline") or sticker or sc.get("anchorText") or label))[:110]
+        hl = norm(str(sc.get("highlight") or label or ""))[:40]
+        typ, props = "pro_vox_article", {"media": p0, "headline": head, "highlight": hl if hl and hl.lower() in head.lower() else "",
+                                         "date": norm(str(sc.get("date", "")))[:16], "source": kicker or "NEWS REPORT",
+                                         "body": norm(str(sc.get("body", "")))[:160]}
+    elif style == "odometer":
+        st = sc.get("stat") or {}
+        try:
+            val = float(st.get("value", 0))
+        except (TypeError, ValueError):
+            val = 0
+        typ, props = "pro_scroll_number", {"media": p0, "value": str(int(val) if val == int(val) else val),
+                                           "prefix": str(st.get("prefix", "")), "suffix": str(st.get("suffix", "")),
+                                           "eyebrow": kicker, "subhead": str(st.get("label", label))[:40]}
+    elif style == "character":
+        typ = "pro_minimal_char"
+        cut = f"assets/cutouts/{name}/s{i:02d}.png"
+        props = {"media": p0, "cutout": cut, "name": label or sticker, "role": kicker}
+        sc["_cutout"] = {"src": p0, "out": cut, "keepFrame": True, "fallback": p0}
+    elif style == "hero":
+        badges = [norm(str(b))[:18] for b in (sc.get("badges") or []) if str(b).strip()][:3]
+        typ, props = "pro_faceless_hero", {"media": p0, "backdropWord": (kicker or sticker or "WHO")[:10],
+                                           "caption": label or sticker, "badges": badges}
     else:
         typ, props = "pro_fullbleed", {"media": m0, "kicker": kicker, "sticker": sticker}
         if len(paths) > 1:  # more pictures for this beat: the scene cuts to them (~1.2-2 s a shot)

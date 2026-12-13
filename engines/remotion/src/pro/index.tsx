@@ -22,8 +22,9 @@ import { STUDIO_TEMPLATES, withSkip } from "./StudioIndex";
 import { ProEditorialCollage } from "./EditorialCollage";
 import { FilmLook, REEL_TEMPLATES } from "./ReelCollage";
 import { ProMatchCut } from "./MatchCut";
-import { FilterLook, TransitionWrap } from "./FxPack";
+import { FilterLook, LightSweep, TransitionWrap } from "./FxPack";
 import { TECH_STYLES } from "./TechStyles";
+import { VIRAL_STYLES } from "./ViralStyles";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -93,6 +94,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   ...REEL_TEMPLATES,
   pro_match_cut: ProMatchCut,
   ...TECH_STYLES,
+  ...VIRAL_STYLES,
 };
 
 export const ProRouter: React.FC<{
@@ -124,6 +126,7 @@ export const ProRouter: React.FC<{
   return (
     <AbsoluteFill>
       {body}
+      {props.lightSweep ? <LightSweep /> : null}
       {Array.isArray(props.fx) && props.fx.length ? <FxLayer fx={(props.fx as unknown[]).map(String)} /> : null}
       {props.subscribeBadge ? <SubscribeBellOverlay atSec={typeof props.subscribeAtSec === "number" ? props.subscribeAtSec : 0.45} /> : null}
       {credit ? <CreditTag text={credit} /> : null}

@@ -125,3 +125,21 @@ Code: `engines/remotion/src/pro/TechStyles.tsx` and `engines/remotion/src/pro/Fx
 ### Universal Scene Props (works on ANY `pro_*` template)
 - **`props.filter`**: `halation`, `chroma_edge`, `dof_focus`, `cctv_nvg`, `thermal_ir`, `riso_print`, `cinema_teal_orange`, `vhs_90s`, `keynote_clean`, `blueprint_cyan`.
 - **`props.inTransition` / `props.outTransition`**: `whip_left`, `whip_right`, `whip_up`, `zoom_in_cut`, `zoom_out_cut`, `paper_rip`, `film_flash`, `rgb_glitch`, `card_flip_3d`, `slice_wipe`, `flare_wipe`.
+
+## Viral Reference Styles + Light Sweep & Window Shadow (round 7)
+
+Code: `engines/remotion/src/pro/ViralStyles.tsx`, `LightSweep` and `WindowShadowOverlay` in `FxPack.tsx` (universal via `props.lightSweep: true` or `props.filter: "light_sweep"`). Mapped automatically by beat in `scripts/style_map.py` and `scripts/make_video.py`.
+
+| type | Looks like | Props |
+|---|---|---|
+| `pro_vox_article` | Exact `W7G_ZIZEdio` Vox news article (9:16 & 16:9): warm crumpled tan parchment, crimson date badge, direct-on-paper serif headline + animated yellow marker sweep + outlined photo | `source`, `date`, `headline`, `highlight`, `body`, `media`, `accent` |
+| `pro_scroll_number` | Vertical odometer scrolling digits with expo-out inertia and specular Light Sweep | `eyebrow`, `prefix`, `value`, `suffix`, `subhead`, `media`, `accent`, `lightSweep` |
+| `pro_faceless_hero` | `Dd_eEa_snT4` faceless steady character: unobstructed top word + crimson cross, framed portrait, floating glass stat badges + Light Sweep | `media`, `backdropWord`, `caption`, `badges[]`, `accent`, `lightSweep` |
+| `pro_minimal_reel` | `MJHpo7pOaLg` #1 Object-Centered minimal: white/dark studio + sunlit `WindowShadowOverlay`, monochrome hero in bold circle + orbital ring + Light Sweep | `title`, `badge`, `media`, `dark`, `windowShadow`, `lightSweep` |
+| `pro_minimal_char` | `MJHpo7pOaLg` #2 Character Pop-Out minimal: light studio grid + diagonal light beams + solid gradient rounded box with cutout person breaking out the top | `name`, `role`, `media`, `cutout`, `gradientFrom`, `gradientTo` |
+| `pro_minimal_text` | `MJHpo7pOaLg` #3 Text-Centered minimal: sunlit blinds + giant italic outlined watermark + mixed-weight crimson highlight | `watermark`, `line1`, `highlight`, `line2`, `accent` |
+| `pro_reel_fan` | `MJHpo7pOaLg` intro: glowing view counter + 3 readable fanned vertical cards springing out | `counter`, `label`, `cards[]{title, media}`, `accent` |
+| `pro_minimal_bullets` | `MJHpo7pOaLg` breakdown: framed mini reel card + staggered diamond (`◆`) bullets | `title`, `media`, `bullets[]`, `accent` |
+| `pro_glow_chapter` | `MJHpo7pOaLg` section pivot: giant metallic `#1` behind + neon-glowing title in front | `number`, `title`, `subtitle`, `accent` |
+| `pro_iman_grid_card` | `Dd_eEa_snT4`: pure black fine-grid studio + floating 3D-tilted artifact card + Light Sweep | `media`, `label`, `caption`, `accent` |
+| `pro_iman_arc_word` | `Dd_eEa_snT4`: moody dark scene + giant editorial serif word + animated hand-drawn white swoosh arc | `word`, `subtext`, `media` |

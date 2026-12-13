@@ -289,6 +289,22 @@ CATALOGUE: dict[str, Style] = {s.id: s for s in [
     S("ui_dark_phase_roadmap", "templates/UiDarkPhaseRoadmap.tsx", "Sleek Obsidian Frosted-Glass Phase Roadmap Cards with Glowing Emerald LIVE Pills", photo=False, hook=False, legacy=True),
     S("vox_cream_state_figures", "templates/VoxCreamStateFigures.tsx", "Warm Cream Explainer Canvas with Numbered Step Badges", photo=False, hook=False, legacy=True),
     S("doc_web_footage_card", "templates/DocWebFootageCard.tsx", "Framed Web / News Broadcast Footage & Uncropped Website Capture Card", photo=True, hook=False, legacy=True),
+    # ===== added Round 6/7 (TechStyles, MatchCut, ViralStyles + LightSweep). APPEND ONLY =====
+    S("pro_vox_article", "pro/ViralStyles.tsx (W7G_ZIZEdio)", "Exact Vox news article: warm crumpled tan parchment, crimson date badge, direct-on-paper serif headline + yellow marker sweep + outlined photo (9:16 & 16:9)", hook=True, mv="article"),
+    S("pro_scroll_number", "pro/ViralStyles.tsx", "Vertical odometer scrolling digits with expo-out inertia and specular Light Sweep", hook=True, mv="odometer"),
+    S("pro_faceless_hero", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Faceless steady character on dark studio backlight, unobstructed top word + crimson cross, floating stat badges + Light Sweep", hook=True, mv="hero"),
+    S("pro_minimal_reel", "pro/ViralStyles.tsx (MJHpo7pOaLg)", "Viral minimal reel: clean white/dark studio + sunlit window shadow, monochrome hero in bold circle with concentric orbital ring + Light Sweep", hook=True),
+    S("pro_bento_grid", "pro/TechStyles.tsx", "Glassmorphism 2x2 spec dashboard + hero tile with sequential spotlight focus", hook=True),
+    S("pro_xray_scan", "pro/TechStyles.tsx", "Glowing laser scan bar wiping across a photo to reveal a blueprint cutaway + callout pins", hook=True),
+    S("pro_text_portal", "pro/TechStyles.tsx", "Live footage playing inside a giant bold keyword that zooms through into full-bleed video", hook=True),
+    S("pro_match_cut", "pro/MatchCut.tsx", "Focal-point locked visual/iris/split match-cut with accelerating rhythm", hook=True),
+    S("pro_minimal_char", "pro/ViralStyles.tsx (MJHpo7pOaLg #2)", "Character pop-out minimal: light grid studio + diagonal light beams + solid rounded box with cutout person breaking out the top", hook=True, mv="character"),
+    S("pro_minimal_text", "pro/ViralStyles.tsx (MJHpo7pOaLg #3)", "Text-centered minimal reel: white studio + sunlit window shadow + giant italic outlined watermark + mixed-weight highlight", photo=False, hook=True),
+    S("pro_reel_fan", "pro/ViralStyles.tsx (MJHpo7pOaLg)", "3 fanned vertical viral cards springing out under a glowing top counter", hook=True),
+    S("pro_minimal_bullets", "pro/ViralStyles.tsx (MJHpo7pOaLg)", "White studio + window shadow + framed hero card + staggered diamond-bullet breakdown"),
+    S("pro_glow_chapter", "pro/ViralStyles.tsx (MJHpo7pOaLg)", "Dark vignette + giant metallic #1/#2/#3 behind + neon-glowing section title", photo=False),
+    S("pro_iman_grid_card", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Iman Gadzhi pure black fine-grid studio + floating 3D-tilted card/artifact + Light Sweep", hook=True),
+    S("pro_iman_arc_word", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Iman Gadzhi moody dark scene + giant editorial serif word + animated hand-drawn white swoosh arc", hook=True),
 ]}
 
 # ---------------------------------------------------------------------------------------------
@@ -418,8 +434,8 @@ BEATS: list[Beat] = [
                 "చెప్పిండు", "చెప్పారు", "చెప్పింది", "ప్రకారం", "said", "says", "according to", "warned", "హెచ్చరించ"],
          regex=r"[\"“”]"),
     Beat("news", "News, report, headline, official announcement, court (proof)",
-         ["pro_newspaper", "pro_proof_headline", "pro_news", "kaz_article", "pro_window", "pro_post_stack"],
-         ["window", "typed"],
+         ["pro_vox_article", "pro_newspaper", "pro_proof_headline", "pro_news", "kaz_article", "pro_window", "pro_post_stack"],
+         ["article", "window", "typed"],
          words=["news", "న్యూస్", "వార్త", "report", "రిపోర్ట్", "headline", "హెడ్‌లైన్", "announced", "ప్రకటించ",
                 "article", "ఆర్టికల్", "published", "పబ్లిష్", "కోర్టు", "court", "lawsuit", "కేసు వేసి", "paper లో", "పేపర్"]),
     Beat("speed_test", "A measured race: X is N times faster than Y",
@@ -432,7 +448,7 @@ BEATS: list[Beat] = [
          ["pro_versus", "pro_slider", "pro_compare", "pro_cutout_stage", "pro_editorial_serif"], ["versus", "slider"],
          words=[" vs ", "versus", "వర్సెస్", "~కంటే", " than ", "compared", "పోలిస్తే", "పోల్చి", "బదులు"]),
     Beat("rank", "Biggest / top / number one / ranking",
-         ["pro_vox_rank", "pro_rank", "pro_cutout_stage", "pro_number_stack"], ["rank", "cards", "stat"],
+         ["pro_reel_fan", "pro_vox_rank", "pro_rank", "pro_cutout_stage", "pro_number_stack"], ["rank", "cards", "stat"],
          words=["biggest", "అతిపెద్ద", "అతి పెద్ద", "largest", "top ", "టాప్", "number one", "నంబర్ వన్", "నంబర్ 1",
                 "మొదటి స్థానం", "రెండో స్థానం", "ranking", "ర్యాంక్", "ప్రపంచంలోనే", "world's"]),
     Beat("growth", "Something rising / falling over time",
@@ -440,8 +456,8 @@ BEATS: list[Beat] = [
          words=["పెరిగింది", "పెరుగుతున్న", "పెరిగిన", "పెరుగుతుంది", "పెరిగినయ్", "డబుల్", "double", "growth", "grew",
                 "rising", "తగ్గింది", "తగ్గుతున్న", "dropped", "falling", "speeding up"]),
     Beat("money", "Money, cost, price, salary, funding",
-         ["pro_cutout_stage", "pro_vox_receipt", "pro_vox_stack", "pro_stat_card", "pro_ticker", "pro_stat_slam"],
-         ["stat", "ticker"],
+         ["pro_scroll_number", "pro_cutout_stage", "pro_vox_receipt", "pro_vox_stack", "pro_stat_card", "pro_ticker", "pro_stat_slam"],
+         ["odometer", "stat", "ticker"],
          words=["₹", "$", "రూపాయ", "డాలర్", "dollar", "rupee", "ఖర్చు", "cost", "price", "ధర", "జీతం", "salary", "బిల్లు",
                 "funding", "ఫండింగ్", "పెట్టుబడి", "investment", "valuation", "వాల్యుయేషన్", "లాభం", "profit", "నష్టం"]),
     Beat("timeline", "A year or date, 'N years ago'",
@@ -450,12 +466,12 @@ BEATS: list[Beat] = [
          words=["సంవత్సరం", "సంవత్సరాల", "ఏళ్ల క్రితం", "ఏండ్ల క్రితం", "ఏళ్ళ క్రితం", "years ago", "దశాబ్ద", "decade", "century",
                 "శతాబ్ద"], regex=YEAR_RE),
     Beat("number", "A number / stat said in the line",
-         ["pro_cutout_stage", "pro_stat_slam", "pro_stat_card", "pro_number_stack", "pro_vox_isotype", "pro_ticker"],
-         ["stat", "popout"], regex=NUM_RE),
+         ["pro_scroll_number", "pro_cutout_stage", "pro_stat_slam", "pro_stat_card", "pro_number_stack", "pro_vox_isotype", "pro_ticker"],
+         ["stat", "odometer", "popout"], regex=NUM_RE),
     Beat("place", "A country, state, city, distance or route",
          ["pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "cinematic_map"], ["map"], words=PLACES),
     Beat("person", "Introduces a person / company founder",
-         ["pro_freeze_intro", "pro_cutout_stage", "pro_popout", "kaz_cutout", "pro_vox_stage"], ["popout", "cards", "fullbleed"],
+         ["pro_faceless_hero", "pro_minimal_char", "pro_freeze_intro", "pro_cutout_stage", "pro_popout", "kaz_cutout", "pro_vox_stage"], ["character", "hero", "popout", "cards", "fullbleed"],
          words=["ceo", "సీఈఓ", "founder", "ఫౌండర్", "scientist", "శాస్త్రవేత్త", "engineer", "ఇంజనీర్", "musk", "మస్క్",
                 "altman", "ఆల్ట్‌మన్", "ఆల్ట్మన్", "zuckerberg", "జుకర్", "pichai", "పిచాయ్", "nadella", "నాదెళ్ల", "jensen",
                 "జెన్సన్", "bezos", "బెజోస్", "gates", "గేట్స్", "jobs", "జాబ్స్", "modi", "మోదీ", "trump", "ట్రంప్", "అనే వ్యక్తి",
@@ -480,7 +496,7 @@ BEATS: list[Beat] = [
     Beat("scam_payment", "Money transfer / UPI scam",
          ["pro_payment", "pro_cutout_stage"], ["payment"], words=["upi", "యూపీఐ", "పేమెంట్", "payment", "transfer చే", "ట్రాన్స్‌ఫర్"]),
     Beat("ai_pipeline", "How an AI / system works, step by step",
-         ["pro_node_flow", "pro_app_flow", "pro_cutout_stage"], ["window", "cards"],
+         ["pro_xray_scan", "pro_bento_grid", "pro_iman_grid_card", "pro_node_flow", "pro_app_flow", "pro_cutout_stage"], ["window", "cards"],
          words=["ఎలా పని చేస్త", "ఎలా పనిచేస్త", "how it works", "how does", "step by step", "స్టెప్", "pipeline", "training",
                 "ట్రైనింగ్", "ట్రెయిన్"]),
     Beat("network", "Internet, networks, data moving",
@@ -493,11 +509,11 @@ BEATS: list[Beat] = [
          ["pro_mystery", "pro_marker_spotlight", "pro_cutout_stage", "pro_footage_story"], ["fullbleed"],
          strict=False, regex=r"\?"),
     Beat("reveal", "Twist / reveal / 'but actually'",
-         ["pro_popout", "pro_cutout_stage", "pro_split_reveal", "pro_text_match_cut", "pro_keynote_glow", "pro_footage_story"],
+         ["pro_minimal_reel", "pro_minimal_text", "pro_iman_arc_word", "pro_text_portal", "pro_popout", "pro_cutout_stage", "pro_split_reveal", "pro_text_match_cut", "pro_keynote_glow", "pro_footage_story"],
          ["popout", "fullbleed"],
          words=["ట్విస్ట్", "twist", "అసలు", "నిజానికి", "actually", "షాక్", "shock", "ఊహించని", "కానీ", " but "]),
     Beat("list", "Several examples / a list",
-         ["pro_montage", "pro_cards", "pro_grid_pick", "pro_archive_collage"], ["montage", "cards"],
+         ["pro_minimal_bullets", "pro_glow_chapter", "pro_match_cut", "pro_montage", "pro_cards", "pro_grid_pick", "pro_archive_collage"], ["montage", "cards"],
          words=["మొదటిది", "రెండోది", "మూడోది", "first,", "second,", "ఉదాహరణ", "for example"]),
     Beat("story", "Narration of real events (default)",
          ["pro_footage_story", "pro_cutout_stage", "pro_fullbleed", "pro_broll", "pro_window", "pro_popout", "pro_cards",
@@ -682,8 +698,8 @@ HOOK_FALLBACKS = ["pro_hook", "pro_vox", "me_12_image_reveal", "hook_title", "ki
 HOOK_ANY = [s.id for s in CATALOGUE.values() if s.hook]
 
 # make_video data each style needs from the plan (or the line) before it can be picked automatically
-MV_NEEDS = {"versus": "2 media", "slider": "2 media", "montage": "3 media", "stat": "stat.value", "ticker": "ticker.to",
-            "map": "map", "rank": "rank", "payment": "amount", "mystery": "a later sameAs payoff"}
+MV_NEEDS = {"versus": "2 media", "slider": "2 media", "montage": "3 media", "stat": "stat.value", "odometer": "stat.value",
+            "ticker": "ticker.to", "map": "map", "rank": "rank", "payment": "amount", "mystery": "a later sameAs payoff"}
 
 
 def _has(w: str, low: str) -> bool:
@@ -812,7 +828,7 @@ def _feasible(mv: str, sc: dict[str, Any], line: str, later_same: set[int], idx:
         return len(media) >= 2
     if mv == "montage":
         return len(media) >= 3
-    if mv == "stat":
+    if mv in ("stat", "odometer"):
         st = sc.get("stat") or {}
         return isinstance(st, dict) and st.get("value") not in (None, "") or _number_in(line) is not None
     if mv == "ticker":
@@ -826,7 +842,7 @@ def _feasible(mv: str, sc: dict[str, Any], line: str, later_same: set[int], idx:
         return bool(sc.get("amount"))
     if mv == "mystery":
         return (idx + 1) in later_same
-    if mv in ("popout", "fullbleed", "window", "cards", "typed"):
+    if mv in ("popout", "fullbleed", "window", "cards", "typed", "article", "character", "hero"):
         return bool(media) or bool(sc.get("sameAs"))
     return True  # phone, share
 
@@ -874,6 +890,12 @@ def pick_make_video_styles(script: str, plan: dict[str, Any], pinned: set[int] |
             missing = [f"{m} needs {MV_NEEDS[m]}" for m in dict.fromkeys(ranked) if not ok(m) and m in MV_NEEDS]
             if run.count("popout") >= 2 and [m for m in options if m != "popout"]:  # pop-outs: 2 strongest moments,
                 options = [m for m in options if m != "popout"]                      # unless nothing else fits the beat
+            # Smart sibling rotation so repeated beats (numbers, people, news) stay visually fresh instead of repeating one preset
+            for sibs in ({"stat", "odometer"}, {"character", "hero"}, {"article", "window"}):
+                if len(options) >= 2 and options[0] in sibs and options[0] in run:
+                    alt = [m for m in options if m not in run] or [m for m in options if m != run[-1]]
+                    if alt:
+                        options = alt + [m for m in options if m not in alt]
             if len(run) >= 3 and len(set(run[-3:])) == 1:  # never the same style 4 times in a row
                 options = [m for m in options if m != run[-1]] or options
             topic = not BEAT_BY_ID[c.beat].strict  # story and topic beats: make_video can't build their best style
@@ -888,7 +910,7 @@ def pick_make_video_styles(script: str, plan: dict[str, Any], pinned: set[int] |
             if chosen == "map" and sc.get("_autoMap"):
                 sc["map"] = sc["_autoMap"]
                 why += " (map data from the gazetteer)"
-            if chosen == "stat" and not (isinstance(sc.get("stat"), dict) and sc["stat"].get("value") not in (None, "")):
+            if chosen in ("stat", "odometer") and not (isinstance(sc.get("stat"), dict) and sc["stat"].get("value") not in (None, "")):
                 sc["stat"] = {"value": _number_in(line), "prefix": "", "suffix": "", "label": str(sc.get("label", ""))}
             row.update(chosen=chosen, why=why, missing=missing)
             sc["style"] = chosen

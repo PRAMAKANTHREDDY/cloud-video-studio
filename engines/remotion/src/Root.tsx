@@ -4,6 +4,7 @@ import { SceneRouter } from "./SceneRouter";
 import { ChannelIntro } from "./ChannelIntro";
 import { GodsMovieShort } from "./GodsMovieShort";
 import { BiodronePigeonsShort } from "./BiodronePigeonsShort";
+import { ViralStylesShowcase } from "./ViralStylesShowcase";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
 
 export const RemotionRoot: React.FC = () => {
@@ -67,6 +68,14 @@ export const RemotionRoot: React.FC = () => {
       id="BiodronePigeonsShort"
       component={BiodronePigeonsShort}
       durationInFrames={1412}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="ViralStylesShowcase"
+      component={ViralStylesShowcase}
+      durationInFrames={660}
       fps={30}
       width={1080}
       height={1920}
