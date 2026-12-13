@@ -157,3 +157,12 @@ Every final video goes to the project folder together with `title_and_descriptio
 5. **Check before delivery (fails with exit 1):** `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>`. `scripts/make_video.py` writes the file and runs this check after the render, and returns 1 if it still fails. Never deliver a file that fails it.
 
 Attach the video and the file in the delivery message, and show the one title and description in the message text.
+
+## Low-Token Production Rules (Fastest, Best Results)
+
+1. **One video per fresh chat** (or run `/compact` before starting a new video) — avoids re-sending multi-day context on every tool call.
+2. **Batch pipeline steps into 1 script**: combine trailer clip extraction, TTS generation, silence-trim/normalization, and audio mixing into one Python script instead of 10+ separate shell turns.
+3. **Never inspect full-res `1080x1920` PNGs one by one**: build **one** compact `320px`-tile contact sheet JPEG (trailer scan or render spot-check) and read that single small image once.
+4. **Render fast locally with JPEG sequences**: use `--sequence --image-format=jpeg --jpeg-quality=92 --concurrency=4`, then encode once with bundled `ffmpeg.exe` (`-c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k`).
+5. **Reuse `GodsMovieShort.tsx` / `EditorialPaperCard` / `TrailerShot` / `PipelineStage`** patterns directly for editorial Shorts (bright cream-paper stat anchors + full-bleed text-free footage + two-line serif/sans lower-thirds + 5 key-beat SFX only).
+6. **MANDATORY Post-Render Contact-Sheet QA**: NEVER deliver any rendered MP4 until you generate ONE compact 2-second contact sheet of the final MP4 and visually inspect every tile to confirm: (a) Frame 1 is bright & complete, (b) ZERO foreign text/outro logos/watermarks leaked into source clips, (c) every landscape clip/photo shows the full subject without awkward cropping, and (d) every beat matches the spoken topic at that exact timestamp.

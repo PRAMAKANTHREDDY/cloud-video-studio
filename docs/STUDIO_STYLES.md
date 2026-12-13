@@ -111,3 +111,17 @@ warm/sombre grade). Any other `pro_*` scene can also opt into the same look with
 | `pro_reel_ground_punch` | Optional glowing logo intro, then 2.5D grounded parallax punch (person scales faster around feet than background) + skewed self-cast shadow, left line stack, slide reveal with hand-drawn underline | `intro{image, text, color, sec}`, `bg`, `person`, `feetX`, `feetY`, `personHeight`, `punch`, `lines[]`, `icon`, `iconAfter`, `right`, `underline[]`, `underlineColor`, `slideAtSec` |
 | `pro_reel_lamp` | Swinging pendulum overhead lamp lights a dark photo via screen-blend cone/pool, hold-keyframe chartreuse flicker box, and oval-circled serif headline | `image`, `lampX`, `lampY`, `swingHz`, `swingDeg`, `flicker{x, y, w, h, atSec}`, `lines[]`, `highlight[]`, `markAtSec`, `markColor` |
 | `pro_match_cut` | Rapid visual/object match-cut: keeps each shot's focal anchor locked to the same screen point across cuts (with `anchor`, `iris`, or `split` wipe), accelerating momentum, cut-frame blur/flash, lock-ring/crosshair guide, and final hero title slam (pairs with `pro_text_match_cut` for text/pages match-cuts) | `shots[]{src, focusX, focusY, scale, rotate, label, monochrome, startSec}`, `mode` (`anchor` \| `iris` \| `split`), `cutSec`, `accelerate`, `beats[]`, `holdLastSec`, `anchorX`, `anchorY`, `guide` (`ring` \| `crosshair` \| `frame` \| `none`), `flash`, `title`, `highlight[]`, `kicker`, `counter`, `filmLook` |
+
+## Tech Styles + Universal Filter & Transition Pack (round 6)
+
+Code: `engines/remotion/src/pro/TechStyles.tsx` and `engines/remotion/src/pro/FxPack.tsx` (wired globally in `ProRouter`).
+
+| type | Looks like | Props |
+|---|---|---|
+| `pro_bento_grid` | Glassmorphism 2x2 spec dashboard + hero tile where each metric lights up in sequence (Apple / Cleo Abram look) | `kicker`, `title`, `image`, `tiles[]{value, label, accent}`, `dark` |
+| `pro_xray_scan` | Glowing horizontal laser scan bar wipes across a photo revealing a blueprint/X-ray cutaway layer + callout pins | `image`, `xrayImage`, `title`, `scanColor`, `pins[]{x, y, label}` |
+| `pro_text_portal` | Live video/image plays inside a giant bold keyword on a bright matte card, then zooms through the word into full-bleed footage | `word`, `sub`, `video` \| `image`, `bg` |
+
+### Universal Scene Props (works on ANY `pro_*` template)
+- **`props.filter`**: `halation`, `chroma_edge`, `dof_focus`, `cctv_nvg`, `thermal_ir`, `riso_print`, `cinema_teal_orange`, `vhs_90s`, `keynote_clean`, `blueprint_cyan`.
+- **`props.inTransition` / `props.outTransition`**: `whip_left`, `whip_right`, `whip_up`, `zoom_in_cut`, `zoom_out_cut`, `paper_rip`, `film_flash`, `rgb_glitch`, `card_flip_3d`, `slice_wipe`, `flare_wipe`.
