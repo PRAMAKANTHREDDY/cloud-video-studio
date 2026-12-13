@@ -1,7 +1,7 @@
 {
  "voice": "Charon",
  "temperature": 0.7,
- "timeoutSec": 190,
+ "timeoutSec": 140,
  "style": "Speak naturally like a sharp 28-year-old Hyderabadi tech YouTube creator telling a friend an amazing true story.",
  "ids": [
   "s01_hook",
