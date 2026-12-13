@@ -34,3 +34,9 @@ assets/maps/osm/
 /videos/
 /exports/
 assets/voice_parts_archive/
+
+# Jeep AI Short: third-party footage and music stay local (public repo)
+assets/footage/
+assets/music/
+assets/_test/
+assets/images/jeep_ai/
