@@ -1,0 +1,26 @@
+name: gates
+
+# Runs on every push and PR. Fails when a QA check is broken or when the repo
+# contains an India map that leaves out Gilgit-Baltistan / Aksai Chin / Siachen.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install --quiet numpy pillow
+      - name: Gate unit tests (each check must FAIL a known-bad input)
+        run: python3 -m unittest discover -s tests -v
+      - name: India map scan
+        run: python3 scripts/gate/repo_scan.py
+      - name: Publish text examples carry TITLE / DESCRIPTION / TAGS
+        run: python3 scripts/check_publish_text.py examples/title_and_description_ai_singularity.txt --keywords "AI Singularity,Elon Musk,Sam Altman"

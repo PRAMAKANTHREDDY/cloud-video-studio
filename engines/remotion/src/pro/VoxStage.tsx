@@ -5,6 +5,7 @@ import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import countries50 from "world-atlas/countries-50m.json";
 import indiaOfficial from "../data/india_official.json";
+import neighboursTrimmed from "../data/neighbours_trimmed.json";
 import { useLayout } from "../core/layout";
 import { resolveAsset } from "../core/Media";
 import { EASE_OUT } from "../core/motion";
@@ -231,6 +232,9 @@ const FLAG: Record<string, string[]> = {
 function countryFeature(name: string): GeoJSON.Feature | undefined {
   const n = name.toLowerCase();
   if (n === "india" || n === "bharat") return INDIA as GeoJSON.Feature;
+  // Pakistan / China from world-atlas include Gilgit-Baltistan, PoK and Aksai Chin: always use the trimmed shapes
+  const trimmed = (neighboursTrimmed as unknown as GeoJSON.FeatureCollection).features.find((x) => String((x.properties as Record<string, unknown>)?.name ?? "").toLowerCase() === n);
+  if (trimmed) return trimmed;
   const fc = feature(TOPO, TOPO.objects.countries) as unknown as GeoJSON.FeatureCollection;
   return fc.features.find((f) => String((f.properties as Record<string, unknown>)?.name ?? "").toLowerCase() === (n === "usa" || n === "us" ? "united states of america" : n));
 }

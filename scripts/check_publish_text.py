@@ -5,7 +5,7 @@ Why: the AI singularity Short shipped with three Telugu-first title options and 
 no English tech keywords. YouTube search then sent it to non-tech viewers ("sheru bhai photos",
 "charizard"). Every video now gets exactly ONE title and ONE description, keyword first.
 
-The file has exactly two sections, nothing else:
+The file has exactly three sections, nothing else (TAGS added 13 Dec 2026):
 
     TITLE
     AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు | Telugu Tech
@@ -17,6 +17,9 @@ The file has exactly two sections, nothing else:
     Send this to a friend in tech                                             <- exactly one share prompt
     <closing question ending in ?>                                            <- the comment question
     #AISingularity #AI #ElonMusk #SamAltman #TeluguTech #Tech #Shorts         <- last line: 5-7 hashtags
+
+    TAGS
+    AI Singularity, Elon Musk, Sam Altman, AGI, super AI, ...                  <- one line, >= 10 tags, <= 500 chars
 
 Usage:
     python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard storyboard.json
@@ -38,7 +41,9 @@ TITLE_SUFFIX = "Telugu Tech"
 REQUIRED_TAGS = ("#TeluguTech", "#Tech", "#Shorts")
 TITLE_SOFT_MAX = 70   # warning above this (Shorts titles get cut on phones)
 TITLE_HARD_MAX = 100  # YouTube's limit
-HEADER_RE = re.compile(r"^\s*(TITLE|DESCRIPTION)\s*:?\s*$", re.I)
+HEADER_RE = re.compile(r"^\s*(TITLE|DESCRIPTION|TAGS)\s*:?\s*$", re.I)
+TAGS_MAX_CHARS = 500  # YouTube's limit for the Tags box
+TAGS_MIN = 10
 OPTION_RE = re.compile(r"(\boptions?\b|\balternatives?\b|\bpick one\b|\bor\s*:|^\s*(\d+[.)]|[-*•]|[A-C][.)])\s+\S)", re.I)
 EXTRA_SECTION_RE = re.compile(r"^\s*(TITLE OPTIONS|TITLES|ALT(ERNATE|ERNATIVE)? TITLES?|ENGLISH SUMMARY|HASHTAGS|SOURCES|PHOTO CREDITS)\s*:?\s*$")
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]")
@@ -67,19 +72,51 @@ def split_sections(lines: list[str], errors: list[str]) -> tuple[list[str], list
     if names.count("TITLE") != 1 or names.count("DESCRIPTION") != 1:
         errors.append(f"[P1 one option] need exactly one TITLE and one DESCRIPTION section; found TITLE x{names.count('TITLE')}, DESCRIPTION x{names.count('DESCRIPTION')}.")
         return [], []
-    if names != ["TITLE", "DESCRIPTION"]:
-        errors.append("[P1 format] TITLE must come before DESCRIPTION.")
+    if names not in (["TITLE", "DESCRIPTION"], ["TITLE", "DESCRIPTION", "TAGS"]):
+        errors.append("[P1 format] sections must be TITLE, then DESCRIPTION, then TAGS.")
         return [], []
     t0, d0 = heads[0][0], heads[1][0]
+    g0 = heads[2][0] if len(heads) > 2 else len(lines)
     if any(l.strip() for l in lines[:t0]):
         errors.append("[P1 format] text before the TITLE header. Nothing goes above it.")
     title = [l.strip() for l in lines[t0 + 1:d0] if l.strip()]
-    desc = [l.rstrip() for l in lines[d0 + 1:]]
+    desc = [l.rstrip() for l in lines[d0 + 1:g0]]
     while desc and not desc[0].strip():
         desc.pop(0)
     while desc and not desc[-1].strip():
         desc.pop()
     return title, desc
+
+
+def split_tags(lines: list[str]) -> list[str] | None:
+    """The TAGS section (YouTube's Tags box): one comma-separated line. None when the section is missing."""
+    idx = next((i for i, l in enumerate(lines) if re.match(r"^\s*TAGS\s*:?\s*$", l, re.I)), None)
+    if idx is None:
+        return None
+    body = " ".join(l.strip() for l in lines[idx + 1:] if l.strip())
+    return [t.strip() for t in body.split(",") if t.strip()]
+
+
+def check_tags(tags: list[str] | None, keywords: list[str], errors: list[str]) -> None:
+    """Rule P5 (13 Dec 2026): the Jeep Short was delivered without tags and Ramakanth had to ask ("tags?")."""
+    if tags is None:
+        errors.append("[P5 tags] no TAGS section. Add one comma-separated line for YouTube's Tags box (English tech keywords first).")
+        return
+    joined = ",".join(tags)
+    if len(tags) < TAGS_MIN:
+        errors.append(f"[P5 tags] {len(tags)} tags; use at least {TAGS_MIN} (keywords, names, product terms, 'Telugu tech').")
+    if len(joined) > TAGS_MAX_CHARS:
+        errors.append(f"[P5 tags] tags are {len(joined)} characters; YouTube allows {TAGS_MAX_CHARS}.")
+    if any(t.startswith("#") for t in tags):
+        errors.append("[P5 tags] tags have no '#'; hashtags stay on the description's last line.")
+    low = {t.lower() for t in tags}
+    for kw in keywords:
+        if kw.lower() not in low:
+            errors.append(f"[P5 tags] keyword '{kw}' is not a tag.")
+    if not any("telugu" in t for t in low):
+        errors.append("[P5 tags] add a 'Telugu tech' style tag so the video reaches Telugu viewers.")
+    if len({t for t in low}) != len(tags):
+        errors.append("[P5 tags] duplicate tag.")
 
 
 def check_title(title_lines: list[str], keywords: list[str], errors: list[str], warnings: list[str]) -> None:
@@ -186,6 +223,7 @@ def check(path: Path, keywords: list[str]) -> tuple[list[str], list[str]]:
     if title or desc:
         check_title(title, keywords, errors, warnings)
         check_description(desc, keywords, errors, warnings)
+        check_tags(split_tags(lines), keywords, errors)
     return errors, warnings
 
 

@@ -69,6 +69,8 @@ Copy `scripts/` into the working directory before starting. Its path is `${CLAUD
    - text over a face
    - text running off the edge
    - highlights in the wrong place
+> **Channel final gate (cloud-video-studio):** before sending a final, write `delivery.json` and run `python3 scripts/final_gate.py delivery.json` (`docs/FINAL_GATE.md`). Maps of India must come from `assets/maps/india_official.json` + `neighbours_trimmed.json` (`make_map.py` enforces it). Voice 1.15x, one Charon take, music 10-22 dB under the voice.
+
 6. **Final.** Run `python3 scripts/docu_render.py shots.json final.mp4 vo.mp3`, delete the `*_frames` folder, and send the MP4.
 7. **Revisions.** Offer specific changes. For a change, edit build.py and re-render; no new breakdown is needed.
 

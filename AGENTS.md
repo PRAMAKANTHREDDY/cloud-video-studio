@@ -2,6 +2,14 @@
 
 This repository renders multi-engine videos **100% in GitHub Actions** using **clip-level matrix parallelism** (`plan-clips` → parallel `render-clip` / `render-manim` → `stitch-video`). It is specifically designed for an **8 GB non-GPU laptop** where local rendering is strictly forbidden.
 
+## 000. Final gate (hard rule since 13 Dec 2026, `docs/FINAL_GATE.md`)
+
+- **No video is a final until `python3 scripts/final_gate.py videos/<name>/delivery.json` passes and writes `QA_PASS.json` whose `video_sha256` matches the MP4.** This applies however the video was built (storyboard, cinematic-film, kaz-documentary-2, one-off ffmpeg / Blender scripts). Previews may skip it; finals may not.
+- The gate fails: India maps without J&K / Ladakh / Aksai Chin (or anything drawn over them), incomplete or repeated cut-outs, voice slower than **1.15x** or with gaps, more than one TTS take on a Short, music missing or outside 10-22 dB under the voice, sound on most cuts or more than one alarm, baby-talk scripts, clock-time trivia, unsourced numbers, a weak line 1, dark / glitch / plain frames, and a title file without `TITLE`, `DESCRIPTION` **and `TAGS`**.
+- Voice: Gemini Charon only, through `scripts/tts_robust.py` (hard timeout, key and model rotation). Never Edge-TTS.
+- Framework fixes go to `main`, never only a video branch.
+- CI `.github/workflows/gates.yml` runs the gate tests and the India map scan on every push.
+
 ## 00. Channel rules (read first — `docs/TECH_SHORTS_PLAYBOOK.md`, skill `tech-shorts-playbook`)
 
 - Channel focus: **tech and interesting tech facts** for viewers into tech.
@@ -105,7 +113,7 @@ This channel's primary language is **spoken Telangana / Hyderabadi Telugu** (see
    - Style prompt: always describe a warm, sharp 28-year-old Telangana / Hyderabadi YouTube creator talking to a friend—never ask for a `"narrator"`, `"documentary voiceover"`, `"news anchor"`, or `"dramatic pauses"`.
 4. **Voice Post-Processing Rules (Zero Pitch-Shifting, Pitch-Preserving Speedup, Zero Robot Fallback):**
    - Only trim dead-air silences `>0.4s` gently (or set `voiceTrimSilence: false` on single-take voiceovers with explicit `startSec` sync) and RMS-match parts to `-16 dB`.
-   - Use `meta.voiceSpeed` (default `1.12`, valid range `0.5`–`2.0`) for pitch-preserving FFmpeg `atempo` playback speedup — `sync_anchor_timings` automatically scales explicit `startSec` anchors by `1 / voiceSpeed` so visuals stay locked to the brisker audio. **NEVER** apply pitch-shifting (`asetrate` or `rubberband`).
+   - Use `meta.voiceSpeed` (default `1.15` — the user asked for 1.15x three times; `scripts/final_gate.py` fails anything slower — valid range `0.5`–`2.0`) for pitch-preserving FFmpeg `atempo` playback speedup — `sync_anchor_timings` automatically scales explicit `startSec` anchors by `1 / voiceSpeed` so visuals stay locked to the brisker audio. **NEVER** apply pitch-shifting (`asetrate` or `rubberband`).
    - **NEVER** silently fall back to robotic Edge-TTS when `meta.tts.provider === "gemini"`.
 5. **Typography, Mixed-Media Vox Design & Captions (Read `VOX_MOTION_BIBLE.md`!):**
    - Before authoring or editing any `storyboard.json` or Remotion template (for both **9:16 Shorts** and **16:9 Long-Form videos**), follow **`VOX_MOTION_BIBLE.md`** and `docs/style_references/`.

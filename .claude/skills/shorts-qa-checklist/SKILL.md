@@ -5,6 +5,8 @@ description: Mistakes that already reached the user on past Shorts (Canada MAID,
 
 # Shorts QA: mistakes never to repeat
 
+**First: `python3 scripts/final_gate.py videos/<name>/delivery.json` must pass.** It enforces the repeats in code (India map, cut-outs, repeats, voice 1.15x / gaps / one take, music level, sounds, script, plain frames, tags; `docs/FINAL_GATE.md`). This list covers what code can't see.
+
 Run this on the preview stills (preview-sheet) AND on the final video (1 frame every 0.5 s) before telling the user it is done. Report every hit honestly; never send a video with a known hit.
 
 ## Script

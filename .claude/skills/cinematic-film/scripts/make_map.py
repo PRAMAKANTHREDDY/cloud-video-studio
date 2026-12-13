@@ -93,6 +93,37 @@ def features(data, obj=None):
     return out
 
 
+def _repo_maps():
+    for d in pathlib.Path(__file__).resolve().parents:
+        if (d / "assets/maps/india_official.json").exists():
+            return d / "assets/maps"
+    sys.exit("assets/maps/india_official.json not found: India cannot be drawn without the official boundary")
+
+
+def enforce_india(feats):
+    """India is ALWAYS the official Survey of India boundary (full J&K, Ladakh, Gilgit-Baltistan, Aksai Chin)
+    and Pakistan / China are ALWAYS the trimmed versions that do not cover it. Natural Earth / world-atlas
+    India leaves those out (AI awareness intro, 13 Dec 2026). Applied to every source, so no map.json can
+    bring the wrong outline back."""
+    names = {n.lower() for n, _ in feats}
+    if not names & {"india", "pakistan", "china", "356", "586", "156"}:
+        return feats
+    maps = _repo_maps()
+    official = dict(features(json.loads((maps / "india_official.json").read_text())))
+    trimmed = dict(features(json.loads((maps / "neighbours_trimmed.json").read_text())))
+    swap = {"india": official.get("India"), "356": official.get("India"),
+            "pakistan": trimmed.get("Pakistan"), "586": trimmed.get("Pakistan"),
+            "china": trimmed.get("China"), "156": trimmed.get("China")}
+    out = []
+    for n, rings in feats:
+        rep = swap.get(n.lower())
+        if rep is not None:
+            print(f"  {n}: replaced with the official / trimmed boundary from assets/maps")
+            n = {"356": "India", "586": "Pakistan", "156": "China"}.get(n, n)
+        out.append((n, rep if rep is not None else rings))
+    return out
+
+
 def projector(spec):
     t = spec.get("type", "albers")
     r = math.radians
@@ -155,7 +186,7 @@ def project_rings(rings, proj, box=None):
 
 def build(m, cache):
     proj = projector(m.get("projection", {}))
-    feats = features(load(m["source"], cache), m.get("object"))
+    feats = enforce_india(features(load(m["source"], cache), m.get("object")))
     names = [n for n, _ in feats]
     keep, drop = set(m.get("keep") or []), set(m.get("drop") or [])
     for n in keep | drop:
@@ -171,7 +202,7 @@ def build(m, cache):
     out = {"regions": regions, "neighbors": {}, "dark": [], "places": {}, "projection": m.get("projection", {})}
     nb = m.get("neighbors")
     if nb:
-        nfeats = features(load(nb["source"], cache), nb.get("object"))
+        nfeats = enforce_india(features(load(nb["source"], cache), nb.get("object")))
         want = set(nb.get("keep") or [])
         found = set()
         for n, rings in nfeats:
@@ -201,6 +232,12 @@ def main():
     prep = proj / "assets" / "prep"; prep.mkdir(parents=True, exist_ok=True)
     for m in spec["maps"]:
         out = build(m, proj / "assets" / "data")
+        india = out["regions"].get("India") or out["neighbors"].get("India")
+        if india:  # a flat projection squashes the north (AI awareness intro): India must stay taller than wide
+            xs = [p[0] for r in india for p in r]; ys = [p[1] for r in india for p in r]
+            if (max(ys) - min(ys)) < 0.95 * (max(xs) - min(xs)):
+                sys.exit(f"map {m['name']}: India is squashed by the {m.get('projection', {}).get('type', 'albers')} projection; "
+                         "use albers with lon0 80, lat0 22, p1 12, p2 32 (or mercator lon0 80)")
         (prep / f"map_{m['name']}.json").write_text(json.dumps(out))
         print(f"map_{m['name']}.json: {len(out['regions'])} regions, {len(out['neighbors'])} neighbours, {len(out['places'])} places")
 

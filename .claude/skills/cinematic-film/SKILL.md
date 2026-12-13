@@ -68,6 +68,8 @@ Stop for the user's approval at the four gates (marked **Gate**).
 6. **Scene.** Write `scene.py`: lay out the board in clusters per section, add items on `doc.L`/`doc.W` times, then camera and spotlight keys (`film.shot`). Read `references/film.md`. Both shipped projects show the patterns: `assets/template/scene.py` (explainer, studio look) and `assets/wright-flyer/scene.py` (documentary, every item type).
 7. **Look test.** Run `render.py --probe` on one still per line at 1280x720 and look at all of them, then `--strip` on every big camera move. **Gate:** show the user stills of the opening and the look.
 8. **Draft.** Render the first 30 seconds at 1280x720 with the scratch voice. **Gate:** the user watches it.
+> **Channel final gate (cloud-video-studio):** before sending a final, write `delivery.json` and run `python3 scripts/final_gate.py delivery.json` (`docs/FINAL_GATE.md`). Maps of India must come from `assets/maps/india_official.json` + `neighbours_trimmed.json` (`make_map.py` enforces it). Voice 1.15x, one Charon take, music 10-22 dB under the voice.
+
 9. **Final voice.** Record it with any TTS or a person (`references/voice.md`). Run split, build, and probes again; nothing in the scene changes.
 10. **Sound.** Run `render.py --cues`, then `build_sfx.py`, then `mix_soundtrack.py`, adding a score if wanted. Read `references/sound.md`.
 11. **Finish.** Do the full render, then `burn_captions.py` and the SRT. Read `references/performance.md` before rendering at 1440p or 4K. Hand over `credits.md` with the film.

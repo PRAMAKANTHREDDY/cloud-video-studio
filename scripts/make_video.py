@@ -245,7 +245,7 @@ def gemini_text(prompt: str, search: bool = False) -> str:
 
 TITLE_DESC_PROMPT = """Write the YouTube title and description for this Telugu tech Short. Use Google Search to check every
 fact and to find the real sources. Write EXACTLY ONE title and EXACTLY ONE description: no options, no numbering,
-no alternatives, no extra sections. Return only this text, nothing before or after it:
+no alternatives, no extra sections beyond TITLE, DESCRIPTION and TAGS. Return only this text, nothing before or after it:
 
 TITLE
 <keywords[0] first, then a short Telugu / Tenglish hook, then " | Telugu Tech". Under 70 characters. No emoji.>
@@ -259,6 +259,10 @@ DESCRIPTION
 Send this to a friend in tech
 <the closing comment question from the script, one line ending in ?>
 <last line: 5-7 hashtags, always #TeluguTech #Tech #Shorts plus topic tags such as #AI #ElonMusk>
+
+TAGS
+<one line: 10-15 comma-separated YouTube tags, no '#', under 500 characters in total. Include every keyword
+below exactly, the main names, and at least one Telugu tag such as "tech news Telugu" or "AI Telugu".>
 
 No emoji at the top. No hashtags anywhere except the last line.
 
@@ -275,7 +279,7 @@ SCRIPT:
 
 
 def write_title_and_description(vdir: Path, script: str, credits: str, sb_path: Path) -> bool:
-    """ONE title + ONE description in title_and_description.txt, checked by scripts/check_publish_text.py.
+    """ONE title + ONE description + TAGS in title_and_description.txt, checked by scripts/check_publish_text.py.
     Returns False when the file still fails the check (the build then fails)."""
     meta = json.loads(sb_path.read_text(encoding="utf-8")).get("meta", {})
     kws = (meta.get("publish") or {}).get("keywords") or []
@@ -779,7 +783,18 @@ def main() -> int:
                 log(f"write videos/{name}/title_and_description.txt by hand (one title, one description) and run scripts/check_publish_text.py on it")
             elif not write_title_and_description(vdir, script, credits, sb_path):
                 return 1
-        log(f"done: videos/{name}/{name}.mp4  (title + description: videos/{name}/title_and_description.txt; fact check: videos/{name}/publish.md)")
+        log(f"rendered: videos/{name}/{name}.mp4  (title + description: videos/{name}/title_and_description.txt; fact check: videos/{name}/publish.md)")
+        # FINAL GATE (docs/FINAL_GATE.md): no video is a final without QA_PASS.json
+        delivery = vdir / "delivery.json"
+        if not delivery.exists():
+            log(f"NOT A FINAL YET: write videos/{name}/delivery.json (see scripts/final_gate.py) and run "
+                f"python3 scripts/final_gate.py videos/{name}/delivery.json")
+            return 3
+        gate_rc = subprocess.run([PY, "scripts/final_gate.py", str(delivery)], cwd=ROOT).returncode
+        if gate_rc != 0:
+            log(f"FINAL GATE FAILED: see videos/{name}/QA_FAIL.json. Fix and re-run; do not show this as a final.")
+            return gate_rc
+        log(f"done: videos/{name}/{name}.mp4 passed the final gate (QA_PASS.json)")
     return 0
 
 
