@@ -30,7 +30,7 @@ jobs:
       - run: pip install --quiet google-genai
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 -c "from google import genai; c=genai.Client(); [print('MODEL', m.name, m.supported_actions) for m in c.models.list() if 'tts' in m.name or 'audio' in m.name or 'speech' in m.name]" || true
+        run: python3 -c "from google import genai; c=genai.Client(); [print('MODEL', m.name, m.supported_actions) for m in c.models.list() ]" || true
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ONLY: ${{ matrix.i }}
