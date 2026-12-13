@@ -22,7 +22,7 @@ Rules this tool enforces:
      (>= 0.2 s), so each line must END with . ! ? or ... in the TTS text, else the tool FAILS and tells you why.
      Either way, a line whose length is off its expected length by more than 30% (ref) / 45% (char share) FAILS.
 
-Usage: python3 tools/voice_prep.py take.wav lines.json OUTDIR [--max-pause 0.18] [--speed 1.12] [--ref refdir]
+Usage: python3 tools/voice_prep.py take.wav lines.json OUTDIR [--max-pause 0.18] [--speed 1.15] [--ref refdir]
   --ref: folder with segments.json + seg_XX.wav from single-line takes of the same lines (old per-line TTS runs
          are fine, voice changes do not matter). Strongly recommended whenever a line does not end a sentence.
   --prior: (old) segments.json whose lengths guide the pause-based split; --ref supersedes it.
@@ -209,7 +209,7 @@ def pitch(y, sr):
 def main():
     a = sys.argv[1:]; take, lines_p, outd = a[0], a[1], a[2]
     max_pause = float(a[a.index("--max-pause") + 1]) if "--max-pause" in a else 0.18
-    speed = float(a[a.index("--speed") + 1]) if "--speed" in a else 1.0
+    speed = float(a[a.index("--speed") + 1]) if "--speed" in a else 1.15  # channel default; the user asked for 1.15x three times
     prior = [d["dur"] for d in sorted(json.load(open(a[a.index("--prior") + 1])), key=lambda d: d["i"])] if "--prior" in a else None
     ref = None
     if "--ref" in a:

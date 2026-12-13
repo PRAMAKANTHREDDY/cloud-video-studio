@@ -3,7 +3,7 @@
 Status (12 Dec 2026): script written by Ramakanth and approved. This guide is the build plan. **No voice or render until Ramakanth says go. Never upload to YouTube.**
 
 Format 1080x1920, 30 fps, about 38-40 s. Series tag `HIDDEN COST #1`, small, top-left, on every scene.
-Voice: Gemini TTS `Charon`, one take (`TELUGU_VOICE_GUIDE.md`). **`meta.voiceSpeed: 1.0`.** This is the channel's first voice test: natural speed against the old 1.12-1.15x delivery (growth plan, test 1). Style prompt: a warm, sharp 28-year-old Hyderabadi tech creator telling a friend something creepy he just found out. Quietly amused, not dramatic.
+Voice: Gemini TTS `Charon`, one take (`TELUGU_VOICE_GUIDE.md`). **`meta.voiceSpeed: 1.15`** (the 1.0 test is over: the user wants 1.15x on every video). Style prompt: a warm, sharp 28-year-old Hyderabadi tech creator telling a friend something creepy he just found out. Quietly amused, not dramatic.
 Rules: `docs/TECH_SHORTS_PLAYBOOK.md` and skill `tech-shorts-playbook`, plus the 12 Dec quality audit (below).
 
 ## What this video does differently (from the 12 Dec audit against 5 top Shorts)

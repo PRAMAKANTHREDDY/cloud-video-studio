@@ -6,12 +6,12 @@ Runs ONLY in GitHub Actions (never on the 8 GB laptop). Supports 3 voice modes:
   1. Manual Google AI Studio `.wav` parts (`meta.voiceParts` or `assets/voice_parts/*.wav`)
   2. Automated Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, voice `Charon`, Telangana style prompt,
      auto-chunked at ~450-500 words, requires `GEMINI_API_KEY` repo secret)
-  3. Free Edge-TTS Telugu fallback (`te-IN-MohanNeural`) when neither `.wav` parts nor `GEMINI_API_KEY` exist
+  3. (Edge-TTS fallback REMOVED: the user rejected it. Missing voice = hard error with AI Studio steps.)
 
 Step 5 Voice Post-Processing (strictly pitch-preserving):
   - Gently trims overly long dead-air silences (>0.4s)
   - Matches RMS volume across parts to ~ -16.0 dB via pure gain
-  - Optionally speeds up playback cleanly via pitch-preserving FFmpeg `atempo` (`meta.voiceSpeed`, default 1.12)
+  - Optionally speeds up playback cleanly via pitch-preserving FFmpeg `atempo` (`meta.voiceSpeed`, default 1.15)
   - NEVER applies pitch-shifting (no asetrate / rubberband)
 """
 
@@ -289,8 +289,10 @@ def synthesize_gemini_tts(
     """Calls Gemini 3.8 Flash TTS (single-speaker Charon + Telangana style prompt) via google-genai SDK."""
     from google import genai
 
-    client = genai.Client(http_options={"api_version": "v1beta"})
     model = str(tts_cfg.get("model", "gemini-3.8-flash-tts"))
+    if model.startswith("gemini-2.5"):
+        return _synthesize_gemini25(script, tts_cfg, out_dir, model)
+    client = genai.Client(http_options={"api_version": "v1beta"})
     voice = str(tts_cfg.get("voice", "Charon"))
     style = str(tts_cfg.get("style", DEFAULT_TELANGANA_STYLE))
 
@@ -339,6 +341,36 @@ def synthesize_gemini_tts(
         print(f"  Generated {part_wav.name} ({part_wav.stat().st_size:,} bytes)")
 
     return part_paths
+
+
+def _synthesize_gemini25(script: str, tts_cfg: dict[str, Any], out_dir: Path, model: str) -> list[Path]:
+    """Older gemini-2.5-*-tts models use generate_content (fallback when 3.x is overloaded or hangs)."""
+    import wave
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client()
+    style = str(tts_cfg.get("style", DEFAULT_TELANGANA_STYLE))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    parts: list[Path] = []
+    for idx, chunk_text in enumerate(split_script_into_chunks(script)):
+        r = client.models.generate_content(
+            model=model,
+            contents=(style + "\n\n" if style else "") + chunk_text,
+            config=types.GenerateContentConfig(
+                response_modalities=["AUDIO"],
+                temperature=float(tts_cfg.get("temperature", 0.85)),
+                speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=str(tts_cfg.get("voice", "Charon"))))),
+            ),
+        )
+        pcm = r.candidates[0].content.parts[0].inline_data.data
+        wav = out_dir / f"gemini_part_{idx + 1:02d}.wav"
+        with wave.open(str(wav), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+        parts.append(wav)
+    return parts
 
 
 async def synthesize_edge_tts(text: str, voice: str, rate: str, out_mp3: Path) -> Path:
@@ -625,7 +657,7 @@ def main() -> int:
     target_rms = float(meta.get("voiceTargetRmsDb", -16.0))
     max_silence = float(meta.get("voiceMaxSilenceSec", 0.4))
     trim_silence = bool(meta.get("voiceTrimSilence", True))
-    voice_speed = float(meta.get("voiceSpeed", 1.12))
+    voice_speed = float(meta.get("voiceSpeed", 1.15))
 
     voice_path: Path | None = Path(meta["voiceover"]) if meta.get("voiceover") else None
     manual_parts = resolve_voice_parts(meta)
@@ -669,7 +701,10 @@ def main() -> int:
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 
         if provider == "gemini" and api_key:
-            raw_parts = synthesize_gemini_tts(script, tts_cfg, out_voice.parent / "_gemini_raw")
+            from tts_robust import synth_robust  # hard-kill timeout + key/model rotation, never Edge-TTS
+
+            raw_parts = synth_robust(script, tts_cfg, out_voice.parent / "_gemini_raw",
+                                     timeout=float(tts_cfg.get("timeoutSec", 150)))
             voice_path = postprocess_and_join_parts(raw_parts, out_voice, target_rms, max_silence, True, voice_speed)
             meta["voiceover"] = voice_path.as_posix()
         elif provider == "gemini" and not api_key:
@@ -698,13 +733,10 @@ def main() -> int:
                     "Drop your Charon .wav in assets/voice_parts/part1.wav or add GEMINI_API_KEY to GitHub Secrets."
                 )
         else:
-            fallback_voice = str(tts_cfg.get("fallbackEdgeVoice", "te-IN-MohanNeural"))
-            fallback_rate = str(tts_cfg.get("rate", "+2%"))
-            raw_mp3 = out_voice.parent / "_edge_raw.mp3"
-            print(f"Generating Edge-TTS ({fallback_voice}) -> {raw_mp3}")
-            asyncio.run(synthesize_edge_tts(script, fallback_voice, fallback_rate, raw_mp3))
-            voice_path = postprocess_and_join_parts([raw_mp3], out_voice, target_rms, max_silence, True, voice_speed)
-            meta["voiceover"] = voice_path.as_posix()
+            raise RuntimeError(
+                f"meta.tts.provider={provider!r} is not allowed. The channel voice is Gemini Charon only; "
+                "Edge-TTS was rejected as robotic. Use provider 'gemini' or AI Studio .wav parts."
+            )
 
     cli_want_captions = str(args.generate_captions).lower() in ("1", "true", "yes")
     meta_burn_captions = meta.get("burnCaptions")

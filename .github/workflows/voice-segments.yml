@@ -4,13 +4,23 @@ on:
   workflow_dispatch:
     inputs:
       spec:
-        description: "Segments JSON (e.g. scripts_in/ai_ubi_segments.json)"
+        description: "Segments JSON"
+        required: true
+        type: string
+      ids:
+        description: "JSON list of segment indexes, e.g. [0,1,2]"
         required: true
         type: string
 
 jobs:
   tts:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        i: ${{ fromJSON(inputs.ids) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,9 +30,14 @@ jobs:
       - run: pip install --quiet google-genai
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ONLY: ${{ matrix.i }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          TTS_TIMEOUT: "150"
+        # tools/tts_segments.py kills hung calls, rotates keys and models, and exits 1 if audio is missing
         run: python3 tools/tts_segments.py "${{ inputs.spec }}"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: voice-segments
+          name: voice-seg-${{ matrix.i }}
           path: voice_out/
