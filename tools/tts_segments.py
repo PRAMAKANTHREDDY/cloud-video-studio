@@ -8,7 +8,30 @@ No pitch shift, no speed-up. Runs in GitHub Actions with the GEMINI_API_KEY secr
 import json, os, signal, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from generate_voice_and_captions import synthesize_gemini_tts  # noqa: E402
+from generate_voice_and_captions import synthesize_gemini_tts as _synth_new  # noqa: E402
+
+
+def synthesize_gemini_tts(text, cfg, out_dir):
+    """Gemini 3.x via interactions; gemini-2.5-*-tts via generate_content (fallback when 3.x is overloaded)."""
+    model = cfg.get("model") or ""
+    if not model.startswith("gemini-2.5"):
+        return _synth_new(text, cfg, out_dir)
+    import wave
+    from google import genai
+    from google.genai import types
+    client = genai.Client()
+    style = cfg.get("style", "")
+    prompt = (style + "\n\n" if style else "") + text
+    r = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(
+        response_modalities=["AUDIO"], temperature=cfg.get("temperature", 0.7),
+        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=cfg.get("voice", "Charon"))))))
+    pcm = r.candidates[0].content.parts[0].inline_data.data
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    wav = Path(out_dir) / "part_01.wav"
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+    return [wav]
 
 
 def dur(p: Path) -> float:
@@ -20,6 +43,10 @@ def main(spec_path: str) -> int:
     spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     out = Path("voice_out"); out.mkdir(exist_ok=True)
     cfg = {"voice": spec.get("voice", "Charon"), "temperature": spec.get("temperature", 0.85)}
+    if os.environ.get("MODEL") or spec.get("model"):
+        cfg["model"] = os.environ.get("MODEL") or spec.get("model")
+    if spec.get("style") and cfg.get("model", "").startswith("gemini-2.5"):
+        cfg["style"] = spec["style"]
     res = []
     only = {int(x) for x in str(os.environ.get("ONLY") or spec.get("only", "")).split(",") if x.strip()}
 
