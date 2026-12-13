@@ -1,0 +1,52 @@
+{
+ "grade": "bw",
+ "photos": [
+  {
+   "id": "IBM",
+   "file": "ibm704.jpg",
+   "kind": "photo",
+   "what": "IBM 704 at NASA, 1957",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg",
+   "credit": "NASA",
+   "license": "Public domain"
+  },
+  {
+   "id": "CARD",
+   "file": "card.jpg",
+   "kind": "doc",
+   "what": "80-column punched card",
+   "source": "https://commons.wikimedia.org/wiki/File:80-column_punched_card_edited_by_sub-assemblies_of_a_Pentaconta_electromechanical_telephone_exchange.jpg",
+   "credit": "Fil22plm",
+   "license": "CC0"
+  },
+  {
+   "id": "BRAIN",
+   "file": "brain_diagram.jpg",
+   "kind": "doc",
+   "what": "Rosenblatt's diagram: brain vs perceptron",
+   "source": "https://commons.wikimedia.org/wiki/File:Organization_of_a_biological_brain_and_a_perceptron.png",
+   "credit": "Frank Rosenblatt",
+   "license": "Public domain"
+  },
+  {
+   "id": "CLIP58",
+   "file": "clip1958.jpg",
+   "kind": "color",
+   "what": "Recreation of the NYT headline, July 8 1958",
+   "credit": "Recreation",
+   "license": "n/a"
+  },
+  {
+   "id": "MK1",
+   "file": "mark1_manual.jpg",
+   "kind": "doc",
+   "what": "Mark I Perceptron, operator's manual figure",
+   "source": "https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator%27s_manual.png",
+   "credit": "John C. Hay, Albert E. Murray",
+   "license": "Public domain"
+  }
+ ],
+ "recreations": [
+  "CLIP58"
+ ]
+}
