@@ -99,7 +99,7 @@ meta = {
  "hook": {"payoff": "AI hacked a 32-year-old Jeep's computer and got it through the pollution test"},
  "publish": {"keywords": ["Claude Code", "AI", "Jeep Cherokee", "Codex", "Arduino"]},
  "captions": {"enabled": False}, "progressBar": False,
- "sound": {"music": "assets/music/jeep_ai_bed.mp3", "musicDb": -17, "sfx": True, "palette": "pleasant", "cutSfx": "beats"},
+ "sound": {"music": "assets/music/jeep_ai_bed.mp3", "musicDb": -21, "sfx": True, "palette": "pleasant", "cutSfx": "beats"},
  "media": [], "voiceSource": "file", "voiceover": voice, "voiceTrimSilence": False, "voiceSpeed": 1.0,
  "_note": "AI Jeep Short (AI DID WHAT? #1). Guide: docs/EDITING_GUIDE_jeep_ai.md. Footage/music/cut-outs are local only (not in the public repo).",
 }
