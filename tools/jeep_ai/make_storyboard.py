@@ -89,10 +89,55 @@ for k, (sid, props, beat, pal) in enumerate(S):
     if beat: sc["beat"] = True
     if pal: sc["sfxPalette"] = pal
     if "video" in props.get("bg", {}):
-        live = {"s11_twist": 2.8, "s14_codex": 2.6, "s07_claude": 9}.get(sid, 1.4)
+        live = {"s11_twist": 1.5, "s14_codex": 2.6, "s07_claude": 9}.get(sid, 1.8)
         if d > live: props["bg"]["freezeAt"] = live
         FOOTCLIP[sid] = (props["bg"]["video"], props["bg"].get("startSec", 0), d)
     scenes.append(sc); t += d
+
+import copy
+def split(sid, first, second_id, second_props):
+    """Cut one long voice line into two shots: first keeps `first` seconds, second takes the rest."""
+    for n, sc in enumerate(scenes):
+        if sc["id"] != sid or sc["durationSec"] <= first + 1.2: continue
+        rest = round(sc["durationSec"] - first, 3); sc["durationSec"] = round(first, 3)
+        b = copy.deepcopy(sc); b["id"] = second_id; b["durationSec"] = rest; b.pop("beat", None); b.pop("sfxPalette", None)
+        b["props"] = second_props(sc["props"], rest)
+        scenes.insert(n + 1, b); return
+
+def s14b(p, d):
+    q = {"bg": {"video": F + "wiring.mp4", "startSec": 1.3, "focusX": 50, "darken": 0.3, "freezeAt": min(1.5, d)}, "series": p["series"], "footCredit": CR,
+         "tags": [{"text": "EEPROM  ✓ saved", "x": 0.5, "y": 0.22, "at": round(max(0.3, d - 1.6), 2), "bg": "#22A55B", "color": "#FFFFFF"}],
+         "caption": {"serif": "saved forever", "sans": "in the car's memory", "at": 0.1}}
+    return q
+for sc in scenes:
+    if sc["id"] == "s14_codex": sc["props"]["tags"] = sc["props"]["tags"][:1]
+split("s14_codex", 4.0, "s14b_saved", s14b)
+
+def s17b(p, d):
+    q = copy.deepcopy(p)
+    for st in q["stamps"]: pass
+    q["stamps"] = [{"text": "GENIUS", "x": 0.27, "y": 0.70, "at": round(max(0.2, d - 3.0), 2), "rot": -8, "size": 84},
+                   {"text": "DANGER?", "x": 0.73, "y": 0.70, "at": round(max(0.5, d - 2.3), 2), "rot": 7, "size": 84, "color": "#FF3B30"}]
+    q["caption"] = {"serif": "genius or danger?", "sans": "tell me in the comments", "y": 0.82}
+    return q
+for sc in scenes:
+    if sc["id"] == "s17_cta":
+        sc["props"].update({"big": {"text": "AI?", "y": 0.30, "size": 560, "color": "#E8622C"},
+                            "layers": [{"image": JF, "x": 0.5, "y": 0.52, "h": 0.33}], "stamps": [],
+                            "caption": {"serif": "would you", "sans": "give AI your car's brain?", "y": 0.82}})
+        orig = {"bg": sc["props"]["bg"], "big": {"text": "1994", "y": 0.30, "size": 560, "color": "#E8622C"},
+                "layers": [{"image": J, "x": 0.5, "y": 0.50, "h": 0.26}], "series": sc["props"]["series"], "stamps": []}
+split_src = None
+for sc in scenes:
+    if sc["id"] == "s17_cta": split_src = orig
+split("s17_cta", 3.6, "s17b_loop", lambda p, d: s17b(split_src, d))
+def s01b(p, d):
+    return {"bg": p["bg"], "series": p["series"], "big": {"text": "32 yrs", "y": 0.30, "size": 400, "color": "#1B140F"},
+            "layers": [{"image": J, "x": 0.5, "y": 0.52, "h": 0.30}],
+            "stamps": [{"text": "MECHANIC ✕", "x": 0.5, "y": 0.66, "at": 0.25, "rot": -5, "size": 84, "color": "#FF3B30"}],
+            "caption": {"serif": "not a mechanic", "sans": "he went to AI", "y": 0.80, "at": 0.1}}
+split("s01_hook", 2.6, "s01b_mechanic", s01b)
+t = sum(sc["durationSec"] for sc in scenes)
 meta = {
  "title": "AI hacked a 32-year-old Jeep", "language": "te", "width": 1080, "height": 1920, "fps": 30,
  "theme": {"background": "#120E0B", "surface": "#1B140F", "accent": "#E8622C", "accentSecondary": "#FF3B30", "textPrimary": "#FFFFFF", "textMuted": "#E9DED3", "filmGrain": False},

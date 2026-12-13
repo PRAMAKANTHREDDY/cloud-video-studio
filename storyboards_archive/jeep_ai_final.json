@@ -1,0 +1,763 @@
+{
+ "meta": {
+  "title": "AI hacked a 32-year-old Jeep",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#120E0B",
+   "surface": "#1B140F",
+   "accent": "#E8622C",
+   "accentSecondary": "#FF3B30",
+   "textPrimary": "#FFFFFF",
+   "textMuted": "#E9DED3",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "AI hacked a 32-year-old Jeep's computer and got it through the pollution test"
+  },
+  "publish": {
+   "keywords": [
+    "Claude Code",
+    "AI",
+    "Jeep Cherokee",
+    "Codex",
+    "Arduino"
+   ]
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "sound": {
+   "music": "assets/music/jeep_ai_bed.mp3",
+   "musicDb": -21,
+   "sfx": true,
+   "palette": "pleasant",
+   "cutSfx": "beats"
+  },
+  "media": [],
+  "voiceSource": "file",
+  "voiceover": "assets/voice/jeep_ai_charon.wav",
+  "voiceTrimSilence": false,
+  "voiceSpeed": 1.0,
+  "_note": "AI Jeep Short (AI DID WHAT? #1). Guide: docs/EDITING_GUIDE_jeep_ai.md. Footage/music/cut-outs are local only (not in the public repo)."
+ },
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.6,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "paper": "#F4EEE6"
+    },
+    "big": {
+     "text": "1994",
+     "y": 0.3,
+     "size": 560,
+     "color": "#E8622C"
+    },
+    "layers": [
+     {
+      "image": "assets/images/jeep_ai/xj_white_side.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.26
+     }
+    ],
+    "caption": {
+     "serif": "AI hacked",
+     "sans": "this 1994 Jeep",
+     "y": 0.79
+    },
+    "tags": [
+     {
+      "text": "AI",
+      "x": 0.3,
+      "y": 0.36,
+      "at": 0.9,
+      "bg": "#1B140F",
+      "color": "#FFB38A",
+      "size": 46
+     }
+    ],
+    "series": "AI DID WHAT? #1"
+   },
+   "mood": "reveal",
+   "beat": true
+  },
+  {
+   "id": "s01b_mechanic",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.897,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "paper": "#F4EEE6"
+    },
+    "series": "AI DID WHAT? #1",
+    "big": {
+     "text": "32 yrs",
+     "y": 0.3,
+     "size": 400,
+     "color": "#1B140F"
+    },
+    "layers": [
+     {
+      "image": "assets/images/jeep_ai/xj_white_side.png",
+      "x": 0.5,
+      "y": 0.52,
+      "h": 0.3
+     }
+    ],
+    "stamps": [
+     {
+      "text": "MECHANIC ✕",
+      "x": 0.5,
+      "y": 0.66,
+      "at": 0.25,
+      "rot": -5,
+      "size": 84,
+      "color": "#FF3B30"
+     }
+    ],
+    "caption": {
+     "serif": "not a mechanic",
+     "sans": "he went to AI",
+     "y": 0.8,
+     "at": 0.1
+    }
+   },
+   "mood": "reveal"
+  },
+  {
+   "id": "s02_hacked",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 3.518,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/hero.mp4",
+     "focusX": 24,
+     "freezeAt": 1.8
+    },
+    "caption": {
+     "serif": "its own computer",
+     "sans": "hacked by AI",
+     "at": 0.05
+    },
+    "stamps": [
+     {
+      "text": "PASSED",
+      "x": 0.5,
+      "y": 0.36,
+      "at": 2.77
+     }
+    ],
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s03_zulali",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.124,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/zulali.mp4",
+     "focusX": 33,
+     "freezeAt": 1.8
+    },
+    "tags": [
+     {
+      "text": "Muhammad Zulali · California",
+      "x": 0.5,
+      "y": 0.58,
+      "at": 0.25
+     }
+    ],
+    "caption": {
+     "serif": "his 1994",
+     "sans": "Jeep Cherokee",
+     "at": 1.2
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s04_fail",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.626,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/fail.mp4",
+     "startSec": 1.0,
+     "fill": 0.56,
+     "focusX": 22,
+     "freezeAt": 1.8
+    },
+    "caption": {
+     "serif": "failed",
+     "sans": "again and again",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s05_100",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.16,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "paper": "#F4EEE6"
+    },
+    "big": {
+     "text": "$100",
+     "y": 0.31,
+     "size": 470,
+     "color": "#E8622C",
+     "at": 0.05
+    },
+    "layers": [
+     {
+      "image": "assets/images/jeep_ai/xj_burgundy_front.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.35,
+      "at": 0.0
+     }
+    ],
+    "caption": {
+     "serif": "every retest",
+     "sans": "costs about $100",
+     "y": 0.79
+    },
+    "series": "AI DID WHAT? #1"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s06_noscanner",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.171,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/jeep_ai/connector.jpg",
+     "focusX": 62
+    },
+    "tags": [
+     {
+      "text": "OBD-II scanner  ✕",
+      "x": 0.5,
+      "y": 0.3,
+      "at": 0.5,
+      "bg": "#FF3B30",
+      "color": "#FFFFFF"
+     },
+     {
+      "text": "1994 Jeep = no OBD-II port",
+      "x": 0.5,
+      "y": 0.38,
+      "at": 1.3
+     }
+    ],
+    "caption": {
+     "serif": "no scanner",
+     "sans": "can talk to it",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s07_claude",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.501,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/live.mp4",
+     "blur": 14,
+     "darken": 0.35
+    },
+    "terminal": {
+     "title": "claude code",
+     "lines": [
+      "> claude",
+      "read the wiring manual. find the protocol."
+     ],
+     "at": 0.05,
+     "y": 0.38
+    },
+    "caption": {
+     "serif": "so he asked",
+     "sans": "Claude Code",
+     "at": 0.15
+    },
+    "leak": "in",
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "reveal",
+   "beat": true
+  },
+  {
+   "id": "s08_sci",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 5.009,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/sci.mp4",
+     "fill": 0.6,
+     "focusX": 58,
+     "freezeAt": 1.8
+    },
+    "tags": [
+     {
+      "text": "SCI · a 1990s protocol",
+      "x": 0.5,
+      "y": 0.2,
+      "at": 1.0
+     }
+    ],
+    "caption": {
+     "serif": "a 1990s language",
+     "sans": "SCI protocol",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s09_arduino",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.837,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/realwire.mp4",
+     "focusX": 42,
+     "freezeAt": 1.8
+    },
+    "big": {
+     "text": "$3",
+     "y": 0.27,
+     "size": 420,
+     "color": "#FFD2B0",
+     "at": 0.2,
+     "shadow": true
+    },
+    "caption": {
+     "serif": "a $3 Arduino",
+     "sans": "as the translator",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s10_talked",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.071,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/live.mp4",
+     "focusX": 35,
+     "freezeAt": 1.8
+    },
+    "caption": {
+     "serif": "for the first time",
+     "sans": "the Jeep talked",
+     "at": 0.1
+    },
+    "subscribe": {
+     "at": 0.5,
+     "dur": 2.3
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "reveal",
+   "beat": true
+  },
+  {
+   "id": "s11_twist",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.661,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/plus22.mp4",
+     "startSec": 0.9,
+     "fill": 0.6,
+     "focusX": 45,
+     "freezeAt": 1.5
+    },
+    "tags": [
+     {
+      "text": "online tool: WRONG",
+      "x": 0.5,
+      "y": 0.2,
+      "at": 0.6,
+      "bg": "#FF3B30",
+      "color": "#FFFFFF"
+     }
+    ],
+    "caption": {
+     "serif": "plot twist",
+     "sans": "the tool read it wrong",
+     "at": 0.1
+    },
+    "leak": "in",
+    "leakColors": [
+     "#FF6A3D",
+     "#FF2E63"
+    ],
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "intense"
+  },
+  {
+   "id": "s12_32kb",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.748,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/kb32.mp4",
+     "startSec": 0.9,
+     "fill": 0.58,
+     "focusX": 45,
+     "freezeAt": 1.8
+    },
+    "hex": {
+     "at": 0.3,
+     "x": 0.5,
+     "y": 0.72
+    },
+    "caption": {
+     "serif": "copied",
+     "sans": "the whole 32 KB",
+     "at": 0.1,
+     "y": 0.8
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s13_4months",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 3.754,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/chip.mp4",
+     "focusX": 45,
+     "freezeAt": 1.8
+    },
+    "tags": [
+     {
+      "text": "Made: Dec 1993",
+      "x": 0.5,
+      "y": 0.24,
+      "at": 0.4
+     },
+     {
+      "text": "4 months too early",
+      "x": 0.5,
+      "y": 0.31,
+      "at": 1.4,
+      "bg": "#FF3B30",
+      "color": "#FFFFFF"
+     }
+    ],
+    "caption": {
+     "serif": "too old",
+     "sans": "to reprogram",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s14_codex",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.0,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/ram.mp4",
+     "fill": 0.6,
+     "focusX": 50,
+     "freezeAt": 2.6
+    },
+    "tags": [
+     {
+      "text": "3 wires  →  ECU memory",
+      "x": 0.5,
+      "y": 0.18,
+      "at": 1.0
+     }
+    ],
+    "caption": {
+     "serif": "so Codex",
+     "sans": "snuck its own code in",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s14b_saved",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.235,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/wiring.mp4",
+     "startSec": 1.3,
+     "focusX": 50,
+     "darken": 0.3,
+     "freezeAt": 1.5
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube",
+    "tags": [
+     {
+      "text": "EEPROM  ✓ saved",
+      "x": 0.5,
+      "y": 0.22,
+      "at": 2.64,
+      "bg": "#22A55B",
+      "color": "#FFFFFF"
+     }
+    ],
+    "caption": {
+     "serif": "saved forever",
+     "sans": "in the car's memory",
+     "at": 0.1
+    }
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s15_passed",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 5.68,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "paper": "#F4EEE6"
+    },
+    "big": {
+     "text": "$15",
+     "y": 0.31,
+     "size": 520,
+     "color": "#22A55B",
+     "at": 0.05
+    },
+    "layers": [
+     {
+      "image": "assets/images/jeep_ai/xj_black_rear.png",
+      "x": 0.5,
+      "y": 0.56,
+      "h": 0.32
+     }
+    ],
+    "stamps": [
+     {
+      "text": "PASSED",
+      "x": 0.5,
+      "y": 0.44,
+      "at": 1.0,
+      "size": 130
+     }
+    ],
+    "caption": {
+     "serif": "passed",
+     "sans": "for about $15 in parts",
+     "y": 0.79
+    },
+    "leak": "in",
+    "series": "AI DID WHAT? #1"
+   },
+   "mood": "reveal",
+   "beat": true
+  },
+  {
+   "id": "s16_brain",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 5.559,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "video": "assets/footage/jeep_ai/dash.mp4",
+     "focusX": 40,
+     "freezeAt": 1.8
+    },
+    "tags": [
+     {
+      "text": "WIPERS",
+      "x": 0.3,
+      "y": 0.3,
+      "at": 2.33
+     },
+     {
+      "text": "LIGHTS",
+      "x": 0.7,
+      "y": 0.36,
+      "at": 3.06
+     },
+     {
+      "text": "FUEL",
+      "x": 0.4,
+      "y": 0.44,
+      "at": 3.78
+     }
+    ],
+    "caption": {
+     "serif": "now any AI",
+     "sans": "can control it",
+     "at": 0.1
+    },
+    "series": "AI DID WHAT? #1",
+    "footCredit": "Footage: Muhammad Zulali / YouTube"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s17_cta",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 3.6,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "paper": "#F4EEE6"
+    },
+    "big": {
+     "text": "AI?",
+     "y": 0.3,
+     "size": 560,
+     "color": "#E8622C"
+    },
+    "layers": [
+     {
+      "image": "assets/images/jeep_ai/xj_burgundy_front.png",
+      "x": 0.5,
+      "y": 0.52,
+      "h": 0.33
+     }
+    ],
+    "stamps": [],
+    "caption": {
+     "serif": "would you",
+     "sans": "give AI your car's brain?",
+     "y": 0.82
+    },
+    "series": "AI DID WHAT? #1"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s17b_loop",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 4.182,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "paper": "#F4EEE6"
+    },
+    "big": {
+     "text": "1994",
+     "y": 0.3,
+     "size": 560,
+     "color": "#E8622C"
+    },
+    "layers": [
+     {
+      "image": "assets/images/jeep_ai/xj_white_side.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.26
+     }
+    ],
+    "series": "AI DID WHAT? #1",
+    "stamps": [
+     {
+      "text": "GENIUS",
+      "x": 0.27,
+      "y": 0.7,
+      "at": 1.18,
+      "rot": -8,
+      "size": 84
+     },
+     {
+      "text": "DANGER?",
+      "x": 0.73,
+      "y": 0.7,
+      "at": 1.88,
+      "rot": 7,
+      "size": 84,
+      "color": "#FF3B30"
+     }
+    ],
+    "caption": {
+     "serif": "genius or danger?",
+     "sans": "tell me in the comments",
+     "y": 0.82
+    }
+   },
+   "mood": "neutral"
+  }
+ ]
+}
