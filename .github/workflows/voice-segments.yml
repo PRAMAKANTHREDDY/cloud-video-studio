@@ -30,9 +30,12 @@ jobs:
       - run: pip install --quiet google-genai
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -c "from google import genai; c=genai.Client(); [print('MODEL', m.name, m.supported_actions) for m in c.models.list() if 'tts' in m.name or 'audio' in m.name or 'speech' in m.name]" || true
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ONLY: ${{ matrix.i }}
         run: |
-          for n in $(seq 1 8); do
+          for n in $(seq 1 1); do
             if [ $((n % 2)) -eq 0 ]; then export MODEL=gemini-2.5-pro-preview-tts; else export MODEL=gemini-2.5-flash-preview-tts; fi
             ATTEMPTS=1 timeout -k 5 200 python3 tools/tts_segments.py "${{ inputs.spec }}" || true
             ls voice_out/seg_*.wav 2>/dev/null && break
