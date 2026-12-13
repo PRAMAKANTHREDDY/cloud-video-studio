@@ -14,10 +14,10 @@ function show(id,t){A(id,{})}
 function draw(id,t,t0,d){const e=$(id);const p=eio(R(t,t0,t0+d));e.querySelectorAll('path').forEach(q=>{q.setAttribute('pathLength',1);q.style.strokeDasharray='1 1';q.style.strokeDashoffset=String(1-p)})}
 const yr=$('f_yr');for(let y=2026;y<=2036;y++){const s=document.createElement('span');s.textContent=y;s.id='y'+y;yr.appendChild(s)}
 const S={};
-S[1]=(t,d)=>{show('a_t',t);A('a_w',{r:t*32});show('a_f',t);show('a_m1',t);show('a_m2',t);draw('a_arc',t,2.0,0.8);pop('a_m3',t,4.95,.4,1.6)};
+S[1]=(t,d)=>{show('a_t',t);A('a_w',{r:t*32});show('a_f',t);show('a_m1',t);show('a_m2',t);draw('a_arc',t,2.0,0.8);pop('a_m3',t,TL.wheel,.4,1.6)};
 S[2]=(t,d)=>{A('b_t',{s:1.12-0.12*eo(R(t,0,.7))});show('b_map',t);pop('b_c',t,0,.4,1.3);pop('b_m',t,0.15,.35,1.4);draw('b_ln',t,0.35,.5);
   A('b_dot',{s:1+0.5*Math.abs(Math.sin(t*5))});slide('b_s',t,0.55,0,-160,.5);slide('b_l',t,0.9,1400,0,1.0)};
-S[3]=(t,d)=>{const sl=5.18;$('c_line').style.transform=`scaleX(1)`;
+S[3]=(t,d)=>{const sl=TL.slam;$('c_line').style.transform=`scaleX(1)`;
   ['c_0','c_1','c_2','c_3'].forEach((id,i)=>A(id,{y:-14*Math.sin(Math.PI*R(t,0.2+i*0.3,0.6+i*0.3))}));['c_l0','c_l1','c_l2','c_l3'].forEach(id=>A(id,{}));
   A('c_q',{o:t<sl?1:0,r:6+3*Math.sin(t*2),s:1+0.04*Math.sin(t*3)});
   pop('c_m',t,0,.5,1.2);
@@ -33,7 +33,7 @@ S[7]=(t,d)=>{A('g_t',{s:1.1-0.1*eo(R(t,0,.5))});pop('g_p',t,0,.6,1.1);$('g_pi').
   const p=eo(R(t,1.0,1.2));A('g_s',{o:t<1.0?0:1,s:2.2-1.2*p})};
 S[8]=(t,d)=>{$('h_e').style.transform=`scale(${1+0.25*eio(R(t,0,d))})`;pop('h_a',t,0.1,.35,1.3);pop('h_b',t,0.6,.35,1.5)};
 S[9]=(t,d)=>{A('i_t',{s:1.1-0.1*eo(R(t,0,.6))});pop('i_p',t,0,.7,1.1);$('i_pi').style.transform=`scale(${1+0.1*t/d})`;A('i_c',{o:R(t,1.0,1.4)*0.75});
-  pop('i_q',t,3.55,.45,2.2);pop('i_tag',t,4.2,.4,1.4)};
+  pop('i_q',t,TL.qpop,.45,2.2);pop('i_tag',t,TL.qpop+0.6,.4,1.4)};
 window.seek=function(T){const n=TL.scenes.length;
   for(let i=1;i<=n;i++){const [a,b]=TL.scenes[i-1];const e=$('s'+i);const on=(T>=a&&T<b)||(i===n&&T>=b);e.style.display=on?'block':'none';
     if(on){LT=T-a;const d=b-a;S[i](LT,d);e.querySelector('.cam').style.transform=`scale(${1+0.04*eio(LT/d)})`}}};

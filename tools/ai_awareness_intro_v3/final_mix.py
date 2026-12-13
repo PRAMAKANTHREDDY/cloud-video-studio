@@ -15,8 +15,8 @@ vo=load('/tmp/v3/_vo_f.wav'); hits=load('/tmp/v3/_hits_f.wav'); N=len(vo); T=N/S
 slam=(TL['scenes'][2][0]+TL['slam'])/SP; off=72.0-slam
 mus=load('/tmp/mus/dl/Hiding_Your_Reality.mp3',2)[int(off*SR):int(off*SR)+N]
 mus=np.pad(mus,((0,max(0,N-len(mus))),(0,0)))
-mrms=np.sqrt(np.mean(mus**2)); mus=mus*(10**(-18/20)/mrms)
-env=np.convolve(np.abs(vo),np.ones(int(.3*SR))/int(.3*SR),'same'); duck=1-0.45*np.clip(env/0.04,0,1)
+mrms=np.sqrt(np.mean(mus**2)); mus=mus*(10**(-17/20)/mrms)
+env=np.convolve(np.abs(vo),np.ones(int(.3*SR))/int(.3*SR),'same'); duck=1-0.5*np.clip(env/0.04,0,1)
 g=np.ones(N)*duck
 a,b=[x/SP for x in TL['scenes'][7]]  # "you can't see it": music drops out
 i0,i1=int(a*SR),int(b*SR); r=int(0.15*SR)
@@ -25,4 +25,5 @@ fi=int(0.4*SR); g[:fi]*=np.linspace(0.5,1,fi)
 fo=int(1.6*SR); g[-fo:]*=np.linspace(1,0,fo)
 mix=np.stack([vo,vo],1)*0.95+mus*g[:,None]*0.9+np.stack([hits,hits],1)*0.55
 mix/=max(1,np.max(np.abs(mix))/0.97)
+wf.write('/tmp/v3/_mus_only.wav',SR,(mus*g[:,None]*0.9/max(1,np.max(np.abs(np.stack([vo,vo],1)*0.95+mus*g[:,None]*0.9))/0.97)).astype(np.float32))
 wf.write('/tmp/v3/final_mix.wav',SR,(mix*32767).astype(np.int16)); print('T',round(T,2),'music offset',round(off,2),'slam at',round(slam,2))
