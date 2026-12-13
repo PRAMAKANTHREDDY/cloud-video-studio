@@ -30,7 +30,7 @@ LIC_BAD = ("nc", "nd")
 def expand_queries(spec):
     """Items with "query" are searched on Wikimedia Commons; the top `count` free-licence bitmaps become candidates."""
     import urllib.parse
-    for g in spec["groups"]:
+    for g in spec.get("groups", []):
         new = []
         for it in g["items"]:
             if "query" not in it:
@@ -64,6 +64,16 @@ def expand_queries(spec):
 def main(path):
     spec = expand_queries(json.loads(Path(path).read_text(encoding="utf-8")))
     out = Path("cand_out"); (out / "full").mkdir(parents=True, exist_ok=True)
+    if spec.get("downloads"):  # plain file downloads (e.g. CC BY music), no contact sheet
+        (out / "dl").mkdir(exist_ok=True)
+        for it in spec["downloads"]:
+            try:
+                (out / "dl" / it["file"]).write_bytes(get(it["url"])); print("ok", it["file"], flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("FAILED", it["file"], e, flush=True)
+        (out / "dl" / "manifest.json").write_text(json.dumps(spec["downloads"], indent=1), encoding="utf-8")
+        if not spec.get("groups"):
+            return
     f = ImageFont.truetype(FONT, 20); fb = ImageFont.truetype(FONTB, 26); ft = ImageFont.truetype(FONTB, 34)
     manifest = []
     for g in spec["groups"]:
