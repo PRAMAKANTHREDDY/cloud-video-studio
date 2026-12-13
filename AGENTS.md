@@ -1,5 +1,8 @@
 # AGENTS.md — Cloud Video Studio Operating Rules
 
+## HARD RULE: India map (never repeat)
+Any map that shows India, in any tool or format, draws India ONLY from `assets/maps/india_official.json` (Survey of India boundary: full J&K, Ladakh incl. Aksai Chin, Gilgit-Baltistan, Arunachal Pradesh) and Pakistan/China ONLY from `assets/maps/neighbours_trimmed.json`. Never use Natural Earth, world-atlas, johan/world.geo.json or any other world dataset for India or its neighbours. This was broken twice (AI/UBI v1, AI awareness intro v3). Check the northern border at full size before any preview.
+
 This repository renders multi-engine videos **100% in GitHub Actions** using **clip-level matrix parallelism** (`plan-clips` → parallel `render-clip` / `render-manim` → `stitch-video`). It is specifically designed for an **8 GB non-GPU laptop** where local rendering is strictly forbidden.
 
 ## 00. Channel rules (read first — `docs/TECH_SHORTS_PLAYBOOK.md`, skill `tech-shorts-playbook`)

@@ -24,7 +24,7 @@ This replaces the wheel-morph version, which was rejected. Style: Johnny Harris 
 
 ## Shot notes
 1. **Fire then THE WHEEL**: taped campfire print, a red spoked wooden wheel cut-out spinning in front of THE WHEEL, red marker arc draws on, "#2 WHEEL" pops on the drum hit.
-2. **1853**: Natural Earth map of India, red circle on Bombay, typed label "16 APRIL 1853 - BOMBAY to THANE - 34 KM". Bullock cart marked "before...", loco cut-out slides in under a huge 1853.
+2. **1853**: official India map (assets/maps/india_official.json, Survey of India boundary), red circle on Bombay, typed label "16 APRIL 1853 - BOMBAY to THANE - 34 KM". Bullock cart marked "before...", loco cut-out slides in under a huge 1853.
 3. **Timeline**: fire, cart, loco, Model T on a ruler. A red marker "?" waits on the right. On "ఏఐ" a huge red AI slams in and the TOCABI robot rises in front, and the old items go sepia.
 4. **FASTER than expected**: data-centre print, a red exponential curve draws on, NVIDIA chip sticker. Note: "compute used to train top AI models ~4-5x more every year (Epoch AI, 2024)".
 5. **NOT SURE**: Hinton, Altman, Musk cut-outs rise in front of the text. Sourced 2023 quote strips.
