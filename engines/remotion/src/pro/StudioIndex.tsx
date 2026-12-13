@@ -6,6 +6,7 @@ import { ProVoxIsotype, ProVoxLine, ProVoxRank, ProVoxReceipt, ProVoxStack, ProV
 import { ProVoxFlagmap, ProVoxStage } from "./VoxStage";
 import { ProPostStack } from "./PostStack";
 import { ProCutoutStage } from "./CutoutStage";
+import { ProFootageStory } from "./FootageStory";
 import { ProAiChat, ProEditorialSerif, ProKeynoteGlow, ProNodeFlow, ProNumberStack, ProParticleNetwork } from "./StudioStyles2";
 
 /**
@@ -53,4 +54,5 @@ export const STUDIO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_post_stack: withSkip(ProPostStack),
   // layered cut-out motion stage: real cut-outs, keyframes, depth, text behind subject, meters
   pro_cutout_stage: withSkip(ProCutoutStage),
+  pro_footage_story: withSkip(ProFootageStory),
 };

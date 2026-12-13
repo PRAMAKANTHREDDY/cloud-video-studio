@@ -1,10 +1,10 @@
-name: Jeep AI footage (source download)
+name: Jeep AI music (Pixabay track download)
 
 on:
   push:
     branches: [video/jeep-ai]
     paths:
-      - "media_lists/jeep_ai_sources.txt"
+      - "media_lists/jeep_ai_music.txt"
       - ".github/workflows/jeep-footage.yml"
 
 jobs:
@@ -12,18 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet -U yt-dlp && sudo apt-get -qq install -y ffmpeg >/dev/null
-      - name: Download sources (max 1080p, for editing review only)
+      - name: Download music candidates
         run: |
-          mkdir -p src
+          mkdir -p music
           while read -r id url; do
             [ -z "$id" ] && continue
-            yt-dlp -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" --merge-output-format mp4 \
-              -o "src/${id}.%(ext)s" "$url" 2>&1 | tail -5 || true
-          done < media_lists/jeep_ai_sources.txt
-          ls -la src
+            curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0 Safari/537.36" \
+              -H "Referer: https://pixabay.com/" -o "music/${id}.mp3" "$url" || echo "failed $id"
+            file "music/${id}.mp3"; ls -la "music/${id}.mp3"
+          done < media_lists/jeep_ai_music.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: jeep-sources
-          path: src/
+          name: jeep-music
+          path: music/
           retention-days: 7
