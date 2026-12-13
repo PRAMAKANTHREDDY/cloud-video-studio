@@ -15,7 +15,7 @@ on:
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 12
@@ -32,8 +32,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ONLY: ${{ matrix.i }}
         run: |
-          for n in $(seq 1 14); do
-            ATTEMPTS=1 timeout -k 5 100 python3 tools/tts_segments.py "${{ inputs.spec }}" || true
+          for n in $(seq 1 7); do
+            ATTEMPTS=1 timeout -k 5 200 python3 tools/tts_segments.py "${{ inputs.spec }}" || true
             ls voice_out/seg_*.wav 2>/dev/null && break
             sleep 5
           done
