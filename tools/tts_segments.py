@@ -30,7 +30,7 @@ def main(spec_path: str) -> int:
     for i, text in enumerate(spec["segments"]):
         if only and i not in only:
             continue
-        for attempt in range(int(spec.get("attempts", 4))):
+        for attempt in range(int(os.environ.get("ATTEMPTS") or spec.get("attempts", 4))):
             try:
                 signal.alarm(limit)
                 parts = synthesize_gemini_tts(text, cfg, out / f"_raw_{i:02d}")

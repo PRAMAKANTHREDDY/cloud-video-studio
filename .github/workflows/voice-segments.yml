@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 12
       matrix:
         i: ${{ fromJSON(inputs.ids) }}
     steps:
@@ -31,7 +31,12 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ONLY: ${{ matrix.i }}
-        run: python3 tools/tts_segments.py "${{ inputs.spec }}"
+        run: |
+          for n in $(seq 1 14); do
+            ATTEMPTS=1 timeout -k 5 100 python3 tools/tts_segments.py "${{ inputs.spec }}" || true
+            ls voice_out/seg_*.wav 2>/dev/null && break
+            sleep 5
+          done
       - if: always()
         uses: actions/upload-artifact@v4
         with:
