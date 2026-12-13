@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Freeze, Img, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig } from "remotion";
 import { useLayout } from "../core/layout";
 import { EASE_IN_OUT, EASE_OUT } from "../core/motion";
 import { resolveAsset, isVideo } from "../core/Media";
@@ -13,7 +13,7 @@ import { num, objs, ProTemplateProps, str } from "./shared";
  * props:
  *  bg: { video? | image?, startSec?, focusX?, focusY?, freezeAt? (sec into the shot), punch? (scale
  *        after freeze), blur?, darken? (0-1), paper? (colour: plain bright paper instead of media),
- *        grade? ("warm" | "none"), push? (0.05) }
+ *        grade? ("warm" | "none"), push? (0.05), fill? (0-1: band height; 1 = full-bleed cover), bandY? (0.42) }
  *  big?: { text, at?, color?, y?, size? (px at 1080 wide), opacity? }  // giant serif BEHIND the layers
  *  layers[]: { image (transparent PNG cut-out), x, y, h, at?, in? ("pop"|"rise"|"none"), float?, sticker? (bool, default true) }
  *  caption?: { serif?, sans?, at?, y? (0-1, default 0.70), serifSize?, sansSize?, dark? (dark text for paper) }
@@ -51,7 +51,7 @@ const Background: React.FC<{ bg: Record<string, unknown> }> = ({ bg }) => {
   const lin = interpolate(frame, [0, durationInFrames], [0, 1], C);
   const freezeAt = bg.freezeAt === undefined ? -1 : n(bg.freezeAt, -1);
   const frozen = freezeAt >= 0 && frame >= freezeAt * fps;
-  const punch = frozen ? interpolate(frame, [freezeAt * fps, freezeAt * fps + 8], [1, n(bg.punch, 1.25)], { ...C, easing: EASE_OUT }) : 1;
+  const punch = frozen ? interpolate(frame, [freezeAt * fps, freezeAt * fps + 8], [1, n(bg.punch, 1)], { ...C, easing: EASE_OUT }) : 1;
   const scale = (1 + push * (EASE_IN_OUT(lin) * 0.6 + lin * 0.4)) * punch;
   const fx = n(bg.focusX, 50);
   const fy = n(bg.focusY, 50);
@@ -76,16 +76,38 @@ const Background: React.FC<{ bg: Record<string, unknown> }> = ({ bg }) => {
   // freeze-frame: hold the video on the frame at freezeAt (startFrom pins the clip time)
   const media = isVideo(raw) ? (
     frozen ? (
-      <OffthreadVideo key="frozen" src={url} muted style={style} startFrom={Math.round((start + freezeAt) * fps)} endAt={Math.round((start + freezeAt) * fps) + 1} />
+      <Freeze frame={Math.round(freezeAt * fps)}>
+        <OffthreadVideo key="frozen" src={url} muted style={style} startFrom={Math.round(start * fps)} />
+      </Freeze>
     ) : (
       <OffthreadVideo key="live" src={url} muted style={style} startFrom={Math.round(start * fps)} />
     )
   ) : (
     <Img src={url} style={style} />
   );
+  const fill = n(bg.fill, 1);
+  const bandH = fill * L.height;
+  const band = fill < 1;
+  // band mode: sharp footage in a tall band (more of the 16:9 frame visible) over a blurred copy of itself
+  const bandMedia = band
+    ? React.cloneElement(media, { style: { ...style, objectFit: "cover", objectPosition: `${fx}% ${fy}%` } })
+    : null;
+  const blurredBack = band
+    ? React.cloneElement(media, { key: "back", style: { ...style, filter: `blur(${40 * L.u}px) brightness(0.55) saturate(1.1)` } })
+    : null;
   return (
     <AbsoluteFill style={{ background: "#120E0B", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${scale})`, transformOrigin: `${fx}% ${fy}%` }}>{media}</AbsoluteFill>
+      {band ? (
+        <>
+          <AbsoluteFill style={{ transform: "scale(1.2)" }}>{blurredBack}</AbsoluteFill>
+          <div style={{
+            position: "absolute", left: 0, right: 0, top: `${n(bg.bandY, 0.42) * 100}%`, height: bandH, transform: `translateY(-50%) scale(${scale})`,
+            overflow: "hidden", WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%)",
+          }}>{bandMedia}</div>
+        </>
+      ) : (
+        <AbsoluteFill style={{ transform: `scale(${scale})`, transformOrigin: `${fx}% ${fy}%` }}>{media}</AbsoluteFill>
+      )}
       {warm ? (
         <>
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,170,110,0.10) 0%, rgba(255,120,90,0.04) 45%, rgba(20,10,5,0.0) 60%)", mixBlendMode: "screen" }} />
@@ -140,7 +162,7 @@ const Big: React.FC<{ b: Record<string, unknown> }> = ({ b }) => {
     <div style={{
       position: "absolute", left: 0, right: 0, top: `${n(b.y, 0.40) * 100}%`, transform: `translateY(-50%) translateY(${(1 - p) * 60 * L.u}px) scale(${1.04 - 0.04 * p})`,
       textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: size, lineHeight: 0.9, letterSpacing: -0.02 * size,
-      color: s(b.color, "#E8622C"), opacity: p * n(b.opacity, 1), whiteSpace: "nowrap",
+      color: s(b.color, "#E8622C"), opacity: p * n(b.opacity, 1), whiteSpace: "nowrap", textShadow: b.shadow ? `0 ${8 * L.u}px ${40 * L.u}px rgba(0,0,0,0.55)` : undefined,
     }}>{s(b.text)}</div>
   );
 };
@@ -164,10 +186,11 @@ const Layer: React.FC<{ l: Record<string, unknown>; i: number }> = ({ l, i }) =>
   const sc = kind === "pop" ? 0.82 + 0.18 * p : 1;
   return (
     <div style={{
-      position: "absolute", left: `${n(l.x, 0.5) * 100}%`, top: `${n(l.y, 0.5) * 100}%`, height: h,
-      transform: `translate(-50%, -50%) translateY(${y0 + bob}px) scale(${sc}) rotate(${n(l.rot, 0)}deg)`, opacity: Math.min(1, p * 1.4),
+      position: "absolute", left: `${n(l.x, 0.5) * 100}%`, top: `${n(l.y, 0.5) * 100}%`, height: h, width: 0,
+      overflow: "visible",
+      transform: `translateY(-50%) translateY(${y0 + bob}px) scale(${sc}) rotate(${n(l.rot, 0)}deg)`, opacity: Math.min(1, p * 1.4),
     }}>
-      <Img src={resolveAsset(l.image)} style={{ height: "100%", width: "auto", filter: filt }} />
+      <Img src={resolveAsset(l.image)} style={{ position: "absolute", left: 0, top: 0, transform: "translateX(-50%)", height: "100%", width: "auto", maxWidth: "none", filter: filt, ...(l.fadeBottom ? { WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)" } : {}) }} />
     </div>
   );
 };
@@ -191,7 +214,7 @@ const Caption: React.FC<{ c: Record<string, unknown> }> = ({ c }) => {
     const p = at <= 0 && frame < 2 ? 1 : inP(frame, fps, Math.max(0, at) + k * 0.07, 0.45);
     return (
       <span key={k} style={{
-        display: "inline-block", marginRight: (w.serif ? 0.22 : 0.26) * (w.serif ? n(c.serifSize, 112) : n(c.sansSize, 60)) * L.u,
+        display: "inline-block", marginRight: (w.serif ? 0.22 : 0.26) * (w.serif ? n(c.serifSize, 132) : n(c.sansSize, 66)) * L.u,
         opacity: p, transform: `translateY(${(1 - p) * 26 * L.u}px)`, filter: p < 1 ? `blur(${(1 - p) * 10 * L.u}px)` : undefined,
       }}>{w.w}</span>
     );
@@ -199,12 +222,12 @@ const Caption: React.FC<{ c: Record<string, unknown> }> = ({ c }) => {
   return (
     <div style={{ position: "absolute", left: 60 * L.u, right: 60 * L.u, top: `${n(c.y, 0.70) * 100}%`, transform: "translateY(-50%)", textAlign: "center", color: col, textShadow: shadow }}>
       {serifN ? (
-        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: n(c.serifSize, 112) * L.u, lineHeight: 1.0, letterSpacing: -0.5 * L.u }}>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: n(c.serifSize, 132) * L.u, lineHeight: 1.0, letterSpacing: -0.5 * L.u }}>
           {words.slice(0, serifN).map((w, k) => word(w, k))}
         </div>
       ) : null}
       {words.length > serifN ? (
-        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: n(c.sansSize, 60) * L.u, lineHeight: 1.15, letterSpacing: 1.5 * L.u, textTransform: "uppercase", marginTop: 6 * L.u }}>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: n(c.sansSize, 66) * L.u, lineHeight: 1.15, letterSpacing: 1.5 * L.u, textTransform: "uppercase", marginTop: 6 * L.u }}>
           {words.slice(serifN).map((w, k) => word(w, serifN + k))}
         </div>
       ) : null}
@@ -218,7 +241,7 @@ const Tag: React.FC<{ t: Record<string, unknown> }> = ({ t }) => {
   const { fps } = useVideoConfig();
   const L = useLayout();
   const p = inP(frame, fps, n(t.at, 0), 0.4);
-  const size = n(t.size, 40) * L.u;
+  const size = n(t.size, 46) * L.u;
   return (
     <div style={{
       position: "absolute", left: `${n(t.x, 0.5) * 100}%`, top: `${n(t.y, 0.5) * 100}%`, transform: `translate(-50%, -50%) translateY(${(1 - p) * 18 * L.u}px) scale(${0.9 + 0.1 * p})`,
@@ -365,7 +388,7 @@ const Subscribe: React.FC<{ t: Record<string, unknown> }> = ({ t }) => {
   const cy = interpolate(tt, [0.3, 0.75], [1.9, 1.0], { ...C, easing: EASE_OUT });
   const h = 104 * L.u;
   return (
-    <div style={{ position: "absolute", left: "50%", top: `${0.20 * 100}%`, transform: `translate(-50%, -50%) translateY(${(-1 + inn) * 160 * L.u - out * 160 * L.u}px)`, opacity: 1 - out }}>
+    <div style={{ position: "absolute", left: "50%", top: `${0.20 * 100}%`, transform: `translate(-50%, -50%) translateY(${(-1 + inn) * 160 * L.u - out * 160 * L.u}px) scale(1.3)`, opacity: 1 - out }}>
       <div style={{ display: "flex", alignItems: "center", gap: 22 * L.u, background: "#FFFFFF", borderRadius: h, padding: `0 ${18 * L.u}px 0 ${18 * L.u}px`, height: h, boxShadow: `0 ${16 * L.u}px ${48 * L.u}px rgba(0,0,0,0.35)`, transform: `scale(${tap})` }}>
         <div style={{ width: 76 * L.u, height: 76 * L.u, borderRadius: 99, background: "linear-gradient(135deg,#FF9F6B,#E8622C)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 50 * L.u, color: "#fff" }}>t</div>
         <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 38 * L.u, color: "#1B140F", whiteSpace: "nowrap" }}>Telugu Tech</div>
