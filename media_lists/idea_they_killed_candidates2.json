@@ -1,0 +1,103 @@
+{
+ "groups": [
+  {
+   "name": "RO2",
+   "items": [
+    {
+     "id": "RO2",
+     "label": "Rosenblatt perceptron",
+     "query": "Rosenblatt perceptron",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "RO3",
+   "items": [
+    {
+     "id": "RO3",
+     "label": "Frank Rosenblatt 1950",
+     "query": "Frank Rosenblatt 1950",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "MK2",
+   "items": [
+    {
+     "id": "MK2",
+     "label": "perceptron Smithsonian",
+     "query": "perceptron Smithsonian",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "MK3",
+   "items": [
+    {
+     "id": "MK3",
+     "label": "Mark I perceptron Cornell Aeronautical Laboratory",
+     "query": "Mark I perceptron Cornell Aeronautical Laboratory",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "SU2",
+   "items": [
+    {
+     "id": "SU2",
+     "label": "Ilya Sutskever OpenAI",
+     "query": "Ilya Sutskever OpenAI",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "HI2",
+   "items": [
+    {
+     "id": "HI2",
+     "label": "Geoffrey Hinton 2013",
+     "query": "Geoffrey Hinton 2013",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "FF2",
+   "items": [
+    {
+     "id": "FF2",
+     "label": "Fei-Fei Li Stanford",
+     "query": "Fei-Fei Li Stanford",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "NB2",
+   "items": [
+    {
+     "id": "NB2",
+     "label": "Nobel medal physics",
+     "query": "Nobel medal physics",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "MI2",
+   "items": [
+    {
+     "id": "MI2",
+     "label": "Minsky MIT 1968",
+     "query": "Minsky MIT 1968",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}
