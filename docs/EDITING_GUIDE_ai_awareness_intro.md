@@ -38,3 +38,9 @@ This replaces the wheel-morph version, which was rejected. Style: Johnny Harris 
 - Render: capture at a 1920x1300 viewport and clip to 1080 (avoids the Chrome bottom white-bar bug). 4 parallel workers take about 2.5 min.
 - Encode: libx264 crf 18, yuv420p, AAC 192k, loudnorm -14 LUFS.
 - Credits: see `intro_v3_credits.txt` in project files.
+
+## v5 (current)
+- Voice: one Gemini TTS take for the whole intro (calm, steady style, temperature 0.4), split on pauses. Per-line calls made the pitch jump.
+- Music: "Hiding Your Reality", Kevin MacLeod (CC BY 4.0), from 57.6 s, so its lift lands on the AI slam. Ducked under the voice, near silent on "you can't see it", fading at the end. Mixed by `final_mix.py`. The old synth score is retired.
+- Speed: the whole video runs at 1.15x (`setpts=PTS/1.15`, `atempo=1.15`). Final length 42.2 s.
+- Map: official India boundary (see the AGENTS.md hard rule).
