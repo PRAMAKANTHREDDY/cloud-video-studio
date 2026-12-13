@@ -1,0 +1,93 @@
+{
+ "groups": [
+  {
+   "name": "jeep_xj",
+   "items": [
+    {
+     "id": "J1",
+     "label": "1994-1997 Jeep Cherokee (XJ) 01",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/1994-1997_Jeep_Cherokee_%28XJ%29_01.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1994-1997_Jeep_Cherokee_%28XJ%29_01.jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "J2",
+     "label": "1994-1997 Jeep Cherokee (XJ) Limited 01",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/1994-1997_Jeep_Cherokee_%28XJ%29_Limited_01.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1994-1997_Jeep_Cherokee_%28XJ%29_Limited_01.jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "J3",
+     "label": "1994-1997 Jeep Cherokee (XJ) Sport 01",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/1994-1997_Jeep_Cherokee_%28XJ%29_Sport_01.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1994-1997_Jeep_Cherokee_%28XJ%29_Sport_01.jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "J4",
+     "label": "Jeep Cherokee XJ 4D Laredo burgundy SOP fl",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Jeep_Cherokee_XJ_4D_Laredo_burgundy_SOP_fl.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_XJ_4D_Laredo_burgundy_SOP_fl.jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "J5",
+     "label": "Jeep Cherokee XJ 4D Laredo burgundy SOP fr",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Jeep_Cherokee_XJ_4D_Laredo_burgundy_SOP_fr.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_XJ_4D_Laredo_burgundy_SOP_fr.jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "J6",
+     "label": "Jeep Cherokee XJ 4D Laredo burgundy SOP rr",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Jeep_Cherokee_XJ_4D_Laredo_burgundy_SOP_rr.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_XJ_4D_Laredo_burgundy_SOP_rr.jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "J7",
+     "label": "Jeep Cherokee XJ 4-door in Vail Colorado 2of2",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Jeep_Cherokee_XJ_4-door_in_Vail_Colorado_2of2.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_XJ_4-door_in_Vail_Colorado_2of2.jpg",
+     "license": "CC0"
+    },
+    {
+     "id": "J8",
+     "label": "Jeep Cherokee Classic (XJ)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Jeep_Cherokee_Classic_%28XJ%29.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_Classic_%28XJ%29.JPG",
+     "license": "Public domain"
+    },
+    {
+     "id": "J9",
+     "label": "1994 Jeep Cherokee (XJ) Limited 5-door wagon (17811969989)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/1994_Jeep_Cherokee_%28XJ%29_Limited_5-door_wagon_%2817811969989%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1994_Jeep_Cherokee_%28XJ%29_Limited_5-door_wagon_%2817811969989%29.jpg",
+     "license": "CC BY 2.0"
+    },
+    {
+     "id": "J10",
+     "label": "1994 Jeep Cherokee (XJ) Limited 5-door wagon (17377661873)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/1994_Jeep_Cherokee_%28XJ%29_Limited_5-door_wagon_%2817377661873%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1994_Jeep_Cherokee_%28XJ%29_Limited_5-door_wagon_%2817377661873%29.jpg",
+     "license": "CC BY 2.0"
+    },
+    {
+     "id": "J11",
+     "label": "1984-1996 Jeep Cherokee XJ 4-Door",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/1984-1996_Jeep_Cherokee_XJ_4-Door.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:1984-1996_Jeep_Cherokee_XJ_4-Door.JPG",
+     "license": "Public domain"
+    },
+    {
+     "id": "J12",
+     "label": "Jeep Cherokee 4.0L SE 1994 (35963518110)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Jeep_Cherokee_4.0L_SE_1994_%2835963518110%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Jeep_Cherokee_4.0L_SE_1994_%2835963518110%29.jpg",
+     "license": "CC BY-SA 2.0"
+    }
+   ]
+  }
+ ]
+}

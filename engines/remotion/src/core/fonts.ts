@@ -23,6 +23,12 @@ import "@fontsource/noto-serif/700.css";
 import "@fontsource/noto-serif/800.css";
 import "@fontsource/noto-serif-telugu/700.css";
 import "@fontsource/noto-serif-telugu/800.css";
+// cinematic two-voice captions for pro_footage_story (pro/FootageStory.tsx)
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
 import { continueRender, delayRender } from "remotion";
 
 let waited = false;
@@ -41,6 +47,10 @@ export function waitForFonts(): void {
     document.fonts.load(`400 40px "Permanent Marker"`, "Aa0"),
     document.fonts.load(`800 40px "Noto Serif"`, "Aa0"),
     document.fonts.load(`800 40px "Noto Serif Telugu"`, "తెలుగు"),
+    document.fonts.load(`italic 400 40px "Instrument Serif"`, "Aa0"),
+    document.fonts.load(`400 40px "Instrument Serif"`, "Aa0"),
+    document.fonts.load(`700 40px "Inter"`, "Aa0"),
+    document.fonts.load(`800 40px "Inter"`, "Aa0"),
   ]);
   Promise.all(loads)
     .catch(() => undefined)

@@ -1,0 +1,4 @@
+doc_technology https://cdn.pixabay.com/download/audio/2026/10/19/audio_8bdc9bf2f1.mp3
+tech_634362 https://cdn.pixabay.com/download/audio/2026/11/09/audio_9acc92b14f.mp3
+data_doc https://cdn.pixabay.com/download/audio/2023/02/16/audio_284a0c85fb.mp3
+scifi_doc https://cdn.pixabay.com/download/audio/2024/11/10/audio_a8d63876f2.mp3

@@ -7,7 +7,11 @@ description: Channel rules for every new Short (tech and interesting tech facts)
 
 Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a storyboard. Why they exist: the SpaceX space data centre Short lost 55% of viewers in 3 s (problem-first line, dark first frame, a black frame at 2.9 s).
 
+## Default look (since 13 Dec 2026)
+Reference build: the Jeep AI Short ("this format or style is stunning"). Template `pro_footage_story`: full-bleed real footage or photos on warm cream paper, warm grade, slow push-in, big **Instrument Serif** number or phrase with **Inter** sans words, light-leak transitions on beats only, real cut-outs with the number behind the subject. Read `docs/EDITING_GUIDE_jeep_ai.md` and `storyboards_archive/jeep_ai_final.json` before planning a new Short. Never the Smart TV look (flat clip-art icons on a gradient).
+
 ## Script
+0. Full natural sentences (median >= 7 words, not baby talk), no clock times or other needless details, every number in `facts.txt` with a URL (`scripts/gate/script_lint.py`).
 1. Topic is tech or a surprising tech fact. One idea per Short.
 2. **Line 1 = the payoff or shock** ("Musk is putting 10 lakh AI satellites in space!"), never the problem. Put it in `meta.hook.payoff` in English.
 3. Then why, twist, and a comment question that loops back to frame 1.
@@ -29,12 +33,13 @@ Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a
 6. **Clean frames:** no full-screen animated CSS conic / repeating gradients (they corrupt frames in Chrome); `qa_video.py` glitch check must pass.
 
 ## Title and description (since 12 Dec 2026, playbook section 8)
-- Exactly ONE title and ONE description in `title_and_description.txt` (`TITLE` + `DESCRIPTION` sections only, no options).
+- Exactly ONE title and ONE description in `title_and_description.txt` (`TITLE`, `DESCRIPTION` and `TAGS` sections, no options; TAGS = 10+ comma-separated tags incl. every keyword and one Telugu tag, <= 500 chars).
 - Storyboard sets `meta.publish.keywords` (English, primary first; validator R20).
 - Title: `<English keyword> <Telugu / Tenglish hook> | Telugu Tech`, under ~70 characters, no emoji.
 - Description: line 1 English keywords + names; 2-3 line Telugu / Tenglish summary; real sources and dated quotes; credits; `Send this to a friend in tech`; closing question; last line 5-7 hashtags incl. `#TeluguTech #Tech #Shorts` + topic tags.
 
 ## Checks
+- **Final gate:** `python3 scripts/final_gate.py videos/<name>/delivery.json` must pass (QA_PASS.json) before anything is called final. Voice 1.15x, one take, no gaps; music 10-22 dB under the voice; `TAGS` section in the title file. See `docs/FINAL_GATE.md`.
 - `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>` passes (exit 0) before delivery.
 - `node scripts/validate_storyboard.mjs`: no R17 / R18 / R19 errors.
 - After the render: `scripts/qa_video.py` has no `hook` error (bright frame 1, no black / fade frame in 0-3 s, every frame checked) no `glitch` error (no single broken frame anywhere) and no `sound` error (`out/_sound/sound_cues.json`: one alarm max, not a sound on every cut).
