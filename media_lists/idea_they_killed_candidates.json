@@ -1,0 +1,136 @@
+{
+ "groups": [
+  {
+   "name": "ROS",
+   "items": [
+    {
+     "id": "ROS",
+     "label": "Frank Rosenblatt",
+     "query": "Frank Rosenblatt",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "MK1",
+   "items": [
+    {
+     "id": "MK1",
+     "label": "Mark I Perceptron",
+     "query": "Mark I Perceptron",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "IBM",
+   "items": [
+    {
+     "id": "IBM",
+     "label": "IBM 704",
+     "query": "IBM 704",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "MIN",
+   "items": [
+    {
+     "id": "MIN",
+     "label": "Marvin Minsky",
+     "query": "Marvin Minsky",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "HIN",
+   "items": [
+    {
+     "id": "HIN",
+     "label": "Geoffrey Hinton",
+     "query": "Geoffrey Hinton",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "SUT",
+   "items": [
+    {
+     "id": "SUT",
+     "label": "Ilya Sutskever",
+     "query": "Ilya Sutskever",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "FFL",
+   "items": [
+    {
+     "id": "FFL",
+     "label": "Fei-Fei Li",
+     "query": "Fei-Fei Li",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "GTX",
+   "items": [
+    {
+     "id": "GTX",
+     "label": "GeForce GTX 580",
+     "query": "GeForce GTX 580",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "NOB",
+   "items": [
+    {
+     "id": "NOB",
+     "label": "Nobel Prize medal",
+     "query": "Nobel Prize medal",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "PCD",
+   "items": [
+    {
+     "id": "PCD",
+     "label": "punched card IBM 80 column",
+     "query": "punched card IBM 80 column",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "TAH",
+   "items": [
+    {
+     "id": "TAH",
+     "label": "Lake Tahoe",
+     "query": "Lake Tahoe",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "CHE",
+   "items": [
+    {
+     "id": "CHE",
+     "label": "Chesapeake Bay sailboat",
+     "query": "Chesapeake Bay sailboat",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}
