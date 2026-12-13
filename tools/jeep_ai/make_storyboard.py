@@ -7,7 +7,9 @@ spec = json.load(open("/home/user/cloud-video-studio/scripts_in/jeep_ai_segments
 durs = {s["i"]: s["dur"] for s in segs}
 GAP = 0.06
 F = "assets/footage/jeep_ai/"
-J = "assets/images/jeep_ai/jeep_cutout.png"
+J = "assets/images/jeep_ai/xj_white_side.png"
+JF = "assets/images/jeep_ai/xj_burgundy_front.png"
+JR = "assets/images/jeep_ai/xj_black_rear.png"
 SER = "AI DID WHAT? #1"
 CR = "Footage: Muhammad Zulali / YouTube"
 PAPER = "#F4EEE6"
@@ -15,7 +17,7 @@ def foot(clip, **kw):
     bg = {"video": F + clip + ".mp4"}; bg.update(kw); return bg
 S = [
  ("s01_hook", {"bg": {"paper": PAPER}, "big": {"text": "1994", "y": 0.30, "size": 560, "color": "#E8622C"},
-   "layers": [{"image": J, "x": 0.5, "y": 0.47, "h": 0.40}],
+   "layers": [{"image": J, "x": 0.5, "y": 0.50, "h": 0.26}],
    "caption": {"serif": "AI hacked", "sans": "this 1994 Jeep", "y": 0.79},
    "tags": [{"text": "AI", "x": 0.30, "y": 0.36, "at": 0.9, "bg": "#1B140F", "color": "#FFB38A", "size": 46}]}, True, None),
  ("s02_hacked", {"bg": foot("hero", focusX=24),
@@ -27,7 +29,7 @@ S = [
  ("s04_fail", {"bg": foot("fail", startSec=1.0, fill=0.56, focusX=22),
    "caption": {"serif": "failed", "sans": "again and again", "at": 0.1}}, False, None),
  ("s05_100", {"bg": {"paper": PAPER}, "big": {"text": "$100", "y": 0.31, "size": 470, "color": "#E8622C", "at": 0.05},
-   "layers": [{"image": J, "x": 0.5, "y": 0.49, "h": 0.36, "at": 0.0}],
+   "layers": [{"image": JF, "x": 0.5, "y": 0.50, "h": 0.35, "at": 0.0}],
    "caption": {"serif": "every retest", "sans": "costs about $100", "y": 0.79}}, False, None),
  ("s06_noscanner", {"bg": {"image": "assets/images/jeep_ai/connector.jpg", "focusX": 62},
    "tags": [{"text": "OBD-II scanner  ✕", "x": 0.5, "y": 0.30, "at": 0.5, "bg": "#FF3B30", "color": "#FFFFFF"},
@@ -57,14 +59,14 @@ S = [
    "tags": [{"text": "3 wires  →  ECU memory", "x": 0.5, "y": 0.18, "at": 1.0}, {"text": "EEPROM  ✓ saved", "x": 0.5, "y": 0.25, "at": "END-1.6", "bg": "#22A55B", "color": "#FFFFFF"}],
    "caption": {"serif": "so Codex", "sans": "snuck its own code in", "at": 0.1}}, False, None),
  ("s15_passed", {"bg": {"paper": PAPER}, "big": {"text": "$15", "y": 0.31, "size": 520, "color": "#22A55B", "at": 0.05},
-   "layers": [{"image": J, "x": 0.5, "y": 0.48, "h": 0.38}],
+   "layers": [{"image": JR, "x": 0.5, "y": 0.56, "h": 0.32}],
    "stamps": [{"text": "PASSED", "x": 0.5, "y": 0.44, "at": 1.0, "size": 130}],
    "caption": {"serif": "passed", "sans": "for about $15 in parts", "y": 0.79}, "leak": "in"}, True, None),
  ("s16_brain", {"bg": foot("dash", focusX=40),
    "tags": [{"text": "WIPERS", "x": 0.3, "y": 0.30, "at": "W1"}, {"text": "LIGHTS", "x": 0.7, "y": 0.36, "at": "W2"}, {"text": "FUEL", "x": 0.4, "y": 0.44, "at": "W3"}],
    "caption": {"serif": "now any AI", "sans": "can control it", "at": 0.1}}, False, None),
  ("s17_cta", {"bg": {"paper": PAPER}, "big": {"text": "1994", "y": 0.30, "size": 560, "color": "#E8622C"},
-   "layers": [{"image": J, "x": 0.5, "y": 0.47, "h": 0.40}],
+   "layers": [{"image": J, "x": 0.5, "y": 0.50, "h": 0.26}],
    "stamps": [{"text": "GENIUS", "x": 0.27, "y": 0.70, "at": "END-2.2", "rot": -8, "size": 84}, {"text": "DANGER?", "x": 0.73, "y": 0.70, "at": "END-1.5", "rot": 7, "size": 84, "color": "#FF3B30"}],
    "caption": {"serif": "would you", "sans": "give AI your car's brain?", "y": 0.82}}, False, None),
 ]
