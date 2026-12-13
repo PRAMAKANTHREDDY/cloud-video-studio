@@ -53,6 +53,26 @@ class Classify(unittest.TestCase):
     def test_place_already_mapped_is_not_a_new_place(self):
         self.assertEqual(sm.classify("అమెరికాలో మళ్లీ", 2, 5, {"United States of America"}).beat, "story")
 
+    def test_new_beats(self):  # second sweep: imported Ref templates, engines and skills
+        self.assertEqual(self.beat("కొత్త చట్టం వచ్చింది"), "law")
+        self.assertEqual(self.beat("ఎన్నికల్లో ఓట్లు ఎవరికి"), "election")
+        self.assertEqual(self.beat("స్టాక్ మార్కెట్ క్రాష్ అయింది"), "market_crash")
+        self.assertEqual(self.beat("బ్లాక్ హోల్ దగ్గర టైమ్ ఆగిపోతుంది"), "space")
+        self.assertEqual(self.beat("పిల్లల డీఎన్ఏ మార్చేస్తారు"), "dna")
+        self.assertEqual(self.beat("సీసీటీవీ కెమెరాలు మిమ్మల్ని ట్రాక్ చేస్తున్నాయి"), "surveillance")
+        self.assertEqual(self.beat("మీ పాస్‌వర్డ్ ఎవరైనా చూడొచ్చు"), "security")
+        self.assertEqual(self.beat("ఇక్కడ చూడండి, ఈ చిన్న చిప్"), "look_at_this")
+
+    def test_numbers_are_stable(self):  # numbers Ramakanth uses must never move (append only)
+        self.assertEqual(sm.NUM["pro_cutout_stage"], "S001")
+        self.assertEqual(sm.NUM["pro_map"], "S027")
+        self.assertEqual(sm.NUM["fs_tall_tale_3d"], "S128")
+        self.assertEqual(len(set(sm.NUM.values())), len(sm.CATALOGUE))
+
+    def test_every_style_is_mapped(self):
+        used = {x for b in sm.BEATS for x in b.styles} | set(sm.HOOK_FALLBACKS) | {"pro_cold_open"}
+        self.assertEqual([k for k in sm.CATALOGUE if k not in used], [])
+
     def test_catalogue_is_consistent(self):
         for b in sm.BEATS:
             for s in b.styles:
@@ -100,7 +120,7 @@ class Shots(unittest.TestCase):
         self.assertTrue(self.run_with(0, style="pro_kinetic"))
 
     def test_unknown_style_fails(self):
-        self.assertTrue(self.run_with(3, style="vox_collage"))
+        self.assertTrue(self.run_with(3, style="made_up_style"))
 
     def test_two_text_styles_in_a_row_fail(self):
         shots = [dict(x) for x in self.GOOD]
@@ -109,6 +129,10 @@ class Shots(unittest.TestCase):
 
     def test_text_punctuation_too_long_fails(self):
         self.assertTrue(self.run_with(4, style="pro_keynote_glow", durationSec=3.0))
+
+    def test_style_by_number(self):
+        self.assertFalse(self.run_with(1, style="S027"))  # pro_map
+        self.assertTrue(self.run_with(1, style="S004"))   # pro_fullbleed on a place line
 
     def test_pinned_and_continuation_are_not_blocked(self):
         self.assertFalse(self.run_with(1, style="pro_fullbleed", pinned="Ramakanth picked it"))

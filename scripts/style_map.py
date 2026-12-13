@@ -55,6 +55,7 @@ class Style:
     hook: bool = False
     mv: str | None = None
     max_sec: float | None = None  # text-only punctuation
+    legacy: bool = False  # imported "Ref NN" SceneRouter template (validator R4 warns): fallback only
 
 
 S = Style
@@ -138,6 +139,156 @@ CATALOGUE: dict[str, Style] = {s.id: s for s in [
     S("kaz_title", ".claude/skills/kaz-documentary-2", "Title card over faded photo"),
     S("animated_chart", ".claude/skills/animated-chart", "Bars that become a line, exact values", photo=False),
     S("title_sequence_3d", ".claude/skills/title-sequence-3d", "Three.js 3D opener", photo=False, hook=True),
+    # ===== added 13 Dec 2026 (second sweep). APPEND ONLY: a style's number (S001 ...) is its position here =====
+    # --- more pro_* templates ---
+    S("pro_cutout", "pro/index.tsx", "Cut-out subject with big text behind it over a background photo", hook=True),
+    S("pro_stat", "pro/index.tsx", "Big number count-up with context line and progress bar over a photo"),
+    S("pro_vox", "pro/VoxSkill.tsx", "Vox layer stack over real footage: torn-paper strips, masked type, marker circle, threads, counter, stamp", hook=True),
+    S("pro_callout", "pro/SharpStyles.tsx", "Shot freezes, red circle draws round the target, arrow + label ('look at THIS')"),
+    S("pro_glitch", "pro/SharpStyles.tsx", "RGB-split glitch slices over the picture, text slams in (0.8-1.8 s twist)", max_sec=1.8),
+    S("pro_codeword", "pro/PhoneStyles.tsx", "Padlock pops in and locks, key phrase lands under it, steps slide in", photo=False),
+    # --- engines outside Remotion ---
+    S("manim_bar_chart", "engines/manim/scenes.py DataBarChartScene", "Manim bars grow with values", photo=False),
+    S("manim_network_flow", "engines/manim/scenes.py NetworkFlowScene", "Manim nodes + flowing edges", photo=False),
+    S("manim_timeline", "engines/manim/scenes.py TimelineRevealScene", "Manim timeline reveals events", photo=False),
+    S("manim_key_takeaway", "engines/manim/scenes.py KeyTakeawayScene", "Manim key-takeaway card", photo=False, max_sec=1.5),
+    S("manim_lung_soot", "engines/manim/scenes.py ForensicLungSootScene", "Manim lungs filling with soot (health)", photo=False),
+    S("ffmpeg_photo_pan", "engines/ffmpeg photo_pan", "Ken Burns pan over a photo (+ source credit)"),
+    S("ffmpeg_raw_clip", "engines/ffmpeg raw_clip", "Real clip trimmed, blur-pad for wide news footage"),
+    S("map_flyover_3d", "engines/map/render_map.mjs", "MapLibre 3D flyover with markers and route (dark / voyager / positron)", hook=True),
+    S("tool_threejs_globe", "tools/spacex_space_dc (Three.js)", "Real-texture 3D Earth, satellites / orbits, DOM overlays", hook=True),
+    # --- skills: motion-effects (16 recipes, HTML + window.seek) ---
+    S("me_01_button_player", ".claude/skills/motion-effects #01", "Button turns into a video player", photo=False),
+    S("me_02_search_results", ".claude/skills/motion-effects #02", "Search bar types, results cascade", photo=False),
+    S("me_03_card_workspace", ".claude/skills/motion-effects #03", "Small card expands into the whole app", photo=False),
+    S("me_04_tabs_panels", ".claude/skills/motion-effects #04", "Tabs switch panels: compare plans / options", photo=False),
+    S("me_05_chart_morph", ".claude/skills/motion-effects #05", "Bar chart morphs into a line", photo=False),
+    S("me_06_dashboard_zoom", ".claude/skills/motion-effects #06", "Dashboard, camera zooms into the one KPI", photo=False),
+    S("me_07_spring_stack", ".claude/skills/motion-effects #07", "Cards spring in one after another", photo=False),
+    S("me_08_magnetic_dock", ".claude/skills/motion-effects #08", "Dock of tool icons magnifying", photo=False),
+    S("me_09_masked_type", ".claude/skills/motion-effects #09", "Word rises out of a mask", photo=False, max_sec=1.5),
+    S("me_10_elastic_type", ".claude/skills/motion-effects #10", "Elastic title card", photo=False, max_sec=1.5),
+    S("me_11_text_layout", ".claude/skills/motion-effects #11", "Headline flows into a layout", photo=False),
+    S("me_12_image_reveal", ".claude/skills/motion-effects #12", "Photo revealed through a shape / wipe", hook=True),
+    S("me_13_perspective_shift", ".claude/skills/motion-effects #13", "Layers of a stack fan out in 3D", photo=False),
+    S("me_14_glass_focus", ".claude/skills/motion-effects #14", "Glass panel isolates the one line that matters"),
+    S("me_15_flowing_paths", ".claude/skills/motion-effects #15", "Paths flow from one source to many outputs", photo=False),
+    S("me_16_particle_logo", ".claude/skills/motion-effects #16", "Particles form a mark (end card)", photo=False),
+    # --- skills: vox-explainer shot types ---
+    S("vx_kinetic_statement", ".claude/skills/vox-explainer", "Torn-paper strip with 3 lines of bold condensed type", photo=False, max_sec=1.5),
+    S("vx_paper_cards", ".claude/skills/vox-explainer", "Torn-edge cards (logos, products, quotes) drop in"),
+    S("vx_before_after", ".claude/skills/vox-explainer", "Same card, date chip flips (change over time)"),
+    S("vx_label_callout", ".claude/skills/vox-explainer", "Marker circle draws, then a label"),
+    S("vx_counter", ".claude/skills/vox-explainer", "Counter that grows, built in code", photo=False),
+    S("vx_grid", ".claude/skills/vox-explainer", "Many identical tiles, then one breaks the pattern", photo=False),
+    # --- skills: animated-chart variants ---
+    S("chart_counter", ".claude/skills/animated-chart", "Number counts up, exact value", photo=False),
+    S("chart_before_after", ".claude/skills/animated-chart", "Before / after bars", photo=False),
+    # --- skills: cinematic-film looks (one camera over a board) ---
+    S("cinematic_wall", ".claude/skills/cinematic-film look=wall", "Evidence wall: prints, torn clippings, stamps, red string", hook=True),
+    S("cinematic_studio", ".claude/skills/cinematic-film look=studio", "Clean studio board: product / founder cards, big numbers", hook=True),
+    S("cinematic_blueprint", ".claude/skills/cinematic-film look=blueprint", "Blueprint board: diagrams, pen marks, counters"),
+    S("cinematic_night", ".claude/skills/cinematic-film look=night", "Night board: screenshots, big type, routes (not for the hook: dark)"),
+    S("cinematic_ledger", ".claude/skills/cinematic-film Ledger / PaperDoc / Stamp", "Ledger or document slams down, one entry marked, verdict stamp"),
+    # --- skills: kaz-documentary-2 cards ---
+    S("kaz_card", ".claude/skills/kaz-documentary-2", "Paper / grid / dark pivot card", photo=False, max_sec=2.0),
+    S("kaz_question", ".claude/skills/kaz-documentary-2 center=true", "Centred question card on graph paper", photo=False, max_sec=2.0),
+    # --- your account skill: faceless-shorts (renders on your computer) ---
+    S("fs_deep_dive_3d", "skill faceless-shorts: Deep Dive 3D", "3D 'what happens if' body / science explainer", photo=False, hook=True),
+    S("fs_night_file_3d", "skill faceless-shorts: Night File 3D", "3D unsolved mystery / true crime look", photo=False, hook=True),
+    S("fs_inside_out", "skill faceless-shorts: Inside Out", "Flat 2D x-ray explainer (what's inside)", photo=False),
+    S("fs_stick_story", "skill faceless-shorts: Stick Story", "Stick-figure 'what would you do' survival steps", photo=False),
+    S("fs_paper_atlas", "skill faceless-shorts: Paper Atlas", "Cut-paper history with maps"),
+    S("fs_tall_tale_3d", "skill faceless-shorts: Tall Tale 3D", "Funny true story, flat cartoon people in a sunny 3D world", photo=False),
+    # --- imported Ref templates (engines/remotion/src/templates, SceneRouter). Legacy: validator R4 warns; fallback only ---
+    S("hook_title", "templates/HookTitle.tsx", "Big hook title over a photo / clip", photo=True, hook=True, legacy=True),
+    S("editorial_headline", "templates/EditorialHeadline.tsx", "Editorial headline over a photo", photo=True, hook=False, legacy=True),
+    S("metric_counter", "templates/MetricCounter.tsx", "Animated metric counter", photo=False, hook=False, legacy=True),
+    S("parallax_showcase", "templates/ParallaxShowcase.tsx", "Layered parallax photo showcase", photo=True, hook=False, legacy=True),
+    S("quote_card", "templates/QuoteCard.tsx", "Quote card with portrait", photo=True, hook=False, legacy=True),
+    S("split_compare", "templates/SplitCompare.tsx", "Split-screen photo comparison", photo=True, hook=False, legacy=True),
+    S("spotlight_evidence", "templates/SpotlightEvidence.tsx", "Forensic Spotlight Evidence template", photo=True, hook=False, legacy=True),
+    S("vox_collage", "templates/VoxPaperCollage.tsx", "True Vox / Johnny Harris Editorial Paper-Collage Cutout", photo=True, hook=False, legacy=True),
+    S("vox_lung_autopsy", "templates/VoxLungAutopsy.tsx", "Full-Screen Vox Medical-Journal SVG Anatomical Cross-Section (9:16 native)", photo=False, hook=False, legacy=True),
+    S("vox_detective_board", "templates/VoxDetectiveBoard.tsx", "Johnny Harris / Vox Corkboard Red-String Evidence Web", photo=True, hook=False, legacy=True),
+    S("vox_fast_flash", "templates/VoxFastCutFlash.tsx", "Rapid-Fire High-Retention Visual Cut (2-3s beat)", photo=True, hook=True, legacy=True),
+    S("vox_color_band", "templates/VoxColorBandDiorama.tsx", "Ref 01 & Ref 02 — Monochrome Archival Cutouts + Bold Solid Color Band Diorama", photo=True, hook=True, legacy=True),
+    S("vox_grid_portrait", "templates/VoxGridPortraitReveal.tsx", "Lincoln Assassination Editorial Style", photo=True, hook=False, legacy=True),
+    S("vox_data_chart", "templates/VoxDataChartReveal.tsx", "Tactile Paper Area Chart + Floating Dark Metric Callout Cards + Hand-Drawn Red Circle", photo=True, hook=False, legacy=True),
+    S("vox_red_circle_news", "templates/VoxRedCircleNewspaper.tsx", "Salk Polio Vaccine Editorial Layout", photo=True, hook=False, legacy=True),
+    S("vox_sticker_collage", "templates/VoxStickerCollageStack.tsx", "Bold Color-Blocked Mixed-Media White-Sticker Diorama", photo=True, hook=True, legacy=True),
+    S("vox_timeline_scroll", "templates/VoxTimelineScroll.tsx", "Ref 05 & Ref 09 — Chronological Archival Ink Timeline with Popping Polaroid Cutouts", photo=True, hook=False, legacy=True),
+    S("vox_population_grid", "templates/VoxPopulationGrid.tsx", "Vox Population / Scale Pictogram Matrix", photo=False, hook=False, legacy=True),
+    S("vox_concentric_hierarchy", "templates/VoxConcentricHierarchy.tsx", "Vox Concentric Power / Hierarchy Network", photo=False, hook=False, legacy=True),
+    S("vox_comparison_matrix", "templates/VoxComparisonMatrix.tsx", "Vox Hand-Drawn Red-Ruled Comparison Matrix Grid (3 rows x 2 columns)", photo=False, hook=False, legacy=True),
+    S("iman_orbit_pills", "templates/ImanOrbitPills.tsx", "Ref 20 & Ref 21 — Iman Gadzhi Dark Glow + Rotating Dashed Orbit Ring + Neon Callout Pills", photo=False, hook=False, legacy=True),
+    S("iman_icon_vs_grid", "templates/ImanIconVsGrid.tsx", "Iman Gadzhi Red Cross (✕) vs Green Check (✓) Floating Tile Comparison", photo=False, hook=False, legacy=True),
+    S("iman_glass_network", "templates/ImanGlassNetwork.tsx", "Frosted Glass Floating UI Network + Horizontal Light Beam + Spinning Vector Gears", photo=False, hook=False, legacy=True),
+    S("iman_3d_stage", "templates/Iman3DPerspectiveStage.tsx", "Ref 22 & Ref 23 — Iman Gadzhi 3D Perspective Stage (2 Modes)", photo=True, hook=False, legacy=True),
+    S("vox_org_tree", "templates/VoxOrgTree.tsx", "Johnny Harris Curved Dashed-Line Org Chart & Diamond Medallion Hierarchy", photo=False, hook=False, legacy=True),
+    S("vox_geo_battle_map", "templates/VoxGeoOctagonMap.tsx", "Johnny Harris Historical Geopolitical Territory & Octagon Medallion Map", photo=False, hook=False, legacy=True),
+    S("vox_parchment_explainer", "templates/VoxParchmentExplainer.tsx", "Illustrated Vintage Parchment Visual-Explainer Board", photo=False, hook=False, legacy=True),
+    S("doc_classified_dossier", "templates/DocClassifiedDossier.tsx", "Classified Redacted Dossier & Highlighter Reveal (LEMMiNO / NYT style)", photo=False, hook=False, legacy=True),
+    S("fin_crash_terminal", "templates/FinCrashTerminal.tsx", "Dark Financial Terminal & Crash/Boom Graph (MagnatesMedia / Bloomberg style)", photo=False, hook=False, legacy=True),
+    S("ui_kinetic_phone", "templates/UiKineticPhone.tsx", "3D Floating Smartphone with Live Photo/EXIF Evidence Screen & Kinetic Alert Cards", photo=True, hook=False, legacy=True),
+    S("tech_blueprint_cutaway", "templates/TechBlueprintCutaway.tsx", "Architectural Blueprint & X-Ray Technical Cutaway (Neo / Real Engineering style)", photo=False, hook=False, legacy=True),
+    S("swiss_kinetic_stamp", "templates/SwissKineticStamp.tsx", "Bold Swiss Kinetic Typography & High-Contrast Editorial Stamp (Vox Fast Hook / Keynote)", photo=False, hook=True, legacy=True),
+    S("riso_halftone_collage", "templates/RisoHalftoneCollage.tsx", "Risograph Halftone Zine & Torn-Paper Collage (Vox Darkroom / Editorial Print)", photo=True, hook=False, legacy=True),
+    S("iso_money_flow", "templates/IsoMoneyFlow.tsx", "3D Isometric Money-Flow & Supply-Chain Network (Fern / ColdFusion / Wendover style)", photo=False, hook=False, legacy=True),
+    S("flat_vector_orbital", "templates/FlatVectorOrbital.tsx", "Kurzgesagt-Inspired Atmospheric Flat Vector Explainer", photo=False, hook=False, legacy=True),
+    S("kinetic_text_wall_cutout", "templates/KineticTextWallCutout.tsx", "Repeating Kinetic Text Wall Behind Bottom-Anchored Cutout Portrait", photo=True, hook=True, legacy=True),
+    S("macro_portal_match_cut", "templates/MacroPortalMatchCut.tsx", "Macro Iris / Portal Match-Cut & Hollow Outlined Script Title", photo=True, hook=True, legacy=True),
+    S("blue_hub_verified_nodes", "templates/BlueHubVerifiedNodes.tsx", "Electric-Blue Minimalist Hub-and-Spoke Verified Node Card", photo=False, hook=False, legacy=True),
+    S("crimson_puppeteer_noir", "templates/CrimsonPuppeteerNoir.tsx", "Crimson Noir Puppeteer / Shadow-Control Documentary Title", photo=True, hook=False, legacy=True),
+    S("text_behind_subject_accused", "templates/TextBehindSubjectAccused.tsx", "Text-Behind-Subject Depth Sandwich + Red Censor Tape + Pointing Cutout Hands", photo=True, hook=True, legacy=True),
+    S("cctv_target_hud", "templates/CctvTargetHud.tsx", "Surveillance CCTV & Target-Lock HUD", photo=True, hook=False, legacy=True),
+    S("chalkboard_sketch", "templates/ChalkboardSketchNote.tsx", "Dark Slate Chalkboard Sketch-Note Explainer (Veritasium / Education)", photo=False, hook=False, legacy=True),
+    S("vhs_crt_broadcast", "templates/VhsCrtBroadcast.tsx", "Vintage CRT / VHS Archival Broadcast Monitor (1980s–90s History)", photo=True, hook=False, legacy=True),
+    S("split_wipe_slider", "templates/SplitWipeSlider.tsx", "Split-Screen Before/After Wipe Slider", photo=True, hook=False, legacy=True),
+    S("wiretap_audio_wave", "templates/WiretapAudioWave.tsx", "Forensic Wiretap Audio Waveform & Call Intercept Visualizer", photo=False, hook=False, legacy=True),
+    S("card_deck_3d", "templates/CardDeck3D.tsx", "3D Floating Evidence / Case-Study Card Deck", photo=True, hook=False, legacy=True),
+    S("editorial_magazine_cover", "templates/EditorialMagazineCover.tsx", "Bold Editorial Magazine Cover Profile (TIME / Wired Style)", photo=True, hook=True, legacy=True),
+    S("cinema_boxoffice_marquee", "templates/CinemaBoxOfficeMarquee.tsx", "Cinema / Tollywood Box-Office Marquee & Gold Award Spotlight", photo=True, hook=False, legacy=True),
+    S("comic_action_panels", "templates/ComicActionPanels.tsx", "Pop-Art Comic Book / Manga Multi-Panel Action Split", photo=True, hook=False, legacy=True),
+    S("music_vinyl_player", "templates/MusicVinylPlayer.tsx", "Music Track Vinyl Spin & Synced Lyric Visualizer", photo=False, hook=False, legacy=True),
+    S("arcade_gaming_hud", "templates/ArcadeGamingHud.tsx", "Retro Arcade / Synthwave Gaming HUD & Boss Health Bar", photo=False, hook=False, legacy=True),
+    S("pastel_bento_showcase", "templates/PastelBentoShowcase.tsx", "Playful Pastel Bento Grid & Tactile App-Launch UI", photo=False, hook=False, legacy=True),
+    S("sports_versus_clash", "templates/SportsVersusClash.tsx", "Live Sports Stadium Versus Clash & Stat Bars", photo=True, hook=False, legacy=True),
+    S("travel_boarding_postcard", "templates/TravelBoardingPostcard.tsx", "Sun-Drenched Travel Boarding Pass & Scrapbook Postcard", photo=True, hook=False, legacy=True),
+    S("comedy_reaction_burst", "templates/ComedyReactionBurst.tsx", "Viral Comedy / Commentary Reaction Pop-Up & Sunburst Sticker Burst", photo=False, hook=False, legacy=True),
+    S("pol_parliament_hemicycle", "templates/PolParliamentHemicycle.tsx", "Parliament Seat Hemicycle & Majority Threshold Arc", photo=False, hook=False, legacy=True),
+    S("pol_election_swing", "templates/PolElectionSwing.tsx", "Election Night Vote-Share Swingometer", photo=False, hook=False, legacy=True),
+    S("pol_sanctions_embargo", "templates/PolSanctionsEmbargo.tsx", "Geopolitical Sanctions & Chokepoint Embargo Board", photo=False, hook=False, legacy=True),
+    S("pol_policy_gazette", "templates/PolPolicyGazette.tsx", "Official Gazette / G.O. Bill Amendment Clause", photo=False, hook=False, legacy=True),
+    S("pol_approval_tracker", "templates/PolApprovalTracker.tsx", "Leader Approval Rating & Polling Trend Chart", photo=False, hook=False, legacy=True),
+    S("pol_diplomatic_summit", "templates/PolDiplomaticSummit.tsx", "Bilateral Diplomatic Summit & Treaty Seal Card", photo=True, hook=False, legacy=True),
+    S("pol_budget_treemap", "templates/PolBudgetTreemap.tsx", "National Budget & Treasury Allocation Treemap", photo=False, hook=False, legacy=True),
+    S("pol_breaking_newsroom", "templates/PolBreakingNewsroom.tsx", "Live Political Crisis Breaking Newsroom Chyron", photo=True, hook=False, legacy=True),
+    S("pol_ideology_compass", "templates/PolIdeologyCompass.tsx", "2D Political Compass & Ideological Shift Plot", photo=False, hook=False, legacy=True),
+    S("pol_alliance_radar", "templates/PolAllianceRadar.tsx", "Global Alliance Bloc Sonar Radar", photo=False, hook=False, legacy=True),
+    S("sci_hologram_hud", "templates/SciHologramHud.tsx", "Cyan 3D Hologram Wireframe & JARVIS Telemetry HUD", photo=False, hook=False, legacy=True),
+    S("sci_cyberpunk_glitch", "templates/SciCyberpunkGlitch.tsx", "Cyberpunk Acid-Yellow & Magenta Glitch Terminal", photo=False, hook=False, legacy=True),
+    S("sci_starship_orbit", "templates/SciStarshipOrbit.tsx", "Deep Space Starship Orbital Transfer HUD", photo=False, hook=False, legacy=True),
+    S("sci_neural_synapse", "templates/SciNeuralSynapse.tsx", "AI Neural Network & Synaptic Layer Pulse Visualizer", photo=False, hook=False, legacy=True),
+    S("sci_quantum_bloch", "templates/SciQuantumBloch.tsx", "Quantum Qubit Bloch Sphere & Superposition Wave", photo=False, hook=False, legacy=True),
+    S("sci_dna_crispr", "templates/SciDnaCrispr.tsx", "Biotech DNA Double-Helix & CRISPR Gene-Edit Scanner", photo=False, hook=False, legacy=True),
+    S("sci_spacetime_well", "templates/SciSpacetimeWell.tsx", "Relativistic Spacetime Gravity Well & Black Hole Horizon", photo=False, hook=False, legacy=True),
+    S("sci_amber_mainframe", "templates/SciAmberMainframe.tsx", "Retro-Futuristic Alien/Blade-Runner Amber Phosphor Console", photo=False, hook=False, legacy=True),
+    S("sci_multiverse_nexus", "templates/SciMultiverseNexus.tsx", "Multiverse Sacred Timeline & Nexus Branching Monitor", photo=False, hook=False, legacy=True),
+    S("sci_mecha_visor", "templates/SciMechaVisor.tsx", "Mecha / Exo-Suit Helmet Visor & Power-Core HUD", photo=False, hook=False, legacy=True),
+    S("doc_territory_glow_map", "templates/DocTerritoryGlowMap.tsx", "Ref 83 & Ref 96 — Glowing Regional Territory Map + Optional Circular Portrait Medallion", photo=True, hook=False, legacy=True),
+    S("doc_constitution_dark_article", "templates/DocConstitutionArticle.tsx", "Dark Archival Constitution / Legal Statute Page with Neon-Yellow Highlighter Sweep", photo=False, hook=False, legacy=True),
+    S("vox_clay_platform_ratio", "templates/VoxClayPlatformRatio.tsx", "Warm Matte-Cream 3D Clay Pedestals Comparing Crowd Size vs Seat Blocks", photo=False, hook=False, legacy=True),
+    S("vox_split_lock_vs_bars", "templates/VoxSplitLockVsBars.tsx", "Warm Graph-Paper Split: Locked Dot-Hemicycle + Padlock vs Two-Bar Growth Chart", photo=False, hook=False, legacy=True),
+    S("doc_gazette_popout_clauses", "templates/DocGazettePopoutClauses.tsx", "Ref 87 & Ref 88 — Blurred Gazette Backdrop with Pop-Out Dual Framed Legal Clauses & Highlighter Sweep", photo=True, hook=False, legacy=True),
+    S("doc_dark_news_quote_inset", "templates/DocDarkNewsQuoteInset.tsx", "Dark Newspaper Editorial Headline + Highlighted Quote Card + Large Framed Photo", photo=True, hook=False, legacy=True),
+    S("pol_state_constituency_map", "templates/PolStateConstituencyMap.tsx", "Dark Atmospheric State Constituency Map", photo=False, hook=False, legacy=True),
+    S("doc_torn_paper_scroll_reveal", "templates/DocTornPaperScrollReveal.tsx", "Top B&W Institutional Photo + Rising Torn-Paper Body Copy with Amber Word Highlighter", photo=True, hook=False, legacy=True),
+    S("doc_redhead_money_collage", "templates/DocRedheadMoneyCollage.tsx", "Dark Horizontal-Scanline Noir Collage", photo=True, hook=False, legacy=True),
+    S("vox_dark_glow_curve", "templates/VoxDarkGlowCurve.tsx", "Pitch-Dark Luminous Gradient Bell Curve with Peak & Tail Threshold Callouts", photo=False, hook=False, legacy=True),
+    S("ui_dark_phase_roadmap", "templates/UiDarkPhaseRoadmap.tsx", "Sleek Obsidian Frosted-Glass Phase Roadmap Cards with Glowing Emerald LIVE Pills", photo=False, hook=False, legacy=True),
+    S("vox_cream_state_figures", "templates/VoxCreamStateFigures.tsx", "Warm Cream Explainer Canvas with Numbered Step Badges", photo=False, hook=False, legacy=True),
+    S("doc_web_footage_card", "templates/DocWebFootageCard.tsx", "Framed Web / News Broadcast Footage & Uncropped Website Capture Card", photo=True, hook=False, legacy=True),
 ]}
 
 # ---------------------------------------------------------------------------------------------
@@ -259,7 +410,7 @@ BEATS: list[Beat] = [
     Beat("code", "Code, hacking, terminal, one command",
          ["pro_terminal", "pro_typed", "pro_cutout_stage", "pro_footage_story"], ["typed", "window"],
          words=["code", "కోడ్", "hack", "హ్యాక్", "terminal", "command", "కమాండ్", "program", "ప్రోగ్రామ్", "github",
-                "గిట్‌హబ్", "bug", "బగ్", "password", "పాస్‌వర్డ్", "reverse engineer", "రివర్స్ ఇంజనీర్"]),
+                "గిట్‌హబ్", "bug", "బగ్", "reverse engineer", "రివర్స్ ఇంజనీర్"]),
     Beat("quote", "A person says something (quote / according to)",
          ["pro_quote", "pro_vox_stage", "pro_cutout_stage", "pro_freeze_intro", "kaz_cutout", "pro_typed"],
          ["typed", "popout", "window"],
@@ -353,13 +504,181 @@ BEATS: list[Beat] = [
           "pro_zoom_through", "cinematic_board", "kaz_photo", "kaz_cutout", "kaz_article"],
          ["fullbleed", "window", "popout", "cards"], strict=False),
 ]
+# ---- beats added in the second sweep (13 Dec 2026). strict=False = topic beats: the best style is suggested
+# ---- (and used by hand-built videos), but any photo-based style passes, because make_video can't build them.
+NEW_BEATS: list[Beat] = [
+    Beat("security", "Passwords, locks, encryption, privacy",
+         ["pro_codeword", "sci_cyberpunk_glitch", "pro_cutout_stage", "pro_terminal"], ["typed"],
+         words=["password", "పాస్‌వర్డ్", "పాస్వర్డ్", "encryption", "ఎన్‌క్రిప్ష", "privacy", "ప్రైవసీ", "locked", "లాక్ చే",
+                "లాక్ అయ", "hacker", "హ్యాకర్"]),
+    Beat("law", "A law, rule, G.O., ban by government, court order",
+         ["doc_constitution_dark_article", "pol_policy_gazette", "doc_gazette_popout_clauses", "pro_newspaper", "pro_proof_headline"],
+         ["window", "typed"],
+         words=["చట్టం", "చట్ట", "law", "act ", "జీఓ", "g.o", "రూల్స్", "నిబంధన", "regulation", "ఆర్డినెన్స్", "తీర్పు", "verdict"]),
+    Beat("election", "Election, votes, seats, parliament",
+         ["pol_election_swing", "pol_parliament_hemicycle", "pol_state_constituency_map", "pol_approval_tracker", "pro_cutout_stage"],
+         ["stat", "fullbleed"],
+         words=["ఎన్నిక", "election", "ఓట్లు", "ఓటు", "votes", "parliament", "పార్లమెంట్", "అసెంబ్లీ", "assembly", "సీట్లు",
+                "seats", "approval rating", "పోల్స్"]),
+    Beat("budget", "Government budget / allocation",
+         ["pol_budget_treemap", "pro_vox_receipt", "pro_vox_stack", "pro_cutout_stage"], ["stat"],
+         words=["union budget", "బడ్జెట్ కేటాయ", "కేటాయింపు", "allocation", "allocated", "కేటాయించ"]),
+    Beat("sanctions_ban", "Ban, sanctions, embargo, blocked trade",
+         ["pol_sanctions_embargo", "pro_vox_strike", "pro_map", "pro_cutout_stage"], ["map", "typed"],
+         words=["ban ", "banned", "బ్యాన్", "నిషేధ", "sanction", "ఆంక్షలు", "embargo", "tariff", "టారిఫ్", "సుంకం"]),
+    Beat("deal_summit", "Deal, treaty, partnership between countries or companies",
+         ["pol_diplomatic_summit", "pro_versus", "pro_cutout_stage", "pol_alliance_radar"], ["versus", "cards"],
+         words=["deal", "డీల్", "ఒప్పందం", "treaty", "partnership", "పార్ట్‌నర్‌షిప్", "summit", "సమ్మిట్", "alliance", "కూటమి",
+                "acquire", "acquisition", "కొనేసి", "కొనుగోలు"]),
+    Beat("pros_cons", "Pros and cons, good vs bad, do / don't",
+         ["iman_icon_vs_grid", "vox_comparison_matrix", "pro_editorial_serif", "pro_versus"], ["versus", "cards"],
+         words=["pros", "cons", "లాభాలు", "నష్టాలు", "advantages", "disadvantages", "మంచి చెడు", "do's", "don'ts"]),
+    Beat("market_crash", "Stock market, crash, boom, market cap",
+         ["fin_crash_terminal", "pro_vox_line", "me_05_chart_morph", "pro_ticker", "pro_cutout_stage"], ["ticker", "stat"],
+         words=["stock", "స్టాక్", "షేర్ మార్కెట్", "share market", "crash", "క్రాష్", "sensex", "సెన్సెక్స్", "nasdaq", "నాస్‌డాక్",
+                "market cap", "మార్కెట్ క్యాప్", "కుప్పకూల", "investors", "ఇన్వెస్టర్"]),
+    Beat("per_person", "A number per person / out of N people",
+         ["pro_vox_isotype", "vox_population_grid", "pro_cutout_stage", "pro_stat_card"], ["stat", "popout"],
+         regex=r"(ప్రతి|every|out of|మందిలో|ఒక్కొక్కరి|per person|in every).*(\d|వంద|వేల|లక్ష|కోట్ల|మంది)"),
+    Beat("distribution", "Average, spread, most vs few",
+         ["vox_dark_glow_curve", "pro_vox_isotype", "pro_number_stack"], ["stat"],
+         words=["average", "సగటు", "bell curve", "distribution", "median"]),
+    Beat("supply_chain", "Imports, exports, where things are made, money flow between players",
+         ["iso_money_flow", "pro_map", "pro_node_flow", "me_15_flowing_paths", "pro_cutout_stage"], ["map", "cards"],
+         words=["supply chain", "సప్లై చైన్", "ఎగుమతి", "దిగుమతి", "export", "import", "manufactur", "తయారీ", "factory నుంచి"]),
+    Beat("space", "Space, orbits, planets, black holes, NASA / ISRO",
+         ["tool_threejs_globe", "sci_starship_orbit", "sci_spacetime_well", "pro_paper_diorama", "pro_cutout_stage", "map_flyover_3d"],
+         ["popout", "fullbleed"], strict=False,
+         words=["space", "స్పేస్", "అంతరిక్ష", "orbit", "ఆర్బిట్", "కక్ష్య", "black hole", "బ్లాక్ హోల్", "galaxy", "గెలాక్సీ",
+                "planet", "గ్రహ", "nasa", "నాసా", "isro", "ఇస్రో", "gravity", "గ్రావిటీ", "starship", "astronaut", "వ్యోమగామ"]),
+    Beat("dna", "DNA, genes, embryos, gene editing",
+         ["sci_dna_crispr", "pro_cutout_stage", "fs_inside_out"], ["popout", "fullbleed"], strict=False,
+         words=["dna", "డీఎన్ఏ", "gene", "జీన్", "crispr", "క్రిస్పర్", "జన్యు", "embryo", "పిండ"]),
+    Beat("brain", "Brain, neurons, brain chips",
+         ["pro_cutout_stage", "sci_neural_synapse", "pro_vox"], ["popout", "fullbleed"], strict=False,
+         words=["brain", "బ్రెయిన్", "మెదడు", "neuron", "న్యూరాన్", "neuralink", "న్యూరాలింక్", "synapse"]),
+    Beat("quantum", "Quantum computers, qubits",
+         ["sci_quantum_bloch", "pro_cutout_stage"], ["popout", "fullbleed"], strict=False,
+         words=["quantum", "క్వాంటమ్", "క్వాంటం", "qubit", "క్యూబిట్"]),
+    Beat("health", "Body, organs, disease, hospital",
+         ["vox_lung_autopsy", "manim_lung_soot", "fs_inside_out", "fs_deep_dive_3d", "pro_cutout_stage"], ["popout", "fullbleed"],
+         strict=False, words=["lungs", "ఊపిరితిత్త", "heart", "గుండె", "cancer", "క్యాన్సర్", "blood", "రక్త", "hospital",
+                              "హాస్పిటల్", "ఆసుపత్రి", "doctor", "డాక్టర్", "disease", "వ్యాధి", "రోగ"]),
+    Beat("robot", "Robots, humanoids, exoskeletons, holograms, AR",
+         ["pro_cutout_stage", "sci_hologram_hud", "sci_mecha_visor", "pro_popout"], ["popout", "fullbleed"], strict=False,
+         words=["robot", "రోబో", "humanoid", "హ్యూమనాయిడ్", "exoskeleton", "hologram", "హోలోగ్రామ్", "jarvis", "ar glasses", "vr"]),
+    Beat("investigation", "Investigation, evidence, police, crime",
+         ["vox_detective_board", "cinematic_wall", "card_deck_3d", "spotlight_evidence", "pro_redacted", "fs_night_file_3d"],
+         ["cards", "window"], strict=False,
+         words=["investigation", "దర్యాప్తు", "evidence", "సాక్ష్య", "ఆధారాలు", "police", "పోలీస్", "crime", "క్రైమ్", "నేరం", "clue"]),
+    Beat("recording", "Recording, listening in, voice data",
+         ["wiretap_audio_wave", "pro_voiceclone", "pro_cutout_stage"], ["phone", "fullbleed"],
+         words=["recording", "రికార్డ్ చే", "రికార్డింగ్", "వింటున్న", "listening", "eavesdrop", "మైక్రోఫోన్", "microphone"]),
+    Beat("accused", "Accused, arrested, fraud, someone pulling the strings",
+         ["text_behind_subject_accused", "pro_cutout_stage", "crimson_puppeteer_noir", "kinetic_text_wall_cutout"], ["popout"],
+         words=["accused", "నిందితు", "arrest", "అరెస్ట్", "fraud", "ఫ్రాడ్", "మోసం", "scam", "స్కామ్", "కంట్రోల్ చేస్త", "manipulat"]),
+    Beat("surveillance", "CCTV, tracking, face recognition",
+         ["cctv_target_hud", "pro_cutout_stage", "ui_kinetic_phone"], ["window", "fullbleed"],
+         words=["cctv", "సీసీటీవీ", "surveillance", "నిఘా", "face recognition", "ఫేస్ రికగ్నిషన్", "tracking", "ట్రాక్ చేస్త",
+                "spy", "గూఢచార"]),
+    Beat("roadmap", "Phases, roadmap, numbered steps of a plan",
+         ["ui_dark_phase_roadmap", "vox_cream_state_figures", "pro_node_flow", "me_07_spring_stack"], ["cards"],
+         words=["phase", "ఫేజ్", "దశలో", "roadmap", "రోడ్‌మ్యాప్", "step 1", "first step", "మొదటి అడుగు", "next step"]),
+    Beat("hierarchy", "Who owns or controls whom",
+         ["vox_org_tree", "vox_concentric_hierarchy", "pro_node_flow"], ["cards"],
+         words=["parent company", "subsidiary", "owns", "సొంతం", "ఆధీనంలో", "hierarchy", "who controls", "under its control"]),
+    Beat("engineering", "What's inside, how it's built",
+         ["tech_blueprint_cutaway", "fs_inside_out", "me_13_perspective_shift", "pro_cutout_stage"], ["popout", "fullbleed"],
+         words=["inside it", "లోపల ఏముంది", "cutaway", "blueprint", "బ్లూప్రింట్", "ఇంజిన్", "engine", "how it's built",
+                "ఎలా తయారు", "components", "పార్ట్స్"]),
+    Beat("launch", "A product launch / new feature / release",
+         ["pro_studio_white", "me_12_image_reveal", "me_03_card_workspace", "pastel_bento_showcase", "pro_cutout_stage"],
+         ["popout", "window"], strict=False,
+         words=["launch", "లాంచ్", "release", "రిలీజ్", "unveil", "new feature", "కొత్త ఫీచర్", "ఫీచర్", "కొత్త ఫోన్", "new phone"]),
+    Beat("tools", "A set of tools / integrations",
+         ["me_08_magnetic_dock", "pro_app_flow", "pro_cards"], ["cards"], strict=False,
+         words=["tools", "టూల్స్", "integration", "ఇంటిగ్రేషన్", "plugins", "ప్లగిన్"]),
+    Beat("look_at_this", "Look at this detail in the picture",
+         ["pro_callout", "pro_marker_spotlight", "vx_label_callout", "me_14_glass_focus", "pro_cutout_stage"], ["window", "fullbleed"],
+         words=["look at", "ఇక్కడ చూడండి", "ఇది చూడండి", "చూడండి ఇక్కడ", "గమనించండి", "notice", "zoom in"]),
+    Beat("cinema", "Movies, box office, heroes",
+         ["cinema_boxoffice_marquee", "pro_cutout_stage", "editorial_magazine_cover", "pro_footage_story"], ["popout", "fullbleed"],
+         strict=False, words=["movie", "సినిమా", "box office", "బాక్సాఫీస్", "collection", "కలెక్షన్", "tollywood", "టాలీవుడ్",
+                              "హాలీవుడ్", "hollywood", "director", "డైరెక్టర్", "హీరో"]),
+    Beat("music", "Songs, music, singers",
+         ["music_vinyl_player", "pro_cutout_stage"], ["popout", "fullbleed"], strict=False,
+         words=["song", "పాట", "music", "మ్యూజిక్", "సంగీత", "singer", "సింగర్", "spotify", "album"]),
+    Beat("sports", "Cricket, matches, athletes",
+         ["sports_versus_clash", "pro_cutout_stage", "pro_versus"], ["versus", "popout", "fullbleed"], strict=False,
+         words=["cricket", "క్రికెట్", "match", "మ్యాచ్", "ipl", "football", "ఫుట్‌బాల్", "olympic", "ఒలింపిక్", "athlete"]),
+    Beat("travel", "Flights, airports, visas, trips",
+         ["travel_boarding_postcard", "pro_map", "map_flyover_3d", "pro_cutout_stage"], ["map", "fullbleed"], strict=False,
+         words=["flight", "ఫ్లైట్", "విమాన", "airport", "ఎయిర్‌పోర్ట్", "visa", "వీసా", "travel", "ట్రావెల్", "trip", "ట్రిప్"]),
+    Beat("comedy", "A funny moment, a meme",
+         ["comedy_reaction_burst", "fs_tall_tale_3d", "pro_cutout_stage"], ["popout", "fullbleed"], strict=False,
+         words=["funny", "ఫన్నీ", "నవ్వు", "comedy", "కామెడీ", "meme", "మీమ్", "lol"]),
+    Beat("war", "War, attacks, missiles, armies",
+         ["vox_geo_battle_map", "pro_cutout_stage", "pro_footage_story", "comic_action_panels", "pro_map"], ["map", "popout", "fullbleed"],
+         strict=False, words=["war", "యుద్ధ", "attack", "దాడి", "missile", "మిస్సైల్", "క్షిపణి", "army", "సైన్య", "ఆర్మీ", "drone strike"]),
+    Beat("history", "Old days, decades ago, history",
+         ["vhs_crt_broadcast", "vox_timeline_scroll", "kaz_photo", "pro_archive_collage", "riso_halftone_collage", "fs_paper_atlas"],
+         ["cards", "fullbleed"], strict=False,
+         words=["ఆ రోజుల్లో", "ఆ కాలంలో", "ఎనభైల", "తొంభైల", "nineties", "eighties", "vintage", "పాత కాలం", "history", "చరిత్ర"]),
+    Beat("chapter", "Chapter / part break (long videos)",
+         ["pro_chapter", "kaz_title", "me_10_elastic_type", "title_sequence_3d", "pro_editorial_serif"], ["fullbleed"], strict=False,
+         words=["chapter", "అధ్యాయం", "part 2", "part 3", "పార్ట్ 2", "పార్ట్ 3"]),
+    Beat("takeaway", "The one-line summary / remember this",
+         ["manim_key_takeaway", "pro_cutout_stage", "vx_kinetic_statement", "kaz_card", "pro_keynote_glow"], ["fullbleed", "popout"],
+         strict=False, words=["simple గా చెప్పాలంటే", "సింపుల్‌గా చెప్పాలంటే", "ఒక్క మాటలో", "in short", "bottom line",
+                              "గుర్తుంచుకోండి", "remember this", "అసలు పాయింట్"]),
+    Beat("pattern_break", "They all look the same, except one",
+         ["vx_grid", "pro_grid_pick", "pro_vox_isotype"], ["cards", "montage"],
+         words=["అన్నీ ఒకేలా", "all look the same", "ఒకే లాగా", "except one", "ఒక్కటి మాత్రం", "one of them"]),
+    Beat("what_to_do", "Steps to survive / what would you do",
+         ["fs_stick_story", "vox_cream_state_figures", "pro_list", "pro_cutout_stage"], ["cards", "fullbleed"], strict=False,
+         words=["what would you do", "ఏం చేయాలి", "ఏం చేయాలంటే", "survive", "బతకాలంటే", "బయటపడాలంటే", "జాగ్రత్తలు", "precautions"]),
+    Beat("science", "Explaining a science / maths idea",
+         ["chalkboard_sketch", "fs_deep_dive_3d", "flat_vector_orbital", "pro_cutout_stage"], ["popout", "fullbleed"], strict=False,
+         words=["formula", "ఫార్ములా", "equation", "physics", "ఫిజిక్స్", "భౌతిక", "maths", "గణిత", "science", "సైన్స్", "theory", "థియరీ"]),
+    Beat("what_if", "What if / alternate future",
+         ["fs_deep_dive_3d", "sci_multiverse_nexus", "pro_cutout_stage", "pro_mystery"], ["fullbleed", "popout"], strict=False,
+         words=["what if", "ఒకవేళ", "what happens if", "ఏం జరుగుతుంది", "ఏమవుతుంది"]),
+]
+BEAT_ORDER = ["cta", "repeated_word", "security", "ai_chat", "code", "quote", "news", "law", "election", "budget",
+              "sanctions_ban", "deal_summit", "speed_test", "then_now", "pros_cons", "compare", "market_crash", "rank",
+              "growth", "per_person", "distribution", "money", "timeline", "number", "place", "supply_chain", "person",
+              "infra", "space", "dna", "brain", "quantum", "health", "robot", "gaming", "secret", "investigation", "myth",
+              "scam_call", "recording", "scam_payment", "accused", "surveillance", "ai_pipeline", "roadmap", "hierarchy",
+              "engineering", "network", "app_flow", "launch", "tools", "look_at_this", "pattern_break", "what_to_do",
+              "science", "what_if", "question", "reveal", "takeaway", "list",
+              "cinema", "music", "sports", "travel", "comedy", "war", "history", "chapter", "story"]
+
+EXTRA_FALLBACKS = {'cta': ['me_16_particle_logo'], 'launch': ['me_01_button_player'], 'engineering': ['cinematic_blueprint'], 'space': ['flat_vector_orbital', 'cinematic_night'], 'history': ['vox_parchment_explainer'], 'election': ['pol_ideology_compass'], 'repeated_word': ['kinetic_text_wall_cutout', 'vox_fast_flash'], 'ai_chat': ['me_02_search_results'], 'code': ['sci_cyberpunk_glitch', 'sci_amber_mainframe'], 'quote': ['quote_card', 'doc_dark_news_quote_inset', 'vx_paper_cards'], 'news': ['editorial_headline', 'me_11_text_layout', 'doc_dark_news_quote_inset', 'vox_red_circle_news', 'doc_web_footage_card', 'pol_breaking_newsroom', 'doc_torn_paper_scroll_reveal'], 'speed_test': ['chart_before_after'], 'then_now': ['vx_before_after', 'split_wipe_slider', 'vhs_crt_broadcast'], 'compare': ['vox_split_lock_vs_bars', 'split_compare', 'iman_icon_vs_grid', 'vox_comparison_matrix', 'vox_clay_platform_ratio', 'me_04_tabs_panels'], 'growth': ['me_06_dashboard_zoom', 'me_05_chart_morph', 'vox_data_chart', 'manim_bar_chart', 'chart_counter'], 'money': ['iso_money_flow', 'doc_redhead_money_collage', 'cinematic_ledger'], 'number': ['pro_stat', 'kinetic_text_wall_cutout', 'vx_counter', 'chart_counter', 'metric_counter'], 'place': ['map_flyover_3d', 'tool_threejs_globe', 'doc_territory_glow_map', 'vox_geo_battle_map', 'pol_state_constituency_map', 'fs_paper_atlas'], 'timeline': ['vox_timeline_scroll', 'manim_timeline', 'vhs_crt_broadcast'], 'person': ['pro_cutout', 'editorial_magazine_cover', 'vox_grid_portrait', 'vox_color_band', 'vox_sticker_collage', 'iman_3d_stage'], 'infra': ['tech_blueprint_cutaway', 'tool_threejs_globe'], 'gaming': ['arcade_gaming_hud'], 'secret': ['doc_classified_dossier', 'cinematic_wall'], 'myth': ['vx_kinetic_statement'], 'scam_call': ['wiretap_audio_wave', 'ui_kinetic_phone'], 'ai_pipeline': ['manim_network_flow', 'me_15_flowing_paths', 'me_13_perspective_shift', 'blue_hub_verified_nodes', 'iman_glass_network'], 'network': ['blue_hub_verified_nodes', 'manim_network_flow', 'sci_neural_synapse'], 'app_flow': ['me_03_card_workspace', 'me_02_search_results', 'pastel_bento_showcase', 'ui_kinetic_phone'], 'question': ['pro_callout', 'vx_label_callout', 'kaz_question'], 'reveal': ['pro_kinetic', 'me_09_masked_type', 'pro_glitch', 'pro_vox', 'macro_portal_match_cut', 'me_12_image_reveal', 'swiss_kinetic_stamp', 'kinetic_text_wall_cutout'], 'list': ['pro_list', 'vx_paper_cards', 'me_07_spring_stack', 'card_deck_3d', 'iman_orbit_pills'], 'story': ['pro_vox', 'ffmpeg_photo_pan', 'ffmpeg_raw_clip', 'cinematic_wall', 'cinematic_studio', 'vox_collage', 'riso_halftone_collage', 'parallax_showcase', 'doc_torn_paper_scroll_reveal']}
+_by_id = {b.id: b for b in BEATS + NEW_BEATS}
+assert set(BEAT_ORDER) == set(_by_id), set(_by_id) ^ set(BEAT_ORDER)
+BEATS = [_by_id[i] for i in BEAT_ORDER]  # the order is the priority: first matching beat wins
+for _b in BEATS:
+    _b.styles += [x for x in EXTRA_FALLBACKS.get(_b.id, []) if x not in _b.styles]
+# Every style has a fixed number: S001 ... in CATALOGUE order (append only, never reorder or remove)
+NUM: dict[str, str] = {sid: f"S{k + 1:03d}" for k, sid in enumerate(CATALOGUE)}
+BY_NUM: dict[str, str] = {v: k for k, v in NUM.items()}
+
+
+def label(style_id: str) -> str:
+    """'S027 pro_map'"""
+    return f"{NUM.get(style_id, 'S???')} {style_id}"
+
+
 MV_STYLE = {s.mv: s.id for s in CATALOGUE.values() if s.mv}
+CATALOGUE_MV_KEYS = set(MV_STYLE)
 for _b in BEATS:  # what make_video builds for a beat is always an accepted fallback of that beat
     _b.styles += [MV_STYLE[k] for k in _b.mv if MV_STYLE[k] not in _b.styles]
 BEAT_BY_ID = {b.id: b for b in BEATS}
 
 MAP_STYLES = {"pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "cinematic_map"}
 HOOK_NUMBER = ["pro_cutout_stage", "pro_stat_slam", "pro_stat_card", "pro_number_stack", "pro_cold_open", "pro_hook"]
+HOOK_FALLBACKS = ["pro_hook", "pro_vox", "me_12_image_reveal", "hook_title", "kinetic_text_wall_cutout", "cinematic_studio",
+                  "cinematic_wall", "kaz_photo"]
 HOOK_ANY = [s.id for s in CATALOGUE.values() if s.hook]
 
 # make_video data each style needs from the plan (or the line) before it can be picked automatically
@@ -439,7 +758,7 @@ def classify(line: str, index: int = 1, n: int = 3, seen_places: set[str] | None
         first = HOOK_NUMBER if (beat in ("number", "money", "rank", "growth") or "number" in also) else []
         own_hook = b.strict and CATALOGUE[b.styles[0]].hook  # e.g. a supercut or AI-chat opening keeps its style
         lead = first or ([] if own_hook else ["pro_cutout_stage", "pro_cold_open", "pro_footage_story"])
-        styles = [s for s in dict.fromkeys(lead + styles + ["pro_hook"])
+        styles = [s for s in dict.fromkeys(lead + styles + HOOK_FALLBACKS)
                   if CATALOGUE.get(s) and CATALOGUE[s].hook]
         mv = [m for m in dict.fromkeys((["stat"] if first else []) + mv + ["popout", "fullbleed"])
               if m in ("stat", "popout", "fullbleed", "montage", "window")]
@@ -553,12 +872,13 @@ def pick_make_video_styles(script: str, plan: dict[str, Any], pinned: set[int] |
                 ranked += c.mv if bid == c.beat else BEAT_BY_ID[bid].mv
             options = [m for m in dict.fromkeys(ranked) if ok(m)]
             missing = [f"{m} needs {MV_NEEDS[m]}" for m in dict.fromkeys(ranked) if not ok(m) and m in MV_NEEDS]
-            if run.count("popout") >= 2:  # make_video keeps pop-outs for the 2 strongest moments
-                options = [m for m in options if m != "popout"]
+            if run.count("popout") >= 2 and [m for m in options if m != "popout"]:  # pop-outs: 2 strongest moments,
+                options = [m for m in options if m != "popout"]                      # unless nothing else fits the beat
             if len(run) >= 3 and len(set(run[-3:])) == 1:  # never the same style 4 times in a row
                 options = [m for m in options if m != run[-1]] or options
-            if c.beat == "story" and not c.hook or (planned == "mystery" and (i + 1) in later_same):
-                chosen, why = planned, "no beat: planner's choice kept"
+            topic = not BEAT_BY_ID[c.beat].strict  # story and topic beats: make_video can't build their best style
+            if (topic and not c.hook and planned in CATALOGUE_MV_KEYS) or (planned == "mystery" and (i + 1) in later_same):
+                chosen, why = planned, ("no beat" if c.beat == "story" else f"{c.beat} is a topic beat") + ": planner's choice kept"
                 if planned == "mystery":
                     why = "open loop with a payoff later"
             elif options:
@@ -601,6 +921,7 @@ def shot_findings(shots: list[dict[str, Any]], long_form: bool = False) -> list[
     seen: set[str] = set()
     for i, sh in enumerate(shots):
         sid, style, line = str(sh.get("id", i + 1)), str(sh.get("style", "")), str(sh.get("line", ""))
+        style = BY_NUM.get(style.split()[0].upper(), style) if style[:1] in "Ss" and style[1:4].isdigit() else style  # "S027" works too
         st = CATALOGUE.get(style)
         c = classify(line, i, n, seen)
         if style in MAP_STYLES:
@@ -617,7 +938,7 @@ def shot_findings(shots: list[dict[str, Any]], long_form: bool = False) -> list[
             continue
         if st is None:
             F.append(err("style_map", f"{sid}: style '{style}' is not in the style map (scripts/style_map.py CATALOGUE). "
-                                      f"Best for this {c.beat} line: {c.styles[0]}"))
+                                      f"Best for this {c.beat} line: {label(c.styles[0])}"))
             continue
         if i == 0 and not long_form and not st.hook:
             F.append(err("style_map", f"{sid}: '{style}' cannot open a Short (frame 1 must be a bright, complete hook). "
@@ -626,8 +947,8 @@ def shot_findings(shots: list[dict[str, Any]], long_form: bool = False) -> list[
         allowed = list(c.styles) + [x for bid in c.also for x in BEAT_BY_ID[bid].styles]  # a line can do two things
         if style not in allowed:
             why = f" ({', '.join(c.signals[:3])})" if c.signals else ""
-            msg = (f"{sid}: '{line[:50]}' is a {c.beat} line{why}; best style {c.styles[0]}, "
-                   f"fallbacks {', '.join(c.styles[1:4])}; got {style}")
+            msg = (f"{sid}: '{line[:50]}' is a {c.beat} line{why}; best style {label(c.styles[0])}, "
+                   f"fallbacks {', '.join(label(x) for x in c.styles[1:4])}; got {label(style)}")
             if b.strict or i == 0:
                 F.append(err("style_map", msg))
             elif st.photo:  # plain story line: any photo / cut-out style is fine
@@ -663,12 +984,17 @@ def markdown_tables() -> str:
             "|---|---|---|---|---|---|"]
     for b in BEATS:
         spot = ", ".join(w.strip() for w in b.words[:6]) + (" + regex" if b.regex else "")
-        rows.append(f"| `{b.id}` | {b.label}. {spot or 'anything else'} | `{b.styles[0]}` | "
-                    f"{', '.join(f'`{s}`' for s in b.styles[1:])} | {', '.join(b.mv)} | {'yes' if b.strict else 'warn'} |")
-    cat = ["| Style | Look | Code / skill | Real photos | Can open | make_video key |", "|---|---|---|---|---|---|"]
+        rows.append(f"| `{b.id}` | {b.label}. {spot or 'anything else'} | **{NUM[b.styles[0]]}** `{b.styles[0]}` | "
+                    f"{', '.join(f'{NUM[s]} `{s}`' for s in b.styles[1:])} | {', '.join(b.mv)} | {'yes' if b.strict else 'warn'} |")
+    used: dict[str, list[str]] = {}
+    for b in BEATS:
+        for k, sid in enumerate(b.styles):
+            used.setdefault(sid, []).append(b.id if k else f"**{b.id}**")
+    cat = ["| No. | Style | Look | Code / skill | Real photos | Can open | Used for (bold = best) |", "|---|---|---|---|---|---|---|"]
     for s in CATALOGUE.values():
-        cat.append(f"| `{s.id}` | {s.looks} | {s.where} | {'yes' if s.photo else 'no (<=20 %)'} | "
-                   f"{'yes' if s.hook else ''} | {s.mv or ''} |")
+        kind = "no (<=20 %)" if not s.photo else "yes"
+        cat.append(f"| {NUM[s.id]} | `{s.id}`{' (imported, fallback only)' if s.legacy else ''} | {s.looks} | {s.where} | {kind} | "
+                   f"{'yes' if s.hook else ''} | {', '.join(used.get(s.id, [])) or 'hook only'} |")
     return "\n".join(rows) + "\n\n" + "\n".join(cat) + "\n"
 
 
@@ -700,7 +1026,7 @@ def main() -> int:
         lines = [s.strip() for s in re.split(r"(?<=[.!?।])\s+|\n+", text) if s.strip()]
         for i, ln in enumerate(lines):
             c = classify(ln, i, len(lines))
-            print(f"{i + 1:>2}. [{c.beat:<13}] best {c.styles[0]:<20} then {', '.join(c.styles[1:3]):<40} | {ln[:60]}")
+            print(f"{i + 1:>2}. [{c.beat:<13}] best {label(c.styles[0]):<26} then {', '.join(label(x) for x in c.styles[1:3]):<52} | {ln[:60]}")
         return 0
     if a.shots:
         shots = json.loads(Path(a.shots).read_text(encoding="utf-8"))

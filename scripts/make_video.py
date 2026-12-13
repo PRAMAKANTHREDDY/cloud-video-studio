@@ -659,7 +659,7 @@ def build_storyboard(name: str, script: str, plan: dict[str, Any], voice_style: 
     for i, sc in enumerate(split_long(script, fix_anchors(script, raw))):
         if str(sc.get("style", "")).lower() == "popout":
             popouts += 1
-            if popouts > 2:  # keep it special (and light on the laptop)
+            if popouts > 2 and sc.get("_beat") in (None, "story"):  # keep it special; the style map may need more
                 sc["style"] = "fullbleed"
         try:
             ref = int(sc.get("sameAs") or 0)
