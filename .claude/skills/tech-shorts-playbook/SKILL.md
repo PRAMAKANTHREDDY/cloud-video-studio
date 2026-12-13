@@ -17,6 +17,7 @@ Reference build: the Jeep AI Short ("this format or style is stunning"). Templat
 3. Then why, twist, and a comment question that loops back to frame 1.
 
 ## Storyboard
+- **Pick every shot's style from the style map** (`docs/STYLE_MAP.md`): run `python3 scripts/style_map.py --script <script.txt>` and use each line's best style (fallbacks only when the best can't be built). List the shots in `delivery.json` `"shots"`; the final gate fails a shot that is not its beat's best style or a listed fallback. The editing guide's shot table names the style per shot from the same map.
 1. Scene 0: the payoff in big words, **bright background** (luma >= 0.3), already moving, no fade-in, no `fade`/`fadeblack`/`iris` in the first 3 s.
 2. On-screen text in **English or Tenglish only**. No Telugu script in `props` (validator R17).
 3. Captions: `"captions": { "enabled": true, "mode": "keywords", "fontPx": 92, "keywords": [{ "text": "10 LAKH satellites", "key": "10 LAKH", "anchor": "<spoken Telugu word>" }] }`. 2-3 words a page, key word yellow.

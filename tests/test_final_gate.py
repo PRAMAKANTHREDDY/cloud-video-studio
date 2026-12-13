@@ -366,7 +366,9 @@ class EndToEnd(Tmp):
              "script": {"file": "script.txt", "facts": "facts.txt", "payoff_keywords": ["AI"]},
              "publish": {"file": "td.txt", "keywords": ["AI Singularity", "Elon Musk", "Sam Altman"]},
              "maps": [{"file": "india.json", "overlays": [[78.4, 17.4]]}],
-             "images": [{"file": "jeep.png", "full": "jeep_full.png", "kind": "object", "shots": ["s01"]}]}
+             "images": [{"file": "jeep.png", "full": "jeep_full.png", "kind": "object", "shots": ["s01"]}],
+             "shots": [{"id": "s01", "line": "AI ఒక పాత జీప్ కంప్యూటర్‌ని హ్యాక్ చేసింది.", "style": "pro_cutout_stage"},
+                       {"id": "s02", "line": "కాలిఫోర్నియాలో ఒకతను తన జీప్‌ని ఫిక్స్ చేయలేకపోయాడు.", "style": "pro_map"}]}
         (d / "delivery.json").write_text(json.dumps(m), encoding="utf-8")
         return m
 
@@ -379,6 +381,18 @@ class EndToEnd(Tmp):
         (self.d / "delivery.json").write_text(json.dumps(m), encoding="utf-8")
         F, _ = final_gate.run(self.d / "delivery.json")
         self.assertTrue(errors(F, "voice_speed") and errors(F, "music"))
+
+    def test_shots_required_and_style_checked(self):  # "if it is part of the script then that style should be used"
+        m = self.build()
+        del m["shots"]
+        (self.d / "delivery.json").write_text(json.dumps(m), encoding="utf-8")
+        F, _ = final_gate.run(self.d / "delivery.json")
+        self.assertTrue(errors(F, "style_map"))
+        m = self.build()
+        m["shots"][1]["style"] = "pro_fullbleed"  # a place line without a map
+        (self.d / "delivery.json").write_text(json.dumps(m), encoding="utf-8")
+        F, _ = final_gate.run(self.d / "delivery.json")
+        self.assertTrue(errors(F, "style_map"))
 
     def test_override_needs_users_words(self):
         m = self.build()

@@ -8,6 +8,7 @@ This repository renders multi-engine videos **100% in GitHub Actions** using **c
 - The gate fails: India maps without J&K / Ladakh / Aksai Chin (or anything drawn over them), incomplete or repeated cut-outs, voice slower than **1.15x** or with gaps, more than one TTS take on a Short, music missing or outside 10-22 dB under the voice, sound on most cuts or more than one alarm, baby-talk scripts, clock-time trivia, unsourced numbers, a weak line 1, dark / glitch / plain frames, and a title file without `TITLE`, `DESCRIPTION` **and `TAGS`**.
 - Voice: Gemini Charon only, through `scripts/tts_robust.py` (hard timeout, key and model rotation). Never Edge-TTS.
 - Framework fixes go to `main`, never only a video branch.
+- **Style map (`docs/STYLE_MAP.md`, `scripts/style_map.py`):** every script line gets the studio's best style for its beat (number, place, quote, news, A vs B, ranking, AI chat, code, twist, ending ...). `make_video.py` sets it automatically and stops before rendering if a shot breaks it; the final gate fails a `delivery.json` without `"shots"` (`[{id, line, style}]`) or with a shot that is not its beat's best style or a listed fallback. One-off builds (cinematic-film, kaz-documentary-2, editing guides) pick styles from the same table and list their shots.
 - CI `.github/workflows/gates.yml` runs the gate tests and the India map scan on every push.
 
 ## 00. Channel rules (read first — `docs/TECH_SHORTS_PLAYBOOK.md`, skill `tech-shorts-playbook`)

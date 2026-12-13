@@ -18,6 +18,8 @@ Checks (each one is a mistake that reached Ramakanth more than once, see docs/FI
   script_*      full sentences (no baby talk), no clock-time trivia, payoff in line 1, every number sourced
   hook / glitch / plain_frames   bright first frame, no black / fade frames, no broken or plain slides
   publish       one title, one description, hashtags AND tags (check_publish_text.py)
+  style_map     every shot uses its line's best style or a listed fallback (scripts/style_map.py,
+                docs/STYLE_MAP.md); shot 1 is a hook style; illustrated styles <= 20 %, never two in a row
 
 delivery.json (paths relative to the file):
 {
@@ -29,6 +31,7 @@ delivery.json (paths relative to the file):
   "sfx": {"cues": [{"t": 0.0, "name": "hit"}, {"t": 24.0, "name": "riser"}]},
   "script": {"file": "script.txt", "facts": "facts.txt", "payoff_keywords": ["AI", "hack"], "allow": []},
   "publish": {"file": "title_and_description.txt", "keywords": ["Claude Code", "Jeep Cherokee"]},
+  "shots": "shots.json",                                     # [{id, line, style, durationSec}] in order (make_video writes it)
   "maps": [{"file": "map_india.json", "overlays": [[78.4, 17.4]]}],
   "images": [{"file": "cutouts/jeep_side.png", "full": "cutouts/jeep_side_full.png",  # rembg output on the photo canvas
               "kind": "object", "shots": ["s01"], "loop_end": false}],
@@ -50,6 +53,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate import Finding, err, info, warn  # noqa: E402
 from gate import audio, images, india_map, script_lint  # noqa: E402
+import style_map  # noqa: E402
 import check_publish_text  # noqa: E402
 
 
@@ -113,6 +117,15 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
     else:
         errors, warnings = check_publish_text.check(P(pub["file"]), pub.get("keywords", []))
         F += [err("publish", e) for e in errors] + [warn("publish", w) for w in warnings]
+
+    shots = m.get("shots")
+    if isinstance(shots, str):
+        sp = P(shots)
+        shots = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else None
+        if shots is None:
+            F.append(err("style_map", f"shots file not found: {m.get('shots')}"))
+    if shots is not None or "shots" not in m:
+        F += style_map.shot_findings(shots or [], long_form=long_form)
 
     for entry in m.get("maps", []):
         F += india_map.check_map_entry(entry, base)

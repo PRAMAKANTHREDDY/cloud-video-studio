@@ -16,6 +16,7 @@ python scripts/make_video.py scripts_in/ai_scam.txt
 | Step | What the studio does |
 | :--- | :--- |
 | Plan | Gemini reads the script and plans the edit: scene cuts on your exact words, a style per scene (cards, window, versus, full-screen, stat card, phone, payment, share), short Telangana-Telugu stickers, and what each scene should show. |
+| Style map | `scripts/style_map.py` checks each scene's line and sets the best style for it (numbers -> stat, places -> map with real outlines, A vs B -> versus, ranking -> rank, twist -> pop-out, ending -> share). A plain story line keeps the plan's style. See `docs/STYLE_MAP.md`; the report is `videos/<name>/style_map.json`. |
 | Media | Real pictures and footage: Wikimedia / Openverse photos, Pexels / Pixabay / Wikimedia / Archive footage, and short news clips from YouTube for real events (max 4 s, muted, credited, under your narration). Every item has backups. |
 | Safety | Every download is checked: no subtitles / tickers / title text baked in, right country and subject (Gemini looks at each picture), nothing cropped. Bad media is skipped, never cropped to hide it. |
 | Voice | Gemini TTS, voice Charon, Telangana urban style. Captions are timed from your script. |

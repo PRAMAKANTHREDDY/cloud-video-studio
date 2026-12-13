@@ -40,6 +40,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_media import subject_names  # noqa: E402
+import style_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
@@ -145,6 +146,11 @@ Rules:
     and the reveal scene uses mood "reveal".
   * Last scene: the comment question or share line of the script as the sticker, and reuse the hook's media type/query so the
     loop back to the opening feels seamless.
+- Style map: after you answer, scripts/style_map.py sets each scene's style to the studio's best style for what its line
+  does (number -> stat, place -> map, A vs B -> versus/slider, ranking -> rank, running total -> ticker, AI chat / code ->
+  typed, list -> montage, twist -> popout, ending -> share). So ALWAYS fill the data that style needs, even if you picked
+  another style: "stat" for every number, "map" for every place, 2 media for every comparison, 3-5 media for every list,
+  "ticker" for running totals, "rank" for rankings, "text" for quotes / prompts / code.
 """
 
 
@@ -468,6 +474,8 @@ def apply_media_list(plan: dict[str, Any], entries: list[dict[str, Any]]) -> int
         for k in EDIT_SCENE_KEYS:
             if k in ed:
                 sc[k] = ed[k]
+        if "style" in ed:
+            sc["_pinStyle"] = True  # chosen by hand: the style map keeps it
         sc["_edit"] = {k: ed[k] for k in ("motion", "transition", "fx", "startSec") if k in ed}
     return pinned
 
@@ -734,6 +742,18 @@ def main() -> int:
     if ml:
         log(f"media list {ml}: hand-picked media pinned on {apply_media_list(plan, load_media_list(ml))} scene(s)")
 
+    # STYLE MAP (docs/STYLE_MAP.md): every scene gets the best style for its beat that we can build
+    pinned = {i for i, x in enumerate(plan.get("scenes") or []) if isinstance(x, dict) and x.get("_pinStyle")}
+    smap = style_map.pick_make_video_styles(script, plan, pinned)
+    (vdir / "style_map.json").write_text(json.dumps(smap, ensure_ascii=False, indent=2), encoding="utf-8")
+    changed = [r for r in smap if r.get("chosen") != r.get("planned")]
+    log(f"style map: {len(changed)}/{len(smap)} scene style(s) changed to the best for their line (videos/{name}/style_map.json)")
+    for r in changed:
+        log(f"  s{r['scene']:02d} {r['beat']}: {r['planned']} -> {r['chosen']}  ({r['line'][:40]})")
+    for r in smap:
+        for miss in r.get("missing") or []:
+            log(f"  s{r['scene']:02d} {r['beat']}: best style not buildable, {miss} (add it to plan.json and re-run with --plan)")
+
     sb = build_storyboard(name, script, plan, args.voice_style)
     for k, v in load_media_list_meta(ml).items():  # e.g. voiceSource "file" + voiceover, sound
         sb["meta"][k] = {**sb["meta"][k], **v} if isinstance(v, dict) and isinstance(sb["meta"].get(k), dict) else v
@@ -754,6 +774,30 @@ def main() -> int:
                 last["props"]["media"] = first_media
     sb_path = vdir / "storyboard.json"
     sb_path.write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # shots.json: line + style per shot, for delivery.json "shots" (the final gate checks the style map on it)
+    # a planned scene's line spans its anchor to the next planned anchor; the extra shots split_long adds
+    # inside a long scene are marked "continues" (same beat, a second picture)
+    pscenes = [x for x in plan.get("scenes") or [] if isinstance(x, dict)]
+    plan_line = {norm(str(x.get("anchorText", ""))): ln for x, ln in zip(pscenes, style_map.scene_lines(script, pscenes))}
+    pin_anchors = {norm(str(x.get("anchorText", ""))) for x in pscenes if x.get("_pinStyle")}
+    shots = []
+    for s, ln in zip(sb["scenes"], style_map.scene_lines(script, sb["scenes"])):
+        a = norm(str(s.get("anchorText", "")))
+        sh: dict[str, Any] = {"id": s["id"], "line": plan_line.get(a, ln), "style": s["type"], "durationSec": s.get("durationSec")}
+        if a not in plan_line and shots:
+            sh["continues"] = shots[-1]["id"]
+        if a in pin_anchors:
+            sh["pinned"] = "style set by hand in the media list"
+        shots.append(sh)
+    (vdir / "shots.json").write_text(json.dumps(shots, ensure_ascii=False, indent=2), encoding="utf-8")
+    style_errors = [f for f in style_map.shot_findings(json.loads((vdir / "shots.json").read_text(encoding="utf-8")))
+                    if f.level == "ERROR"]
+    for f in style_errors:
+        log(str(f))
+    if style_errors:  # fail now, not after a 40-minute render (the final gate runs the same check)
+        sys.exit(f"Style map: {len(style_errors)} shot(s) don't use the best style for their line (see above). Add the missing "
+                 f"data (stat / map / 2 media ...) to videos/{name}/plan.json and re-run with --plan videos/{name}/plan.json, "
+                 f"or pin a style by hand in a media list.")
     log(f"storyboard: {sb_path.relative_to(ROOT)} ({len(sb['scenes'])} scenes, {len(sb['meta']['media'])} media requests)")
 
     val = subprocess.run(["node", "scripts/validate_storyboard.mjs", str(sb_path)], cwd=ROOT)
