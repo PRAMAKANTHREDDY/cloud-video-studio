@@ -90,6 +90,41 @@ for li, sid, (typ, props), beat, pal, share in S:
     if beat: sc["beat"] = True
     if pal: sc["sfxPalette"] = pal
     scenes.append(sc); t += d
+
+# ---- v2 (14 Dec): new studio styles (best style per line from style_map) + FX pack on every shot ----
+NEW = {
+ "s07_tia": ("pro_text_portal", {"word": "TIA", "sub": "mini-stroke confirmed", "image": I + "M3.jpg", "bg": "#F5F2EB"}),
+ "s09_onein3": ("pro_cutout_stage", {"bg": {"colors": ["#1B140F", "#2A1C14"], "image": I + "A4.jpg", "spot": "#FF6A3D"},
+     "texts": [{"text": "1 in 3", "x": 0.5, "y": 0.34, "size": 330, "color": "#FFD2B0", "in": "slam", "at": 0.1, "order": 30},
+               {"text": "UNTREATED MINI-STROKE", "x": 0.5, "y": 0.18, "size": 60, "color": "#FFFFFF", "box": RED, "in": "rise", "at": 0.0, "order": 30},
+               {"text": "major stroke within a year", "x": 0.5, "y": 0.74, "size": 64, "color": INK, "box": "#FFFFFF", "in": "rise", "at": 0.8, "order": 30},
+               {"text": "CDC", "x": 0.5, "y": 0.80, "size": 44, "color": "#FFFFFF", "box": INK, "in": "rise", "at": 1.2, "order": 30}],
+     "shakeAt": [0.15]}),
+}
+FX = {
+ "s00_hook": {"lightSweep": True},
+ "s00b_realchat": {"inTransition": "zoom_in_cut", "filter": "halation"},
+ "s01_chat": {"inTransition": "whip_left", "filter": "dof_focus"},
+ "s02_scramble": {"inTransition": "rgb_glitch", "filter": "halation"},
+ "s03_noticed": {"inTransition": "film_flash"},
+ "s04_warning": {"inTransition": "zoom_in_cut"},
+ "s05_speech": {"inTransition": "whip_up", "filter": "cinema_teal_orange"},
+ "s06_hospital": {"inTransition": "whip_left", "filter": "cinema_teal_orange", "lightSweep": True},
+ "s07_tia": {"inTransition": "film_flash"},
+ "s08_first": {"inTransition": "whip_up", "lightSweep": True},
+ "s08b_unrelated": {"inTransition": "whip_right"},
+ "s09_onein3": {"inTransition": "zoom_in_cut", "lightSweep": True},
+ "s10_notdoctor": {"inTransition": "whip_left", "filter": "cinema_teal_orange"},
+ "s11_question": {"inTransition": "zoom_out_cut"},
+ "s12_comment": {"inTransition": "film_flash"},
+}
+for sc in scenes:
+    if sc["id"] in NEW:
+        sc["type"], sc["props"] = NEW[sc["id"]][0], copy.deepcopy(NEW[sc["id"]][1])
+    sc["props"].update(FX.get(sc["id"], {}))
+for sc in scenes:
+    if sc["id"] == "s00_hook":
+        lay = sc["props"]["layers"][0]; lay.update({"holo": True, "circuits": ORANGE, "circuitCount": 10})
 meta = {
  "title": "ChatGPT caught his stroke", "language": "te", "width": 1080, "height": 1920, "fps": 30,
  "theme": {"background": "#120E0B", "surface": "#1B140F", "accent": ORANGE, "accentSecondary": RED, "textPrimary": "#FFFFFF", "textMuted": "#E9DED3", "filmGrain": False},

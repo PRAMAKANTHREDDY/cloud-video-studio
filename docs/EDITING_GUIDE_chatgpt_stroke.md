@@ -47,3 +47,13 @@ Third-party photos, voice and music stay local (git-ignored): `assets/images/cha
 Chat photos: Shaare Zedek (via JFeed, news use). Wikimedia Commons: Mustang Joe (CC0), Raimond Spekking (CC BY-SA 4.0),
 Peter Placzek (CC0), Nizzan Cohen (CC BY 4.0), Lizadeborah03 (CC BY-SA 4.0), Wellcome Collection (CC BY 4.0), PikiWiki Israel (PD),
 Wikimedia user (CC BY-SA 3.0, Hadassah ER sign), Ilan Ossendryver (CC BY 4.0), Hanay (CC BY-SA 3.0), Edeh Sophia (CC0), Dennis Cortés (CC0).
+
+## v2 changes (after user feedback)
+
+- Subscribe pill now reads "Uncovered Telugu" (FootageStory `subscribe.channel`, default "Uncovered Telugu").
+- Hook laptop cut-out: `holo`, orange circuits (10) and a `lightSweep`.
+- s07_tia: `pro_text_portal` ("TIA" portal into the MRI photo M3).
+- s09_onein3: `pro_cutout_stage` over the A4 ambulance photo, big "1 in 3" slam, CDC source.
+- FxPack per shot (`inTransition` / `filter` / `lightSweep`): see `FX` in `tools/chatgpt_stroke/make_storyboard.py`.
+- Do not use `slice_wipe`, `card_flip_3d` or `paper_rip` on full-frame shots: each left a one-frame black flash at the cut. Use whips / zoom cuts / film_flash.
+- Frame check: `signalstats` YAVG scan of every frame; nothing under 45 in v2.

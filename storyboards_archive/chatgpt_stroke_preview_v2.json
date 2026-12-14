@@ -1,0 +1,768 @@
+{
+ "meta": {
+  "title": "ChatGPT caught his stroke",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#120E0B",
+   "surface": "#1B140F",
+   "accent": "#E8622C",
+   "accentSecondary": "#FF3B30",
+   "textPrimary": "#FFFFFF",
+   "textMuted": "#E9DED3",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "ChatGPT spotted a man's stroke during a computer-help chat, before he knew"
+  },
+  "publish": {
+   "keywords": [
+    "ChatGPT",
+    "AI",
+    "stroke",
+    "OpenAI",
+    "Shaare Zedek"
+   ]
+  },
+  "media": [],
+  "voiceSource": "file",
+  "voiceover": "assets/voice/chatgpt_stroke_charon.wav",
+  "voiceTrimSilence": false,
+  "voiceSpeed": 1.0,
+  "captions": {
+   "enabled": false
+  },
+  "sound": {
+   "music": "assets/music/stroke_bed.mp3",
+   "musicDb": -1,
+   "sfx": true,
+   "palette": "pleasant",
+   "cutSfx": "beats"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s00_hook",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 2.751,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#FFF6EF",
+      "#FFD9C7"
+     ],
+     "image": "assets/images/chatgpt_stroke/J2.jpg",
+     "spot": "#FFFFFF"
+    },
+    "layers": [
+     {
+      "image": "assets/images/chatgpt_stroke/L4_cut.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.3,
+      "z": 0.1,
+      "in": "none",
+      "glow": "#E8622C",
+      "order": 20,
+      "keys": [
+       {
+        "t": 0,
+        "s": 1.0
+       },
+       {
+        "t": 2.6,
+        "s": 1.07
+       }
+      ],
+      "holo": true,
+      "circuits": "#E8622C",
+      "circuitCount": 10
+     }
+    ],
+    "texts": [
+     {
+      "text": "STROKE",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 300,
+      "color": "#FF3B30",
+      "order": 10,
+      "in": "none"
+     },
+     {
+      "text": "CHATGPT CAUGHT HIS STROKE",
+      "x": 0.5,
+      "y": 0.72,
+      "size": 80,
+      "color": "#FFFFFF",
+      "box": "#1B140F",
+      "in": "none",
+      "order": 30
+     },
+     {
+      "text": "before he knew",
+      "x": 0.5,
+      "y": 0.79,
+      "size": 64,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 0.5,
+      "order": 30
+     }
+    ],
+    "title": "CHATGPT CAUGHT HIS STROKE",
+    "flashAt": [
+     0.05
+    ],
+    "lightSweep": true
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "intense"
+  },
+  {
+   "id": "s00b_realchat",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 2.539,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#1B140F",
+      "#2A1C14"
+     ],
+     "image": "assets/images/chatgpt_stroke/C1.jpg",
+     "spot": "#10A37F"
+    },
+    "texts": [
+     {
+      "text": "REAL CHAT",
+      "x": 0.5,
+      "y": 0.2,
+      "size": 120,
+      "color": "#FFFFFF",
+      "box": "#10A37F",
+      "in": "slam",
+      "at": 0.05,
+      "order": 30
+     },
+     {
+      "text": "about his computer",
+      "x": 0.5,
+      "y": 0.8,
+      "size": 66,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 0.3,
+      "order": 30
+     }
+    ],
+    "inTransition": "zoom_in_cut",
+    "filter": "halation"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s01_chat",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 3.52,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#F4F1EC",
+      "#E4DED6"
+     ],
+     "image": "assets/images/chatgpt_stroke/K3.jpg",
+     "spot": "#FFFFFF"
+    },
+    "texts": [
+     {
+      "text": "60 yrs · Jerusalem",
+      "x": 0.5,
+      "y": 0.22,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#1B140F",
+      "in": "rise",
+      "at": 0.05,
+      "order": 30
+     },
+     {
+      "text": "my PC keeps freezing, help?",
+      "x": 0.6,
+      "y": 0.42,
+      "size": 60,
+      "color": "#FFFFFF",
+      "box": "#2F6FEB",
+      "in": "type",
+      "at": 0.25,
+      "order": 30
+     },
+     {
+      "text": "Sure! Let's fix it.",
+      "x": 0.4,
+      "y": 0.52,
+      "size": 60,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 1.9,
+      "order": 30
+     }
+    ],
+    "inTransition": "whip_left",
+    "filter": "dof_focus"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s02_scramble",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 3.81,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/chatgpt_stroke/C2.jpg",
+     "focusX": 50,
+     "darken": 0.42,
+     "push": 1.1
+    },
+    "tags": [
+     {
+      "text": "letters swapped",
+      "x": 0.5,
+      "y": 0.18,
+      "at": 0.9,
+      "bg": "#FF3B30",
+      "color": "#FFFFFF"
+     }
+    ],
+    "caption": {
+     "serif": "his messages",
+     "sans": "started scrambling",
+     "at": 0.05
+    },
+    "footCredit": "Chat photos: Shaare Zedek",
+    "series": "AI DID WHAT? #2",
+    "inTransition": "rgb_glitch",
+    "filter": "halation"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s03_noticed",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.58,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/chatgpt_stroke/C3.jpg",
+     "focusX": 50,
+     "darken": 0.42,
+     "push": 1.12
+    },
+    "caption": {
+     "serif": "but ChatGPT",
+     "sans": "noticed instantly",
+     "at": 0.05
+    },
+    "leak": "in",
+    "leakColors": [
+     "#FF6A3D",
+     "#FF2E63"
+    ],
+    "footCredit": "Chat photos: Shaare Zedek",
+    "series": "AI DID WHAT? #2",
+    "inTransition": "film_flash"
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "pleasant"
+  },
+  {
+   "id": "s04_warning",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 4.68,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#1B140F",
+      "#3A1410"
+     ],
+     "image": "assets/images/chatgpt_stroke/C4.jpg",
+     "spot": "#FF3B30"
+    },
+    "texts": [
+     {
+      "text": "“I'm concerned that",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 70,
+      "color": "#FFFFFF",
+      "box": "#10A37F",
+      "in": "type",
+      "at": 0.1,
+      "order": 30
+     },
+     {
+      "text": "what you're saying",
+      "x": 0.5,
+      "y": 0.36,
+      "size": 70,
+      "color": "#FFFFFF",
+      "box": "#10A37F",
+      "in": "type",
+      "at": 0.7,
+      "order": 30
+     },
+     {
+      "text": "isn't coherent”",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 70,
+      "color": "#FFFFFF",
+      "box": "#10A37F",
+      "in": "type",
+      "at": 1.3,
+      "order": 30
+     },
+     {
+      "text": "CALL EMERGENCY NOW",
+      "x": 0.5,
+      "y": 0.58,
+      "size": 104,
+      "color": "#FFFFFF",
+      "box": "#FF3B30",
+      "in": "slam",
+      "at": 2.4,
+      "order": 30
+     },
+     {
+      "text": "ChatGPT, as reported",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 40,
+      "color": "#FFFFFF",
+      "in": "rise",
+      "at": 2.8,
+      "order": 30
+     }
+    ],
+    "shakeAt": [
+     2.4
+    ],
+    "inTransition": "zoom_in_cut"
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "alarm"
+  },
+  {
+   "id": "s05_speech",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 3.46,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/chatgpt_stroke/P1.jpg",
+     "focusX": 50,
+     "push": 1.06,
+     "darken": 0.1
+    },
+    "caption": {
+     "serif": "then his speech",
+     "sans": "failed too",
+     "at": 0.05
+    },
+    "subscribe": {
+     "at": 0.6,
+     "dur": 2.3
+    },
+    "footCredit": "Photo: Dennis Cortés, CC0",
+    "series": "AI DID WHAT? #2",
+    "inTransition": "whip_up",
+    "filter": "cinema_teal_orange"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s06_hospital",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 1.65,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/chatgpt_stroke/H1.jpg",
+     "focusX": 45,
+     "push": 1.08
+    },
+    "tags": [
+     {
+      "text": "Shaare Zedek · Jerusalem",
+      "x": 0.5,
+      "y": 0.58,
+      "at": 0.15
+     }
+    ],
+    "caption": {
+     "serif": "straight to",
+     "sans": "the hospital",
+     "at": 0.05
+    },
+    "footCredit": "Photo: Nizzan Cohen, CC BY 4.0",
+    "series": "AI DID WHAT? #2",
+    "inTransition": "whip_left",
+    "filter": "cinema_teal_orange",
+    "lightSweep": true
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s07_tia",
+   "engine": "remotion",
+   "type": "pro_text_portal",
+   "durationSec": 2.38,
+   "transition": "cut",
+   "props": {
+    "word": "TIA",
+    "sub": "mini-stroke confirmed",
+    "image": "assets/images/chatgpt_stroke/M3.jpg",
+    "bg": "#F5F2EB",
+    "inTransition": "film_flash"
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "intense"
+  },
+  {
+   "id": "s08_first",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 3.06,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#FFF6EF",
+      "#F3E3D6"
+     ],
+     "image": "assets/images/chatgpt_stroke/G5.jpg",
+     "spot": "#FFFFFF",
+     "dots": true
+    },
+    "layers": [
+     {
+      "image": "assets/images/chatgpt_stroke/B3_cut.png",
+      "x": 0.5,
+      "y": 0.47,
+      "h": 0.3,
+      "z": 0.1,
+      "in": "zoom",
+      "at": 0.1,
+      "order": 20,
+      "rings": "#10A37F",
+      "keys": [
+       {
+        "t": 0.2,
+        "s": 1.0
+       },
+       {
+        "t": 3.0,
+        "s": 1.08
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "FIRST",
+      "x": 0.5,
+      "y": 0.27,
+      "size": 330,
+      "color": "#E8622C",
+      "order": 10,
+      "in": "slam",
+      "at": 0.0
+     },
+     {
+      "text": "first known case",
+      "x": 0.5,
+      "y": 0.7,
+      "size": 78,
+      "color": "#FFFFFF",
+      "box": "#1B140F",
+      "in": "rise",
+      "at": 0.4,
+      "order": 30
+     },
+     {
+      "text": "say Shaare Zedek doctors",
+      "x": 0.5,
+      "y": 0.77,
+      "size": 52,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 1.2,
+      "order": 30
+     }
+    ],
+    "inTransition": "whip_up",
+    "lightSweep": true
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s08b_unrelated",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 3.06,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#1B140F",
+      "#2A1C14"
+     ],
+     "image": "assets/images/chatgpt_stroke/E3.jpg",
+     "spot": "#E8622C"
+    },
+    "texts": [
+     {
+      "text": "ON ITS OWN",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 150,
+      "color": "#FFFFFF",
+      "box": "#E8622C",
+      "in": "slam",
+      "at": 0.05,
+      "order": 30
+     },
+     {
+      "text": "in a chat about a PC",
+      "x": 0.5,
+      "y": 0.78,
+      "size": 66,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 0.4,
+      "order": 30
+     }
+    ],
+    "inTransition": "whip_right"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s09_onein3",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 4.25,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#1B140F",
+      "#2A1C14"
+     ],
+     "image": "assets/images/chatgpt_stroke/A4.jpg",
+     "spot": "#FF6A3D"
+    },
+    "texts": [
+     {
+      "text": "1 in 3",
+      "x": 0.5,
+      "y": 0.34,
+      "size": 330,
+      "color": "#FFD2B0",
+      "in": "slam",
+      "at": 0.1,
+      "order": 30
+     },
+     {
+      "text": "UNTREATED MINI-STROKE",
+      "x": 0.5,
+      "y": 0.18,
+      "size": 60,
+      "color": "#FFFFFF",
+      "box": "#FF3B30",
+      "in": "rise",
+      "at": 0.0,
+      "order": 30
+     },
+     {
+      "text": "major stroke within a year",
+      "x": 0.5,
+      "y": 0.74,
+      "size": 64,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 0.8,
+      "order": 30
+     },
+     {
+      "text": "CDC",
+      "x": 0.5,
+      "y": 0.8,
+      "size": 44,
+      "color": "#FFFFFF",
+      "box": "#1B140F",
+      "in": "rise",
+      "at": 1.2,
+      "order": 30
+     }
+    ],
+    "shakeAt": [
+     0.15
+    ],
+    "inTransition": "zoom_in_cut",
+    "lightSweep": true
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "intense"
+  },
+  {
+   "id": "s10_notdoctor",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 3.14,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/chatgpt_stroke/E2.jpg",
+     "focusX": 55,
+     "push": 1.06,
+     "darken": 0.1
+    },
+    "stamps": [
+     {
+      "text": "NOT A DOCTOR",
+      "x": 0.5,
+      "y": 0.42,
+      "at": 0.6,
+      "size": 110,
+      "color": "#FF3B30"
+     }
+    ],
+    "caption": {
+     "serif": "but remember",
+     "sans": "AI is not a doctor",
+     "at": 0.05
+    },
+    "footCredit": "Photo: Hanay, CC BY-SA 3.0",
+    "series": "AI DID WHAT? #2",
+    "inTransition": "whip_left",
+    "filter": "cinema_teal_orange"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s11_question",
+   "engine": "remotion",
+   "type": "pro_footage_story",
+   "durationSec": 2.66,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "image": "assets/images/chatgpt_stroke/B1.jpg",
+     "focusX": 50,
+     "push": 1.1
+    },
+    "caption": {
+     "serif": "could AI",
+     "sans": "save your life?",
+     "at": 0.05
+    },
+    "footCredit": "Photo: Edeh Sophia, CC0",
+    "series": "AI DID WHAT? #2",
+    "inTransition": "zoom_out_cut"
+   },
+   "mood": "neutral"
+  },
+  {
+   "id": "s12_comment",
+   "engine": "remotion",
+   "type": "pro_cutout_stage",
+   "durationSec": 1.7,
+   "transition": "cut",
+   "props": {
+    "bg": {
+     "colors": [
+      "#FFF6EF",
+      "#FFD9C7"
+     ],
+     "image": "assets/images/chatgpt_stroke/J2.jpg",
+     "spot": "#FFFFFF"
+    },
+    "layers": [
+     {
+      "image": "assets/images/chatgpt_stroke/L4_cut.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.3,
+      "z": 0.1,
+      "in": "none",
+      "order": 20,
+      "glow": "#E8622C"
+     }
+    ],
+    "texts": [
+     {
+      "text": "STROKE",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 300,
+      "color": "#FF3B30",
+      "order": 10,
+      "in": "none"
+     },
+     {
+      "text": "LIFESAVER or RISK?",
+      "x": 0.5,
+      "y": 0.72,
+      "size": 84,
+      "color": "#FFFFFF",
+      "box": "#1B140F",
+      "in": "rise",
+      "at": 0.05,
+      "order": 30
+     },
+     {
+      "text": "comment below",
+      "x": 0.5,
+      "y": 0.79,
+      "size": 60,
+      "color": "#1B140F",
+      "box": "#FFFFFF",
+      "in": "rise",
+      "at": 0.25,
+      "order": 30
+     }
+    ],
+    "inTransition": "film_flash"
+   },
+   "mood": "reveal",
+   "beat": true,
+   "sfxPalette": "pleasant"
+  }
+ ]
+}
