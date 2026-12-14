@@ -1,0 +1,96 @@
+{
+ "groups": [
+  {
+   "name": "real_chat",
+   "items": [
+    {
+     "id": "C1",
+     "label": "A.'s ChatGPT chat (Shaare Zedek)",
+     "url": "https://images.jfeed.com/cdn-cgi/image/format=auto,fit=contain,width=900,quality=80/2026/12/09/04180830-f3b5-11f1-9ad7-cb4e0c41ba59__h1600_w900.jpeg",
+     "source": "https://www.jfeed.com/tech/chatgpt-stroke-signs-computer-chat-shaare-zedek",
+     "license": "Photo: Shaare Zedek (news use)",
+     "fit": "pad"
+    },
+    {
+     "id": "C2",
+     "label": "A.'s ChatGPT chat (Shaare Zedek)",
+     "url": "https://images.jfeed.com/cdn-cgi/image/format=auto,fit=contain,width=900,quality=80/2026/12/09/04176bf0-f3b5-11f1-aec5-d31f7fbcf414__h1600_w900.jpeg",
+     "source": "https://www.jfeed.com/tech/chatgpt-stroke-signs-computer-chat-shaare-zedek",
+     "license": "Photo: Shaare Zedek (news use)",
+     "fit": "pad"
+    },
+    {
+     "id": "C3",
+     "label": "A.'s ChatGPT chat (Shaare Zedek)",
+     "url": "https://images.jfeed.com/cdn-cgi/image/format=auto,fit=contain,width=900,quality=80/2026/12/09/04185650-f3b5-11f1-aec5-d31f7fbcf414__h1600_w900.jpeg",
+     "source": "https://www.jfeed.com/tech/chatgpt-stroke-signs-computer-chat-shaare-zedek",
+     "license": "Photo: Shaare Zedek (news use)",
+     "fit": "pad"
+    },
+    {
+     "id": "C4",
+     "label": "A.'s ChatGPT chat (Shaare Zedek)",
+     "url": "https://images.jfeed.com/cdn-cgi/image/format=auto,fit=contain,width=900,quality=80/2026/12/09/041c26e0-f3b5-11f1-9ad7-cb4e0c41ba59__h1600_w900.jpeg",
+     "source": "https://www.jfeed.com/tech/chatgpt-stroke-signs-computer-chat-shaare-zedek",
+     "license": "Photo: Shaare Zedek (news use)",
+     "fit": "pad"
+    }
+   ]
+  },
+  {
+   "name": "hospital",
+   "items": [
+    {
+     "id": "H",
+     "query": "Shaare Zedek Medical Center",
+     "count": 5
+    },
+    {
+     "id": "A",
+     "query": "Magen David Adom ambulance",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "objects",
+   "items": [
+    {
+     "id": "L",
+     "query": "laptop computer white background",
+     "count": 4
+    },
+    {
+     "id": "B",
+     "query": "human brain model",
+     "count": 3
+    },
+    {
+     "id": "K",
+     "query": "computer keyboard typing hands",
+     "count": 3
+    },
+    {
+     "id": "P",
+     "query": "smartphone in hand",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "items": [
+    {
+     "id": "J",
+     "query": "Jerusalem skyline panorama",
+     "count": 3
+    },
+    {
+     "id": "M",
+     "query": "MRI scanner hospital",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}
