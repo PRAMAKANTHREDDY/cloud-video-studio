@@ -23,7 +23,7 @@ import { num, objs, ProTemplateProps, str } from "./shared";
  *  lines[]: { pts: [[x,y],...], at, dur?, color? }    // glowing wires drawn on
  *  terminal?: { title?, lines: string[], at?, y? }    // clean terminal card that types
  *  hex?: { at, x, y }                                 // a stream of hex bytes flowing right
- *  subscribe?: { at, dur? }                           // on-screen subscribe animation (no voice)
+ *  subscribe?: { at, dur?, channel? ("Uncovered Telugu") }                           // on-screen subscribe animation (no voice)
  *  footCredit?: string                                // small bottom-right footage credit (not "credit": the router draws that one top-left)
  *  series?: string                                    // small top-left series tag
  *  leak?: "in" | "out" | "both"; leakColors?: [a, b]  // warm light-leak wash at the cut (beats only)
@@ -390,8 +390,8 @@ const Subscribe: React.FC<{ t: Record<string, unknown> }> = ({ t }) => {
   return (
     <div style={{ position: "absolute", left: "50%", top: `${0.20 * 100}%`, transform: `translate(-50%, -50%) translateY(${(-1 + inn) * 160 * L.u - out * 160 * L.u}px) scale(1.3)`, opacity: 1 - out }}>
       <div style={{ display: "flex", alignItems: "center", gap: 22 * L.u, background: "#FFFFFF", borderRadius: h, padding: `0 ${18 * L.u}px 0 ${18 * L.u}px`, height: h, boxShadow: `0 ${16 * L.u}px ${48 * L.u}px rgba(0,0,0,0.35)`, transform: `scale(${tap})` }}>
-        <div style={{ width: 76 * L.u, height: 76 * L.u, borderRadius: 99, background: "linear-gradient(135deg,#FF9F6B,#E8622C)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 50 * L.u, color: "#fff" }}>t</div>
-        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 38 * L.u, color: "#1B140F", whiteSpace: "nowrap" }}>Telugu Tech</div>
+        <div style={{ width: 76 * L.u, height: 76 * L.u, borderRadius: 99, background: "linear-gradient(135deg,#FF9F6B,#E8622C)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 50 * L.u, color: "#fff" }}>{(typeof t.channel === "string" && t.channel ? t.channel : "Uncovered Telugu").charAt(0).toLowerCase()}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 38 * L.u, color: "#1B140F", whiteSpace: "nowrap" }}>{typeof t.channel === "string" && t.channel ? t.channel : "Uncovered Telugu"}</div>
         <div style={{ background: done ? "#ECE7E1" : "#E5312B", color: done ? "#1B140F" : "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 34 * L.u, borderRadius: 60 * L.u, padding: `${16 * L.u}px ${30 * L.u}px`, whiteSpace: "nowrap" }}>
           {done ? "Subscribed ✓" : "Subscribe"}
         </div>
