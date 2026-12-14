@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "name": "round2",
+   "items": [
+    {
+     "id": "A",
+     "query": "Magen David Adom ambulance Mercedes Sprinter",
+     "count": 6
+    },
+    {
+     "id": "P",
+     "query": "smartphone front view isolated white background",
+     "count": 5
+    },
+    {
+     "id": "S",
+     "query": "stethoscope isolated",
+     "count": 3
+    },
+    {
+     "id": "E",
+     "query": "emergency department hospital Israel",
+     "count": 4
+    },
+    {
+     "id": "G",
+     "query": "Shaare Zedek",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
