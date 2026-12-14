@@ -739,6 +739,8 @@ def main() -> int:
     ap.add_argument("--series", default="", help='e.g. "Part 3": small tag on the first scene')
     ap.add_argument("--improve", action="store_true", help="only write a stronger draft of your script (same facts) to videos/<name>/script_suggested.txt")
     ap.add_argument("--no-publish-kit", action="store_true")
+    ap.add_argument("--preview", action="store_true", help="half-size preview + the full final gate on it (QA_PREVIEW.json); "
+                    "the final is the same command without --preview, and only re-renders at full size")
     args = ap.parse_args()
 
     os.chdir(ROOT)
@@ -848,9 +850,32 @@ def main() -> int:
         return 0
 
     out_dir = f"out/{name}"
-    rc = subprocess.run([PY, "scripts/render_local.py", "--storyboard", str(sb_path.relative_to(ROOT)), "--out-dir", out_dir], cwd=ROOT).returncode
+    rcmd = [PY, "scripts/render_local.py", "--storyboard", str(sb_path.relative_to(ROOT)), "--out-dir", out_dir]
+    rc = subprocess.run(rcmd + (["--preview"] if args.preview else []), cwd=ROOT).returncode
     if rc != 0:
         return rc
+    if args.preview:
+        prev = ROOT / out_dir / "preview_video_vertical.mp4"
+        dst = vdir / f"{name}_preview.mp4"
+        shutil.copy2(prev, dst)
+        for extra in ("credits.txt", "contact_sheet_preview.jpg", "qa_report_preview.json"):
+            if (ROOT / out_dir / extra).exists():
+                shutil.copy2(ROOT / out_dir / extra, vdir / extra)
+        if not args.no_publish_kit and os.environ.get("GEMINI_API_KEY") and not (vdir / "title_and_description.txt").exists():
+            credits = (vdir / "credits.txt").read_text(encoding="utf-8") if (vdir / "credits.txt").exists() else ""
+            write_title_and_description(vdir, script, credits, sb_path)
+        delivery = vdir / "delivery.json"
+        if not delivery.exists():
+            log(f"preview: videos/{name}/{name}_preview.mp4. Write videos/{name}/delivery.json now and run "
+                f"python3 scripts/final_gate.py videos/{name}/delivery.json --preview {dst.relative_to(ROOT)} before showing it")
+            return 3
+        gate_rc = subprocess.run([PY, "scripts/final_gate.py", str(delivery), "--preview", str(dst)], cwd=ROOT).returncode
+        if gate_rc != 0:
+            log(f"PREVIEW GATE FAILED: see videos/{name}/QA_PREVIEW.json. Fix before showing the preview.")
+            return gate_rc
+        log(f"preview ready: videos/{name}/{name}_preview.mp4 passed every gate check (QA_PREVIEW.json). "
+            "Wait for 'go', then run the same command without --preview for the full-size final.")
+        return 0
     final = ROOT / out_dir / "final_video_vertical.mp4"
     if final.exists():
         shutil.copy2(final, vdir / f"{name}.mp4")
