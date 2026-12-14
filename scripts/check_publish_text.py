@@ -36,6 +36,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gate import monetization  # noqa: E402
+
 SHARE_PROMPT = "Send this to a friend in tech"
 TITLE_SUFFIX = "Telugu Tech"
 REQUIRED_TAGS = ("#TeluguTech", "#Tech", "#Shorts")
@@ -221,9 +224,13 @@ def check(path: Path, keywords: list[str]) -> tuple[list[str], list[str]]:
     lines = path.read_text(encoding="utf-8").splitlines()
     title, desc = split_sections(lines, errors)
     if title or desc:
+        tags = split_tags(lines)
         check_title(title, keywords, errors, warnings)
         check_description(desc, keywords, errors, warnings)
-        check_tags(split_tags(lines), keywords, errors)
+        check_tags(tags, keywords, errors)
+        m_err, m_warn = monetization.check_publish_lines(title, desc, tags)
+        errors.extend(m_err)
+        warnings.extend(m_warn)
     return errors, warnings
 
 

@@ -42,7 +42,8 @@ Reference build: the Jeep AI Short ("this format or style is stunning"). Templat
 ## Checks
 - **Final gate:** `python3 scripts/final_gate.py videos/<name>/delivery.json` must pass (QA_PASS.json) before anything is called final. Voice 1.15x, one take, no gaps; music 10-22 dB under the voice; `TAGS` section in the title file. See `docs/FINAL_GATE.md`.
 - `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>` passes (exit 0) before delivery.
-- `node scripts/validate_storyboard.mjs`: no R17 / R18 / R19 errors.
+- `python scripts/monetization_check.py videos/<name>/storyboard.json --checklist` passes (exit 0), and you **MUST** include the generated **YouTube Studio Settings Checklist** (`videos/<name>/yt_studio_checklist.md`, see `CLAUDE.md`) in your delivery / publish reply so Ramakanth sees every YT Studio toggle (`Altered content: Yes/No`, `Made for Kids: No`, `Category: Science & Technology`, `Video & Title language: Telugu`, `Monetization Self-Cert`, `Tags`, `Pinned comment`).
+- `node scripts/validate_storyboard.mjs`: no R17 / R18 / R19 / R20 / R21 errors.
 - After the render: `scripts/qa_video.py` has no `hook` error (bright frame 1, no black / fade frame in 0-3 s, every frame checked) no `glitch` error (no single broken frame anywhere) and no `sound` error (`out/_sound/sound_cues.json`: one alarm max, not a sound on every cut).
 - Look at frame 0 at full size before sending anything.
 - Reference: `python3 tools/demos/tech_hook_sound_demo.py --out out/demo` renders an 11 s "after" that passes QA and a SpaceX-style "before" that fails it.

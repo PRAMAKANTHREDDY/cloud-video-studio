@@ -40,6 +40,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_media import subject_names  # noqa: E402
+from gate import monetization  # noqa: E402
 import style_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -314,16 +315,18 @@ def write_title_and_description(vdir: Path, script: str, credits: str, sb_path: 
     return False
 
 
-def write_publish_kit(vdir: Path, script: str, credits: str) -> None:
-    """Fact check with sources, cover text, pinned comment, hook check (title + description: write_title_and_description)."""
+def write_publish_kit(vdir: Path, script: str, credits: str, sb: dict[str, Any] | None = None) -> None:
+    """Fact check with sources, cover text, pinned comment, hook check + mandatory YT Studio checklist."""
+    checklist_md = monetization.yt_studio_checklist(sb=sb)
+    (vdir / "yt_studio_checklist.md").write_text(checklist_md, encoding="utf-8")
     try:
         text = gemini_text(PUBLISH_PROMPT.format(script=script), search=True)
-        (vdir / "publish.md").write_text(text, encoding="utf-8")
-        log(f"publish kit: {(vdir / 'publish.md').relative_to(ROOT)} (fact check, titles, description, hashtags)")
+        (vdir / "publish.md").write_text(text.rstrip() + "\n\n" + checklist_md, encoding="utf-8")
+        log(f"publish kit: {(vdir / 'publish.md').relative_to(ROOT)} (fact check, pinned comment + YT Studio checklist)")
         if "⚠️" in text:
             log("FACT CHECK: some claims need a fix. Read publish.md before you upload.")
     except Exception as exc:  # noqa: BLE001
-        log(f"publish kit skipped: {exc}")
+        log(f"publish kit skipped: {exc} (YT Studio checklist still saved to {(vdir / 'yt_studio_checklist.md').relative_to(ROOT)})")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -746,6 +749,12 @@ def main() -> int:
     script = re.sub(r"[ \t]{2,}", " ", script)
     if len(script) < 20:
         sys.exit("The script file is empty or too short.")
+    mon_findings = monetization.check_script_text(script)
+    for mf in mon_findings:
+        log(str(mf))
+    mon_errors = [mf for mf in mon_findings if mf.level == "ERROR"]
+    if mon_errors:
+        sys.exit(f"Monetization check failed ({len(mon_errors)} error(s)): fix advertiser-blocked or policy-violating lines above before building.")
     name = re.sub(r"[^A-Za-z0-9_-]+", "_", args.name or script_path.stem).strip("_").lower() or "video"
     vdir = ROOT / "videos" / name
     vdir.mkdir(parents=True, exist_ok=True)
@@ -831,8 +840,9 @@ def main() -> int:
     val = subprocess.run(["node", "scripts/validate_storyboard.mjs", str(sb_path)], cwd=ROOT)
     if val.returncode != 0:
         sys.exit("The storyboard did not pass validation (see above). Fix videos/<name>/plan.json and re-run with --plan.")
+    (vdir / "yt_studio_checklist.md").write_text(monetization.yt_studio_checklist(sb=sb), encoding="utf-8")
     if not args.no_publish_kit and os.environ.get("GEMINI_API_KEY"):
-        write_publish_kit(vdir, script, "")
+        write_publish_kit(vdir, script, "", sb=sb)
     if args.plan_only:
         log("plan only: look at the storyboard, then run again without --plan-only (add --plan videos/%s/plan.json to keep this plan)" % name)
         return 0

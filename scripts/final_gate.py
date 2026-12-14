@@ -20,6 +20,8 @@ Checks (each one is a mistake that reached Ramakanth more than once, see docs/FI
   publish       one title, one description, hashtags AND tags (check_publish_text.py)
   style_map     every shot uses its line's best style or a listed fallback (scripts/style_map.py,
                 docs/STYLE_MAP.md); shot 1 is a hook style; illustrated styles <= 20 %, never two in a row
+  monetization  Green-$ ad-suitability, reused-content limits, watermark/logo scan, BGM copyright,
+                dangerous-tech policy, and YouTube Altered/Synthetic AI disclosure (gate/monetization.py)
 
 delivery.json (paths relative to the file):
 {
@@ -52,7 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate import Finding, err, info, warn  # noqa: E402
-from gate import audio, images, india_map, script_lint  # noqa: E402
+from gate import audio, images, india_map, monetization, script_lint  # noqa: E402
 import style_map  # noqa: E402
 import check_publish_text  # noqa: E402
 
@@ -138,6 +140,7 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
         elif im.get("kind") in ("person", "object"):
             F += images.cutout_findings(p, im["kind"], P(im.get("full")))
     F += images.repeat_findings(ims, base)
+    F += monetization.delivery_findings(m, base, skip_video=skip_video)
 
     # overrides: only with Ramakanth's own words
     for chk, reason in (m.get("overrides") or {}).items():
@@ -173,7 +176,12 @@ def main() -> int:
         return 1 if errors else 0
     report["video_sha256"] = sha256(video)
     (mp.parent / "QA_PASS.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"\nFINAL GATE PASSED. QA_PASS.json written for {video.name} (sha256 {report['video_sha256'][:12]}).")
+    sb_path = mp.parent / (m.get("storyboard") or "storyboard.json")
+    sb_dict = json.loads(sb_path.read_text(encoding="utf-8")) if sb_path.exists() else None
+    checklist_md = monetization.yt_studio_checklist(sb=sb_dict, manifest=m, findings=F)
+    (mp.parent / "yt_studio_checklist.md").write_text(checklist_md, encoding="utf-8")
+    print(f"\nFINAL GATE PASSED. QA_PASS.json + yt_studio_checklist.md written for {video.name} (sha256 {report['video_sha256'][:12]}).")
+    print("\n" + checklist_md)
     return 0
 
 

@@ -661,6 +661,125 @@ function lintPublish(sb, errors, warnings) {
   if (kws.length > 6) warnings.push(`[R20 publish] ${kws.length} keywords; keep 2-5 (the description's first line has to carry all of them).`);
 }
 
+// R21 monetization & YPP Green-$ guard (mirrors scripts/gate/monetization.py in <5ms)
+const REPOST_URL_RE = /https?:\/\/(?:www\.|m\.|vm\.)?(?:tiktok\.com\/|instagram\.com\/(?:reel|reels)\/|youtube\.com\/shorts\/|facebook\.com\/reel\/|mojapp\.in\/|sharechat\.com\/|douyin\.com\/)/i;
+const THIRD_PARTY_VID_RE = /https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/watch|youtu\.be\/|x\.com\/|twitter\.com\/|reddit\.com\/|vimeo\.com\/|dailymotion\.com\/)/i;
+const WATERMARK_RE = /(?:^|[/\\_\-.])(tiktok|capcut|inshot|kinemaster|filmora|veed[_-]?io|shutterstock|gettyimages|getty[_-]?preview|istock(?:photo)?|pond5|123rf|alamy|depositphotos|storyblocks[_-]?preview|watermarked)(?:[/\\_\-.]|$)/i;
+const RISKY_MUSIC_RE = /(?:^|[/\\_\-.])(spotify|ytmp3|mp3skull|pagalworld|naasongs|sensongs|bollywood|tollywood|kollywood|official[_-]?audio|full[_-]?song|movie[_-]?bgm|ost[_-]?track)(?:[/\\_\-.]|$)/i;
+const SYNTHETIC_RE = /(?:^|[/\\_\-.])(flow[_-]|veo[_-]?[23]?|kling|runway|midjourney|sora|nanobanana|[_-]nb[_-]|synthetic[_-]|ai[_-]?gen)/i;
+const HARD_AD_RE = /\b(fuck(?:ing|ed|er|s)?|motherfuck\w*|shit(?:ty)?|bitch(?:es)?|asshole|bastard|cunt|wtf|stfu|commit\s+suicide|how\s+to\s+kill\s+yourself|how\s+to\s+make\s+a\s+bomb|bomb[\s-]?making|porn(?:hub|ography)?|xxx\s+video|nude\s+leak|sex\s+tape|1xbet|melbet|parimatch|stake\.com|rummy\s+earning\s+app)\b|(?:లవడా|బూతులు|దెంగు|ఆత్మహత్య\s+ఎలా|బాంబు\s+తయారీ\s+ఎలా|బెట్టింగ్\s+యాప్\s+లింక్)/i;
+const DANGEROUS_TECH_RE = /\b(how\s+to\s+hack\s+(?:wifi|instagram|whatsapp|gmail|bank|password|account)|hack\s+any\s+(?:phone|password|account)|ddos\s+attack\s+tutorial|phishing\s+kit|mod\s+apk\s+download|cracked\s+(?:software|apk|version)|keygen\s+download|free\s+netflix\s+(?:account|cookies|hack)|pirated\s+movie\s+download|ibomma\s+link|movierulz\s+link|carding\s+tutorial)\b|(?:పాస్‌?వర్డ్\s+ఎలా\s+హ్యాక్|వైఫై\s+హ్యాక్\s+చేయడం\s+ఎలా|మోడ్\s+ఏపీకే\s+డౌన్‌?లోడ్)/i;
+const EARLY_SENSITIVE_RE = /\b(suicide|murder(?:ed)?|massacre|terrorist|rape|dead\s+bodies|bloodshed|gunshot)\b|(?:ఆత్మహత్య|హత్య|రక్తపాతం|ఉగ్రవాది|రేప్|శవాలు)/i;
+
+function collectStrings(v, out = []) {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => collectStrings(x, out));
+  else if (v && typeof v === "object") Object.values(v).forEach((x) => collectStrings(x, out));
+  return out;
+}
+
+function lintMonetization(sb, errors, warnings) {
+  const meta = sb.meta || {};
+  const fail = meta.legacy ? warnings : errors;
+  const scenes = sb.scenes || [];
+  const vertical = Number(meta.height || 1920) > Number(meta.width || 1080);
+  const maxClip = vertical ? 5.0 : 8.0;
+
+  const bgm = String(meta.bgMusic || "").trim();
+  if (bgm && RISKY_MUSIC_RE.test(bgm) && !meta.musicLicense) {
+    fail.push(`[R21 monetization] meta.bgMusic '${bgm}' looks like commercial / non-royalty-free music. Use royalty-free studio stems or set meta.musicLicense to prevent Content ID demonetization.`);
+  }
+
+  const thirdPartyOuts = new Set();
+  let syntheticDetected = false;
+  (Array.isArray(meta.media) ? meta.media : []).forEach((m, idx) => {
+    if (!m || typeof m !== "object") return;
+    const w = `meta.media[${idx}]`;
+    const url = String(m.url || "").trim();
+    const out = String(m.out || "").trim().replace(/\\/g, "/");
+    const prov = String(m.provider || "").toLowerCase();
+    if (url && REPOST_URL_RE.test(url)) {
+      fail.push(`[R21 monetization] ${w} pulls from a short-form repost URL ('${url.slice(0, 70)}'). TikTok/Reels/Shorts re-uploads trigger YPP Reused Content rejection.`);
+    }
+    for (const [lbl, val] of [["url", url], ["out", out], ["query", String(m.query || "")]]) {
+      const wm = WATERMARK_RE.exec(val);
+      if (wm) fail.push(`[R21 monetization] ${w} ${lbl} references watermarked/competitor source '${wm[1]}'.`);
+    }
+    const isThirdPartyVid = (url && THIRD_PARTY_VID_RE.test(url)) || (m.kind === "video_search" && prov.includes("youtube"));
+    if (isThirdPartyVid) {
+      if (out) thirdPartyOuts.add(out);
+      const fu = m.fairUse;
+      if (!fu || typeof fu !== "object" || !String(fu.purpose || "").trim() || !String(fu.credit || "").trim()) {
+        fail.push(`[R21 monetization] ${w} fetches third-party video without fairUse: { purpose, credit } attribution.`);
+      }
+      if (Number(m.durationSec || 0) > maxClip) {
+        fail.push(`[R21 monetization] ${w} trims ${m.durationSec}s of continuous third-party video (max ${maxClip}s per clip).`);
+      }
+      if (m.keepAudio || m.audio === true) {
+        fail.push(`[R21 monetization] ${w} keeps third-party video audio, risking Content ID claims.`);
+      }
+    }
+    if (SYNTHETIC_RE.test(out)) syntheticDetected = true;
+  });
+
+  const totalDur = scenes.reduce((a, s) => a + (Number(s.durationSec) || 0), 0) || 1;
+  let thirdPartyDur = 0;
+  let placeholderDur = 0;
+
+  scenes.forEach((s, i) => {
+    const dur = Number(s.durationSec) || 0;
+    const props = s.props || {};
+    const strs = collectStrings(props);
+    strs.forEach((st) => {
+      const wm = WATERMARK_RE.exec(st);
+      if (wm) fail.push(`[R21 monetization] scenes[${i}] (${s.id}) uses watermarked/competitor asset '${st.slice(0, 60)}'.`);
+      if (SYNTHETIC_RE.test(st)) syntheticDetected = true;
+      const norm = st.replace(/\\/g, "/");
+      if (thirdPartyOuts.has(norm)) {
+        thirdPartyDur += dur;
+        if (dur > maxClip) fail.push(`[R21 monetization] scenes[${i}] (${s.id}) holds third-party clip '${norm}' for ${dur}s (max ${maxClip}s).`);
+      }
+    });
+    if (props.keepClipAudio || (props.clipVolume != null && props.clipVolume !== 0 && props.clipVolume !== false)) {
+      fail.push(`[R21 monetization] scenes[${i}] (${s.id}) unmutes raw clip audio.`);
+    }
+    if (strs.some((st) => st.includes("bg_dark.png")) && strs.filter((st) => /\.[a-z0-9]{2,4}$/i.test(st)).length <= 1) {
+      placeholderDur += dur;
+    }
+    const visText = Object.entries(props)
+      .filter(([k]) => !["media", "bg", "image", "video", "cutout", "alts", "anchorText"].includes(k))
+      .flatMap(([, v]) => collectStrings(v))
+      .join(" ");
+    const badAd = HARD_AD_RE.exec(visText);
+    if (badAd) fail.push(`[R21 monetization] scenes[${i}] (${s.id}) on-screen text has advertiser-blocked term '${badAd[0]}'.`);
+    const badTech = DANGEROUS_TECH_RE.exec(visText);
+    if (badTech) fail.push(`[R21 monetization] scenes[${i}] (${s.id}) on-screen text has prohibited tech/piracy phrase '${badTech[0]}'.`);
+    if (i === 0) {
+      const sens = EARLY_SENSITIVE_RE.exec(visText);
+      if (sens) warnings.push(`[R21 monetization] scenes[0] hook text uses ad-sensitive word '${sens[0]}' in opening frame (risks Yellow $).`);
+    }
+  });
+
+  if (thirdPartyDur / totalDur > 0.45) {
+    fail.push(`[R21 monetization] Third-party clips cover ${Math.round((thirdPartyDur / totalDur) * 100)}% of video runtime (max 45% before Reused Content demonetization).`);
+  }
+  if (scenes.length >= 4 && placeholderDur / totalDur > 0.5) {
+    fail.push(`[R21 monetization] Placeholder bg_dark.png covers ${Math.round((placeholderDur / totalDur) * 100)}% of video (fails YPP Inauthentic/Mass-Produced review).`);
+  }
+
+  const spoken = String((meta.tts && meta.tts.script) || (meta.captions && meta.captions.script) || "");
+  if (spoken) {
+    const badAd = HARD_AD_RE.exec(spoken);
+    if (badAd) fail.push(`[R21 monetization] Spoken script contains advertiser-blocked term '${badAd[0]}'.`);
+    const badTech = DANGEROUS_TECH_RE.exec(spoken);
+    if (badTech) fail.push(`[R21 monetization] Spoken script contains prohibited tech/piracy phrase '${badTech[0]}'.`);
+  }
+
+  if (syntheticDetected && meta.syntheticDisclosure !== true) {
+    warnings.push("[R21 monetization] Realistic AI media detected without meta.syntheticDisclosure: true. Remember to tick 'Altered content: Yes' in YouTube Studio.");
+  }
+}
+
 // R16 newspaper: headline short enough to stay big, every clipping gets time for its edit beats
 function lintNewspaper(sb, errors, warnings) {
   (sb.scenes || []).forEach((s, i) => {
@@ -923,6 +1042,7 @@ function main() {
     lintVisuals(sb, errors, warnings);
     lintTechRules(sb, errors, warnings);
     lintPublish(sb, errors, warnings);
+    lintMonetization(sb, errors, warnings);
 
     if (errors.length === 0) {
       const counts = sb.scenes.reduce((acc, s) => {

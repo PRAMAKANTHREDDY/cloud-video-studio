@@ -93,4 +93,6 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 - [ ] `meta.publish.keywords` is set (English, primary first). No R20 error.
 - [ ] Title starts with the English keyword, has a short Telugu / Tenglish hook, ends with `| Telugu Tech`, under ~70 characters.
 - [ ] Description line 1 = English keywords and names; last line = 5-7 hashtags with `#TeluguTech #Tech #Shorts`; `Send this to a friend in tech` once; closing question above the hashtags; quotes dated and sourced.
-- [ ] `python scripts/check_publish_text.py <file> --storyboard <storyboard.json>` passes.
+- [ ] `python scripts/check_publish_text.py <file> --storyboard <storyboard.json>` passes (including `[P6 monetization]`).
+- [ ] `python scripts/monetization_check.py <storyboard_or_delivery.json> --checklist` passes with 0 errors (`docs/MONETIZATION_GATE.md`).
+- [ ] **MANDATORY YouTube Studio Settings Checklist shown in your reply** (whenever delivering a video or when asked for YT publish info): explicitly tell the user every YT Studio setting to set for THIS video — Unlisted first until Green `$` check passes, `Made for Kids = No`, `Altered content = YES` (if realistic AI assets like Flow/Veo/Kling/Runway/Nano Banana were used) or `No`, `Monetization = ON` + `Self-Certification = None of the above`, `Category = Science & Technology`, `Video language = Telugu` & `Title/description language = Telugu`, `Tags` pasted in Show More, `Allow video and audio remixing`, and **Pin** the closing Telugu question in comments.

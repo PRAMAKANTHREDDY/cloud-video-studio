@@ -154,9 +154,20 @@ Every final video goes to the project folder together with `title_and_descriptio
 2. **Keywords first:** the storyboard sets `meta.publish.keywords` (English, primary first, e.g. `["AI Singularity", "Elon Musk", "Sam Altman"]`; validator **R20**).
 3. **Title:** starts with `keywords[0]`, then a short Telugu / Tenglish hook, ends with `| Telugu Tech`. Under ~70 characters, no emoji. Example: `AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు | Telugu Tech`.
 4. **Description, in this order:** line 1 = English keywords and names (all of `meta.publish.keywords`); a 2-3 line Telugu / Tenglish summary that matches the script; real dated quotes (`Name (where, date): "quote"`) and source URLs where used; photo credits; `Send this to a friend in tech` (exactly once); the closing comment question; last line = 5-7 hashtags, always `#TeluguTech #Tech #Shorts` plus topic tags (`#AI`, `#ElonMusk`, ...). No emoji at the top, no hashtags elsewhere.
-5. **Check before delivery (fails with exit 1):** `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>`. `scripts/make_video.py` writes the file and runs this check after the render, and returns 1 if it still fails. Never deliver a file that fails it.
+5. **Check before delivery (fails with exit 1):** `python scripts/check_publish_text.py videos/<name>/title_and_description.txt --storyboard <storyboard.json>` and `python scripts/monetization_check.py videos/<name>/storyboard.json --checklist` (see `docs/MONETIZATION_GATE.md`). `scripts/make_video.py` writes the file and runs these checks automatically. Never deliver a file that fails them.
+6. **MANDATORY YouTube Studio Settings Reminder (Both Claude & Antigravity):** Every time you deliver a video OR whenever Ramakanth asks for YT Title / Description / Tags / Upload details, you **MUST** display the video-specific **YouTube Studio Settings Checklist** (generated in `videos/<name>/yt_studio_checklist.md` via `monetization.yt_studio_checklist()`, also documented in `CLAUDE.md`):
+   - **Visibility:** Upload **Unlisted / Scheduled** first -> wait ~10 min for **Copyright: No issues** & **Ad suitability: Green `$`** before setting **Public**.
+   - **Made for Kids:** **No, it's not made for kids** (Age restriction: **No**).
+   - **Altered / Synthetic Content (`Show more`):** Explicitly tell him **`YES (REQUIRED)`** if realistic AI video/images (Flow, Veo, Kling, Runway, Nano Banana, Midjourney) depict real-looking events/places/people, or **`No`** if only real footage/photos, cutouts & motion graphics are used.
+   - **Monetization & Self-Certification:** **ON** -> **`None of the above`** (or specify light news context if `monetization_check.py` flagged a sensitive word); turn **ON** mid-rolls for `>= 8 min` videos.
+   - **Paid Promotion:** **Unchecked** (unless sponsored).
+   - **Category:** **`Science & Technology`**.
+   - **Language (`Show more`):** Video language = **`Telugu`**; Title & description language = **`Telugu`**.
+   - **Tags (`Show more`):** Paste the comma-separated `TAGS` line (`<= 500` chars).
+   - **Shorts Remixing & License:** Standard YouTube License; **`Allow video and audio remixing`** (+ **Related Video** link if paired).
+   - **Comments & Pinned Comment:** Comments **`On`** -> immediately post & **PIN** the closing Telugu question.
 
-Attach the video and the file in the delivery message, and show the one title and description in the message text.
+Attach the video and the file in the delivery message, show the one title, description, and `TAGS`, and always include the **YouTube Studio Settings Checklist** above.
 
 ## Low-Token Production Rules (Fastest, Best Results)
 
