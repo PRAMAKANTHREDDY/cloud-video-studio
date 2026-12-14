@@ -326,7 +326,9 @@ class Beat:
 
 
 NUM_WORDS = ["కోట్ల", "కోటి", "లక్ష", "వేల", "వేలు", "వంద", "శాతం", "పర్సెంట్", "మిలియన్", "బిలియన్", "ట్రిలియన్",
-             "million", "billion", "trillion", "percent", "రెట్లు", "times"]
+             "million", "billion", "trillion", "percent", "రెట్లు", "times",
+             # "one in every N" (ప్రతి ముగ్గురిలో ఒకరికి = 1 in 3)
+             "ఇద్దరిలో", "ముగ్గురిలో", "నలుగురిలో", "ఐదుగురిలో", "పది మందిలో"]
 YEAR_RE = (r"\b(1[89]\d\d|20\d\d)\b|రెండు వేల\s+\S+\s*(లో|నాటి|నుంచి)|నైన్టీన్|నైంటీన్|పంతొమ్మిది వందల"
            r"|ట్వంటీ\s?\S+\s*(లో|నాటి)")
 NUM_RE = r"\d|%|" + "|".join(rf"\b{w}\b" if w.isascii() else w for w in NUM_WORDS)
@@ -511,7 +513,7 @@ BEATS: list[Beat] = [
     Beat("reveal", "Twist / reveal / 'but actually'",
          ["pro_minimal_reel", "pro_minimal_text", "pro_iman_arc_word", "pro_text_portal", "pro_popout", "pro_cutout_stage", "pro_split_reveal", "pro_text_match_cut", "pro_keynote_glow", "pro_footage_story"],
          ["popout", "fullbleed"],
-         words=["ట్విస్ట్", "twist", "అసలు", "నిజానికి", "actually", "షాక్", "shock", "ఊహించని", "కానీ", " but "]),
+         words=["ట్విస్ట్", "twist", "అసలు", "నిజానికి", "actually", "షాక్", "shock", "ఊహించని", "కానీ", " but ", "తేలింది", "turned out"]),
     Beat("list", "Several examples / a list",
          ["pro_minimal_bullets", "pro_glow_chapter", "pro_match_cut", "pro_montage", "pro_cards", "pro_grid_pick", "pro_archive_collage"], ["montage", "cards"],
          words=["మొదటిది", "రెండోది", "మూడోది", "first,", "second,", "ఉదాహరణ", "for example"]),
