@@ -33,7 +33,7 @@ jobs:
           ONLY: ${{ matrix.i }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          TTS_TIMEOUT: "150"
+          TTS_TIMEOUT: "290"
         # tools/tts_segments.py kills hung calls, rotates keys and models, and exits 1 if audio is missing
         run: python3 tools/tts_segments.py "${{ inputs.spec }}"
       - if: always()
