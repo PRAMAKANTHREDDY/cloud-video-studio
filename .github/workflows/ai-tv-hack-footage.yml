@@ -1,0 +1,38 @@
+name: AI TV hack footage (X posts)
+
+on:
+  push:
+    branches: [video/ai-tv-hack]
+    paths:
+      - "media_lists/ai_tv_hack_posts.txt"
+      - ".github/workflows/ai-tv-hack-footage.yml"
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq && pip install --quiet -U yt-dlp
+      - name: Download post text, photos and videos
+        run: |
+          mkdir -p posts
+          while read -r id url; do
+            [ -z "$id" ] && continue
+            path="${url#https://x.com/}"
+            curl -sSL -m 30 "https://api.fxtwitter.com/${path}" -o "posts/${id}.json" || echo "fx failed $id"
+            jq -r '.tweet.media.all[]? | "\(.type) \(.url)"' "posts/${id}.json" 2>/dev/null | nl -w1 -s' ' | while read -r n type murl; do
+              case "$type" in
+                photo) curl -sSL -m 60 "${murl}?name=orig" -o "posts/${id}_${n}.jpg" || curl -sSL -m 60 "$murl" -o "posts/${id}_${n}.jpg";;
+                video|gif) curl -sSL -m 120 "$murl" -o "posts/${id}_${n}.mp4";;
+              esac
+            done
+            ls posts/${id}_*.mp4 >/dev/null 2>&1 || yt-dlp -q --no-warnings -f "bv*+ba/b" -o "posts/${id}_yt.%(ext)s" "$url" || echo "yt-dlp failed $id"
+          done < media_lists/ai_tv_hack_posts.txt
+          ls -la posts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-tv-hack-posts
+          path: posts/
+          retention-days: 7
