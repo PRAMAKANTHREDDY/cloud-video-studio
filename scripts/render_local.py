@@ -12,6 +12,12 @@ Usage (from the repo folder):
     python scripts/render_local.py --threads 2     # a bit faster, a bit more load
     python scripts/render_local.py --fresh-voice   # re-generate the voiceover
     python scripts/render_local.py --only fuxi,cta # re-render just these scenes, then re-stitch
+    python scripts/render_local.py --preview       # half-size preview (same layout, ~3-4x faster render)
+
+Only changed scenes are ever re-rendered (each clip has a fingerprint), so after a tweak just run it
+again; --only is for forcing a scene. Previews keep their own clip folder, so a preview never
+invalidates final clips and vice versa. Before anything is downloaded or rendered,
+scripts/preflight.py flags blocked links (X, Instagram, music sites ...), missing files and tools.
 
 Secrets: put GEMINI_API_KEY=... (and optionally PEXELS_API_KEY / PIXABAY_API_KEY) in a `.env`
 file in the repo folder, or set them as environment variables. Without GEMINI_API_KEY the free
@@ -35,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 PY = sys.executable
 IS_WIN = os.name == "nt"
+PREVIEW_SCALE = 0.5  # 540x960 for a Short: same layout and timing, about a quarter of the pixels
 
 
 def log(msg: str) -> None:
@@ -141,6 +148,8 @@ def main() -> int:
     ap.add_argument("--fresh-media", action="store_true", help="re-download internet media")
     ap.add_argument("--skip-cutouts", action="store_true")
     ap.add_argument("--out-dir", default="out", help="work/output folder (use one per video, e.g. out/scam)")
+    ap.add_argument("--preview", action="store_true", help="half-size preview render -> preview_video_vertical.mp4 (finals: run without it)")
+    ap.add_argument("--skip-preflight", action="store_true")
     args = ap.parse_args()
 
     global OUT
@@ -153,7 +162,13 @@ def main() -> int:
     meta = sb.get("meta", {})
     needs_ytdlp = any(m.get("kind") == "video_url" or "youtube" in str(m.get("provider", "")) for m in meta.get("media", []))
     check_tools(env, needs_ytdlp)
+    off = [k for k, on in (("tts", args.fresh_voice), ("media", args.fresh_media)) if on]
+    if off:  # a fresh take / fresh download must not come back from the shared asset cache
+        env["CVS_CACHE_OFF"] = ",".join(filter(None, [env.get("CVS_CACHE_OFF", "")] + off))
     t0 = time.time()
+    if not args.skip_preflight:
+        log("0/8 Pre-flight (blocked links, missing files / tools) before spending any render time")
+        run([PY, "scripts/preflight.py", str(sb_path)], env)
 
     nm = ROOT / "engines/remotion/node_modules"
     if not all((nm / p).exists() for p in ["@remotion/renderer", "@remotion/bundler", "@remotion/layout-utils", "@fontsource/noto-sans-telugu", "d3-geo", "topojson-client", "world-atlas"]):
@@ -219,10 +234,13 @@ def main() -> int:
         run([PY, "scripts/resolve_outlines.py", "--storyboard", str(resolved), "--credits", str(OUT / "credits.txt")], env, check=False)
 
     log(f"6/8 Render scenes on this computer ({args.threads} thread{'s' if args.threads > 1 else ''}, low priority)")
-    cmd = ["node", "scripts/render_clips_local.mjs", "--storyboard", str(resolved), "--out", str(OUT / "clips"), "--concurrency", str(args.threads)]
+    clips = OUT / ("clips_preview" if args.preview else "clips")
+    cmd = ["node", "scripts/render_clips_local.mjs", "--storyboard", str(resolved), "--out", str(clips), "--concurrency", str(args.threads)]
+    if args.preview:
+        cmd += ["--scale", str(PREVIEW_SCALE)]
     if args.only:
         for sid in args.only.split(","):
-            for f in (OUT / "clips").glob(f"*_{sid}.mp4.hash"):
+            for f in clips.glob(f"*_{sid}.mp4.hash"):
                 f.unlink()
     run(cmd, env)
     other = [s for s in json.loads(resolved.read_text(encoding="utf-8"))["scenes"] if (s.get("engine") or "remotion") == "ffmpeg"]
@@ -234,13 +252,23 @@ def main() -> int:
     burn = bool(((json.loads(resolved.read_text(encoding="utf-8")).get("meta") or {}).get("captions") or {}).get("burn"))
     cap_arg = str(OUT / "captions.ass") if burn else ""
     log("7/8 Stitch: transitions, music + sound effects, loudness" + (", captions" if burn else " (no subtitles)"))
+    stitch_sb = resolved
     final = OUT / "final_video_vertical.mp4"
-    run([PY, "engines/ffmpeg/stitch_final.py", "--storyboard", str(resolved), "--clips-dir", str(OUT / "clips"), "--captions", cap_arg,
-         "--voiceover", str(voice), "--out", str(final), "--contact-sheet", str(OUT / "contact_sheet.jpg")], env)
+    sheet = OUT / "contact_sheet.jpg"
+    if args.preview:  # stitch at the clips' size (no upscale), same timing / audio as the final
+        psb = json.loads(resolved.read_text(encoding="utf-8"))
+        for k in ("width", "height"):
+            psb["meta"][k] = int(round(int(psb["meta"].get(k) or (1080 if k == "width" else 1920)) * PREVIEW_SCALE / 2)) * 2
+        stitch_sb = OUT / "storyboard.preview.json"
+        stitch_sb.write_text(json.dumps(psb, ensure_ascii=False, indent=2), encoding="utf-8")
+        final = OUT / "preview_video_vertical.mp4"
+        sheet = OUT / "contact_sheet_preview.jpg"
+    run([PY, "engines/ffmpeg/stitch_final.py", "--storyboard", str(stitch_sb), "--clips-dir", str(clips), "--captions", cap_arg,
+         "--voiceover", str(voice), "--out", str(final), "--contact-sheet", str(sheet)], env)
 
     log("8/8 Quality check")
-    run([PY, "scripts/qa_video.py", "--video", str(final), "--storyboard", str(resolved), "--captions", cap_arg,
-         "--report", str(OUT / "qa_report.json")], env, check=False)
+    run([PY, "scripts/qa_video.py", "--video", str(final), "--storyboard", str(stitch_sb), "--captions", cap_arg,
+         "--report", str(OUT / ("qa_report_preview.json" if args.preview else "qa_report.json"))], env, check=False)
 
     print(f"\nDone in {(time.time() - t0) / 60:.1f} min -> {final}\nPaste out/credits.txt into the YouTube description.")
     return 0

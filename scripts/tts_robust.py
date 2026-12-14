@@ -75,11 +75,33 @@ def _child(synth_path: str, text: str, cfg: dict, out_dir: str, key: str, result
                                                  "tb": traceback.format_exc()[-800:]}))
 
 
+DEFAULT_SYNTH = "generate_voice_and_captions:synthesize_gemini_tts"
+
+
 def synth_robust(text: str, cfg: dict, out_dir: Path, timeout: float = 150.0,
-                 synth: str = "generate_voice_and_captions:synthesize_gemini_tts",
+                 synth: str = DEFAULT_SYNTH,
                  keys: list[str] | None = None, models: list[str] | None = None,
                  rounds: int = 2, log: Callable[[str], None] = print) -> list[Path]:
     """Try every key x model with a hard kill timeout. Returns the audio parts or raises TTSFailed."""
+    # shared cache across videos (scripts/asset_cache.py): same text + same voice settings = reuse that take.
+    # Only for the real Gemini synth; --fresh-voice sets CVS_CACHE_OFF=tts.
+    import shutil
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import asset_cache
+    use_cache = synth == DEFAULT_SYNTH
+    ck = asset_cache.key("tts", text, {k: v for k, v in cfg.items() if "key" not in k.lower()})
+    hit = asset_cache.get("tts", ck) if use_cache else None
+    if hit:
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        parts = []
+        for f in hit[0]:
+            dst = out_dir / f.name
+            shutil.copy2(f, dst)
+            parts.append(dst)
+        log(f"TTS reused from the asset cache ({len(parts)} part(s)); use --fresh-voice for a new take")
+        return parts
     keys = keys if keys is not None else api_keys()
     if not keys:
         raise TTSFailed("No GEMINI_API_KEY set. " + MANUAL_NOTE)
@@ -106,7 +128,10 @@ def synth_robust(text: str, cfg: dict, out_dir: Path, timeout: float = 150.0,
                 res.unlink(missing_ok=True)
                 if r["ok"]:
                     log(f"TTS ok with {model} key#{ki + 1} in {time.time() - t0:.1f} s")
-                    return [Path(x) for x in r["parts"]]
+                    parts = [Path(x) for x in r["parts"]]
+                    if use_cache:
+                        asset_cache.put("tts", ck, parts, {"model": model})
+                    return parts
                 msg = f"{model} key#{ki + 1}: {r['error']}"
                 errors.append(msg); log("TTS " + msg)
         if rnd + 1 < rounds:

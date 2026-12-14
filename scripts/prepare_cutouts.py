@@ -27,6 +27,10 @@ from typing import Any
 
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import asset_cache  # noqa: E402
+
 
 REJECTED: list[str] = []
 
@@ -163,6 +167,9 @@ def cutout_problems(raw: Image.Image, clean: Image.Image, kind: str = "person") 
     return probs
 
 
+CUTOUT_KEY_FIELDS = ("cropBox", "kind", "allowPartial", "keepFrame", "grayscale", "contrast", "stickerBorder")
+
+
 def process_cutout(item: dict[str, Any], session: Any) -> None:
     from rembg import remove
 
@@ -176,6 +183,12 @@ def process_cutout(item: dict[str, Any], session: Any) -> None:
         return
 
     out.parent.mkdir(parents=True, exist_ok=True)
+    # shared cache across videos (scripts/asset_cache.py): same photo + same settings = no new rembg run
+    ck = asset_cache.key("cutout", asset_cache.file_sha(src), item.get("_model", "u2net"),
+                         {k: item.get(k) for k in CUTOUT_KEY_FIELDS})
+    if asset_cache.restore("cutout", ck, out) is not None:
+        print(f"[asset-cache] cutout reused: {out}")
+        return
     src_img = ImageOps.exif_transpose(Image.open(src)).convert("RGBA")
 
     crop_box = item.get("cropBox")
@@ -228,6 +241,7 @@ def process_cutout(item: dict[str, Any], session: Any) -> None:
     if not keep_frame:
         img.thumbnail((1500, 1500), Image.Resampling.LANCZOS)
     img.save(out, format="PNG", optimize=True)
+    asset_cache.put("cutout", ck, [out], {"src": str(src)})
     print(f"Generated cutout: {out} ({img.width}x{img.height}, {out.stat().st_size:,} bytes)")
 
 
@@ -246,13 +260,14 @@ def main() -> int:
 
     # Full u2net delivers clean portrait shoulders & hair without gouging
     # u2net runs on the CPU (no graphics card needed, ~1 GB RAM, a few seconds per picture)
-    session = new_session(str((sb.get("meta") or {}).get("cutoutModel", "u2net")))
+    model = str((sb.get("meta") or {}).get("cutoutModel", "u2net"))
+    session = new_session(model)
     for item in cutouts:
         srcs = item.get("src") if isinstance(item.get("src"), list) else [item.get("src")]
         # "src" may be a list of candidate photos: the first one that passes the quality gate is used
         for cand in srcs:
             before = len(REJECTED)
-            process_cutout({**item, "src": cand}, session)
+            process_cutout({**item, "src": cand, "_model": model}, session)
             if len(REJECTED) == before:
                 break
             if cand != srcs[-1]:

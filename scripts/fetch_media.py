@@ -40,6 +40,7 @@ import sys as _sys
 
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from media_guard import GUARD_VERSION, burned_text_frames, has_burned_text, metadata_conflict, rank_media, vision_check  # noqa: E402
+import asset_cache  # noqa: E402
 
 USER_AGENT = "CloudVideoStudio/1.0 (+https://github.com/PRAMAKANTHREDDY/cloud-video-studio)"
 FETCHED_ROOT = Path("assets/fetched").resolve()
@@ -1699,6 +1700,23 @@ def process_media_item(item: dict[str, Any], force: bool, prev: dict[str, Any] |
             "guard": GUARD_VERSION,
         }
 
+    # shared cache across videos (scripts/asset_cache.py): the same request fetched for an earlier video is
+    # copied with its provenance (credits stay correct) instead of downloading / searching / vision-checking again
+    cache_ok = not item.get("pinned") and kind in SHARED_CACHE_KINDS
+    ck = asset_cache.key("media", GUARD_VERSION, {k: v for k, v in item.items() if k not in ("out", "optional")})
+    if cache_ok and not force:
+        hit = asset_cache.get("media", ck)
+        cinfo = hit[1] if hit else None
+        if cinfo is not None and (blocked_source(cinfo.get("sourceUrl"), cinfo.get("pageUrl")) or license_blocked(cinfo.get("license"))):
+            cinfo = None  # blocklisted / licence banned since it was cached: fetch fresh
+        if cinfo is not None:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(hit[0][0], out_path)
+            print(f"[asset-cache] {out_path.name} reused from an earlier video", flush=True)
+            cinfo = {k: v for k, v in cinfo.items() if not k.startswith("_")}
+            return {**cinfo, "out": out_path.as_posix(), "kind": kind, "status": "fetched",
+                    "bytes": out_path.stat().st_size, "sha256": sha256_file(out_path)}
+
     if kind == "image_url" and item.get("pinned") and item.get("fallbackSearch"):
         try:
             info = fetch_image_url(item, out_path)
@@ -1719,7 +1737,7 @@ def process_media_item(item: dict[str, Any], force: bool, prev: dict[str, Any] |
     else:
         raise ValueError(f"Unsupported media kind '{kind}'")
 
-    return {
+    entry = {
         "out": out_path.as_posix(),
         "kind": kind,
         "status": "fetched",
@@ -1727,6 +1745,13 @@ def process_media_item(item: dict[str, Any], force: bool, prev: dict[str, Any] |
         "bytes": out_path.stat().st_size if out_path.exists() else 0,
         "sha256": sha256_file(out_path) if out_path.exists() else "",
     }
+    if cache_ok and out_path.exists() and out_path.stat().st_size > 1024 and not entry.get("pinnedFailed"):
+        asset_cache.put("media", ck, [out_path], {**entry, "guard": GUARD_VERSION})
+    return entry
+
+
+# web screenshots show live pages (they change), so they are always taken fresh
+SHARED_CACHE_KINDS = {"image_url", "image_search", "video_url", "video_search"}
 
 
 # ---------------------------------------------------------------------------

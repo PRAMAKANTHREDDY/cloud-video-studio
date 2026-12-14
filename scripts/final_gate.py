@@ -40,6 +40,9 @@ delivery.json (paths relative to the file):
   "overrides": {"music": "Ramakanth: 'just remove the BG music, I will find it myself' (13 Dec 04:55)"}
 }
 An override turns that check's errors into warnings; it must quote Ramakanth's own words.
+
+Preview first (saves a whole preview round): python3 scripts/final_gate.py videos/<name>/delivery.json --preview <preview.mp4>
+runs every check above on the preview render and writes QA_PREVIEW.json (never QA_PASS.json).
 """
 from __future__ import annotations
 
@@ -153,12 +156,43 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
     return F, m
 
 
+def preview_gate(mp: Path, preview: Path) -> int:
+    """The final gate on a preview render: same checks, so the final render only has to repeat a pass."""
+    m = json.loads(mp.read_text(encoding="utf-8"))
+    tmp = mp.with_name("_delivery.preview.json")
+    try:
+        rel = preview.resolve().relative_to(mp.parent.resolve()).as_posix()
+    except ValueError:
+        rel = str(preview.resolve())
+    tmp.write_text(json.dumps({**m, "video": rel}, ensure_ascii=False), encoding="utf-8")
+    try:
+        F, _ = run(tmp)
+    finally:
+        tmp.unlink(missing_ok=True)
+    errors = [f for f in F if f.level == "ERROR"]
+    for f in sorted(F, key=lambda f: {"ERROR": 0, "WARN": 1, "INFO": 2}[f.level]):
+        print(f)
+    report = {"manifest": str(mp), "preview": str(preview), "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "errors": [str(f) for f in errors], "warnings": [str(f) for f in F if f.level == "WARN"]}
+    (mp.parent / "QA_PREVIEW.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"\nPREVIEW GATE {'FAILED' if errors else 'passed'}: {len(errors)} error(s). "
+          + ("Fix them before showing the preview." if errors else
+             "Show the preview. After 'go', render the final and run the gate again without --preview (QA_PASS.json)."))
+    return 1 if errors else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("manifest")
     ap.add_argument("--skip-video", action="store_true", help="pre-render run: check script, voice, music, images, maps, publish only")
+    ap.add_argument("--preview", default="", metavar="MP4",
+                    help="run EVERY check (frames, audio dB, repeats, sfx, title file ...) on this preview MP4 before it is "
+                         "shown, so problems are fixed in the first preview round, not after the final render. "
+                         "Writes QA_PREVIEW.json, never QA_PASS.json")
     a = ap.parse_args()
     mp = Path(a.manifest)
+    if a.preview:
+        return preview_gate(mp, Path(a.preview))
     F, m = run(mp, a.skip_video)
     errors = [f for f in F if f.level == "ERROR"]
     for f in sorted(F, key=lambda f: {"ERROR": 0, "WARN": 1, "INFO": 2}[f.level]):
