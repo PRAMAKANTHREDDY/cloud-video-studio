@@ -41,3 +41,7 @@ assets/music/
 assets/_test/
 assets/images/jeep_ai/
 assets/voice/jeep_ai_*
+
+# ChatGPT stroke Short: third-party photos stay local
+assets/images/chatgpt_stroke/
+assets/voice/chatgpt_stroke_*
