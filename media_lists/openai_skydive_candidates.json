@@ -1,0 +1,13 @@
+{
+ "groups": [
+  {"name": "OpenAI Skydive cut-out candidates", "items": [
+   {"id": "MB", "query": "MacBook Pro open laptop", "count": 5},
+   {"id": "MS", "query": "computer mouse white background", "count": 4},
+   {"id": "KB", "query": "Apple Magic Keyboard", "count": 3},
+   {"id": "MC", "query": "condenser microphone studio isolated", "count": 4},
+   {"id": "IP", "query": "iPhone product photo", "count": 4},
+   {"id": "AP", "query": "Apple Park Cupertino", "count": 3},
+   {"id": "CU", "query": "mouse pointer cursor", "count": 3}
+  ]}
+ ]
+}
