@@ -1,13 +1,11 @@
 {
  "groups": [
   {"name": "OpenAI Skydive round 3", "items": [
-   {"id": "KM", "query": "computer keyboard and mouse isolated", "count": 4},
-   {"id": "KI", "query": "computer keyboard isolated white background", "count": 4},
-   {"id": "SW", "query": "stopwatch isolated", "count": 3},
-   {"id": "SP", "query": "speedometer car dashboard", "count": 3},
-   {"id": "MI", "query": "microphone isolated white background", "count": 4},
-   {"id": "HS", "query": "headset microphone isolated", "count": 3},
-   {"id": "IM", "query": "iMac isolated", "count": 3}
+   {"id": "KI", "query": "computer keyboard", "count": 4},
+   {"id": "MI", "query": "microphone", "count": 5},
+   {"id": "SW", "query": "stopwatch", "count": 3},
+   {"id": "IM", "query": "iMac", "count": 4},
+   {"id": "MM", "query": "Apple Magic Mouse", "count": 3}
   ]}
  ]
 }
