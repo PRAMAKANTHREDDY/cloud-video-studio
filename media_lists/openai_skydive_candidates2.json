@@ -1,0 +1,12 @@
+{
+ "groups": [
+  {"name": "OpenAI Skydive cut-out candidates round 2", "items": [
+   {"id": "MC", "query": "Shure SM7B microphone", "count": 3},
+   {"id": "MD", "query": "Rode microphone product", "count": 3},
+   {"id": "IP", "query": "iPhone 13 Pro", "count": 4},
+   {"id": "IQ", "query": "iPhone 12 front back", "count": 3},
+   {"id": "KB", "query": "Apple Magic Keyboard top view whole", "count": 3},
+   {"id": "AP", "query": "Apple Park", "count": 4}
+  ]}
+ ]
+}
