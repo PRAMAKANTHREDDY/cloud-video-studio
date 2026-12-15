@@ -1,0 +1,50 @@
+name: Official footage (company's own video -> contact sheet / short muted clips)
+
+# Only for a company's OWN official video (e.g. OpenAI's launch livestream), never creator re-uploads.
+# Full videos are never uploaded; only a contact sheet, or short muted clips kept for 1 day.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Official video URL"
+        required: true
+        type: string
+      expect_channel:
+        description: "Channel name that must match (e.g. OpenAI)"
+        required: true
+        type: string
+      cuts:
+        description: 'JSON list of cuts, e.g. [{"name":"cursor_hook","t":63.5,"d":3}]; empty = contact sheet only'
+        required: false
+        default: ""
+        type: string
+      step:
+        description: "Contact sheet: seconds between thumbnails"
+        required: false
+        default: "10"
+        type: string
+
+jobs:
+  footage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install --quiet -U yt-dlp pillow
+      - name: Check the channel, download, sheet or cut
+        env:
+          URL: ${{ inputs.url }}
+          EXPECT: ${{ inputs.expect_channel }}
+          CUTS: ${{ inputs.cuts }}
+          STEP: ${{ inputs.step }}
+        run: python3 tools/official_footage.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-footage
+          path: footage_out/
+          retention-days: 1
