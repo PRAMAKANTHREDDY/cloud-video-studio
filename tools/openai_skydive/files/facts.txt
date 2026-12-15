@@ -1,0 +1,8 @@
+Skydive launched 14 Dec 2026 in the ChatGPT Mac app; it watches the screen live, listens, and drives mouse and keyboard while you talk. https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/
+It starts acting before you finish your sentence. https://openai.com/index/meet-skydive/
+OpenAI's launch demo: a handwritten recipe photo turned into an ingredient list and an online grocery order; a meeting moved to tomorrow with one sentence. https://openai.com/index/meet-skydive/
+Danny Kurtzman, actor with muscular dystrophy, edited video by voice with it and called it "a gift". https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/
+Fastest mode is up to 26x (ఇరవై ఆరు రెట్లు) faster than OpenAI's earlier computer use, OpenAI figure. https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/
+Matt Shumer, early tester: feels like Jarvis when it works, but makes silly mistakes. https://www.cultofmac.com/news/openai-skydive-ai-agent-on-mac-demo
+It does not work while the Mac is locked. https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/
+Mac only, Pro plan from $100 (వంద డాలర్ల) a month and Business Premium. https://openai.com/index/meet-skydive/

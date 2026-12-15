@@ -1,0 +1,35 @@
+TITLE
+OpenAI Skydive: Computer ముందు కూర్చునే రోజులు అయిపోయాయా? | Telugu Tech
+
+DESCRIPTION
+OpenAI Skydive explained in Telugu: ChatGPT Mac app, AI computer use, voice control, 26x faster, what it means for the future of computers
+మీరు computer ముందు కూర్చొని పని చేయాల్సిన రోజులు త్వరలో అయిపోవచ్చు!
+OpenAI 14 Dec 2026 న Skydive ని launch చేసింది. ఇది ChatGPT Mac app లో ఒక mode: మీ screen ని live గా చూస్తూ, మీ మాట వింటూ, mouse, keyboard ని తనే నడిపిస్తది.
+OpenAI demo లో recipe photo నుంచి grocery order, ఒక్క మాటతో meeting reschedule. Fastest mode లో 26 రెట్లు ఫాస్ట్ అని OpenAI చెప్తోంది.
+కానీ perfect కాదు: Mac lock అయితే పనిచేయదు, ఇప్పటికి Mac లో Pro ($100+/month) మరియు Business Premium users కి మాత్రమే.
+
+Facts:
+- Skydive is a mode in the ChatGPT Mac app that watches your screen, listens, and controls mouse and keyboard while you talk (OpenAI, MacRumors, 14 Dec 2026).
+- OpenAI's launch demo shows a handwritten recipe photo turned into an online grocery order, and a meeting moved to tomorrow with one sentence.
+- Danny Kurtzman (TechCrunch, 14 Dec 2026), an actor with muscular dystrophy who edited video by voice with it: "a gift."
+- Up to 26x faster than OpenAI's earlier computer use at Fastest speed (OpenAI's own figure).
+- Matt Shumer, an early tester (Cult of Mac, 14 Dec 2026): it feels like Jarvis when it works, but makes "silly mistakes."
+- It does not work while the Mac is locked (MacStories). Mac only, for Pro and Business Premium plans.
+- Calling voice the next interface is our own framing, not a claim from OpenAI.
+
+Sources:
+- https://openai.com/index/meet-skydive/
+- https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/
+- https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/
+- https://www.cultofmac.com/news/openai-skydive-ai-agent-on-mac-demo
+- https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/
+
+Footage: OpenAI (official Skydive launch video), used briefly for news commentary.
+Photo credits (Wikimedia Commons): Premeditated (CC BY-SA 4.0); Raimond Spekking (CC BY-SA 4.0); Pixloom (CC BY-SA 4.0); Lucasbosch (CC BY-SA 3.0); Ansgar Koreng (CC BY-SA 4.0); Stefan (PD); Hajoon0102 (CC BY-SA 4.0); SimonWaldherr (CC BY-SA 4.0); Dicklyon (CC BY-SA 4.0); SJW (CC BY-SA 4.0); D-Kuru (CC BY-SA 3.0 AT); محمدمهدی دورانی (CC BY 4.0). Screens and cursor are our own illustrations.
+
+Send this to a friend in tech
+Skydive మీకు వస్తే, దీనికి మొదట ఏ పని చెప్తారు?
+#OpenAISkydive #ChatGPT #AI #OpenAI #TeluguTech #Tech #Shorts
+
+TAGS
+OpenAI Skydive, ChatGPT, AI, Mac, Computer use, OpenAI, ChatGPT Mac app, AI agent, voice control, AI news, tech news Telugu, Telugu tech, future of computers, ఏఐ
