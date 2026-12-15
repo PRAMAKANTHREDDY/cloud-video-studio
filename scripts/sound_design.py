@@ -622,7 +622,7 @@ def build_sfx_track(cues: list[tuple[str, float, float]], lib: dict[str, list[Pa
         gain = SFX_GAIN.get(name, 0.4) * g * level * rnd.uniform(0.9, 1.05)
         parts.append(f"[{i}:a]volume={gain:.3f},adelay={ms}|{ms}[e{i}]")
     mix = "".join(f"[e{i}]" for i in range(len(cues)))
-    graph = ";".join(parts) + f";{mix}amix=inputs={len(cues)}:normalize=0:duration=longest,apad,atrim=0:{total:.3f}[out]"
+    graph = ";".join(parts) + f";{mix}amix=inputs={len(cues)}:normalize=0:duration=longest,apad=whole_dur={total:.3f},atrim=0:{total:.3f}[out]"
     out.parent.mkdir(parents=True, exist_ok=True)
     ff([*inputs, "-filter_complex", graph, "-map", "[out]", str(out)])
     print(f"[sound] {len(cues)} sound effects: " + ", ".join(f"{n}@{t:.1f}s" for n, t, _ in cues[:40]))

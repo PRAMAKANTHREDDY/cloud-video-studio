@@ -84,7 +84,7 @@ S = {}
 # A footage shot uses OpenAI's official clip when it exists locally, else its cut-out stage.
 # 1 HOOK: the Mac working by itself. Bright first frame, payoff text on frame 0.
 S["s01_hook"] = foot("hook_mac", "no hands.", "no desk?",
-                     big_={"text": "NO HANDS", "y": 0.16, "size": 230, "color": LIME}) if has("hook_mac") else stage(ELECTRIC, [
+                     big_={"text": "NO HANDS", "y": 0.16, "size": 230, "color": LIME}, darken=0.3) if has("hook_mac") else stage(ELECTRIC, [
     MAC_DESK, MOUSE,
     cursor([{"x": 0.30, "y": 0.42}, {"t": 0.5, "x": 0.64, "y": 0.37}, {"t": 1.1, "x": 0.42, "y": 0.50},
             {"t": 1.7, "x": 0.72, "y": 0.47}, {"t": 2.4, "x": 0.36, "y": 0.40}, {"t": 3.0, "x": 0.62, "y": 0.51}])],
@@ -97,7 +97,7 @@ S["s02_launch"] = foot("talk_demo", "Skydive", "by OpenAI · launched yesterday"
     [big("SKYDIVE", 0.35, 290, WHITE), tag("BY OPENAI", 0.5, 0.20, 0.3, INK, WHITE, 60), cap("LAUNCHED YESTERDAY", 0.92, 1.0, 70, WHITE, INK)])
 # 3 WHAT: sees the screen, hears you, drives mouse + keyboard
 S["s03_what"] = foot("apps_demo", "you talk.", "it clicks",
-                     big_={"text": "YOU TALK.", "y": 0.16, "size": 200, "color": WHITE}) if has("apps_demo") else stage(ELECTRIC, [
+                     big_={"text": "YOU TALK.", "y": 0.16, "size": 200, "color": WHITE}, darken=0.4) if has("apps_demo") else stage(ELECTRIC, [
     {"image": C + "skydive_macbook_voice.png", "x": 0.5, "y": 0.53, "h": 0.33, "z": 0.3, "order": 20, "in": "right", "at": -1.0,
      "keys": [{"t": 4.5, "s": 1.06}]},
     cursor([{"x": 0.38, "y": 0.42}, {"t": 0.8, "x": 0.60, "y": 0.38}, {"t": 1.5, "x": 0.47, "y": 0.47},
@@ -162,7 +162,7 @@ S["s12_next"] = stage(NIGHT, [
     [big("NEXT?", 0.31, 360, WHITE), tag("MOUSE", 0.2, 0.83, 0.4), tag("→ TOUCH", 0.5, 0.83, 1.1), tag("→ VOICE", 0.8, 0.83, 1.8, LIME, INK)])
 # 13 CTA: loop back to the hook Mac
 S["s13_cta"] = foot("hook_loop", "your first", "command?",
-                    big_={"text": "YOUR FIRST COMMAND?", "y": 0.16, "size": 120, "color": LIME}) if has("hook_loop") else stage(ELECTRIC, [
+                    big_={"text": "YOUR FIRST COMMAND?", "y": 0.16, "size": 120, "color": LIME}, darken=0.4) if has("hook_loop") else stage(ELECTRIC, [
     MAC_DESK, MOUSE, cursor([{"x": 0.60, "y": 0.50}, {"t": 1.2, "x": 0.45, "y": 0.45}, {"t": 2.6, "x": 0.34, "y": 0.43}])],
     [big("YOUR FIRST", 0.20, 200, WHITE), big("COMMAND?", 0.30, 200, LIME, at=0.3, order=6), cap("TELL ME IN THE COMMENTS", 0.92, 0.6, 60, WHITE, INK)])
 
@@ -234,7 +234,7 @@ for img, ids in used.items():
         e["full"] = f"../../assets/cutouts/{stem}_full.png"
     imgs.append(e)
 delivery = {
- "name": "openai_skydive", "format": "short", "video": "../../out/openai_skydive/preview_video_vertical.mp4",
+ "name": "openai_skydive", "format": "short", "video": "../../out/openai_skydive/final_video_vertical.mp4",
  "voice": {"final": "../../assets/voice/openai_skydive_charon.wav", "raw": "voice_take.wav", "speed": 1.15, "takes": 1},
  "music": {"stem": "../../out/openai_skydive/music_ducked.wav"},
  "sfx": {"cues": []},

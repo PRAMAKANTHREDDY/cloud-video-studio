@@ -367,7 +367,7 @@ def build_mastered_audio(
         input_idx += 1
         filter_parts.append(
             f"[{voice_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-            f"apad,atrim=0:{total_duration:.3f}[voice_raw]"
+            f"apad=whole_dur={total_duration:.3f},atrim=0:{total_duration:.3f}[voice_raw]"
         )
         if music_path:
             filter_parts.append("[voice_raw]asplit=2[voice_mix][voice_sc]")
@@ -402,7 +402,7 @@ def build_mastered_audio(
         lbl = f"[sfx{ev_i}]"
         filter_parts.append(
             f"[{s_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-            f"volume={vol:.3f},adelay={delay_ms}|{delay_ms},apad,atrim=0:{total_duration:.3f}{lbl}"
+            f"volume={vol:.3f},adelay={delay_ms}|{delay_ms},apad=whole_dur={total_duration:.3f},atrim=0:{total_duration:.3f}{lbl}"
         )
         mix_labels.append(lbl)
 
