@@ -1,7 +1,7 @@
 {
  "voice": "Charon",
  "temperature": 0.7,
- "timeoutSec": 140,
+ "timeoutSec": 90,
  "style": "Speak naturally like a sharp 28-year-old Hyderabadi tech YouTube creator telling a friend something amazing he just saw. Curious and quietly excited, not dramatic.",
  "ids": [
   "s01_hook",
@@ -32,5 +32,6 @@
   "అసలు విషయం ఇదే. ఇన్నాళ్లూ మనం కంప్యూటర్ ఎలా వాడాలో నేర్చుకున్నాం. ఇప్పుడు కంప్యూటర్ మనల్ని అర్థం చేసుకుంటోంది.",
   "మౌస్, కీబోర్డ్ తర్వాత రాబోయే నెక్స్ట్ ఇంటర్‌ఫేస్ ఇదే కావొచ్చు.",
   "మీకు ఇది వస్తే, దీనికి మొదట ఏ పని చెప్తారు? కామెంట్‌లో చెప్పండి."
- ]
+ ],
+ "rounds": 6
 }
