@@ -19,7 +19,11 @@ url, expect = os.environ["URL"], os.environ["EXPECT"].strip().lower()
 cuts = json.loads(os.environ.get("CUTS") or "[]")
 step = float(os.environ.get("STEP") or 10)
 
-meta = json.loads(subprocess.run(["yt-dlp", "-J", "--no-warnings", url], check=True, capture_output=True, text=True).stdout)
+r = subprocess.run(["yt-dlp", "-J", "--no-warnings", url], capture_output=True, text=True)
+if r.returncode:
+    (OUT / "error.txt").write_text(r.stderr[-3000:])
+    sys.exit("yt-dlp could not read the video:\n" + r.stderr[-3000:])
+meta = json.loads(r.stdout)
 info = {k: meta.get(k) for k in ("id", "title", "channel", "uploader", "channel_id", "upload_date", "duration", "webpage_url")}
 (OUT / "info.json").write_text(json.dumps(info, indent=1))
 print(json.dumps(info, indent=1))
