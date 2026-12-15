@@ -105,3 +105,15 @@ Sources:
 - Frame 0 at full size: bright, complete, the cursor already moving, no fade.
 - One 320 px contact sheet (0, 0.5, 1, 2, 3 s, then every 3 s): no plain text frames, no glitches, no clipped cut-outs, no Telugu script.
 - SFX only on the 4 beats. Music 10-22 dB under the voice.
+
+## As built (preview v1, 15 Dec 2026)
+
+Builder: `tools/openai_skydive/make_storyboard.py` (storyboard archived in `storyboards_archive/openai_skydive.json`). Preview gate passed (`final_gate.py --preview`, 0 errors).
+
+Changes from the plan above, forced by the gate or by the photos available:
+- **Templates:** `pro_cutout_stage` for every shot except s07 (`pro_footage_story` with the subscribe animation). The style map allows it as a fallback for every line, while `pro_footage_story` failed the style map on the quote, secret, deal and app-flow lines.
+- **One picture per shot** (repeat check). s01 and s12 share the MacBook and mouse as the loop-back. The pictures by shot: s01 MacBook Pro 16 with our desktop screen plus a wired mouse, s02 AKG C214 mic, s03 MacBook Pro 13 with our "Listening" screen, s04 Apple Park photo card, s05 pocket stopwatch ("HOURS"), s06 MacBook Pro 16 with our editor screen, s07 Hanhart stopwatch, s08 wireless mouse, s09 iPhone 13 Pro back ("Workflow" was an iPhone app), s10 iPhone 13 Pro and Pro Max, s11 Sam Altman (Village Global, CC BY 2.0; labelled "OpenAI CEO", not as a team member), s12 loop.
+- **Laptop screens** are our own generic UI illustrations, warped into the photo's screen. No real app UI or logos are copied. The cursor is our own drawing.
+- **Voice:** one Charon take, split with `tools/voice_prep.py` at 1.15x. Two long pauses in lines 4 and 5 were squeezed (gate: no gap over 0.35 s). Scene cuts are quantised to whole frames, so the picture never drifts from the voice.
+- **Music:** `"music": "auto"` synth bed at `musicDb: -2`. The stitcher's sidechain ducking takes about 8 dB more, which lands it in the 10-22 dB window. At -18 it measured 32 dB under the voice, which is inaudible.
+- Rendered with `REMOTION_BROWSER=$CHROME_PATH` in the cloud container (remotion.media is blocked there).

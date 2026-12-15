@@ -1,0 +1,1221 @@
+{
+ "meta": {
+  "title": "OpenAI Skydive: the cursor nobody is touching",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#CFE3FF",
+   "surface": "#FFFFFF",
+   "accent": "#2F6BFF",
+   "accentSecondary": "#FF5A36",
+   "textPrimary": "#111827",
+   "textMuted": "#374151",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "OpenAI's new AI clicks around your Mac while you just talk"
+  },
+  "publish": {
+   "keywords": [
+    "OpenAI Skydive",
+    "ChatGPT",
+    "AI",
+    "Mac",
+    "Computer use"
+   ]
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "sound": {
+   "music": "auto",
+   "musicDb": -2,
+   "sfx": true,
+   "palette": "pleasant",
+   "cutSfx": "beats"
+  },
+  "media": [],
+  "voiceSource": "file",
+  "voiceover": "assets/voice/openai_skydive_charon.wav",
+  "voiceTrimSilence": false,
+  "voiceSpeed": 1.0,
+  "_note": "OpenAI Skydive Short (AI DID WHAT?). Guide: docs/EDITING_GUIDE_openai_skydive.md. Voice is already 1.15x (voice_prep), so voiceSpeed stays 1.0 here."
+ },
+ "scenes": [
+  {
+   "id": "s01_hook",
+   "engine": "remotion",
+   "durationSec": 3.3,
+   "transition": "cut",
+   "mood": "drive",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_macbook_desk.png",
+      "x": 0.5,
+      "y": 0.54,
+      "h": 0.42,
+      "z": 0.3,
+      "order": 20,
+      "in": "none",
+      "float": 4,
+      "keys": [
+       {
+        "t": 3.2,
+        "s": 1.05
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/skydive_mouse.png",
+      "x": 0.5,
+      "y": 0.835,
+      "h": 0.085,
+      "z": 0.1,
+      "order": 30,
+      "in": "none",
+      "float": 0
+     },
+     {
+      "image": "assets/cutouts/skydive_cursor.png",
+      "x": 0.3,
+      "y": 0.42,
+      "h": 0.075,
+      "z": 0,
+      "order": 120,
+      "in": "none",
+      "at": 0.0,
+      "keys": [
+       {
+        "t": 0.5,
+        "x": 0.64,
+        "y": 0.37
+       },
+       {
+        "t": 1.1,
+        "x": 0.42,
+        "y": 0.5
+       },
+       {
+        "t": 1.7,
+        "x": 0.72,
+        "y": 0.47
+       },
+       {
+        "t": 2.4,
+        "x": 0.36,
+        "y": 0.4
+       },
+       {
+        "t": 3.0,
+        "x": 0.62,
+        "y": 0.51
+       }
+      ],
+      "trail": 4,
+      "shadow": true,
+      "float": 0,
+      "rings": "#2F6BFF"
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "NO HANDS",
+      "x": 0.5,
+      "y": 0.235,
+      "size": 250,
+      "color": "#2F6BFF",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "NOBODY IS TOUCHING IT",
+      "x": 0.5,
+      "y": 0.93,
+      "size": 74,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 0.0,
+      "in": "none",
+      "box": "#FFFFFF"
+     }
+    ]
+   },
+   "beat": true
+  },
+  {
+   "id": "s02_skydive",
+   "engine": "remotion",
+   "durationSec": 4.6667,
+   "transition": "cut",
+   "mood": "drive",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_mic.png",
+      "x": 0.33,
+      "y": 0.6,
+      "h": 0.46,
+      "z": 0.2,
+      "order": 20,
+      "in": "rise",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 3.5,
+        "s": 1.05
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "SKYDIVE",
+      "x": 0.5,
+      "y": 0.24,
+      "size": 250,
+      "color": "#111827",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "BY OPENAI",
+      "x": 0.5,
+      "y": 0.335,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 0.4,
+      "in": "rise"
+     },
+     {
+      "text": "SEES YOUR SCREEN",
+      "x": 0.72,
+      "y": 0.52,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 1.6,
+      "in": "rise"
+     },
+     {
+      "text": "HEARS YOUR VOICE",
+      "x": 0.72,
+      "y": 0.6,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 2.6,
+      "in": "rise"
+     },
+     {
+      "text": "RELEASED YESTERDAY",
+      "x": 0.5,
+      "y": 0.9,
+      "size": 72,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 0.2,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03_works",
+   "engine": "remotion",
+   "durationSec": 5.3,
+   "transition": "cut",
+   "mood": "drive",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_macbook_voice.png",
+      "x": 0.5,
+      "y": 0.52,
+      "h": 0.33,
+      "z": 0.3,
+      "order": 20,
+      "in": "right",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 5.0,
+        "s": 1.06
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/skydive_cursor.png",
+      "x": 0.38,
+      "y": 0.4,
+      "h": 0.075,
+      "z": 0,
+      "order": 120,
+      "in": "none",
+      "at": 0.3,
+      "keys": [
+       {
+        "t": 0.8,
+        "x": 0.6,
+        "y": 0.36
+       },
+       {
+        "t": 1.5,
+        "x": 0.47,
+        "y": 0.46
+       },
+       {
+        "t": 2.3,
+        "x": 0.66,
+        "y": 0.42
+       },
+       {
+        "t": 3.1,
+        "x": 0.42,
+        "y": 0.38
+       },
+       {
+        "t": 4.0,
+        "x": 0.58,
+        "y": 0.45
+       }
+      ],
+      "trail": 4,
+      "shadow": true,
+      "float": 0,
+      "rings": "#2F6BFF"
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "YOU TALK.",
+      "x": 0.5,
+      "y": 0.2,
+      "size": 210,
+      "color": "#2F6BFF",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "IT CLICKS.",
+      "x": 0.5,
+      "y": 0.29,
+      "size": 150,
+      "color": "#111827",
+      "font": "anton",
+      "order": 6,
+      "at": 0.6,
+      "in": "slam"
+     },
+     {
+      "text": "APPS",
+      "x": 0.2,
+      "y": 0.74,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 1.0,
+      "in": "rise"
+     },
+     {
+      "text": "TYPING",
+      "x": 0.5,
+      "y": 0.775,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 1.5,
+      "in": "rise"
+     },
+     {
+      "text": "FILES",
+      "x": 0.8,
+      "y": 0.74,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 2.0,
+      "in": "rise"
+     },
+     {
+      "text": "STARTS BEFORE YOU FINISH",
+      "x": 0.5,
+      "y": 0.9,
+      "size": 72,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 2.9,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04_loop",
+   "engine": "remotion",
+   "durationSec": 4.2333,
+   "transition": "cut",
+   "mood": "tension",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#24305C",
+      "#5A6FB0"
+     ],
+     "spot": "#8FB3FF"
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_apple_park_card.png",
+      "x": 0.5,
+      "y": 0.53,
+      "h": 0.3,
+      "z": 0.2,
+      "order": 20,
+      "in": "zoom",
+      "at": -1.0,
+      "glow": "#FF5A36",
+      "keys": [
+       {
+        "t": 3.8,
+        "s": 1.06,
+        "r": -3
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "?",
+      "x": 0.5,
+      "y": 0.2,
+      "size": 520,
+      "color": "#FF5A36",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "WHO BUILT IT?",
+      "x": 0.5,
+      "y": 0.78,
+      "size": 96,
+      "color": "#FFFFFF",
+      "font": "anton",
+      "order": 150,
+      "at": 0.4,
+      "in": "rise"
+     },
+     {
+      "text": "WHY SHOULD APPLE WORRY?",
+      "x": 0.5,
+      "y": 0.85,
+      "size": 60,
+      "color": "#FFFFFF",
+      "font": "anton",
+      "order": 150,
+      "at": 1.4,
+      "in": "rise"
+     },
+     {
+      "text": "ANSWER AT THE END",
+      "x": 0.5,
+      "y": 0.92,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#FF5A36",
+      "font": "sans",
+      "order": 160,
+      "at": 2.6,
+      "in": "rise"
+     }
+    ],
+    "flashAt": [
+     0.0
+    ]
+   },
+   "beat": true
+  },
+  {
+   "id": "s05_danny",
+   "engine": "remotion",
+   "durationSec": 5.9667,
+   "transition": "cut",
+   "mood": "proud",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#FFE1D6",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF"
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_pocketwatch.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.36,
+      "z": 0.2,
+      "order": 20,
+      "in": "rise",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 6.0,
+        "r": 6
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "HOURS",
+      "x": 0.5,
+      "y": 0.21,
+      "size": 330,
+      "color": "#FF5A36",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "DANNY KURTZMAN",
+      "x": 0.5,
+      "y": 0.735,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 0.9,
+      "in": "rise"
+     },
+     {
+      "text": "ACTOR · WRITER",
+      "x": 0.5,
+      "y": 0.785,
+      "size": 44,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 1.4,
+      "in": "rise"
+     },
+     {
+      "text": "MUSCULAR DYSTROPHY",
+      "x": 0.5,
+      "y": 0.835,
+      "size": 40,
+      "color": "#FFFFFF",
+      "box": "#FF5A36",
+      "font": "sans",
+      "order": 160,
+      "at": 2.6,
+      "in": "rise"
+     },
+     {
+      "text": "EVERY CLICK IS HARD",
+      "x": 0.5,
+      "y": 0.91,
+      "size": 72,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 3.6,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06_gift",
+   "engine": "remotion",
+   "durationSec": 4.2667,
+   "transition": "cut",
+   "mood": "proud",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_macbook_editor.png",
+      "x": 0.5,
+      "y": 0.53,
+      "h": 0.33,
+      "z": 0.3,
+      "order": 20,
+      "in": "rise",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 4.5,
+        "s": 1.06
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "“A GIFT”",
+      "x": 0.5,
+      "y": 0.22,
+      "size": 230,
+      "color": "#2F6BFF",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "VIDEO EDITING",
+      "x": 0.3,
+      "y": 0.76,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 0.6,
+      "in": "rise"
+     },
+     {
+      "text": "BY VOICE",
+      "x": 0.7,
+      "y": 0.76,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 1.2,
+      "in": "rise"
+     },
+     {
+      "text": "— DANNY KURTZMAN",
+      "x": 0.5,
+      "y": 0.86,
+      "size": 56,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 2.4,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07_26x",
+   "engine": "remotion",
+   "durationSec": 5.1,
+   "transition": "cut",
+   "mood": "reveal",
+   "type": "pro_footage_story",
+   "props": {
+    "bg": {
+     "paper": "#F6F1E8"
+    },
+    "big": {
+     "text": "26X",
+     "y": 0.4,
+     "size": 520,
+     "color": "#2F6BFF"
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_stopwatch.png",
+      "x": 0.5,
+      "y": 0.6,
+      "h": 0.26
+     }
+    ],
+    "caption": {
+     "serif": "26 times faster",
+     "sans": "than OpenAI's old computer AI",
+     "y": 0.84,
+     "dark": true
+    },
+    "subscribe": {
+     "at": 2.4,
+     "dur": 2.2
+    },
+    "series": "AI DID WHAT?"
+   },
+   "beat": true
+  },
+  {
+   "id": "s08_faster",
+   "engine": "remotion",
+   "durationSec": 3.8333,
+   "transition": "cut",
+   "mood": "drive",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_mouse2.png",
+      "x": 0.5,
+      "y": 0.52,
+      "h": 0.17,
+      "z": 0.2,
+      "order": 20,
+      "in": "drop",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 0.6,
+        "r": -8
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "FASTER",
+      "x": 0.5,
+      "y": 0.27,
+      "size": 330,
+      "color": "#111827",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "THAN KEYBOARD + MOUSE",
+      "x": 0.5,
+      "y": 0.68,
+      "size": 76,
+      "color": "#2F6BFF",
+      "font": "anton",
+      "order": 150,
+      "at": 0.6,
+      "in": "rise"
+     },
+     {
+      "text": "— OPENAI ENGINEER",
+      "x": 0.5,
+      "y": 0.76,
+      "size": 44,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 1.6,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09_secret",
+   "engine": "remotion",
+   "durationSec": 4.0,
+   "transition": "cut",
+   "mood": "tension",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#FFE1D6",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF"
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_iphone_back.png",
+      "x": 0.5,
+      "y": 0.53,
+      "h": 0.36,
+      "z": 0.2,
+      "order": 20,
+      "in": "zoom",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 4.0,
+        "s": 1.07
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "SECRET",
+      "x": 0.5,
+      "y": 0.21,
+      "size": 290,
+      "color": "#FF5A36",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "ARI WEINSTEIN'S TEAM",
+      "x": 0.5,
+      "y": 0.79,
+      "size": 66,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 0.8,
+      "in": "rise"
+     },
+     {
+      "text": "BUILT “WORKFLOW”",
+      "x": 0.5,
+      "y": 0.86,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#FF5A36",
+      "font": "sans",
+      "order": 160,
+      "at": 1.9,
+      "in": "rise"
+     }
+    ]
+   },
+   "beat": true
+  },
+  {
+   "id": "s10_shortcuts",
+   "engine": "remotion",
+   "durationSec": 2.8667,
+   "transition": "cut",
+   "mood": "tension",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_iphone.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.34,
+      "z": 0.2,
+      "order": 20,
+      "in": "rise",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 4.5,
+        "s": 1.06
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "2017",
+      "x": 0.5,
+      "y": 0.21,
+      "size": 330,
+      "color": "#2F6BFF",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "WORKFLOW",
+      "x": 0.2,
+      "y": 0.8,
+      "size": 48,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 0.3,
+      "in": "rise"
+     },
+     {
+      "text": "→ APPLE",
+      "x": 0.5,
+      "y": 0.8,
+      "size": 48,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 0.9,
+      "in": "rise"
+     },
+     {
+      "text": "→ SHORTCUTS",
+      "x": 0.8,
+      "y": 0.8,
+      "size": 48,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 1.5,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11_sameteam",
+   "engine": "remotion",
+   "durationSec": 5.0,
+   "transition": "cut",
+   "mood": "reveal",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_altman.png",
+      "x": 0.5,
+      "y": 0.62,
+      "h": 0.46,
+      "z": 0.2,
+      "order": 20,
+      "in": "rise",
+      "at": -1.0,
+      "keys": [
+       {
+        "t": 4.5,
+        "s": 1.06
+       }
+      ]
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "SAME TEAM",
+      "x": 0.5,
+      "y": 0.21,
+      "size": 220,
+      "color": "#111827",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "NOW BUILDING FOR OPENAI",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 56,
+      "color": "#FFFFFF",
+      "box": "#2F6BFF",
+      "font": "sans",
+      "order": 160,
+      "at": 1.4,
+      "in": "rise"
+     },
+     {
+      "text": "OPENAI CEO SAM ALTMAN",
+      "x": 0.5,
+      "y": 0.88,
+      "size": 44,
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "font": "sans",
+      "order": 160,
+      "at": 0.5,
+      "in": "rise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12_cta",
+   "engine": "remotion",
+   "durationSec": 4.2,
+   "transition": "cut",
+   "mood": "proud",
+   "type": "pro_cutout_stage",
+   "props": {
+    "bg": {
+     "colors": [
+      "#CFE3FF",
+      "#FFFFFF"
+     ],
+     "spot": "#FFFFFF",
+     "dots": false
+    },
+    "layers": [
+     {
+      "image": "assets/cutouts/skydive_macbook_desk.png",
+      "x": 0.5,
+      "y": 0.54,
+      "h": 0.42,
+      "z": 0.3,
+      "order": 20,
+      "in": "none",
+      "float": 4,
+      "keys": [
+       {
+        "t": 3.2,
+        "s": 1.05
+       }
+      ]
+     },
+     {
+      "image": "assets/cutouts/skydive_mouse.png",
+      "x": 0.5,
+      "y": 0.835,
+      "h": 0.085,
+      "z": 0.1,
+      "order": 30,
+      "in": "none",
+      "float": 0
+     },
+     {
+      "image": "assets/cutouts/skydive_cursor.png",
+      "x": 0.6,
+      "y": 0.5,
+      "h": 0.075,
+      "z": 0,
+      "order": 120,
+      "in": "none",
+      "at": 0.0,
+      "keys": [
+       {
+        "t": 1.2,
+        "x": 0.45,
+        "y": 0.45
+       },
+       {
+        "t": 2.6,
+        "x": 0.34,
+        "y": 0.43
+       }
+      ],
+      "trail": 4,
+      "shadow": true,
+      "float": 0,
+      "rings": "#2F6BFF"
+     }
+    ],
+    "texts": [
+     {
+      "text": "AI DID WHAT?",
+      "x": 0.16,
+      "y": 0.045,
+      "size": 34,
+      "font": "sans",
+      "color": "#FFFFFF",
+      "box": "#111827",
+      "order": 200
+     },
+     {
+      "text": "YOUR MOUSE?",
+      "x": 0.5,
+      "y": 0.235,
+      "size": 165,
+      "color": "#2F6BFF",
+      "font": "anton",
+      "order": 5,
+      "at": -1.0,
+      "in": "slam"
+     },
+     {
+      "text": "WOULD YOU HAND IT TO AI?",
+      "x": 0.5,
+      "y": 0.92,
+      "size": 64,
+      "color": "#111827",
+      "font": "anton",
+      "order": 150,
+      "at": 0.5,
+      "in": "rise",
+      "box": "#FFFFFF"
+     }
+    ]
+   }
+  }
+ ]
+}
