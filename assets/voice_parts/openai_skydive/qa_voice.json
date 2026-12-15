@@ -1,0 +1,223 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "dur": 2.68,
+   "lead": 0.0,
+   "tail": 0.04,
+   "max_pause": 0.1,
+   "loud": -16.0,
+   "pitch": 158.9
+  },
+  {
+   "i": 1,
+   "dur": 2.93,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.14,
+   "loud": -16.0,
+   "pitch": 147.2
+  },
+  {
+   "i": 2,
+   "dur": 5.6,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 123.7
+  },
+  {
+   "i": 3,
+   "dur": 2.21,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.08,
+   "loud": -16.0,
+   "pitch": 206.0
+  },
+  {
+   "i": 4,
+   "dur": 6.05,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 146.3
+  },
+  {
+   "i": 5,
+   "dur": 1.94,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.16,
+   "loud": -16.0,
+   "pitch": 174.6
+  },
+  {
+   "i": 6,
+   "dur": 5.84,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.07,
+   "loud": -16.0,
+   "pitch": 154.8
+  },
+  {
+   "i": 7,
+   "dur": 5.14,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.13,
+   "loud": -16.0,
+   "pitch": 146.3
+  },
+  {
+   "i": 8,
+   "dur": 6.98,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 179.8
+  },
+  {
+   "i": 9,
+   "dur": 5.18,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 110.9
+  },
+  {
+   "i": 10,
+   "dur": 5.17,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 139.9
+  },
+  {
+   "i": 11,
+   "dur": 2.79,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.09,
+   "loud": -16.0,
+   "pitch": 105.1
+  },
+  {
+   "i": 12,
+   "dur": 2.45,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 205.2
+  }
+ ],
+ "cuts": [
+  {
+   "between": [
+    0,
+    1
+   ],
+   "t": 3.01,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    1,
+    2
+   ],
+   "t": 6.7,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    2,
+    3
+   ],
+   "t": 13.3,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    3,
+    4
+   ],
+   "t": 16.245,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    4,
+    5
+   ],
+   "t": 23.23,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    5,
+    6
+   ],
+   "t": 25.935,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    6,
+    7
+   ],
+   "t": 32.605,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    7,
+    8
+   ],
+   "t": 38.485,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    8,
+    9
+   ],
+   "t": 46.665,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    9,
+    10
+   ],
+   "t": 52.935,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    10,
+    11
+   ],
+   "t": 59.705,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    11,
+    12
+   ],
+   "t": 63.16,
+   "kind": "pause"
+  }
+ ],
+ "fails": [],
+ "warnings": [
+  "pitch spread 105-206 Hz (listen for a voice change)"
+ ]
+}
