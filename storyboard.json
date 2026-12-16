@@ -1,1417 +1,466 @@
 {
   "meta": {
-    "title": "Smart TV ACR: your TV is watching you",
-    "publish": {
-      "keywords": [
-        "Smart TV ACR",
-        "Samsung",
-        "LG",
-        "Sony",
-        "Smart TV privacy"
-      ]
-    },
+    "legacy": true,
+    "title": "చైనా EV సామ్రాజ్యం: నిమిషానికి 30 కార్లు!",
     "language": "te",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "theme": {
-      "background": "#0B1020",
-      "surface": "#151B26",
-      "accent": "#FACC15",
-      "accentSecondary": "#DC2626",
-      "textPrimary": "#F8FAFC",
-      "textMuted": "#CBD5E1",
-      "filmGrain": false
+    "voiceSource": "tts",
+    "voiceover": "",
+    "voicePartsDir": "assets/voice_parts",
+    "voiceTrimSilence": true,
+    "voiceSpeed": 1.15,
+    "voiceTargetRmsDb": -16,
+    "voiceMaxSilenceSec": 0.35,
+    "bgMusic": "",
+    "bgMusicDb": -24,
+    "autoDarkBgm": false,
+    "transitionSfx": "",
+    "transitionSfxVolume": 0.3,
+    "captions": {
+      "enabled": false,
+      "mode": "keywords",
+      "wordsPerPage": 2
     },
-    "hook": {
-      "payoff": "Your smart TV screenshots what you watch every 0.5 seconds"
-    },
-    "voiceSource": "file",
+    "progressBar": true,
+    "burnCaptions": false,
     "tts": {
       "enabled": true,
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Charon",
       "temperature": 1.1,
-      "style": "Speak like a warm, sharp 28-year-old Hyderabadi / Telangana tech creator telling a friend something creepy he just found out: quietly amused, conversational, punchy on the first line, natural pauses, natural and human:",
-      "script": "మీరు టీవీ చూస్తుంటే, మీ టీవీ మిమ్మల్ని చూస్తుంది — ప్రతి అర సెకనుకు ఒక స్క్రీన్‌షాట్ తీస్తుంది! ఇది పుకారు కాదు. అమెరికాలో శాంసంగ్, ఎల్‌జీ, సోనీ సహా ఐదు టీవీ కంపెనీల మీద ఆల్రెడీ కోర్టు కేసే కూడా పడింది. దీనికి కారణం టీవీలోని ఏసీఆర్ టెక్నాలజీ. మీరు సినిమా చూసినా, మ్యాచ్ చూసినా, హెచ్‌డీఎంఐ కనెక్ట్ చేసి ఏం చూసినా… టీవీ ఆ స్క్రీన్‌ని స్కాన్ చేసి సర్వర్‌కు పంపుతుంది. అందుకే అవే యాడ్స్ మీ ఫోన్‌లో వస్తాయి. అంతేకాదు — ఎల్‌జీ టీవీలు స్టాండ్‌బైలో ఉన్నా మైక్ ద్వారా ఆడియో రికార్డ్ చేసే రిస్క్ ఉందని రీసెర్చర్లు చూపించారు; అయితే ఎల్‌జీ దీన్ని ఖండించింది. ఇప్పుడు శాంసంగ్, ఎల్‌జీ కేసు సెటిల్ చేసుకుని, ఇకపై పర్మిషన్ అడుగుతామని చెప్పాయి. కానీ అది టెక్సాస్ వాళ్లకు మాత్రమే! మనం టీవీ కొన్న రోజే చదవకుండా అగ్రీ నొక్కేశాం కాబట్టి, ఆ పర్మిషన్ మనమే ఇచ్చేశాం. దీన్ని మీరు ఆపడానికి ముప్ఫై సెకన్లు చాలు. టీవీ సెట్టింగ్స్ లో ప్రైవసీ కి వెళ్లి, ఏసీఆర్, లైవ్ ప్లస్ లేదా వ్యూయింగ్ ఇన్ఫర్మేషన్ ఆఫ్ చేయండి. ఇప్పుడే ఆపకపోతే, ఇవాళ రాత్రి కూడా…"
+      "style": "brisk, human Telangana Telugu creator, energetic but natural, no news-anchor tone",
+      "script": "ప్రపంచంలో తయారవుతున్న ప్రతి 4 ఎలక్ట్రిక్ కార్లలో దాదాపు 3 చైనాలోనే తయారవుతున్నాయి!\nLast year ఒక్క చైనానే దాదాపు 1.6 కోట్ల ఎలక్ట్రిక్ కార్లను తయారు చేసింది—అంటే సగటున ప్రతి నిమిషానికి 30 కార్లు!\nఇదిగో, దీని వెనుక ఉన్న BYD కంపెనీకి చెందిన Zhengzhou మెగా ఫ్యాక్టరీ. దీని పూర్తి ఇండస్ట్రియల్ జోన్ మన చండీగర్ నగరం కంటే పెద్దది!\n2024లో ఒక్క ఈ కేంద్రం నుంచే 5 లక్షల 45 వేల కార్లు ఉత్పత్తి అయ్యాయి. ఇక్కడ సుమారు 60 వేల మంది ఉద్యోగులతో పాటు...\nవేల సంఖ్యలో రోబోట్లు చాలా విభాగాల్లో మనుషుల అవసరం లేకుండానే 24 గంటలూ పనిచేస్తాయి.\n2025లో చైనా 25 లక్షలకు పైగా ఎలక్ట్రిక్ కార్లను ఇతర దేశాలకు ఎగుమతి చేసింది. అంతకుముందు ఏడాదితో పోలిస్తే ఇది దాదాపు రెట్టింపు!\nఅంటే చైనా కేవలం కార్లను తయారు చేయడం మాత్రమే కాదు... ప్రపంచ ఆటోమొబైల్ మార్కెట్‌నే శాసిస్తోంది!"
     },
-    "captions": {
-      "enabled": true,
-      "mode": "keywords",
-      "fontPx": 92,
-      "marginBottomPx": 400,
-      "burn": true,
+    "theme": {
+      "background": "#0B0E14",
+      "surface": "#151B26",
+      "accent": "#F5C518",
+      "accentSecondary": "#DC2626",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#CBD5E1",
+      "fontFamily": "'Noto Sans Telugu', 'Noto Sans', system-ui, sans-serif",
+      "filmGrain": true
+    },
+    "sound": {
+      "music": "intense",
+      "musicDb": -15,
+      "sfx": true
+    },
+    "pacing": "drive",
+    "publish": {
       "keywords": [
-        {
-          "text": "EVERY 0.5 SEC",
-          "key": "0.5",
-          "anchor": "అర"
-        },
-        {
-          "text": "5 TV BRANDS",
-          "key": "5",
-          "anchor": "ఐదు"
-        },
-        {
-          "text": "ACR",
-          "key": "ACR",
-          "anchor": "ఏసీఆర్"
-        },
-        {
-          "text": "MOVIE, MATCH",
-          "key": "MATCH",
-          "anchor": "సినిమా"
-        },
-        {
-          "text": "HDMI TOO",
-          "key": "HDMI",
-          "anchor": "హెచ్‌డీఎంఐ"
-        },
-        {
-          "text": "SENT TO SERVER",
-          "key": "SERVER",
-          "anchor": "సర్వర్‌కు"
-        },
-        {
-          "text": "ADS ON PHONE",
-          "key": "PHONE",
-          "anchor": "యాడ్స్"
-        },
-        {
-          "text": "MIC IN STANDBY?",
-          "key": "MIC",
-          "anchor": "మైక్"
-        },
-        {
-          "text": "SETTLED",
-          "key": "SETTLED",
-          "anchor": "సెటిల్"
-        },
-        {
-          "text": "ONLY TEXAS",
-          "key": "TEXAS",
-          "anchor": "టెక్సాస్"
-        },
-        {
-          "text": "YOU CLICKED AGREE",
-          "key": "AGREE",
-          "anchor": "అగ్రీ"
-        },
-        {
-          "text": "30 SECONDS",
-          "key": "30",
-          "anchor": "ముప్ఫై"
-        },
-        {
-          "text": "TURN IT OFF",
-          "key": "OFF",
-          "anchor": "ఆఫ్"
-        }
+        "China EV production",
+        "BYD Zhengzhou factory",
+        "Electric cars China export",
+        "BYD robots factory",
+        "Electric vehicles dominance"
       ]
     },
-    "progressBar": false,
-    "sound": {
-      "music": "auto",
-      "musicDb": -18,
-      "sfx": true,
-      "palette": "intense",
-      "cutSfx": "beats"
+    "fairUse": {
+      "maxClipSec": 4,
+      "maxSharePct": 50,
+      "note": "News excerpts: max 4 s each, muted, shown inside frames under our own Telugu commentary, on-screen Source credit, credits.txt in the description."
     },
+    "cutouts": [],
     "media": [],
-    "_note": "Hidden Cost #1 v2, smart TV ACR. Script by Ramakanth (full script, 1.15x). Original SVG illustrations in assets/images/smarttv + 5 licensed photos. Guide: docs/EDITING_GUIDE_smart_tv.md.",
-    "voiceover": "assets/voice/smart_tv_v2_charon_1.15x.wav",
-    "voicePartsDir": "assets/voice_parts",
-    "voiceTrimSilence": false,
-    "voiceSpeed": 1.0,
-    "voiceTargetRmsDb": -16.0,
-    "voiceMaxSilenceSec": 0.35
+    "hook": {
+      "payoff": ">70% MADE IN CHINA"
+    }
   },
   "scenes": [
     {
-      "id": "s01_hook",
+      "id": "s00_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Electric_vehicle_manufacturing_c…_b24e3dbc.png",
+        "kicker": "GLOBAL EV SHARE",
+        "sticker": ">70% MADE IN CHINA",
+        "grade": "none"
+      },
+      "mood": "tension",
+      "beat": true
+    },
+    {
+      "id": "s01_fullbleed",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Electric_vehicle_manufacturing_c…_b24e3dbc.png",
+        "kicker": "GLOBAL EV SHARE",
+        "value": 75,
+        "prefix": "",
+        "suffix": "%",
+        "label": "EV SHARE",
+        "grade": "tech"
+      },
+      "anchorText": "కార్లలో దాదాపు 3",
+      "mood": "tension"
+    },
+    {
+      "id": "s02_stat",
+      "engine": "remotion",
+      "type": "pro_map",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "camera": [
+          {
+            "lon": 104,
+            "lat": 36,
+            "zoom": 3,
+            "atSec": 0
+          },
+          {
+            "lon": 113.76,
+            "lat": 34.77,
+            "zoom": 5,
+            "atSec": 1
+          }
+        ],
+        "pins": [
+          {
+            "lon": 113.76,
+            "lat": 34.77,
+            "label": "Zhengzhou"
+          }
+        ],
+        "routes": [],
+        "kicker": "CHINA EV PRODUCTION",
+        "sticker": "1.6 CRORE EVs",
+        "grade": "tech"
+      },
+      "anchorText": "Last year ఒక్క చైనానే దాదాపు",
+      "mood": "drive",
+      "beat": true
+    },
+    {
+      "id": "s03_fullbleed",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/gemini_generated_video.mp4",
+        "kicker": "ANNUAL PRODUCTION",
+        "value": 1.6,
+        "prefix": "",
+        "suffix": " CRORE",
+        "label": "EV CARS",
+        "grade": "tech"
+      },
+      "anchorText": "కోట్ల ఎలక్ట్రిక్ కార్లను",
+      "mood": "drive"
+    },
+    {
+      "id": "s04_odometer",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/BYD_factory_aerial_view_09283f40.mp4",
+        "kicker": "EV PRODUCTION",
+        "value": 30,
+        "prefix": "",
+        "suffix": "/MIN",
+        "label": "PER MINUTE",
+        "grade": "tech"
+      },
+      "anchorText": "అంటే సగటున ప్రతి నిమిషానికి",
+      "mood": "drive",
+      "beat": true
+    },
+    {
+      "id": "s05_popout",
+      "engine": "remotion",
+      "type": "pro_popout",
+      "durationSec": 3,
+      "transition": "fadeblack",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "image": "assets/BYD/Gemini_Generated_Image.png",
+        "sticker": "BYD MEGA FACTORY",
+        "kicker": "ZHENGZHOU • HENAN",
+        "glow": "#38BDF8",
+        "fx": [
+          "light_leak"
+        ],
+        "grade": "tech"
+      },
+      "anchorText": "ఇదిగో, దీని వెనుక ఉన్న",
+      "mood": "reveal"
+    },
+    {
+      "id": "s06_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Gemini_Generated_Image.png",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "కంపెనీకి చెందిన Zhengzhou",
+      "mood": "reveal"
+    },
+    {
+      "id": "s07_versus",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "a": {
+          "media": "assets/BYD/Gemini_Generated_Image.png",
+          "label": "BYD ZONE"
+        },
+        "b": {
+          "media": "assets/BYD/Electric_vehicle_manufacturing_c…_118bfb63.png",
+          "label": "CHANDIGARH"
+        },
+        "prompt": "WHICH IS BIGGER?",
+        "fx": [
+          "light_leak"
+        ],
+        "grade": "tech"
+      },
+      "anchorText": "దీని పూర్తి ఇండస్ట్రియల్ జోన్",
+      "mood": "reveal"
+    },
+    {
+      "id": "s08_stat",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Robotic_arms_assembling_electric…_2a32d3e1.mp4",
+        "kicker": "ONE FACTORY OUTPUT",
+        "value": 545000,
+        "prefix": "",
+        "suffix": "",
+        "label": "CARS / 2024",
+        "from": "left",
+        "grade": "tech"
+      },
+      "anchorText": "2024లో ఒక్క ఈ కేంద్రం",
+      "mood": "drive",
+      "beat": true
+    },
+    {
+      "id": "s09_fullbleed",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/pexels-bylukemiller-24589301.jpg",
+        "kicker": "ZHENGZHOU OUTPUT",
+        "value": 545000,
+        "prefix": "",
+        "suffix": "",
+        "label": "CARS / 2024",
+        "grade": "tech"
+      },
+      "anchorText": "లక్షల 45 వేల",
+      "mood": "drive"
+    },
+    {
+      "id": "s10_fullbleed",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Electric_vehicle_manufacturing_c…_118bfb63.png",
+        "kicker": "WORKFORCE",
+        "value": 60000,
+        "prefix": "",
+        "suffix": "",
+        "label": "WORKERS",
+        "grade": "warm"
+      },
+      "anchorText": "ఇక్కడ సుమారు 60 వేల",
+      "mood": "calm"
+    },
+    {
+      "id": "s11_stat",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Robotic_arms_assembling_electric…_2a32d3e1.mp4",
+        "kicker": "24/7 AUTOMATION",
+        "value": 24,
+        "prefix": "",
+        "suffix": "",
+        "label": "24/7 AUTOMATION",
+        "from": "right",
+        "grade": "tech"
+      },
+      "anchorText": "వేల సంఖ్యలో రోబోట్లు చాలా",
+      "mood": "drive"
+    },
+    {
+      "id": "s12_fullbleed",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/Robotic_arms_assembling_electric…_2a32d3e1.mp4",
+        "kicker": "DARK FACTORY",
+        "value": 24,
+        "prefix": "",
+        "suffix": "/7",
+        "label": "AUTOMATION",
+        "grade": "tech"
+      },
+      "anchorText": "అవసరం లేకుండానే 24",
+      "mood": "drive"
+    },
+    {
+      "id": "s13_map",
+      "engine": "remotion",
+      "type": "pro_stat_card",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/pexels-bylukemiller-24589301.jpg",
+        "kicker": "GLOBAL EXPORT BOOM",
+        "value": 25,
+        "prefix": "",
+        "suffix": "LAKH+",
+        "label": "EV EXPORTS",
+        "grade": "tech"
+      },
+      "anchorText": "2025లో చైనా 25 లక్షలకు",
+      "mood": "drive",
+      "beat": true
+    },
+    {
+      "id": "s14_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/pexels-bylukemiller-24589301.jpg",
+        "kicker": "",
+        "sticker": ""
+      },
+      "anchorText": "కార్లను ఇతర దేశాలకు",
+      "mood": "drive"
+    },
+    {
+      "id": "s15_versus",
+      "engine": "remotion",
+      "type": "pro_versus",
+      "durationSec": 3,
+      "transition": "fadeblack",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "a": {
+          "media": "assets/BYD/gemini_generated_video.mp4",
+          "label": "LAST YEAR"
+        },
+        "b": {
+          "media": "assets/BYD/pexels-bylukemiller-24589301.jpg",
+          "label": "2025"
+        },
+        "prompt": "EXPORT GROWTH: 2X",
+        "fx": [
+          "light_leak"
+        ],
+        "grade": "tech"
+      },
+      "anchorText": "అంతకుముందు ఏడాదితో పోలిస్తే ఇది",
+      "mood": "reveal"
+    },
+    {
+      "id": "s16_fullbleed",
+      "engine": "remotion",
+      "type": "pro_fullbleed",
+      "durationSec": 3,
+      "transition": "cut",
+      "transitionDurationSec": 0.2,
+      "props": {
+        "media": "assets/BYD/BYD_factory_aerial_view_09283f40.mp4",
+        "kicker": "GLOBAL AUTOMOTIVE SHIFT",
+        "sticker": "GLOBAL EV LEADER",
+        "grade": "tech"
+      },
+      "anchorText": "అంటే చైనా కేవలం కార్లను",
+      "mood": "tension",
+      "beat": true
+    },
+    {
+      "id": "s17_fullbleed",
       "engine": "remotion",
       "type": "pro_cutout_stage",
-      "durationSec": 3.2,
-      "anchorText": "మీరు టీవీ",
+      "durationSec": 3,
       "transition": "cut",
+      "transitionDurationSec": 0.2,
       "props": {
         "bg": {
-          "image": "assets/images/smarttv/photo_tv_room_still.jpg",
-          "colors": [
-            "#0B1020",
-            "#0B1020"
-          ]
+          "image": "assets/BYD/Electric_vehicle_manufacturing_c…_b24e3dbc.png",
+          "darken": 0.12,
+          "warm": false
         },
+        "texts": [
+          {
+            "text": "GLOBAL EV",
+            "x": 0.5,
+            "y": 0.73,
+            "size": 132,
+            "color": "#F8FAFC",
+            "stroke": "#111827",
+            "font": "anton",
+            "at": 0.05,
+            "in": "rise"
+          },
+          {
+            "text": "LEADER",
+            "x": 0.5,
+            "y": 0.83,
+            "size": 132,
+            "color": "#F5C518",
+            "stroke": "#111827",
+            "font": "anton",
+            "at": 0.25,
+            "in": "rise"
+          }
+        ],
         "flashAt": [
-          0.5,
-          1.0,
-          1.5,
-          2.0
-        ],
-        "texts": [
-          {
-            "text": "YOUR TV",
-            "x": 0.5,
-            "y": 0.09,
-            "size": 150,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "none",
-            "order": 90
-          },
-          {
-            "text": "SCREENSHOTS YOU",
-            "x": 0.5,
-            "y": 0.17,
-            "size": 112,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "none",
-            "order": 90
-          },
-          {
-            "text": "EVERY 0.5 SEC",
-            "x": 0.5,
-            "y": 0.255,
-            "size": 74,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "box": "#DC2626",
-            "font": "sans",
-            "in": "none",
-            "order": 91
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/shot_thumb.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.075,
-            "in": "pop",
-            "at": 0.5,
-            "order": 60,
-            "trail": 4,
-            "keys": [
-              {
-                "t": 0.55,
-                "s": 1.0
-              },
-              {
-                "t": 1.1,
-                "x": 0.18,
-                "y": 0.6,
-                "s": 1.25,
-                "r": -12
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb2.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.075,
-            "in": "pop",
-            "at": 1.0,
-            "order": 61,
-            "trail": 4,
-            "keys": [
-              {
-                "t": 1.05,
-                "s": 1.0
-              },
-              {
-                "t": 1.6,
-                "x": 0.82,
-                "y": 0.62,
-                "s": 1.25,
-                "r": 10
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.075,
-            "in": "pop",
-            "at": 1.5,
-            "order": 62,
-            "trail": 4,
-            "keys": [
-              {
-                "t": 1.55,
-                "s": 1.0
-              },
-              {
-                "t": 2.1,
-                "x": 0.2,
-                "y": 0.7,
-                "s": 1.25,
-                "r": -6
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb2.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.075,
-            "in": "pop",
-            "at": 2.0,
-            "order": 63,
-            "trail": 4,
-            "keys": [
-              {
-                "t": 2.05,
-                "s": 1.0
-              },
-              {
-                "t": 2.6,
-                "x": 0.8,
-                "y": 0.7,
-                "s": 1.25,
-                "r": 8
-              }
-            ]
-          }
+          0.05
         ]
       },
-      "beat": true
-    },
-    {
-      "id": "s02_lawsuit",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 2.0,
-      "anchorText": "ఇది పుకారు",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "NOT A RUMOUR",
-            "x": 0.5,
-            "y": 0.1,
-            "size": 120,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "none",
-            "order": 1
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/court_doc.svg",
-            "x": 0.5,
-            "y": 0.45,
-            "h": 0.52,
-            "in": "drop",
-            "order": 20,
-            "keys": [
-              {
-                "t": 1.6,
-                "s": 1.06
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/stamp_lawsuit.svg",
-            "x": 0.55,
-            "y": 0.5,
-            "h": 0.12,
-            "in": "pop",
-            "at": 0.35,
-            "order": 40,
-            "shadow": false
-          }
-        ]
-      }
-    },
-    {
-      "id": "s03_brands",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 3.0,
-      "anchorText": "అమెరికాలో",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "5 TV BRANDS",
-            "x": 0.5,
-            "y": 0.08,
-            "size": 120,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "none",
-            "order": 95
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_brand_samsung.svg",
-            "x": 0.28,
-            "y": 0.25,
-            "h": 0.12,
-            "in": "drop",
-            "at": 0.0,
-            "order": 20,
-            "rotate": -2
-          },
-          {
-            "image": "assets/images/smarttv/photo_tv_lg.jpg",
-            "x": 0.74,
-            "y": 0.27,
-            "h": 0.17,
-            "in": "drop",
-            "at": 0.3,
-            "order": 21,
-            "rotate": 3
-          },
-          {
-            "image": "assets/images/smarttv/photo_tv_sony.jpg",
-            "x": 0.28,
-            "y": 0.45,
-            "h": 0.14,
-            "in": "drop",
-            "at": 0.6,
-            "order": 22,
-            "rotate": -3
-          },
-          {
-            "image": "assets/images/smarttv/photo_tv_hisense.jpg",
-            "x": 0.74,
-            "y": 0.5,
-            "h": 0.17,
-            "in": "drop",
-            "at": 0.9,
-            "order": 23,
-            "rotate": 2
-          },
-          {
-            "image": "assets/images/smarttv/photo_tv_tcl.jpg",
-            "x": 0.4,
-            "y": 0.65,
-            "h": 0.12,
-            "in": "drop",
-            "at": 1.2,
-            "order": 24,
-            "rotate": -2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s04_acr",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 2.2,
-      "anchorText": "దీనికి కారణం",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "ACR",
-            "x": 0.5,
-            "y": 0.2,
-            "size": 420,
-            "color": "#FACC15",
-            "stroke": 0,
-            "in": "slam",
-            "order": 1
-          },
-          {
-            "text": "Automatic Content Recognition",
-            "x": 0.5,
-            "y": 0.63,
-            "size": 56,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "font": "sans",
-            "in": "rise",
-            "at": 0.4,
-            "order": 50
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_scan.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.27,
-            "in": "rise",
-            "at": 0.1,
-            "order": 30,
-            "glow": "#22D3EE",
-            "glowPulse": true
-          }
-        ]
-      },
-      "beat": true
-    },
-    {
-      "id": "s05_what",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 3.8,
-      "anchorText": "సినిమా చూసినా",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "MOVIE",
-            "x": 0.5,
-            "y": 0.16,
-            "size": 190,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "slam",
-            "at": 0.0,
-            "order": 80,
-            "keys": [
-              {
-                "t": 0.72,
-                "o": 1
-              },
-              {
-                "t": 0.75,
-                "o": 0
-              }
-            ]
-          },
-          {
-            "text": "MATCH",
-            "x": 0.5,
-            "y": 0.16,
-            "size": 190,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "slam",
-            "at": 0.75,
-            "order": 81,
-            "keys": [
-              {
-                "t": 1.47,
-                "o": 1
-              },
-              {
-                "t": 1.5,
-                "o": 0
-              }
-            ]
-          },
-          {
-            "text": "HDMI",
-            "x": 0.5,
-            "y": 0.16,
-            "size": 190,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "slam",
-            "at": 1.5,
-            "order": 82,
-            "keys": []
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_movie.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.3,
-            "in": "zoom",
-            "at": 0.0,
-            "order": 30,
-            "keys": [
-              {
-                "t": 0.72,
-                "o": 1
-              },
-              {
-                "t": 0.75,
-                "o": 0
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/tv_match.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.3,
-            "in": "zoom",
-            "at": 0.75,
-            "order": 31,
-            "keys": [
-              {
-                "t": 1.47,
-                "o": 1
-              },
-              {
-                "t": 1.5,
-                "o": 0
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/tv_hdmi.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.3,
-            "in": "zoom",
-            "at": 1.5,
-            "order": 32,
-            "keys": []
-          }
-        ]
-      }
-    },
-    {
-      "id": "s06_server",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 3.2,
-      "anchorText": "స్క్రీన్‌ని స్కాన్",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "TV",
-            "x": 0.27,
-            "y": 0.17,
-            "size": 110,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "none",
-            "order": 90
-          },
-          {
-            "text": "→ SERVER",
-            "x": 0.66,
-            "y": 0.17,
-            "size": 110,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "rise",
-            "at": 0.15,
-            "order": 90
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_scan.svg",
-            "x": 0.3,
-            "y": 0.34,
-            "h": 0.15,
-            "in": "none",
-            "order": 20
-          },
-          {
-            "image": "assets/images/smarttv/server.svg",
-            "x": 0.74,
-            "y": 0.5,
-            "h": 0.32,
-            "in": "right",
-            "at": 0.2,
-            "order": 20,
-            "glow": "#22D3EE",
-            "glowPulse": true
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb.svg",
-            "x": 0.3,
-            "y": 0.34,
-            "h": 0.05,
-            "in": "pop",
-            "at": 0.1,
-            "order": 40,
-            "trail": 5,
-            "keys": [
-              {
-                "t": 0.15,
-                "s": 1
-              },
-              {
-                "t": 0.6,
-                "x": 0.74,
-                "y": 0.48,
-                "s": 0.7
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb2.svg",
-            "x": 0.3,
-            "y": 0.34,
-            "h": 0.05,
-            "in": "pop",
-            "at": 0.30000000000000004,
-            "order": 41,
-            "trail": 5,
-            "keys": [
-              {
-                "t": 0.35,
-                "s": 1
-              },
-              {
-                "t": 0.8,
-                "x": 0.74,
-                "y": 0.48,
-                "s": 0.7
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb.svg",
-            "x": 0.3,
-            "y": 0.34,
-            "h": 0.05,
-            "in": "pop",
-            "at": 0.5,
-            "order": 42,
-            "trail": 5,
-            "keys": [
-              {
-                "t": 0.55,
-                "s": 1
-              },
-              {
-                "t": 1.0,
-                "x": 0.74,
-                "y": 0.48,
-                "s": 0.7
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb2.svg",
-            "x": 0.3,
-            "y": 0.34,
-            "h": 0.05,
-            "in": "pop",
-            "at": 0.7000000000000001,
-            "order": 43,
-            "trail": 5,
-            "keys": [
-              {
-                "t": 0.7500000000000001,
-                "s": 1
-              },
-              {
-                "t": 1.2000000000000002,
-                "x": 0.74,
-                "y": 0.48,
-                "s": 0.7
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb.svg",
-            "x": 0.3,
-            "y": 0.34,
-            "h": 0.05,
-            "in": "pop",
-            "at": 0.9,
-            "order": 44,
-            "trail": 5,
-            "keys": [
-              {
-                "t": 0.9500000000000001,
-                "s": 1
-              },
-              {
-                "t": 1.4,
-                "x": 0.74,
-                "y": 0.48,
-                "s": 0.7
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s06b_ads",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 2.6,
-      "anchorText": "అందుకే అవే",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "SAME ADS",
-            "x": 0.5,
-            "y": 0.09,
-            "size": 130,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "none",
-            "order": 95
-          },
-          {
-            "text": "ON YOUR PHONE",
-            "x": 0.5,
-            "y": 0.16,
-            "size": 90,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "rise",
-            "at": 0.3,
-            "order": 95
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_match.svg",
-            "x": 0.3,
-            "y": 0.38,
-            "h": 0.14,
-            "in": "none",
-            "order": 20
-          },
-          {
-            "image": "assets/images/smarttv/phone_ad.svg",
-            "x": 0.68,
-            "y": 0.5,
-            "h": 0.36,
-            "in": "right",
-            "at": 0.15,
-            "order": 30,
-            "glow": "#FACC15",
-            "glowPulse": true,
-            "rotate": 4
-          }
-        ]
-      }
-    },
-    {
-      "id": "s06c_mic",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 4.6,
-      "anchorText": "అంతేకాదు",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#020617",
-            "#0B1020"
-          ],
-          "spot": "rgba(239,68,68,0.22)",
-          "spotY": 40
-        },
-        "texts": [
-          {
-            "text": "MIC IN STANDBY?",
-            "x": 0.5,
-            "y": 0.09,
-            "size": 110,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "none",
-            "order": 95
-          },
-          {
-            "text": "RESEARCH DEMO · HACKED TV",
-            "x": 0.5,
-            "y": 0.6,
-            "size": 52,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "box": "#DC2626",
-            "font": "sans",
-            "in": "none",
-            "order": 96
-          },
-          {
-            "text": "LG DENIES",
-            "x": 0.5,
-            "y": 0.67,
-            "size": 90,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "slam",
-            "at": 2.8,
-            "order": 97
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_standby.svg",
-            "x": 0.5,
-            "y": 0.33,
-            "h": 0.26,
-            "in": "none",
-            "order": 20,
-            "keys": [
-              {
-                "t": 4.4,
-                "s": 1.08
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/mic_wave.svg",
-            "x": 0.5,
-            "y": 0.33,
-            "h": 0.09,
-            "in": "pop",
-            "at": 0.5,
-            "order": 40,
-            "shadow": false,
-            "glow": "#EF4444",
-            "glowPulse": true,
-            "rings": "#EF4444"
-          }
-        ]
-      }
-    },
-    {
-      "id": "s07_settled",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 3.6,
-      "anchorText": "ఇప్పుడు శాంసంగ్",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "SAMSUNG + LG",
-            "x": 0.5,
-            "y": 0.09,
-            "size": 110,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "none",
-            "order": 95
-          },
-          {
-            "text": "\"WE'LL ASK FIRST\"",
-            "x": 0.5,
-            "y": 0.68,
-            "size": 72,
-            "color": "#FACC15",
-            "stroke": 8,
-            "font": "sans",
-            "in": "rise",
-            "at": 1.4,
-            "order": 95
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/court_doc.svg",
-            "x": 0.5,
-            "y": 0.38,
-            "h": 0.44,
-            "in": "none",
-            "order": 20
-          },
-          {
-            "image": "assets/images/smarttv/stamp_settled.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.12,
-            "in": "pop",
-            "at": 0.5,
-            "order": 40,
-            "shadow": false
-          }
-        ]
-      },
-      "beat": true
-    },
-    {
-      "id": "s08_texas",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 2.0,
-      "anchorText": "కానీ అది",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "ONLY",
-            "x": 0.5,
-            "y": 0.1,
-            "size": 130,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "none",
-            "order": 95
-          },
-          {
-            "text": "TEXAS",
-            "x": 0.3,
-            "y": 0.5,
-            "size": 120,
-            "color": "#22C55E",
-            "stroke": 8,
-            "in": "slam",
-            "at": 0.1,
-            "order": 90
-          },
-          {
-            "text": "INDIA",
-            "x": 0.72,
-            "y": 0.5,
-            "size": 120,
-            "color": "#EF4444",
-            "stroke": 8,
-            "in": "slam",
-            "at": 0.8,
-            "order": 90
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/pin_yes.svg",
-            "x": 0.3,
-            "y": 0.33,
-            "h": 0.14,
-            "in": "drop",
-            "at": 0.0,
-            "order": 40
-          },
-          {
-            "image": "assets/images/smarttv/pin_no.svg",
-            "x": 0.72,
-            "y": 0.33,
-            "h": 0.14,
-            "in": "drop",
-            "at": 0.7,
-            "order": 41
-          }
-        ]
-      },
-      "beat": true
-    },
-    {
-      "id": "s09_agree",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 3.4,
-      "anchorText": "మనం టీవీ",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "flashAt": [
-          1.5
-        ],
-        "texts": [
-          {
-            "text": "DAY 1",
-            "x": 0.5,
-            "y": 0.09,
-            "size": 100,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "box": "#DC2626",
-            "font": "sans",
-            "in": "none",
-            "order": 95
-          },
-          {
-            "text": "YOU CLICKED",
-            "x": 0.5,
-            "y": 0.62,
-            "size": 110,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "slam",
-            "at": 1.55,
-            "order": 95
-          },
-          {
-            "text": "AGREE",
-            "x": 0.5,
-            "y": 0.69,
-            "size": 150,
-            "color": "#22C55E",
-            "stroke": 8,
-            "in": "slam",
-            "at": 1.7,
-            "order": 96
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_agree.svg",
-            "x": 0.5,
-            "y": 0.38,
-            "h": 0.3,
-            "in": "none",
-            "order": 20,
-            "keys": [
-              {
-                "t": 1.5,
-                "s": 1.0
-              },
-              {
-                "t": 1.6,
-                "s": 1.04
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/hand.svg",
-            "x": 0.85,
-            "y": 0.62,
-            "h": 0.12,
-            "in": "right",
-            "at": 0.2,
-            "order": 50,
-            "keys": [
-              {
-                "t": 1.35,
-                "x": 0.69,
-                "y": 0.47
-              },
-              {
-                "t": 1.5,
-                "s": 0.9
-              },
-              {
-                "t": 1.65,
-                "s": 1.0
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "s10_fix",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 2.6,
-      "anchorText": "దీన్ని మీరు",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "30",
-            "x": 0.5,
-            "y": 0.2,
-            "size": 420,
-            "color": "#FACC15",
-            "stroke": 0,
-            "in": "slam",
-            "order": 1
-          },
-          {
-            "text": "SECONDS FIX",
-            "x": 0.5,
-            "y": 0.33,
-            "size": 120,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "rise",
-            "at": 0.2,
-            "order": 2
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_settings.svg",
-            "x": 0.5,
-            "y": 0.52,
-            "h": 0.3,
-            "in": "rise",
-            "at": 0.15,
-            "order": 30
-          }
-        ]
-      }
-    },
-    {
-      "id": "s11_off",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 3.4,
-      "anchorText": "ఏసీఆర్, లైవ్",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "colors": [
-            "#0B1020",
-            "#1E3A8A"
-          ],
-          "spot": "rgba(34,211,238,0.30)",
-          "spotY": 45,
-          "grid": true
-        },
-        "texts": [
-          {
-            "text": "SETTINGS → PRIVACY",
-            "x": 0.5,
-            "y": 0.1,
-            "size": 84,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "font": "sans",
-            "in": "none",
-            "order": 95
-          },
-          {
-            "text": "TURN IT OFF",
-            "x": 0.5,
-            "y": 0.66,
-            "size": 140,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "slam",
-            "at": 1.3,
-            "order": 95
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/tv_settings.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.32,
-            "in": "none",
-            "order": 20
-          },
-          {
-            "image": "assets/images/smarttv/toggle_on.svg",
-            "x": 0.785,
-            "y": 0.37,
-            "h": 0.04,
-            "in": "none",
-            "order": 40,
-            "shadow": false,
-            "keys": [
-              {
-                "t": 1.15,
-                "o": 1
-              },
-              {
-                "t": 1.2,
-                "o": 0
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/toggle_off.svg",
-            "x": 0.785,
-            "y": 0.37,
-            "h": 0.04,
-            "in": "pop",
-            "at": 1.2,
-            "order": 41,
-            "shadow": false
-          },
-          {
-            "image": "assets/images/smarttv/hand.svg",
-            "x": 0.86,
-            "y": 0.6,
-            "h": 0.11,
-            "in": "rise",
-            "at": 0.2,
-            "order": 60,
-            "keys": [
-              {
-                "t": 1.0,
-                "x": 0.8,
-                "y": 0.42
-              },
-              {
-                "t": 1.15,
-                "s": 0.9
-              },
-              {
-                "t": 1.3,
-                "s": 1.0
-              }
-            ]
-          }
-        ]
-      },
-      "beat": true
-    },
-    {
-      "id": "s12_loop",
-      "engine": "remotion",
-      "type": "pro_cutout_stage",
-      "durationSec": 2.4,
-      "anchorText": "ఇప్పుడే ఆపకపోతే",
-      "transition": "cut",
-      "props": {
-        "bg": {
-          "image": "assets/images/smarttv/photo_tv_room_still.jpg",
-          "colors": [
-            "#0B1020",
-            "#0B1020"
-          ]
-        },
-        "flashAt": [
-          0.6,
-          1.3
-        ],
-        "texts": [
-          {
-            "text": "TONIGHT",
-            "x": 0.5,
-            "y": 0.1,
-            "size": 160,
-            "color": "#FFFFFF",
-            "stroke": 8,
-            "in": "none",
-            "order": 90
-          },
-          {
-            "text": "TOO...",
-            "x": 0.5,
-            "y": 0.19,
-            "size": 160,
-            "color": "#FACC15",
-            "stroke": 8,
-            "in": "rise",
-            "at": 0.3,
-            "order": 90
-          }
-        ],
-        "layers": [
-          {
-            "image": "assets/images/smarttv/shot_thumb.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.075,
-            "in": "pop",
-            "at": 0.6,
-            "order": 60,
-            "trail": 4,
-            "keys": [
-              {
-                "t": 0.65,
-                "s": 1.0
-              },
-              {
-                "t": 1.2,
-                "x": 0.18,
-                "y": 0.6,
-                "s": 1.25,
-                "r": -12
-              }
-            ]
-          },
-          {
-            "image": "assets/images/smarttv/shot_thumb2.svg",
-            "x": 0.5,
-            "y": 0.42,
-            "h": 0.075,
-            "in": "pop",
-            "at": 1.1,
-            "order": 61,
-            "trail": 4,
-            "keys": [
-              {
-                "t": 1.1500000000000001,
-                "s": 1.0
-              },
-              {
-                "t": 1.7000000000000002,
-                "x": 0.82,
-                "y": 0.62,
-                "s": 1.25,
-                "r": 10
-              }
-            ]
-          }
-        ]
-      }
+      "anchorText": "మాత్రమే కాదు... ప్రపంచ",
+      "mood": "tension"
     }
   ]
 }
