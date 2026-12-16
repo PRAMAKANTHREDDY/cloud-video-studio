@@ -41,3 +41,6 @@ assets/music/
 assets/_test/
 assets/images/jeep_ai/
 assets/voice/jeep_ai_*
+
+# Studio Editor (python studio.py): local history + preview stills
+.studio/

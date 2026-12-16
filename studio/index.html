@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Editor</title>
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">● Studio Editor</div>
+  <select id="project" title="Storyboard"></select>
+  <button id="save" class="primary" title="Ctrl+S">Save</button>
+  <button id="undo" title="Ctrl+Z">↶</button>
+  <button id="redo" title="Ctrl+Y">↷</button>
+  <span id="dirty" class="muted"></span>
+  <span class="grow"></span>
+  <span id="worker" class="pill" title="Preview worker. It stops by itself after 5 idle minutes."></span>
+  <button id="stopWorker" title="Stop the preview worker now">Stop preview engine</button>
+</header>
+
+<main>
+  <aside class="left">
+    <nav class="tabs">
+      <button data-tab="scenes" class="on">Scenes</button>
+      <button data-tab="skills">Skills</button>
+    </nav>
+    <section id="tab-scenes">
+      <ol id="scenes"></ol>
+      <button id="addScene" class="wide">+ Add scene</button>
+    </section>
+    <section id="tab-skills" hidden>
+      <p class="muted small">Every skill in <code>.claude/skills</code>. Click one to read its rules.</p>
+      <ul id="skills"></ul>
+    </section>
+  </aside>
+
+  <section class="centre">
+    <div class="stage">
+      <div id="frame" class="frame">
+        <img id="still" alt="">
+        <div id="frameHint" class="hint"><span>Pick a scene, move the slider, then press <b>Preview frame</b>.</span></div>
+        <div id="safe" class="safe" hidden></div>
+        <div id="busy" class="busy" hidden>Rendering…</div>
+      </div>
+    </div>
+    <div class="scrub">
+      <input id="time" type="range" min="0" max="3" step="0.05" value="0">
+      <span id="timeLabel">0.00 s</span>
+      <button id="renderBtn" class="primary">Preview frame</button>
+      <label class="small"><input id="safeToggle" type="checkbox"> Safe zone</label>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <aside class="right" id="inspector">
+    <p class="muted">No scene selected.</p>
+  </aside>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet">
+    <header><b id="modalTitle"></b><span class="grow"></span><button id="modalClose">✕</button></header>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>
