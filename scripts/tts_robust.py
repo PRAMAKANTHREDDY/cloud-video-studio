@@ -107,7 +107,8 @@ def synth_robust(text: str, cfg: dict, out_dir: Path, timeout: float = 150.0,
         raise TTSFailed("No GEMINI_API_KEY set. " + MANUAL_NOTE)
     models = models or model_chain(cfg)
     out_dir = Path(out_dir)
-    ctx = mp.get_context("fork")
+    # Windows provides spawn instead of fork for multiprocessing children.
+    ctx = mp.get_context("spawn" if os.name == "nt" else "fork")
     errors = []
     for rnd in range(rounds):
         for model in models:
