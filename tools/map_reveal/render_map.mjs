@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "..", "..");
+const readJSON = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const topo = require('topojson-client');
@@ -65,12 +67,24 @@ if (!fs.existsSync(oceanPath) || !JSON.parse(fs.readFileSync(oceanPath, 'utf8'))
   fs.writeFileSync(oceanPath, JSON.stringify({ type: 'Feature', properties: { cells: true }, geometry: { type: 'MultiPolygon', coordinates: cells } }));
   console.log('ocean cells built:', cells.length);
 }
+// Borders. India, Pakistan and China come from the repo's official files (AGENTS.md "Maps" rule):
+// assets/maps/india_official.json (Survey of India outline, with Gilgit-Baltistan and Aksai Chin) and
+// assets/maps/neighbours_trimmed.json (Pakistan and China trimmed to match). Natural Earth gives every other border.
+const OFFICIAL = { india: readJSON(path.join(ROOT, 'assets/maps/india_official.json')),
+                   neighbours: readJSON(path.join(ROOT, 'assets/maps/neighbours_trimmed.json')) };
+const bordersPath = path.join(DATA, 'borders.json');
+if (!fs.existsSync(bordersPath) || !JSON.parse(fs.readFileSync(bordersPath, 'utf8')).properties?.india_official) {
+  const SPECIAL = new Set(['India', 'Pakistan', 'China', 'Siachen Glacier']);
+  const rest = topo.mesh(world, world.objects.countries, (a, b) => a !== b && !SPECIAL.has(a.properties.name) && !SPECIAL.has(b.properties.name));
+  const outline = f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flat();
+  const lines = [...rest.coordinates, ...OFFICIAL.india.features.flatMap(outline), ...OFFICIAL.neighbours.features.flatMap(outline)];
+  fs.writeFileSync(bordersPath, JSON.stringify({ type: 'Feature', properties: { india_official: true }, geometry: { type: 'MultiLineString', coordinates: lines } }));
+}
 if (!fs.existsSync(path.join(DATA, 'ireland.json'))) {
   const land = topo.feature(landTopo, landTopo.objects.land);
   const g = land.geometry || land.features[0].geometry;
   const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
   fs.writeFileSync(path.join(DATA, 'land.json'), JSON.stringify(land));
-  fs.writeFileSync(path.join(DATA, 'borders.json'), JSON.stringify(topo.mesh(world, world.objects.countries, (a, b) => a !== b)));
   const grat = [];
   for (let lon = -180; lon <= 180; lon += 5) grat.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: Array.from({ length: 171 }, (_, i) => [lon, -85 + i]) } });
   for (let lat = -80; lat <= 80; lat += 5) grat.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: Array.from({ length: 361 }, (_, i) => [-180 + i, lat]) } });
@@ -87,7 +101,8 @@ const C = {};
 for (const c of cfg.countries || []) {
   const name = ALIAS[c.name] || c.name;
   if (/^india$/i.test(name)) throw new Error('India must come from the official boundary (AGENTS.md "Maps" rule). Use scripts/build_india_maps.py, not map_reveal.');
-  const ft = countries.find(f => f.properties.name.toLowerCase() === name.toLowerCase());
+  const nb = OFFICIAL.neighbours.features.find(f => f.properties.name.toLowerCase() === name.toLowerCase());
+  const ft = nb || countries.find(f => f.properties.name.toLowerCase() === name.toLowerCase());
   if (!ft) throw new Error(`country "${c.name}" not found in Natural Earth names (try the English short name, e.g. "Germany", "United States of America")`);
   const polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
   const outer = polys.map(p => p[0]).sort((a, b) => ringArea(b) - ringArea(a));
@@ -95,7 +110,8 @@ for (const c of cfg.countries || []) {
   const keep = c.include_far_islands ? outer : outer.filter(r => { const q = ringCentroid(r); return Math.hypot(q[0] - main[0], q[1] - main[1]) < (c.keep_within_deg || 15) && r.length > 6; });
   C[c.name] = { rings: keep, label_at: c.label_at || main };
 }
-// India region guard: the borders layer would draw Natural Earth's Kashmir line.
+// India region guard: borders there are official (above), but India itself is never highlighted or pinned
+// here; a shot that needs India goes through scripts/build_india_maps.py.
 const placesLL = (cfg.places || []).map(p => p.at);
 const allLL = [...placesLL, ...Object.values(C).flatMap(c => c.rings.flat())];
 if (!cfg.allow_india_region && allLL.some(([x, y]) => x > 66 && x < 99 && y > 5 && y < 38)) {
