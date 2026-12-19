@@ -220,7 +220,7 @@ const S01: Shot = ({ c }) => (
   <>
     <Paper c={c} bg={YELLOW} dots="rgba(17,17,20,0.2)" blobs={["#FFF3A3", "#FF9F1C"]} />
     <Big c={c} text="SUED" y={0.30} size={640} color={INK} />
-    <Sticker c={c} src="assets/cutouts/grok_musk.png" x={0.5} y={0.60} h={0.56} drift={10} />
+    <Sticker c={c} src="assets/cutouts/grok_musk.png" x={0.5} y={0.64} h={0.50} drift={10} />
     <Typing c={c} x={0.76} y={0.80} at={0.0} label="GROK · AI CHATBOT" w={470} />
     <Stamp c={c} text="LAWSUIT" x={0.5} y={0.88} at={2.9} size={150} />
     <Tag c={c} text="XAI · ELON MUSK" x={0.30} y={0.17} at={0.0} bg={RED} size={50} rot={-3} />

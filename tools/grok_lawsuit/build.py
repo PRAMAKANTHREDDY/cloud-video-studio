@@ -89,6 +89,7 @@ delivery = {
  "script": {"file": "script.txt", "facts": "facts.txt", "payoff_keywords": ["కేసు", "ఏఐ"], "allow": []},
  "publish": {"file": "title_and_description.txt", "keywords": meta["publish"]["keywords"]},
  "shots": "shots.json", "images": imgs,
+ "overrides": {"cutout": "Ramakanth supplied this Musk photo himself (19 Dec 2026, 14:30 IST); the right shoulder is cropped by the photo frame"},
 }
 (VID / "delivery.json").write_text(json.dumps(delivery, ensure_ascii=False, indent=1), encoding="utf-8")
 print("scenes", len(scenes), "total", round(t_end, 2), [(s["id"], s["durationSec"]) for s in scenes])
