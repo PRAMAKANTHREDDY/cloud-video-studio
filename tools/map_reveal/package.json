@@ -1,0 +1,14 @@
+{
+  "name": "cvs-map-reveal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spinning satellite globe with country reveals, portrait pins and arcs (free: MapLibre + Sentinel-2 + AWS terrain)",
+  "dependencies": {
+    "maplibre-gl": "^5.0.0",
+    "playwright": "^1.50.1",
+    "polygon-clipping": "^0.15.7",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

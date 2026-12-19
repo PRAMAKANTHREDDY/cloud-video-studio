@@ -1,0 +1,19 @@
+{
+  "_about": "Editorial option demo: no people, grey map, no spin (slow orbit instead), outline-then-fill reveal, rest of the map dimmed.",
+  "format": "9:16",
+  "duration": 5,
+  "look": "grey",
+  "spin": 0,
+  "orbit": 1.2,
+  "reveal_style": "outline",
+  "countries": [
+    {"name": "Germany", "color": "#FFE14D", "reveal": {"at": 0.3, "dur": 1.4}}
+  ],
+  "places": [
+    {"name": "Berlin", "at": [13.405, 52.52], "country": "Germany"},
+    {"name": "Munich", "at": [11.582, 48.1351], "country": "Germany"}
+  ],
+  "arcs": [{"from": "Munich", "to": "Berlin", "at": 1.6, "dur": 0.8, "style": "solid", "bulge": 0.15}],
+  "labels": {"countries_at": 1.9, "places_at": 2.1},
+  "focus_dim": 0.45
+}

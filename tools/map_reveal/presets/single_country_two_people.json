@@ -1,0 +1,25 @@
+{
+  "_about": "One country, two people. USA lights up, Altman (San Francisco) and Musk (Austin) drop in, linked by an arc.",
+  "format": "9:16",
+  "duration": 6,
+  "look": "real",
+  "spin": 0.5,
+  "camera": {"pitch": 32, "zoom_offset": 0.25},
+  "pin_style": "circle",
+  "countries": [
+    {"name": "United States of America", "label": "USA", "color": "#FF9A1F", "reveal": {"style": "wave", "from": "San Francisco", "at": 0.3, "dur": 1.0}}
+  ],
+  "places": [
+    {"name": "San Francisco", "at": [-122.4194, 37.7749]},
+    {"name": "Austin", "at": [-97.7431, 30.2672]}
+  ],
+  "arcs": [
+    {"from": "San Francisco", "to": "Austin", "at": 1.3, "dur": 0.7, "style": "dashed"}
+  ],
+  "people": [
+    {"photo": "assets/cutouts/sing_altman.png", "bw": false, "place": "San Francisco", "name": "ALTMAN", "at": 1.9, "anim": "drop",
+     "credit": "TechCrunch, CC BY 2.0, Wikimedia Commons"},
+    {"photo": "assets/cutouts/sing_musk.png", "bw": false, "place": "Austin", "name": "MUSK", "at": 2.15, "anim": "drop",
+     "credit": "Ministerio das Comunicacoes, CC BY 2.0, Wikimedia Commons"}
+  ]
+}
