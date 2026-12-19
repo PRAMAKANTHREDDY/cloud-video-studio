@@ -12,3 +12,4 @@ Full guide: `tools/map_backgrounds/README.md`.
 3. Brighten the dark satellite oceans, keep the EOX/Copernicus credit visible or put it in the DESCRIPTION.
 4. Layer it: map, then the big number (behind), then a real cut-out with a sticker outline (front), then keyword captions. Keep the route, plane and km counter uncovered.
 5. Google Earth Studio is manual only (needs Ramakanth's sign-in and approval). Never draw India's borders with it or MapRecap; use the official boundary.
+6. For borders, disputed areas or pins on a region (not a route), use the `border-maps` skill instead.

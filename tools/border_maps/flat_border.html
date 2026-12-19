@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Flat Johnny Harris style border map (D3 + SVG). Build data first: node build_data.mjs; python3 fetch_dem.py; python3 hillshade.py.
+     Render: node render_flat.mjs. window.renderFrame(t) draws the exact state at t seconds. -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#15363b;overflow:hidden}
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#15363b}
+  svg{position:absolute;inset:0}
+  .land{fill:#151a1e;stroke:#3a434a;stroke-width:1.1}
+  .ind{fill:#1f6b3f;fill-opacity:.78;stroke:#bfe8cf;stroke-opacity:.55;stroke-width:1.4}
+  .chn{fill:#7c1d27;fill-opacity:.78}
+  .grid-line{fill:none;stroke:#fff;stroke-opacity:.07;stroke-width:1}
+  .river{fill:none;stroke:#3f8a8f;stroke-opacity:.72;stroke-linecap:round}
+  .lake{fill:#2a6a70;stroke:#58a5aa;stroke-width:.8}
+  .glow-border{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .disputed{fill:#1a2378;fill-opacity:.84;stroke:#fff;stroke-dasharray:10 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .claim{fill:none;stroke:#cfd8ff;stroke-dasharray:4 8;stroke-opacity:.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .country-label{position:absolute;transform:translate(-50%,-50%);font:800 58px/1 'Inter';letter-spacing:.22em;color:#fff;
+     text-shadow:0 0 18px rgba(0,0,0,.6);white-space:nowrap}
+  .country-label.small{font-size:30px;letter-spacing:.28em;color:#dfe6ea}
+  .aksai-sub{position:absolute;transform:translate(-50%,-50%);font:700 28px/1 'Inter';letter-spacing:.14em;color:#e6ecff;
+     background:rgba(10,14,26,.68);padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+  .big{position:absolute;left:0;width:1080px;text-align:center;font:900 220px/1 'Inter Display','Inter';color:#fff;letter-spacing:-.02em;
+     text-shadow:0 0 36px rgba(255,255,255,.32)}
+  .sub{position:absolute;left:0;width:1080px;text-align:center;font:800 50px/1.15 'Inter';letter-spacing:.12em;color:#fff}
+  .sub b{background:#e63946;padding:4px 16px;border-radius:10px;box-shadow:0 0 24px rgba(230,57,70,.8)}
+  .pill{position:absolute;padding:11px 20px;border-radius:12px;background:#e63946;color:#fff;font:800 34px/1 'Inter';
+     letter-spacing:.08em;box-shadow:0 0 24px rgba(230,57,70,.8);white-space:nowrap;transform-origin:100% 50%}
+  .pill.indigo{background:#2a37c9;box-shadow:0 0 26px rgba(120,150,255,.88);transform-origin:50% 50%}
+  .dot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%}
+  .ring{position:absolute;border-radius:50%;border:3.5px solid}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+</style></head>
+<body><div id="stage">
+<svg id="svg" width="1080" height="1920">
+  <defs>
+    <!-- Tighter, sharper editorial glow -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="blueglow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="a"/>
+      <feFlood flood-color="#7f9dff" flood-opacity="1"/><feComposite in2="a" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#1f6b3f" fill-opacity=".55"/><rect width="5" height="14" fill="#2f8a55" fill-opacity=".9"/>
+    </pattern>
+    <clipPath id="sweep"><rect id="sweepRect" x="0" y="0" width="0" height="1920"/></clipPath>
+    <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".32"/>
+    </radialGradient>
+  </defs>
+  <g id="gLand"></g>
+  <g id="gFill"></g>
+    <g id="gGrid"></g>
+  <g id="gWater"></g>
+  <g id="gClaimFill"></g>
+  <g id="gDisp"></g>
+  <g id="gRelief"><image id="hs6" href="build/hs_6.png" preserveAspectRatio="none"/><image id="hs9" href="build/hs_9.png" preserveAspectRatio="none"/></g>
+  <foreignObject id="bigFO" x="0" y="0" width="1080" height="1920"></foreignObject>
+  <g id="gClaim"></g>
+  <g id="gBorder" clip-path="url(#sweep)" filter="url(#glow)"></g>
+  <rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+<div id="html"></div>
+<canvas class="grain" id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+</div>
+<script src="node_modules/d3/dist/d3.min.js"></script>
+<script src="build/data.js"></script>
+<script src="build/hs_bounds.js"></script>
+<script>
+const W=1080,H=1920, D=window.DATA;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=d3.easeCubicInOut, eIn=d3.easeCubicIn, eOut=d3.easeCubicOut, eBack=d3.easeBackOut.overshoot(1.4);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const proj=d3.geoMercator().clipExtent([[-60,-60],[W+60,H+60]]);
+const path=d3.geoPath(proj);
+
+// static grain
+(()=>{const c=document.getElementById('grain').getContext('2d');const im=c.createImageData(540,960);
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}c.putImageData(im,0,0)})();
+
+const IND=D.countries.features.find(f=>f.properties.ADM0_A3==='IND');
+const CHN=D.countries.features.find(f=>f.properties.ADM0_A3==='CHN');
+// India is the official outline (build_data.mjs). Aksai Chin / Shaksgam are drawn as an OUTLINE only:
+// nothing is filled over India's official territory.
+const AKSAI=D.aksai.features[0], SHAKS=D.aksai.features[1];
+const claimLines=[];
+
+// Graticule grid for subtle documentary texture
+const gridFine=d3.geoGraticule().step([1,1]).extent([[65,15],[105,45]])();
+
+// SVG nodes
+const gLand=d3.select('#gLand'), gFill=d3.select('#gFill'), gGrid=d3.select('#gGrid'), gWater=d3.select('#gWater');
+const landP=gLand.selectAll('path').data(D.countries.features).join('path').attr('class','land');
+const indP=gFill.append('path').attr('class','ind'), chnP=gFill.append('path').attr('class','chn');
+const gridP=gGrid.append('path').datum(gridFine).attr('class','grid-line');
+const riverP=gWater.selectAll('path.river').data(D.rivers.features).join('path').attr('class','river');
+const lakeP=gWater.selectAll('path.lake').data(D.lakes.features).join('path').attr('class','lake');
+const dispP=d3.select('#gDisp').selectAll('path').data([AKSAI,SHAKS]).join('path').attr('class','disputed').attr('filter','url(#blueglow)');
+const claimFillP=d3.select('#gClaimFill').selectAll('path').data(claimLines).join('path').attr('fill','url(#hatch)');
+const dispLineP=d3.select('#gClaim').selectAll('path.dl').data([AKSAI,SHAKS]).join('path').attr('class','disputed dl').style('fill','none').attr('filter','url(#blueglow)');
+const claimP=d3.select('#gClaim').selectAll('path.claim').data(claimLines).join('path').attr('class','claim');
+const borderP=d3.select('#gBorder').append('path').attr('class','glow-border');
+
+// big text layer
+const fo=document.getElementById('bigFO');
+fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1080px;height:1920px">
+ <div class="big" id="big1" style="top:250px">3,488 KM</div>
+ <div class="sub" id="sub1" style="top:490px">AND <b>NOBODY AGREES</b><br>WHERE IT IS</div>
+ <div class="big" id="big2" style="top:80px;font-size:165px;line-height:.95">4 FLASH<br>POINTS</div>
+</div>`;
+const HSB=window.HSB;
+function placeImg(id,b){const p0=proj([b[0],b[3]]),p1=proj([b[2],b[1]]);const e=document.getElementById(id);e.setAttribute('x',p0[0]);e.setAttribute('y',p0[1]);e.setAttribute('width',p1[0]-p0[0]);e.setAttribute('height',p1[1]-p0[1]);return e}
+const big1=document.getElementById('big1'), sub1=document.getElementById('sub1'), big2=document.getElementById('big2');
+
+// HTML overlays
+const html=document.getElementById('html');
+function mk(cls,txt){const e=document.createElement('div');e.className=cls;if(txt)e.textContent=txt;html.appendChild(e);return e}
+const lblIndia=mk('country-label','INDIA'), lblChina=mk('country-label','CHINA'), lblNepal=mk('country-label small','NEPAL'), lblBhutan=mk('country-label small','BHUTAN');
+const lblAksai=mk('pill indigo','AKSAI CHIN');
+const lblAksaiSub=mk('aksai-sub','UNDER CHINESE CONTROL SINCE 1962');
+
+// Standardized stagger (250ms apart)
+const PINS=[
+ {n:'DEPSANG',ll:[78.05,35.30],t:8.1},
+ {n:'GALWAN', ll:[78.20,34.76],t:8.35},
+ {n:'PANGONG',ll:[78.75,33.78],t:8.6},
+ {n:'DEMCHOK',ll:[79.45,32.69],t:8.85},
+].map(p=>({...p,ring:mk('ring'),ring2:mk('ring'),dot:mk('dot'),pill:mk('pill',p.n)}));
+
+// camera keys: zC shifted slightly south/out so 4 FLASH POINTS sits in clean red negative space
+const zA0={c:[84.5,31.5],k:2350}, zA1={c:[83.5,32.0],k:2650};
+const zB ={c:[79.3,34.9],k:13500};
+const zC ={c:[78.8,33.55],k:13800};
+
+function camAt(t){
+  if(t<3.0){const p=eOut(seg(t,0,3.0));return lerpCam(zA0,zA1,p)}
+  if(t<4.3){const p=ease(seg(t,3.0,4.3));return zoomCam(zA1,zB,p)}
+  if(t<7.6){const p=seg(t,4.3,7.6);return lerpCam(zB,{c:[79.25,34.85],k:14200},p)}
+  const p=ease(seg(t,7.6,8.9));const a={c:[79.25,34.85],k:14200};
+  const c=lerpCam(a,zC,p); c.k*=1+0.03*seg(t,9,12); return c;
+}
+function lerpCam(a,b,p){return{c:[a.c[0]+(b.c[0]-a.c[0])*p,a.c[1]+(b.c[1]-a.c[1])*p],k:a.k*Math.pow(b.k/a.k,p)}}
+function zoomCam(a,b,p){
+  const m=d3.geoMercator().scale(1).translate([0,0]);
+  const pa=m(a.c),pb=m(b.c);
+  const I=d3.interpolateZoom([pa[0],pa[1],W/a.k],[pb[0],pb[1],W/b.k]);
+  const [x,y,w]=I(p); return{c:m.invert([x,y]),k:W/w};
+}
+function place(el,ll,dx=0,dy=0){const p=proj(ll);el.style.left=(p[0]+dx)+'px';el.style.top=(p[1]+dy)+'px';return p}
+
+window.renderFrame=function(t){
+  const cam=camAt(t);
+  proj.scale(cam.k).center(cam.c).translate([W/2,H*0.56]);
+  const z=cam.k/2350;
+  landP.attr('d',path);
+  placeImg('hs6',HSB['6']).setAttribute('opacity',1);
+  placeImg('hs9',HSB['9']).setAttribute('opacity',clamp((cam.k-5000)/4000));
+  indP.attr('d',path(IND)); chnP.attr('d',path(CHN));
+  gridP.attr('d',path).attr('stroke-opacity',Math.min(0.11,0.055+0.01*z));
+  riverP.attr('d',path).attr('stroke-width',f=>Math.min(4.2,(f.properties.scalerank<=3?2.2:1.3)*Math.pow(z,0.35)));
+  lakeP.attr('d',path);
+
+  const focus=seg(t,3.6,4.6);
+  indP.attr('fill-opacity',0.78-0.18*focus); chnP.attr('fill-opacity',0.78-0.36*focus);
+
+  // border draw sweep + crisp non-scaling stroke
+  const bp=0.3+0.7*eOut(seg(t,0,2.4));
+  const x0=proj([72,32])[0], x1=proj([98,32])[0];
+  d3.select('#sweepRect').attr('x',-100).attr('width',Math.max(0,(x0+(x1-x0)*bp)+100));
+  borderP.attr('d',path(D.lac)).attr('stroke-width',4.6);
+
+  // disputed zone
+  const dz=eOut(seg(t,4.0,4.8));
+  dispP.attr('d',null);
+  dispLineP.attr('d',path).attr('opacity',dz).attr('stroke-width',4.5).attr('stroke-dashoffset',-t*32);
+  claimFillP.attr('d',path).attr('opacity',1-0.3*focus);
+  claimP.attr('d',path).attr('stroke-width',2.0).attr('opacity',0.5+0.25*dz);
+
+  // big text: completely gone BEFORE zoom-in starts at t=3.0
+  const a1=1-eIn(seg(t,2.65,2.98));
+  big1.style.opacity=a1; big1.style.transform=`scale(${1+0.04*t/3})`;
+  sub1.style.opacity=a1; sub1.style.transform=`translateY(${(1-eOut(seg(t,0.15,0.7)))*30}px)`;
+  const a2=eOut(seg(t,9.3,9.85));
+  big2.style.opacity=a2; big2.style.transform=`translateY(${(1-a2)*32}px)`;
+
+  // country labels: fade cleanly before zoom starts
+  const la=1-eIn(seg(t,2.7,3.05));
+  place(lblIndia,[79.0,22.8]); lblIndia.style.opacity=la;
+  place(lblChina,[90.5,34.5]); lblChina.style.opacity=la;
+  place(lblNepal,[84.0,28.25]); lblNepal.style.opacity=la*0.9;
+  place(lblBhutan,[90.4,27.45]); lblBhutan.style.opacity=la*0.9;
+
+  // aksai label + pill-backed subtitle
+  const ap=seg(t,4.6,5.1), aOut=1-seg(t,7.35,7.75);
+  place(lblAksai,[79.75,35.30]); lblAksai.style.opacity=ap*aOut;
+  lblAksai.style.transform=`translate(-50%,-50%) scale(${0.75+0.25*eBack(ap)})`;
+  place(lblAksaiSub,[79.75,34.90]); lblAksaiSub.style.opacity=seg(t,4.9,5.35)*aOut;
+
+  // pins: uniform timing, dot color & pulse
+  for(const p of PINS){
+    const q=seg(t,p.t,p.t+0.38), s=0.85+0.15*eBack(q);
+    const xy=place(p.dot,p.ll);
+    const phase=((t-p.t)%1.2+1.2)%1.2/1.2;
+    const col=d3.interpolateRgb('#ff3b4e','#39ff88')(0.5-0.5*Math.cos(Math.max(0,t-p.t)*Math.PI/1.2));
+    p.dot.style.background=col; p.dot.style.boxShadow=`0 0 18px 5px ${col}`;
+    p.dot.style.transform=`scale(${q>0?s:0})`; p.dot.style.opacity=q>0?1:0;
+    for(const [r,off] of [[p.ring,0],[p.ring2,0.5]]){
+      const ph=(phase+off)%1, R=12+42*ph;
+      r.style.left=(xy[0]-R)+'px'; r.style.top=(xy[1]-R)+'px'; r.style.width=r.style.height=(2*R-7)+'px';
+      r.style.borderColor=col; r.style.opacity=q>0?(1-ph)*0.75*q:0;
+    }
+    p.pill.style.left=(xy[0]-30)+'px'; p.pill.style.top=(xy[1]-26)+'px';
+    p.pill.style.opacity=q; p.pill.style.transform=`translateX(-100%) scale(${q>0?s:0})`;
+  }
+};
+renderFrame(0);
+</script></body></html>

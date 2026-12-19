@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Slow 3D orbit border map (MapLibre GL + Terrarium terrain). Serve with: node serve.mjs, then node render_orbit.mjs.
+     window.renderFrame(t) jumps the camera to time t and resolves once every tile is drawn. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
+<style>
+  html,body{margin:0;background:#15363b;overflow:hidden}
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden}
+  #map{position:absolute;inset:0}
+  .maplibregl-ctrl-attrib{display:none}
+  #ov{position:absolute;inset:0;pointer-events:none}
+  .big{position:absolute;left:0;width:1080px;text-align:center;font:900 168px/1 'Inter Display','Inter';color:#fff;letter-spacing:-.02em;
+     text-shadow:0 0 36px rgba(255,255,255,.3),0 6px 30px rgba(0,0,0,.45)}
+  .sub{position:absolute;left:0;width:1080px;text-align:center;font:800 46px/1.2 'Inter';letter-spacing:.1em;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+  .sub b{background:#e63946;padding:3px 14px;border-radius:10px;box-shadow:0 0 24px rgba(230,57,70,.8)}
+  .sub i{font-style:normal;background:#2a37c9;padding:3px 14px;border-radius:10px;box-shadow:0 0 24px rgba(120,150,255,.85)}
+  .pill{position:absolute;padding:11px 20px;border-radius:12px;background:#e63946;color:#fff;font:800 36px/1 'Inter';
+     letter-spacing:.08em;box-shadow:0 0 24px rgba(230,57,70,.8),0 8px 20px rgba(0,0,0,.4);white-space:nowrap}
+  .pill.indigo{background:#2a37c9;box-shadow:0 0 26px rgba(120,150,255,.88),0 8px 20px rgba(0,0,0,.4);font-size:44px}
+  .stem{position:absolute;width:3px;background:linear-gradient(#fff,rgba(255,255,255,.2));margin-left:-1.5px}
+  .dot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%}
+  .ring{position:absolute;border-radius:50%;border:3.5px solid}
+  .lbl{position:absolute;transform:translate(-50%,-50%);font:800 54px/1 'Inter';letter-spacing:.24em;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.6)}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 60%,rgba(0,0,0,.3) 100%)}
+</style></head>
+<body><div id="stage"><div id="map"></div><div class="vig"></div><div id="ov"></div>
+<canvas class="grain" id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas></div>
+<script src="node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
+<script src="node_modules/d3/dist/d3.min.js"></script>
+<script src="build/data.js"></script>
+<script>
+const D=window.DATA, W=1080, H=1920;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=d3.easeCubicOut, eIO=d3.easeSinInOut, eBack=d3.easeBackOut.overshoot(1.4);
+(()=>{const c=document.getElementById('grain').getContext('2d');const im=c.createImageData(540,960);
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}c.putImageData(im,0,0)})();
+
+const fc=f=>({type:'FeatureCollection',features:f});
+const byA3=a=>D.countries.features.filter(f=>f.properties.ADM0_A3===a);
+const others=D.countries.features.filter(f=>!['IND','CHN'].includes(f.properties.ADM0_A3));
+// India = official outline (build_data.mjs). Aksai Chin is an OUTLINE only: nothing is filled over India.
+const aksai=D.aksai.features;
+// border: split into separate lines, west sector first
+const borderLines=D.lac.coordinates.map(c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}));
+
+const DEM={type:'raster-dem',tiles:[location.origin+'/dem/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:10};
+const style={version:8,
+ sources:{
+  terrain:DEM, hs:DEM,
+  others:{type:'geojson',data:fc(others)}, ind:{type:'geojson',data:fc(byA3('IND'))}, chn:{type:'geojson',data:fc(byA3('CHN'))},
+  aksai:{type:'geojson',data:fc(aksai)},
+  border:{type:'geojson',data:fc(borderLines),lineMetrics:true},
+  rivers:{type:'geojson',data:D.rivers}, lakes:{type:'geojson',data:D.lakes}},
+ layers:[
+  {id:'bg',type:'background',paint:{'background-color':'#15363b'}},
+  {id:'others',type:'fill',source:'others',paint:{'fill-color':'#1b2126'}},
+  {id:'ind',type:'fill',source:'ind',paint:{'fill-color':'#1f6b3f'}},
+  {id:'ind-edge',type:'line',source:'ind',paint:{'line-color':'#bfe8cf','line-opacity':.6,'line-width':1.6}},
+  {id:'chn',type:'fill',source:'chn',paint:{'fill-color':'#7c1d27'}},
+  {id:'hs',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':0.55,'hillshade-shadow-color':'rgba(0,0,0,0.75)','hillshade-highlight-color':'rgba(255,255,255,0.28)','hillshade-accent-color':'rgba(0,0,0,0.35)','hillshade-illumination-direction':315}},
+  {id:'lakes',type:'fill',source:'lakes',paint:{'fill-color':'#2f7a80'}},
+  {id:'rivers',type:'line',source:'rivers',paint:{'line-color':'#4aa3a8','line-opacity':.8,'line-width':2.2}},
+  {id:'borders-others',type:'line',source:'others',paint:{'line-color':'#59636b','line-width':1.2}},
+  {id:'aksai-glow',type:'line',source:'aksai',paint:{'line-color':'#8ca8ff','line-width':16,'line-blur':12,'line-opacity':0}},
+  {id:'aksai-line',type:'line',source:'aksai',paint:{'line-color':'#e4eaff','line-width':4.2,'line-dasharray':[2.5,2.2],'line-opacity':0}},
+  {id:'b-glow2',type:'line',source:'border',layout:{'line-join':'round','line-cap':'round'},paint:{'line-width':26,'line-blur':22,'line-gradient':'#fff','line-opacity':.55}},
+  {id:'b-glow1',type:'line',source:'border',layout:{'line-join':'round','line-cap':'round'},paint:{'line-width':10,'line-blur':6,'line-gradient':'#fff','line-opacity':.9}},
+  {id:'b-core',type:'line',source:'border',layout:{'line-join':'round','line-cap':'round'},paint:{'line-width':4.6,'line-gradient':'#fff'}},
+ ]};
+
+const map=new maplibregl.Map({container:'map',style,center:[78.9,34.4],zoom:7.9,pitch:55,bearing:-30,
+  interactive:false,fadeDuration:0,preserveDrawingBuffer:true,attributionControl:false,maxPitch:70,canvasContextAttributes:{antialias:true}});
+map.on('load',()=>{
+  map.setTerrain({source:'terrain',exaggeration:1.45});
+  map.setSky({'sky-color':'#2a6670','horizon-color':'#8cc3c4','fog-color':'#3c7a80','sky-horizon-blend':0.6,'horizon-fog-blend':0.7,'fog-ground-blend':0.35,'atmosphere-blend':0});
+  window.READY=true;
+});
+
+// overlays
+const ov=document.getElementById('ov');
+function mk(cls,txt){const e=document.createElement('div');e.className=cls;if(txt)e.innerHTML=txt;ov.appendChild(e);return e}
+const big=mk('big','37,244 KM²'); big.style.top='150px';
+const sub=mk('sub','<i>HELD BY CHINA</i><br><br><b>ON INDIA\'S MAP</b>'); sub.style.top='345px';
+const big2=mk('big','4 FLASH<br>POINTS'); big2.style.top='130px'; big2.style.fontSize='160px'; big2.style.lineHeight='.95';
+const lblA=mk('pill indigo','AKSAI CHIN');
+const lblI=mk('lbl','INDIA'), lblC=mk('lbl','CHINA');
+const PINS=[
+ {n:'DEPSANG',ll:[78.05,35.30],t:6.0},{n:'GALWAN',ll:[78.20,34.76],t:6.35},
+ {n:'PANGONG',ll:[78.75,33.78],t:6.7},{n:'DEMCHOK',ll:[79.45,32.69],t:7.05}
+].map(p=>({...p,stem:mk('stem'),ring:mk('ring'),ring2:mk('ring'),dot:mk('dot'),pill:mk('pill',p.n)}));
+
+function cam(t){ // very slow orbit: 14s, ~3°/s
+  const p=eIO(seg(t,0,14));
+  return {center:[78.58,34.15-0.35*p],zoom:8.0+0.05*p,pitch:50+8*p,bearing:-22+32*p};
+}
+function grad(p){ // draw progress for line-gradient
+  if(p>=1) return '#ffffff';
+  return ['step',['line-progress'],'#ffffff',Math.max(0.0001,p),'rgba(255,255,255,0)'];
+}
+let lastBp=-1;
+window.renderFrame=async function(t){
+  map.jumpTo(cam(t));
+  const bp=0.25+0.75*eOut(seg(t,0,2.6));
+  if(Math.abs(bp-lastBp)>1e-6){ for(const id of ['b-glow2','b-glow1','b-core']) map.setPaintProperty(id,'line-gradient',grad(bp)); lastBp=bp; }
+  const az=seg(t,0,0.01); const pulse=0.75+0.25*Math.sin(t*2.4);
+  map.setPaintProperty('aksai-line','line-opacity',1);
+  map.setPaintProperty('aksai-glow','line-opacity',0.85*pulse);
+  await new Promise(r=>{ if(map.loaded()&&map.areTilesLoaded()&&!map.isMoving()) {map.once('render',()=>r()); map.triggerRepaint();} else map.once('idle',()=>r()); });
+  await new Promise(r=>{map.once('idle',()=>r()); map.triggerRepaint();});
+  // overlays
+  const proj=ll=>map.project(ll);
+  const a1=1-seg(t,3.2,3.7); big.style.opacity=a1; sub.style.opacity=a1;
+  big.style.transform=`scale(${1+0.03*t/3.5})`;
+  const a2=eOut(seg(t,8.6,9.2)); big2.style.opacity=a2; big2.style.transform=`translateY(${(1-a2)*30}px)`;
+  const pa=proj([79.15,35.0]); const ap=seg(t,3.6,4.1), aOut=1-seg(t,8.3,8.7);
+  lblA.style.left=pa.x+'px'; lblA.style.top=pa.y+'px'; lblA.style.opacity=ap*aOut;
+  lblA.style.transform=`translate(-50%,-50%) scale(${0.75+0.25*eBack(ap)})`;
+  const pi=proj([78.25,33.1]), pc=proj([79.6,33.45]);
+  lblI.style.left=pi.x+'px';lblI.style.top=pi.y+'px';lblC.style.left=pc.x+'px';lblC.style.top=pc.y+'px';
+  const lo=1-seg(t,5.4,5.9); lblI.style.opacity=lo; lblC.style.opacity=lo;
+  for(const p of PINS){
+    const q=seg(t,p.t,p.t+0.4), s=0.85+0.15*eBack(q);
+    const xy=proj(p.ll); const lift=70*eOut(q);
+    const phase=((t-p.t)%1.2+1.2)%1.2/1.2;
+    const col=d3.interpolateRgb('#ff3b4e','#39ff88')(0.5-0.5*Math.cos(Math.max(0,t-p.t)*Math.PI/1.2));
+    p.dot.style.left=xy.x+'px'; p.dot.style.top=xy.y+'px';
+    p.dot.style.background=col; p.dot.style.boxShadow=`0 0 18px 5px ${col}`;
+    p.dot.style.transform=`scale(${q>0?s:0})`; p.dot.style.opacity=q>0?1:0;
+    for(const [r,off] of [[p.ring,0],[p.ring2,0.5]]){
+      const ph=(phase+off)%1, R=12+42*ph;
+      r.style.left=(xy.x-R)+'px'; r.style.top=(xy.y-R)+'px'; r.style.width=r.style.height=(2*R-7)+'px';
+      r.style.borderColor=col; r.style.opacity=q>0?(1-ph)*0.75*q:0;
+    }
+    p.stem.style.opacity=0;
+    p.pill.style.left=(xy.x-30)+'px'; p.pill.style.top=xy.y+'px'; p.pill.style.transformOrigin='100% 50%';
+    p.pill.style.opacity=q; p.pill.style.transform=`translate(-100%,-50%) scale(${q>0?s:0})`;
+  }
+};
+</script></body></html>
