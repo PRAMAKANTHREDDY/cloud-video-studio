@@ -348,7 +348,7 @@ const S07: Shot = ({ c }) => {
 };
 
 const S08: Shot = ({ c }) => {
-  const hit = 0.7;
+  const hit = 1.7;
   const after = c.t >= hit;
   const glitch = c.t >= hit && c.t < hit + 0.14;
   const shake = c.t >= hit && c.t < hit + 0.5 ? Math.sin((c.t - hit) * 80) * 10 * c.u * (1 - (c.t - hit) / 0.5) : 0;
@@ -370,7 +370,7 @@ const S08: Shot = ({ c }) => {
       {after ? (
         <div style={{ position: "absolute", left: 0, right: 0, top: "80%", zIndex: 200, background: RED, color: WHITE, fontFamily: DISPLAY, fontSize: 110 * c.u, textAlign: "center", padding: `${12 * c.u}px 0`, transform: `translateX(${(1 - pr(c, hit, 0.25)) * -1200 * c.u}px) rotate(-2deg)`, boxShadow: `0 ${10 * c.u}px 0 ${INK}`, letterSpacing: 4 * c.u }}>⚠ GUARDRAIL FAILED</div>
       ) : null}
-      <Tag c={c} text="ALLEGED" x={0.82} y={0.14} at={1.2} bg={INK} size={56} rot={4} />
+      <Tag c={c} text="ALLEGED" x={0.82} y={0.14} at={2.2} bg={INK} size={56} rot={4} />
       <Tag c={c} text="ASKED DIFFERENTLY" x={0.5} y={0.93} at={0.1} bg={YELLOW} color={INK} size={52} rot={-1} />
     </>
   );
@@ -423,7 +423,7 @@ const S11: Shot = ({ c }) => {
 };
 
 const S12: Shot = ({ c }) => {
-  const land = 2.4;
+  const land = 2.1;
   const swing = c.t < land ? interpolate(Easing.in(Easing.cubic)(cl(c.t / land)), [0, 1], [-60, 0]) : 0;
   const bounce = c.t >= land && c.t < land + 0.35 ? Math.sin((c.t - land) * 30) * 8 * (1 - (c.t - land) / 0.35) : 0;
   const shake = c.t >= land && c.t < land + 0.3 ? Math.sin((c.t - land) * 100) * 7 * c.u * (1 - (c.t - land) / 0.3) : 0;
@@ -438,7 +438,7 @@ const S12: Shot = ({ c }) => {
         </div>
       </div>
       <Tag c={c} text="ALLEGATIONS, NOT PROVEN" x={0.5} y={0.86} at={0.3} bg={INK} size={50} rot={-2} />
-      <Tag c={c} text="THE COURT WILL DECIDE" x={0.5} y={0.93} at={2.8} bg={YELLOW} color={INK} size={46} rot={1} />
+      <Tag c={c} text="THE COURT WILL DECIDE" x={0.5} y={0.93} at={2.5} bg={YELLOW} color={INK} size={46} rot={1} />
     </>
   );
 };
