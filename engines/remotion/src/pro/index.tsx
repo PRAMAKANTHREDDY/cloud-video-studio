@@ -25,6 +25,7 @@ import { ProMatchCut } from "./MatchCut";
 import { FilterLook, LightSweep, TransitionWrap } from "./FxPack";
 import { TECH_STYLES } from "./TechStyles";
 import { VIRAL_STYLES } from "./ViralStyles";
+import { CASE_STYLES } from "./CaseFile";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -95,6 +96,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   pro_match_cut: ProMatchCut,
   ...TECH_STYLES,
   ...VIRAL_STYLES,
+  ...CASE_STYLES,
 };
 
 export const ProRouter: React.FC<{

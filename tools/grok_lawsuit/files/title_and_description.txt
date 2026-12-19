@@ -1,0 +1,29 @@
+TITLE
+Grok AI పై కేసు: ఒక ప్రాణం పోయిందా? | Telugu Tech
+
+DESCRIPTION
+Grok AI lawsuit explained in Telugu: Elon Musk's xAI sued in a wrongful death case, what it alleges, what is proven and what is not, and why AI safety guardrails matter
+బెట్టింగ్ టిప్స్ ఇచ్చిన ఒక AI chatbot, ఒక యువకుడి ప్రాణం తీసిందని ఇప్పుడు Elon Musk కంపెనీ xAI పై కేసు పడింది.
+Dec 17, 2026 న Richard Webb (27, Maryland) తల్లి, కాబోయే భార్య Texas federal court లో xAI మీద కేసు వేశారు. ఇవన్నీ ఇంకా కోర్టులో నిరూపణ కాని ఆరోపణలే.
+Bloomberg ప్రకారం Grok మీద ఇలాంటి కేసు ఇదే మొదటిది కావొచ్చు. xAI ఇంకా స్పందించలేదు.
+మీరు కష్టంలో ఉంటే ఒంటరిగా ఉండకండి: India లో Tele-MANAS 14416 (free, 24/7). US లో 988.
+
+Facts:
+- Richard Webb V, 27, a plumber from Maryland and a father of two, died on May 4, 2026 (TechCrunch, Yahoo, 17 Dec 2026).
+- His mother and his fiancée filed Crum v. xAI Corp in the U.S. District Court for the Northern District of Texas on 17 Dec 2026 (Claims Journal / Bloomberg).
+- Everything about Grok's behaviour is the lawsuit's allegation and is not proven. xAI did not immediately respond.
+- Claims Journal / Bloomberg (Dec 18, 2026, Texas): the case "appears to be" the first wrongful death suit against Grok.
+
+Sources:
+- https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/
+- https://www.claimsjournal.com/news/national/2026/12/18/341927.htm
+- https://ca.style.yahoo.com/elon-musks-xai-faces-wrongful-201558516.html
+
+Photo credits (Wikimedia Commons and user supplied): Petey21 (CC0); Hamster28 (PD); Jayess (PD); Images Money (CC BY 2.0); Berthold Werner (CC BY-SA 3.0); Debbie Rowe (CC BY-SA 3.0); THE GOKUL (CC0); Larry D. Moore (CC BY 4.0). Gavel, padlock, files and microphones: supplied by the channel owner.
+
+Send this to a friend in tech
+AI తప్పు చేస్తే బాధ్యత ఎవరిది?
+#Grok #xAI #AI #AISafety #TeluguTech #Tech #Shorts
+
+TAGS
+Grok, xAI, Elon Musk, AI lawsuit, wrongful death lawsuit, AI safety, chatbot, AI news, tech news Telugu, Telugu tech, AI guardrails, ఏఐ

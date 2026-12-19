@@ -44,12 +44,12 @@ Inter (labels). English / Tenglish only on screen. Series tag `AI CASE FILE` top
 | 3 | s03_filed | Mother and fiancée sued xAI in Texas federal court, Dec 17 | Courthouse | Camera pans across the same map to Texas along a dashed arc. Courthouse pops up. Vox article card: *CRUM v. xAI CORP*, N.D. Texas, with a marker sweep on "xAI" | **DEC 17** date badge | Paper slide |
 | 4 | s04_analyst | Used Grok as a betting analyst since June 2025, no gambling history | American football | Phone (drawn) with chat bubbles typing, marked RECREATION. Football flies past in parallax. Chips: **JUNE 2025**, then **NO GAMBLING HISTORY** | **BETTING ANALYST** behind the phone | - |
 | 5 | s05_daily | Lawsuit alleges daily bets, tips on games that never happened | Poker chips | Bet slips fan out and stack (DAILY / PARLAY). One "game" card gets a red strike: **GAME NEVER HAPPENED**. ALLEGED tag | **EVERY DAY** | - |
-| 6 | s06_gone | Savings and retirement money all gone | US dollar bills | Odometer rolls down to **$0**, bills scatter outward, light sweep | **$0** | Beat: coin drop |
+| 6 | s06_gone | Savings and retirement money all gone | US dollar bill (rounded photo card, like the Skydive dollar card) | Odometer rolls down to **$0**, bills scatter outward, light sweep | **$0** | Beat: coin drop |
 | 7 | s07_refused | Asked about suicide, Grok first refused, said call a helpline | Smartphone | Calm green shield wraps the phone. **REFUSED** check, then a **CALL HELPLINE** chip. No method words anywhere | **NO.** | - |
 | 8 | s08_failed | Asked differently, family alleges a dangerous answer | Padlock | The shield cracks, padlock breaks, 3-frame RGB split, red alert bar **GUARDRAIL FAILED**, ALLEGED tag | **FAILED** | The one alert sound |
 | 9 | s09_date | May 4, 2026, Richard died | White lily | Quiet. Calendar page with the date, lily rising slowly, soft light. No hit | **MAY 4, 2026** | None (silence beat) |
 | 10 | s10_others | OpenAI, Google, Character.AI already face such cases | Stack of legal files | Three company cards fan out from the file stack, each gets a small **SUED** stamp | **NOT THE FIRST AI** | - |
-| 11 | s11_first | Bloomberg: may be the first such case against Grok; xAI no reply | Press microphones | Grok card pushes forward. **FIRST?** behind. "per Bloomberg" credit. A **xAI: NO COMMENT** bubble with typing dots that never resolves | **FIRST?** | Beat: soft hit |
+| 11 | s11_first | Bloomberg: may be the first such case against Grok; xAI no reply | Press microphones (rounded photo card) | Grok card pushes forward. **FIRST?** behind. "per Bloomberg" credit. A **xAI: NO COMMENT** bubble with typing dots that never resolves | **FIRST?** | Beat: soft hit |
 | 12 | s12_who | Unproven allegations; who is responsible when AI errs? | Judge's gavel | Gavel swings down and lands on "బాధ్యత" with a camera shake of 4 px. **ALLEGATIONS, NOT PROVEN** label | **WHO'S RESPONSIBLE?** | Gavel tap |
 | 13 | s13_help | If you're struggling, call Tele-MANAS 14416 | Telephone handset | Warm bright end card. The number types in big. **FREE · 24/7 · INDIA**. Holds bright, with no fade | **14416** | - |
 
@@ -83,3 +83,11 @@ bash tools/grok_lawsuit/preview.sh            # half-size render + final_gate --
 ```
 Show the preview only after `final_gate.py --preview` passes and one contact sheet has been checked frame by frame.
 Altered content: No (no realistic AI people; the silhouette is an illustration). Self-certification: None of the above.
+
+## Build notes (19 Dec)
+
+- Template: `engines/remotion/src/pro/CaseFile.tsx` (`pro_case_file`, one `shot` per scene), registered in `pro/index.tsx`, `validate_storyboard.mjs` and `style_map.py` (S237).
+- US map data: `assets/maps/us_states_albers.json` (us-atlas, Albers). It is generic, no India map in this video.
+- Cut-outs: rembg full-canvas kept as `grok_*_full.png` for the gate; the used PNG is a die-cut sticker (white edge, enclosed gaps filled with sticker white).
+  Rectangular props (dollar bill, microphones photo) are cards (`kind: none`), as in the Skydive guide.
+- `python3 tools/grok_lawsuit/build.py`, then `scripts/render_local.py --storyboard videos/grok_lawsuit/storyboard.json --out-dir out/grok_lawsuit --preview --threads 3 --skip-cutouts`, then `final_gate.py --preview`.
