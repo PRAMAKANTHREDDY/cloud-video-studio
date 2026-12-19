@@ -1,0 +1,23 @@
+{
+  "_about": "Two countries, one person each (the blueprint shot). France then Italy light up, arc Paris to Rome, two cards.",
+  "format": "16:9",
+  "duration": 6,
+  "look": "real",
+  "spin": 0.6,
+  "camera": {"center": [8.3, 44.4], "zoom": 5.2, "pitch": 45, "bearing": 10},
+  "countries": [
+    {"name": "France", "color": "#00C8F0", "reveal": {"style": "wave", "from": "Paris", "at": 0.33, "dur": 0.8}},
+    {"name": "Italy", "color": "#FF9A1F", "label_at": [15.3, 40.95], "label_angle": "auto", "reveal": {"style": "wave", "from": "Rome", "at": 0.8, "dur": 0.8}}
+  ],
+  "places": [
+    {"name": "Paris", "at": [2.3522, 48.8566], "country": "France"},
+    {"name": "Rome", "at": [12.4964, 41.9028], "country": "Italy"}
+  ],
+  "arcs": [{"from": "Paris", "to": "Rome", "at": 1.45, "dur": 0.6}],
+  "people": [
+    {"photo": "assets/map_reveal/portraits/de_gaulle.jpg", "crop": [245, 88, 780, 623], "place": "Paris", "side": "tl", "at": 1.67,
+     "credit": "Office of War Information (public domain), Wikimedia Commons"},
+    {"photo": "assets/map_reveal/portraits/einaudi.jpg", "crop": [20, 0, 234, 214], "place": "Rome", "side": "tr", "at": 1.8,
+     "credit": "Unknown author, Wikimedia Commons (File:Luigi_Einaudi.jpg)"}
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Map page for render_map.mjs. Everything is drawn by MapLibre except the country highlights,
+     people and labels, which compose.py draws on exact projected coordinates. -->
+<link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
+<style>html,body{margin:0;background:#2B3A47}#map{position:absolute;inset:0}</style>
+<script src="node_modules/maplibre-gl/dist/maplibre-gl.js"></script></head><body><div id="map"></div><script>
+const q = Object.fromEntries(new URLSearchParams(location.search));
+const LOOKS = {   // raster saturation, Ireland patch colour (hides a white data streak in the 2016 mosaic)
+  real: { sat: -0.35, ire: '#3E4C49', ocean: '#2A3B4A' },
+  grey: { sat: -0.92, ire: '#3B3E41', ocean: '#2A3B4A' },
+};
+const L = LOOKS[q.look] || LOOKS.real;
+const DEM = ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'];
+const D = q.data || '.cache/data/';
+const style = {
+  version: 8,
+  projection: { type: q.proj || 'globe' },
+  sky: { 'sky-color': '#05080F', 'horizon-color': '#4F86C6', 'fog-color': '#6E9BD0', 'sky-horizon-blend': 0.35,
+         'horizon-fog-blend': 0.15, 'fog-ground-blend': 0.98, 'atmosphere-blend': 0.55 },
+  sources: {
+    s2: { type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 13 },
+    dem: { type: 'raster-dem', tiles: DEM, encoding: 'terrarium', tileSize: 256, maxzoom: 12 },
+    dem2: { type: 'raster-dem', tiles: DEM, encoding: 'terrarium', tileSize: 256, maxzoom: 12 },
+    land: { type: 'geojson', data: D + 'land.json' }, ocean: { type: 'geojson', data: D + 'ocean.json' },
+    borders: { type: 'geojson', data: D + 'borders.json' }, grat: { type: 'geojson', data: D + 'grat.json' },
+    ire: { type: 'geojson', data: D + 'ireland.json' },
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#2B3A47' } },
+    { id: 's2', type: 'raster', source: 's2', paint: { 'raster-saturation': L.sat, 'raster-contrast': 0.25, 'raster-brightness-min': 0.16, 'raster-brightness-max': 0.9, 'raster-fade-duration': 0 } },
+    { id: 'ire', type: 'fill', source: 'ire', paint: { 'fill-color': L.ire, 'fill-opacity': 1 } },
+    { id: 'hill', type: 'hillshade', source: 'dem', paint: { 'hillshade-shadow-color': 'rgba(10,14,20,0.55)', 'hillshade-highlight-color': 'rgba(235,240,245,0.22)', 'hillshade-accent-color': 'rgba(20,24,30,0.3)', 'hillshade-illumination-direction': 315, 'hillshade-exaggeration': 0.55 } },
+    { id: 'ocean-fill', type: 'fill', source: 'ocean', paint: { 'fill-color': L.ocean, 'fill-opacity': 0.80, 'fill-antialias': false } },
+    { id: 'grat', type: 'line', source: 'grat', paint: { 'line-color': '#DDE6EE', 'line-width': 0.8, 'line-opacity': +(q.grat ?? 0.10) } },
+    { id: 'coast', type: 'line', source: 'land', layout: { 'line-join': 'round' }, paint: { 'line-color': '#C9D3DC', 'line-width': 0.8, 'line-opacity': 0.35 } },
+    { id: 'borders', type: 'line', source: 'borders', layout: { 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': 1.0, 'line-opacity': +(q.borders ?? 0.45) } },
+  ],
+};
+window.map = new maplibregl.Map({ container: 'map', style, center: [+q.lng, +q.lat], zoom: +q.z, pitch: +q.pitch, bearing: +q.bearing,
+  pixelRatio: +(q.dpr || 1), canvasContextAttributes: { preserveDrawingBuffer: true }, fadeDuration: 0, attributionControl: false, maxPitch: 85 });
+map.on('load', () => { if (+q.terrain) map.setTerrain({ source: 'dem2', exaggeration: +q.terrain }); map.once('idle', () => { window.READY = true; }); });
+</script></body></html>
