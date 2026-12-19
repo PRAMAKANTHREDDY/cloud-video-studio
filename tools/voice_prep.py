@@ -209,13 +209,14 @@ def pitch(y, sr):
 def main():
     a = sys.argv[1:]; take, lines_p, outd = a[0], a[1], a[2]
     max_pause = float(a[a.index("--max-pause") + 1]) if "--max-pause" in a else 0.18
+    SIL_DB = float(a[a.index("--silence-db") + 1]) if "--silence-db" in a else 38.0
     speed = float(a[a.index("--speed") + 1]) if "--speed" in a else 1.15  # channel default; the user asked for 1.15x three times
     prior = [d["dur"] for d in sorted(json.load(open(a[a.index("--prior") + 1])), key=lambda d: d["i"])] if "--prior" in a else None
     ref = None
     if "--ref" in a:
         rd = a[a.index("--ref") + 1]; ref = {}
         for d in json.load(open(f"{rd}/segments.json", encoding="utf-8")):  # refs get the same trim + pause squeeze
-            rs, r = load(f"{rd}/{d['file']}"); ref[d["i"]] = (rs, clean(r, rs, db_frames(r, rs).max() - 38, max_pause))
+            rs, r = load(f"{rd}/{d['file']}"); ref[d["i"]] = (rs, clean(r, rs, db_frames(r, rs).max() - SIL_DB, max_pause))
     lines = json.load(open(lines_p, encoding="utf-8"))["segments"]
     import os; os.makedirs(outd, exist_ok=True)
     takes = json.load(open(take)) if take.endswith(".json") else [[take, 0, len(lines)]]
@@ -225,7 +226,7 @@ def main():
         if speed != 1.0:
             src = os.path.join(outd, "_tempo.wav")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af", f"atempo={speed}", src], check=True)
-        sr, x = load(src); thr = db_frames(x, sr).max() - 38  # silence = 38 dB under the loudest frame
+        sr, x = load(src); thr = db_frames(x, sr).max() - SIL_DB  # silence = SIL_DB dB under the loudest frame (default 38; --silence-db 30 also squeezes soft breaths / thinking holds)
         ids = range(first, first + n)
         if ref is not None and all(i in ref for i in ids):
             b, kinds = split_by_ref(x, sr, thr, [ref[i] for i in ids])
