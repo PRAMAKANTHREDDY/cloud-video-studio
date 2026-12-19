@@ -1,0 +1,121 @@
+{
+ "groups": [
+  {
+   "name": "grok",
+   "items": [
+    {
+     "id": "wrench_b",
+     "label": "wrench_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Stillson_Wrench_%28PSF%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Stillson_Wrench_(PSF).png",
+     "license": "Public domain"
+    },
+    {
+     "id": "court",
+     "label": "court",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Federal_Courthouse_Austin_Texas_South_Elevation_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Federal_Courthouse_Austin_Texas_South_Elevation_2020.jpg",
+     "license": "CC BY 4.0"
+    },
+    {
+     "id": "chips",
+     "label": "chips",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Poker_Chips_with_houses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Poker_Chips_with_houses.jpg",
+     "license": "CC BY 2.0"
+    },
+    {
+     "id": "dollars",
+     "label": "dollars",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/1_United_States_dollar_banknotes_%28348734%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:1_United_States_dollar_banknotes_(348734).jpg",
+     "license": "Public domain"
+    },
+    {
+     "id": "dollars_b",
+     "label": "dollars_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/5_United_States_dollar_banknotes_%2883434%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:5_United_States_dollar_banknotes_(83434).jpg",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "id": "phone",
+     "label": "phone",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/White_iPhone_1.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:White_iPhone_1.jpeg",
+     "license": "CC BY-SA 3.0"
+    },
+    {
+     "id": "padlock",
+     "label": "padlock",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Padlock_infront_of_isolated_white_background_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Padlock_infront_of_isolated_white_background_01.jpg",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "id": "padlock_b",
+     "label": "padlock_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Padlock_infront_of_isolated_white_background_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Padlock_infront_of_isolated_white_background_02.jpg",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "id": "lily",
+     "label": "lily",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/White_lily_flower_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:White_lily_flower_view.jpg",
+     "license": "CC0"
+    },
+    {
+     "id": "lily_b",
+     "label": "lily_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/White_lily_flower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:White_lily_flower.jpg",
+     "license": "CC0"
+    },
+    {
+     "id": "files",
+     "label": "files",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/File_Folder_with_Documents_%2823909830671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:File_Folder_with_Documents_(23909830671).jpg",
+     "license": "CC BY-SA 2.0"
+    },
+    {
+     "id": "files_b",
+     "label": "files_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Document_File_Folders_%2823665323559%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Document_File_Folders_(23665323559).jpg",
+     "license": "CC BY-SA 2.0"
+    },
+    {
+     "id": "mics",
+     "label": "mics",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/News_Microphones_at_Press_Conference.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:News_Microphones_at_Press_Conference.jpg",
+     "license": "CC BY 2.0"
+    },
+    {
+     "id": "gavel",
+     "label": "gavel",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Wooden_gavel_20170417.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Wooden_gavel_20170417.jpg",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "id": "gavel_b",
+     "label": "gavel_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Legal_Gavel_%2827571702173%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Legal_Gavel_(27571702173).jpg",
+     "license": "CC BY 2.0"
+    },
+    {
+     "id": "handset_b",
+     "label": "handset_b",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Close-up_of_a_telephone_handset_in_a_womans_hand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_telephone_handset_in_a_womans_hand.jpg",
+     "license": "CC BY 2.0"
+    }
+   ]
+  }
+ ]
+}
