@@ -132,38 +132,38 @@
   },
   {
    "i": 13,
-   "dur": 4.32,
+   "dur": 4.638,
    "lead": 0.03,
-   "tail": 0.04,
+   "tail": 0.03,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 110.1,
-   "sha256": "e147cefa482db92b2e00acc175a906cec1b000a5152c89abe532d0c57b27a4a7"
+   "pitch": 109.1,
+   "sha256": "ed21346b674caaa8663dee3767ef644cffbe37c498fea40d90fdd355eb4054a0"
   },
   {
    "i": 14,
-   "dur": 4.36,
+   "dur": 4.89,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 121.8,
-   "sha256": "9ca98d0d8673fc6ec00d04977650505f767c3b7b1202fff8737fd523a72ea823"
+   "pitch": 122.1,
+   "sha256": "4a1cae5b20282ab88bd221a1fd62ad70c2ee70dee10dcbd9632cba8ac06c3675"
   },
   {
    "i": 15,
-   "dur": 4.47,
+   "dur": 4.76,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 121.2,
-   "sha256": "753ace362fc9fc3a6838cdd5e0e752826b0b56e997adf30f753012b29947c709"
+   "pitch": 136.4,
+   "sha256": "da42a3da80994c502a0c3244d244ce0f5db85cd3774c6d8d2880321c52f9d385"
   }
  ],
  "takes": [
   {
-   "file": "seg_01.wav",
+   "file": "take_ch2.wav",
    "sha256": "3e30f7d207299ca5d84e6d8feea19cc3c381b09bea346810e70a6e1ac4159b3a",
    "first": 0,
    "n": 16

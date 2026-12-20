@@ -211,6 +211,9 @@ def main():
     max_pause = float(a[a.index("--max-pause") + 1]) if "--max-pause" in a else 0.18
     SIL_DB = float(a[a.index("--silence-db") + 1]) if "--silence-db" in a else 38.0
     speed = float(a[a.index("--speed") + 1]) if "--speed" in a else 1.15  # channel default; the user asked for 1.15x three times
+    # --line-tempo 14:0.87,13:0.93 slows single lines that the take rushed (Musk UHI ch2, 20 Dec 2026: "at 1.39 text is
+    # read too fast"); the line is still cut from the same take, so provenance holds
+    lt = {int(k): float(v) for k, v in (kv.split(":") for kv in a[a.index("--line-tempo") + 1].split(","))} if "--line-tempo" in a else {}
     prior = [d["dur"] for d in sorted(json.load(open(a[a.index("--prior") + 1])), key=lambda d: d["i"])] if "--prior" in a else None
     ref = None
     if "--ref" in a:
@@ -247,6 +250,10 @@ def main():
     res = []; qa = []
     for i in sorted(clips):
         sr, x, thr = clips[i]; y = clean(x, sr, thr, max_pause)
+        if i in lt:
+            tmp = os.path.join(outd, "_lt.wav"); wf.write(tmp, sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", f"atempo={lt[i]}", tmp + ".o.wav"], check=True)
+            _, y = load(tmp + ".o.wav"); y = clean(y, sr, thr, max_pause)   # stretched pauses squeezed again
         g = 10 ** ((-16 - rms_voiced(y, sr, thr)) / 20); y = np.clip(y * g, -1, 1)
         f = f"seg_{i:02d}.wav"; wf.write(os.path.join(outd, f), sr, (y * 32767).astype(np.int16))
         d = db_frames(y, sr); v = voiced(d, thr + 20 * np.log10(g)); on = np.where(v)[0]
