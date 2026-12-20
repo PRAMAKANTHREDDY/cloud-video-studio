@@ -1,0 +1,16 @@
+{
+ "duration": 109.334,
+ "cues": [
+  {
+   "type": "impact",
+   "t": 20.257,
+   "gain": 0.45
+  },
+  {
+   "type": "stamp",
+   "t": 78.921,
+   "gain": 0.6
+  }
+ ],
+ "room_tone": []
+}
