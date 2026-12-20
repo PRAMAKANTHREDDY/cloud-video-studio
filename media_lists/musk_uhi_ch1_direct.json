@@ -1,0 +1,89 @@
+{
+ "groups": [
+  {
+   "name": "ch1",
+   "items": [
+    {
+     "id": "B1",
+     "label": "Elon Musk \"safety\" in 2023, from United Kingdom Governm",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Elon_Musk_%22safety%22_in_2023%2C_from_United_Kingdom_Government_hosts_Artificial_Intelligence_%28AI%29_Summit_at_Bletchley_Park_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_%22safety%22_in_2023,_from_United_Kingdom_Government_hosts_Artificial_Intelligence_(AI)_Summit_at_Bletchley_Park_(cropped).jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Government"
+    },
+    {
+     "id": "B2",
+     "label": "UK Government hosts AI Summit at Bletchley Park (533014",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853301463982%29.jpg/3840px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853301463982%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:UK_Government_hosts_AI_Summit_at_Bletchley_Park_(53301463982).jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Government"
+    },
+    {
+     "id": "B3",
+     "label": "UK Government hosts AI Summit at Bletchley Park (533029",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853301463982%29.jpg/3840px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853301463982%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:UK_Government_hosts_AI_Summit_at_Bletchley_Park_(53301463982).jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Government"
+    },
+    {
+     "id": "B4",
+     "label": "UK Government hosts AI Summit at Bletchley Park (533023",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853302343286%29.jpg/3840px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853302343286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:UK_Government_hosts_AI_Summit_at_Bletchley_Park_(53302343286).jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Government"
+    },
+    {
+     "id": "B5",
+     "label": "UK Government hosts AI Summit at Bletchley Park (533029",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853302343286%29.jpg/3840px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853302343286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:UK_Government_hosts_AI_Summit_at_Bletchley_Park_(53302343286).jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Government"
+    },
+    {
+     "id": "B6",
+     "label": "UK Government hosts AI Summit at Bletchley Park (533027",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853302742649%29.jpg/3840px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853302742649%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:UK_Government_hosts_AI_Summit_at_Bletchley_Park_(53302742649).jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Government"
+    },
+    {
+     "id": "SC",
+     "label": "Supermarket, Ferney-Voltaire (EB190326).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Supermarket%2C_Ferney-Voltaire_%28EB190326%29.jpg/3840px-Supermarket%2C_Ferney-Voltaire_%28EB190326%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:Supermarket,_Ferney-Voltaire_(EB190326).jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Matti Blume"
+    },
+    {
+     "id": "PK",
+     "label": "High Park Picnic Site 23, Toronto 2026.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/High_Park_Picnic_Site_23%2C_Toronto_2026.jpg/3840px-High_Park_Picnic_Site_23%2C_Toronto_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:High_Park_Picnic_Site_23,_Toronto_2026.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Chicken4War"
+    },
+    {
+     "id": "OJ",
+     "label": "Latest Tesla Optimus Humanoid Robot.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Latest_Tesla_Optimus_Humanoid_Robot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Latest_Tesla_Optimus_Humanoid_Robot.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Steve Jurvetson"
+    },
+    {
+     "id": "MC",
+     "label": "Kevin McCarthy and Elon Musk January 2023 01.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kevin_McCarthy_and_Elon_Musk_January_2023_01.jpg/3840px-Kevin_McCarthy_and_Elon_Musk_January_2023_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:Kevin_McCarthy_and_Elon_Musk_January_2023_01.jpg",
+     "license": "Public domain",
+     "credit": "Office of the Speaker of the House of Representatives"
+    }
+   ]
+  }
+ ]
+}
