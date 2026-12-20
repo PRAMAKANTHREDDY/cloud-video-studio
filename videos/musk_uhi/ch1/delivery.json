@@ -1,7 +1,7 @@
 {
  "name": "musk_uhi_ch1",
  "format": "long",
- "video": "out/ch1_preview_v1.mp4",
+ "video": "out/ch1_preview_v3.mp4",
  "voice": {
   "final": "audio/narration.m4a",
   "speed": 1.15,
@@ -10,7 +10,21 @@
   "lines_dir": "audio/lines",
   "qa": "audio/qa_voice.json",
   "asr": "audio/asr_report.json",
-  "asr_allow": {}
+  "asr_allow": {},
+  "allowed_pauses": [
+   [
+    19.6,
+    20.15
+   ],
+   [
+    27.7,
+    28.25
+   ],
+   [
+    49.85,
+    50.3
+   ]
+  ]
  },
  "music": {
   "none_reason": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
@@ -18,11 +32,11 @@
  "sfx": {
   "cues": [
    {
-    "t": 31.044,
+    "t": 30.593,
     "name": "impact"
    },
    {
-    "t": 52.456,
+    "t": 51.506,
     "name": "snip"
    }
   ]
@@ -34,7 +48,8 @@
   "file": "script.txt",
   "facts": "facts.txt",
   "payoff_keywords": [
-   "యూనివర్సల్ ఎపిక్ ఇన్కమ్"
+   "ప్రామిస్",
+   "పెద్దదవుతూ"
   ],
   "allow": []
  },

@@ -525,8 +525,8 @@ def build_film(doc):
 
     # ---------------- the receipt (slot at 0, 0; paper rises above it)
     rc = Receipt(0, 0, 2600)
-    film.add(Glow(0, -1600, 5600, (255, 196, 120), 0.30))
-    film.add(Glow(5200, -1400, 6000, (255, 170, 90), 0.20))
+    film.add(Glow(0, -1600, 6200, (255, 200, 130), 0.50))
+    film.add(Glow(4600, -1700, 6400, (255, 180, 100), 0.42))
     film.add(Grid(4000, -1500, 26000, 12000, 520, a=0.045))
 
     t0 = 0.0
@@ -595,6 +595,7 @@ def build_film(doc):
     S(W(2, "హై"), fit(3000, CY0, 8272, 4488), rot=0.0)
 
     # ---- line 3: July 2026: money won't matter by 2036; prices fall
+    film.add(Slam("JULY 2026", SX, -2550, 1100, L(3) + 0.1, rgb=OCHRE, z=20, t_out=W(3, "ముప్పై") - 0.45))
     film.add(Slam("2036", SX, -2550, 1250, W(3, "ముప్పై") - 0.05, rgb=CRIMSON, z=20, t_out=E(3) - 0.2))
     film.add(Slam("MONEY WON'T MATTER", SX, -1650, 520, W(3, "విలువే") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60, t_out=E(3) - 0.2))
     tcut = W(3, "పడిపోవడమే") - 0.05
@@ -610,7 +611,6 @@ def build_film(doc):
     S(E(3) - 0.2, fit(4400, -1350, 7744, 4224), rot=0.0)
 
     # ---- line 4: Dec 2026: EPIC prints wider than the paper. Hit 1 of 2.
-    film.add(Slam("THIS MONTH", SX + 300, -2650, 850, L(4) + 0.1, rgb=OCHRE, z=20, t_out=t_epic - 0.5))
     film.add(Cutout(film, "MS", SX + 500, -650, 3000, t_in=L(4), t_out=E(4) - 0.2, par=0.04))
     film.add(Flash(0, -400, 4200, t_epic + 0.05, rgb=(255, 120, 90), a=0.5))
     film.cue("impact", t_epic + 0.05, 0.6)
@@ -623,7 +623,7 @@ def build_film(doc):
 
     # ---- line 5: the bill dissolves into ENERGY + MASS; REMEMBER THIS
     t_dis = W(5, "ఎనర్జీ") - 0.6
-    film.add(Slam("NOT DOLLARS", SX, -2650, 760, W(5, "డాలర్లలో") - 0.1, rgb=LIGHT, z=20, t_out=E(5) - 0.2))
+    film.add(Slam("NOT DOLLARS", SX, -2450, 760, W(5, "డాలర్లలో") - 0.1, rgb=LIGHT, z=20, t_out=E(5) - 0.2))
     dz = Dissolve(doc, "DA", SX, -1500, 3600, "ENERGY + MASS", SX, -900, 900, t_dis, dur=1.6, t_show=L(5) - 0.1)
     dz.t_out = E(5) - 0.2
     film.add(dz)
@@ -638,7 +638,7 @@ def build_film(doc):
     film.add(Staircase(SX, 600, 720, [W(6, "బేసిక్") - 0.05, W(6, "హై") - 0.05, W(6, "ఎపిక్") - 0.05], t_out=t_paid - 0.3))
     film.add(Slam("3 NAMES IN 10 YEARS", SX, -2900, 500, W(6, "మూడుసార్లు") - 0.1, rgb=LIGHT, z=60, t_out=t_paid - 0.3))
     film.add(Slam("WHO PAYS?", SX - 800, -1500, 1000, t_paid + 0.35, rgb=CRIMSON, z=20, t_out=W(6, "ఖాళీగానే") - 0.6))
-    film.add(Slam("NO PLAN. STILL BLANK.", SX, -400, 420, W(6, "ఖాళీగానే") - 0.1, rgb=LIGHT, z=60, t_out=t_tear))
+    film.add(StampX("NO PLAN YET", 250, 600, 230, rot=-4, t_in=W(6, "ఖాళీగానే") - 0.1, t_out=t_tear - 0.3, sfx=False, rgb=CRIMSON, z=70))
     S(L(6) + 0.2, fit(3600, CY0, 8624, 4664), rot=-0.2)
     S(W(6, "ఎపిక్"), fit(4000, CY0, 8448, 4576), rot=0.0)
     S(t_paid + 0.2, fit(2800, CY0 + 200, 8448, 4576), rot=0.0)
@@ -666,8 +666,8 @@ def build_film(doc):
     film.add(Slam("MUSK'S LOGIC", CX, CY + 1150, 480, W(7, "ఐదు") + 0.25, rgb=INK, bar=CREAM, bar_h=0.92, z=60, t_out=L(8) - 0.7))
     S(t_tear - 0.3, fit(500, -1200, 5600, 3600), rot=0.0)
     S(t_tear + 0.6, fit(1800, CY - 600, 9600, 6000), rot=0.0, st=0.0)
-    S(times[-1] + 0.3, fit(CX, CY, 10400, 6400), rot=0.0)
-    S(E(7), fit(CX, CY, 9800, 6100), rot=0.2)
+    S(times[-1] + 0.3, fit(CX, CY - 400, 8200, 5000), rot=0.0)
+    S(E(7), fit(CX, CY - 400, 7800, 4800), rot=0.2)
 
     # ---- lines 8-12: one link each; its picture rises above it, the other links dim to 0.35
     def lx(k):
@@ -688,8 +688,8 @@ def build_film(doc):
     film.add(Owner(lx(3) + 1200, PY - 700, 340, W(11, "ఓనర్") - 0.05, rot=-6))
     film.items[-1].t_out = out(3)
     film.add(Slam("MUSK NEVER ASKS", lx(3), PY - 1550, 480, W(11, "ఎత్తడు") - 0.25, rgb=LIGHT, bar=CRIMSON, bar_h=0.92, z=60, t_out=out(3)))
-    film.add(PrintX("PK", lx(4), PY - 150, 3300, rot=2, t_in=L(12) - 0.05, t_out=L(13) + 0.3, pin=False, label="HIGH PARK, TORONTO"))
-    film.add(Slam("HAPPY WITHOUT WORK?", lx(4), PY - 1550, 520, W(12, "సంతోషంగానే") - 0.1, rgb=LIGHT, z=60, t_out=L(13) + 0.3))
+    film.add(PrintX("PK", lx(4), PY - 150, 3300, rot=2, t_in=L(12) - 0.05, t_out=E(12) + 0.1, pin=False, label="HIGH PARK, TORONTO"))
+    film.add(Slam("HAPPY WITHOUT WORK?", lx(4), PY - 1550, 520, W(12, "సంతోషంగానే") - 0.1, rgb=LIGHT, z=60, t_out=E(12) + 0.1))
     for k in range(5):
         S(L(8 + k) + 0.15, fit(lx(k), CY - 1700, 6000, 5900), rot=(-0.4 if k % 2 == 0 else 0.4))
         S(E(8 + k) - 0.05, fit(lx(k) + 150, CY - 1700, 5800, 5900), rot=0.0)
