@@ -350,7 +350,8 @@ def _synthesize_gemini25(script: str, tts_cfg: dict[str, Any], out_dir: Path, mo
     from google import genai
     from google.genai import types
 
-    client = genai.Client()
+    # v1beta: the plain v1 endpoint rejects speech_config ("Unknown name speechConfig", 20 Dec 2026)
+    client = genai.Client(http_options={"api_version": "v1beta"})
     style = str(tts_cfg.get("style", DEFAULT_TELANGANA_STYLE))
     out_dir.mkdir(parents=True, exist_ok=True)
     parts: list[Path] = []
