@@ -1,0 +1,25 @@
+name: asr-check
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "Comma-separated audio paths in the repo"
+        required: true
+      expect:
+        description: "Expected text"
+        default: ""
+      word:
+        description: "One word to check closely"
+        default: ""
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet google-genai pillow
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/asr_check.py "${{ inputs.files }}" --expect "${{ inputs.expect }}" --word "${{ inputs.word }}"
