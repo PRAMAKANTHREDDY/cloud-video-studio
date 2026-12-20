@@ -168,3 +168,20 @@ Code: `engines/remotion/src/pro/ZaneHoyerStyles.tsx` (16:9 native, responsive to
 | `pro_zh_torn_clipping` | `#/banking/4` (*Market Turmoil*) | Jagged torn off-white newsprint clipping on shaded grey backing with dotted crosshair grid, heavy masthead, condensed headline & dry-brush yellow marker sweep | `brand`, `section`, `headline`, `highlight`, `date`, `bodyText` |
 | `pro_zh_sliced_diagram` | `#/banking/5` (*The Catch*) | Eggshell museum anatomy diagram: 5 monochrome slices separating to reveal persimmon-orange cross-sections + alternating vertical leader lines + wide-tracked footer | `title`, `footer`, `labels[]`, `accent` |
 | `pro_zh_two_careers` | `#/banking/10` (*Two Careers*) | Bone-paper Cartesian grid (`2015–2025`, `1,100–2,100`), dual coral (`#D84B3A`) vs teal (`#0F7380`) curves, sharp endpoint tickets & 2 foreground monochrome commuters with oval face masks + swinging briefcases | `title`, `subtitle`, `years[]`, `seriesA[]`, `seriesB[]`, `colorA`, `colorB`, `leftCutout`, `rightCutout` |
+
+## Zane Hoyer Maps / Atlas Styles (round 10 — `#/atlas/1..10`)
+
+Code: `engines/remotion/src/pro/ZaneHoyerAtlas.tsx` (16:9 native). Preview composition: `ZaneHoyerAtlasShowcase`. Mapped automatically in `scripts/style_map.py`.
+
+| type | Reference | Looks like |
+|---|---|---|
+| `pro_zha_split_flag_map` | `#/atlas/1` (*Eastern Mediterranean*) | Oblique 3D navy/turquoise relief map, extruded country with gold border, red hollow pin + split flag badge & yacht wake |
+| `pro_zha_night_outline` | `#/atlas/2` (*Iceland After Dark*) | Label-free dark-navy bathymetry ocean, volcanic island with moonlit ice caps & dual luminous cyan coastline traces |
+| `pro_zha_signal_lock` | `#/atlas/3` (*Signal Acquired*) | Oblique dark monitor frame, petrol-teal aerial harbour map, tightening amber hexagon reticle, `SIGNAL/ACQUIRED` tab & `CAM 04` |
+| `pro_zha_dot_atlas` | `#/atlas/4` (*Australia*) | Deep navy coordinate grid, magenta dot-matrix continent + hot-pink rim, interior node & bent leader line callout |
+| `pro_zha_night_route` | `#/atlas/5` (*The Night Route*) | Dark charcoal urban street grid & waterway, glowing amber route, white arrow, hollow pin & `TIME`/`DISTANCE` cards |
+| `pro_zha_island_hop` | `#/atlas/6` (*Island Hop*) | Matte dark tilted grid, pale sage-mint extruded island chain, ivory rings & S-curved itinerary with 4 waypoint dots |
+| `pro_zha_indigo_relief` | `#/atlas/7` (*New Zealand*) | Gallery-white plinth with deep indigo/violet sculpted 3D relief islands & ultra-thin wide-tracked title |
+| `pro_zha_synoptic_weather` | `#/atlas/8` (*North Atlantic*) | Monochrome dark slate synoptic weather chart, pale landmasses, spiraling isobar contours & glowing white `L` center disc |
+| `pro_zha_relief_diorama` | `#/atlas/9` (*Paris In Relief*) | Elevated 3/4 isometric travel-book diorama emerging from sage/powder-blue regional map with Seine, bridges & Eiffel Tower |
+| `pro_zha_gold_peninsula` | `#/atlas/10` (*The Italian Peninsula*) | Espresso-umber recessed sea base map, raised brushed-gold 3D relief peninsula + islands & champagne-gold serif labels |

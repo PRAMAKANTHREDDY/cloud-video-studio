@@ -28,6 +28,7 @@ import { VIRAL_STYLES } from "./ViralStyles";
 import { CASE_STYLES } from "./CaseFile";
 import { ARTHUR_BROOKS_STYLES } from "./ArthurBrooksStyles";
 import { ZANE_HOYER_STYLES } from "./ZaneHoyerStyles";
+import { ZANE_HOYER_ATLAS_STYLES } from "./ZaneHoyerAtlas";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -101,6 +102,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   ...CASE_STYLES,
   ...ARTHUR_BROOKS_STYLES,
   ...ZANE_HOYER_STYLES,
+  ...ZANE_HOYER_ATLAS_STYLES,
 };
 
 export const ProRouter: React.FC<{

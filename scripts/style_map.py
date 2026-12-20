@@ -319,6 +319,17 @@ CATALOGUE: dict[str, Style] = {s.id: s for s in [
     S("pro_zh_torn_clipping", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/4)", "Jagged torn newsprint clipping on grey backing with dotted crosshair grid, heavy masthead & dry-brush yellow marker sweep", hook=True),
     S("pro_zh_sliced_diagram", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/5)", "Eggshell museum anatomy diagram: 5 monochrome slices separating to reveal persimmon-orange cross-sections + alternating vertical leaders", hook=True),
     S("pro_zh_two_careers", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/10)", "Bone-paper Cartesian grid (2015-2025), dual coral/teal curves with sharp endpoint tickets + 2 monochrome commuter cutouts with coral/teal face masks", hook=True),
+    # ===== added Round 10 (Zane Hoyer Maps/Atlas — zanehoyer.com/#/atlas/1..10). APPEND ONLY =====
+    S("pro_zha_split_flag_map", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/1)", "Oblique 3D navy/turquoise relief map, extruded country with gold border, red hollow pin + split flag badge & yacht wake", hook=True),
+    S("pro_zha_night_outline", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/2)", "Label-free dark-navy bathymetry ocean, volcanic island with moonlit ice caps & dual luminous electric-cyan coastline traces", hook=True),
+    S("pro_zha_signal_lock", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/3)", "Oblique dark monitor frame, petrol-teal aerial harbour map, tightening amber hexagon reticle, SIGNAL/ACQUIRED tab & CAM 04", hook=True),
+    S("pro_zha_dot_atlas", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/4)", "Deep navy coordinate grid, magenta dot-matrix continent + hot-pink rim, interior node & bent leader line callout", hook=True),
+    S("pro_zha_night_route", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/5)", "Dark charcoal urban street grid & waterway, glowing amber street-snapped route, white arrow, hollow pin & TIME/DISTANCE cards", hook=True),
+    S("pro_zha_island_hop", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/6)", "Matte dark tilted grid, pale sage-mint extruded island chain, ivory rings & S-curved itinerary with 4 waypoint dots", hook=True),
+    S("pro_zha_indigo_relief", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/7)", "Gallery-white plinth with deep indigo/violet sculpted 3D relief islands & ultra-thin wide-tracked title", hook=True),
+    S("pro_zha_synoptic_weather", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/8)", "Monochrome dark slate synoptic weather chart, pale landmasses, spiraling isobar contours & glowing white L center disc", hook=True),
+    S("pro_zha_relief_diorama", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/9)", "Elevated 3/4 isometric travel-book diorama emerging from sage/powder-blue regional map with Seine, bridges & Eiffel Tower", hook=True),
+    S("pro_zha_gold_peninsula", "pro/ZaneHoyerAtlas.tsx (zanehoyer #/atlas/10)", "Espresso-umber recessed sea base map, raised brushed-gold 3D relief peninsula + islands & champagne-gold serif labels", hook=True),
 ]}
 
 # ---------------------------------------------------------------------------------------------
@@ -485,7 +496,7 @@ BEATS: list[Beat] = [
          ["pro_scroll_number", "pro_cutout_stage", "pro_stat_slam", "pro_stat_card", "pro_number_stack", "pro_vox_isotype", "pro_ticker"],
          ["stat", "odometer", "popout"], regex=NUM_RE),
     Beat("place", "A country, state, city, distance or route",
-         ["pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "cinematic_map"], ["map"], words=PLACES),
+         ["pro_map", "pro_zha_split_flag_map", "pro_zha_night_outline", "pro_zha_dot_atlas", "pro_zha_night_route", "pro_zha_island_hop", "pro_zha_indigo_relief", "pro_zha_synoptic_weather", "pro_zha_relief_diorama", "pro_zha_gold_peninsula", "pro_atlas_zoom", "pro_vox_flagmap", "cinematic_map"], ["map"], words=PLACES),
     Beat("person", "Introduces a person / company founder",
          ["pro_faceless_hero", "pro_minimal_char", "pro_zh_split_portrait", "pro_freeze_intro", "pro_cutout_stage", "pro_popout", "kaz_cutout", "pro_vox_stage"], ["character", "hero", "popout", "cards", "fullbleed"],
          words=["ceo", "సీఈఓ", "founder", "ఫౌండర్", "scientist", "శాస్త్రవేత్త", "engineer", "ఇంజనీర్", "musk", "మస్క్",
@@ -540,7 +551,7 @@ BEATS: list[Beat] = [
 # ---- (and used by hand-built videos), but any photo-based style passes, because make_video can't build them.
 NEW_BEATS: list[Beat] = [
     Beat("security", "Passwords, locks, encryption, privacy",
-         ["pro_codeword", "sci_cyberpunk_glitch", "pro_cutout_stage", "pro_terminal"], ["typed"],
+         ["pro_zha_signal_lock", "pro_codeword", "sci_cyberpunk_glitch", "pro_cutout_stage", "pro_terminal"], ["typed"],
          words=["password", "పాస్‌వర్డ్", "పాస్వర్డ్", "encryption", "ఎన్‌క్రిప్ష", "privacy", "ప్రైవసీ", "locked", "లాక్ చే",
                 "లాక్ అయ", "hacker", "హ్యాకర్"]),
     Beat("law", "A law, rule, G.O., ban by government, court order",
