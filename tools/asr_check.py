@@ -25,16 +25,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 PUNCT = re.compile(r"[\s\.,!?\u2026\u2014\-–:;\"'“”‘’()]+")
 
 
+def norm(t: str) -> str:
+    """Spelling variants that sound the same are not errors: zero-width joiners (నవంబర్‌లో / నవంబర్లో),
+    ళ్ళ / ళ్ల, and మ్ before a consonant written as anusvara (టైమ్‌లో / టైంలో)."""
+    t = t.replace("\u200c", "").replace("\u200d", "").replace("ళ్ళ", "ళ్ల")
+    return re.sub("మ్(?=[క-హ])", "ం", t)
+
+
 def words(t: str) -> list[str]:
-    return [w for w in PUNCT.split(t) if w]
+    return [w for w in PUNCT.split(norm(t)) if w]
 
 
 def diff(expect: str, got: str) -> list[dict]:
+    """Word blocks that differ after normalising; a block that only differs in spacing (షేర్‌హోల్డర్లు /
+    షేర్ హోల్డర్లు) or that the transcriber wrote as digits (పది / 10) is not a mismatch."""
     a, b = words(expect), words(got)
     out = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
-        if op != "equal":
-            out.append({"op": op, "expected": " ".join(a[i1:i2]), "heard": " ".join(b[j1:j2])})
+        if op == "equal":
+            continue
+        e, h = "".join(a[i1:i2]), "".join(b[j1:j2])
+        if e == h or re.search(r"\d", h):
+            continue
+        out.append({"op": op, "expected": " ".join(a[i1:i2]), "heard": " ".join(b[j1:j2])})
     return out
 
 
@@ -45,7 +58,15 @@ def main() -> int:
     ap.add_argument("--expect-file", default="", help="JSON with segments[0] = the full take text, or a .txt")
     ap.add_argument("--word", default="")
     ap.add_argument("--out", default="asr_report.json")
+    ap.add_argument("--rediff", default="", help="recompute mismatches of an existing report (no new transcription)")
     a = ap.parse_args()
+    if a.rediff:
+        rep = json.loads(Path(a.rediff).read_text(encoding="utf-8"))
+        for t in rep["takes"]:
+            t["mismatches"] = diff(rep["expect"], t["transcript"])
+            print(t["file"], json.dumps(t["mismatches"], ensure_ascii=False))
+        Path(a.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
     expect = a.expect
     if a.expect_file:
         p = Path(a.expect_file)

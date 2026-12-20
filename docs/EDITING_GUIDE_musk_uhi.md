@@ -45,6 +45,28 @@ Custom items in `videos/musk_uhi/intro/scene.py` (reuse in later chapters): `Cut
   "anukintunna"; retake r0 verified "అనుకుంటున్న" and is used (atempo 1.08 to keep the pace).
 - No dark dip at the first whip: the gate fails a frame darker than ~40 % of the median in 0-3 s; glows bridge it.
 
+## v4 rules (Ramakanth's review of v3, 20 Dec: voice change at 0:53, poor image quality, 8 timestamped fixes)
+
+- **Voice, permanently:** never splice a separately generated retake. Generate the WHOLE section as one take, 4 candidates
+  (`scripts_in/musk_uhi_intro_onetake_v4.json`), word-check all of them with `asr-check.yml` (`tools/asr_check.py`:
+  Gemini transcript vs script, spelling variants normalised), cut the clean one with `tools/voice_prep.py --ref`.
+  `final_gate.py` now refuses lines whose hashes are not all from one take in `qa_voice.json`, and a take whose
+  `asr_report.json` has a mismatch not listed in `voice.asr_allow`. Used: take 3 of 4 (`take2`); allowed spoken
+  forms: ఒక్కళ్లకి, డబ్బులొస్తాయని, లింకు.
+- **Cut-outs:** BiRefNet (`rembg birefnet-general`), then `tools/sticker.py` (largest body only, pin-holes filled,
+  smooth edge, cream #F2EEE6 outline, contact + ambient shadow). Musk: Colorado 2022 original at 3840 px (bust) and
+  Royal Society at 2500 px. Optimus: Tesla showroom Nov 2025 (CC BY-SA 4.0), stand pole erased, cut at mid-shin with
+  a fade (no pedestal, no holes). Model 3: clean white Highland (Chanokchon, CC BY-SA 4.0).
+- **Environments (master spec):** AI background plates, no people and no text, feathered into the board:
+  Act 1 warm room (C0-C2), Act 2 desk / factory / blueprint wall with grid / red vault (C3-C5), Act 3 overhead
+  beam stage (C6-C7). Watermark corner cropped off.
+- **Zero occlusion:** no word behind a head. 2036 left of Musk, RICHEST and NOT ONE IDEA above his hair, 1,000,000
+  ROBOTS left of the robot.
+- **Props:** `PrintX` dual shadow, `StampX` (cream backing, thick border, glow), `StepCounter` (tabular digits,
+  stepped, 1.00-1.06-1.00 lock punch, crimson underline), `Arrow` (curved dashed 40 px marker with head, draws on),
+  `Grid` (rgba 255,255,255,0.06), chain focal isolation (others to 35 %) + `Sparks` on the crack.
+- **Render 1920x1080** (previews too).
+
 ## Intro, shot by shot (61.4 s)
 
 | # | Time | Line (spoken) | On screen | Hit on word | SFX |

@@ -35,6 +35,41 @@
    "id": "GF1",
    "file": "GF1.jpg",
    "kind": "photo"
+  },
+  {
+   "id": "T41",
+   "file": "T41.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "ENV_BEAM",
+   "file": "ENV_BEAM.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "ENV_BLUEPRINT",
+   "file": "ENV_BLUEPRINT.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "ENV_DESK",
+   "file": "ENV_DESK.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "ENV_FACTORY",
+   "file": "ENV_FACTORY.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "ENV_ROOM",
+   "file": "ENV_ROOM.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "ENV_VAULT",
+   "file": "ENV_VAULT.jpg",
+   "kind": "photo"
   }
  ]
 }
