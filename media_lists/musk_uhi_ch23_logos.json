@@ -1,0 +1,49 @@
+{
+ "groups": [
+  {
+   "name": "musk_uhi_ch23_v3",
+   "items": [
+    {
+     "id": "KH1",
+     "label": "2024-03-14 SXSW Vinod-Khosla 08736.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2024-03-14_SXSW_Vinod-Khosla_08736.jpg/3840px-2024-03-14_SXSW_Vinod-Khosla_08736.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:2024-03-14_SXSW_Vinod-Khosla_08736.jpg",
+     "license": "CC BY 4.0",
+     "credit": "Jay Dixit"
+    },
+    {
+     "id": "KH2",
+     "label": "TechCrunch Disrupt2024 Vinod Khosla.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/TechCrunch_Disrupt2024_Vinod_Khosla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt2024_Vinod_Khosla.jpg",
+     "license": "CC BY 2.0",
+     "credit": "TechCrunch"
+    },
+    {
+     "id": "LR",
+     "label": "Reuters Logo.svg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Reuters_Logo.svg/1920px-Reuters_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:Reuters_Logo.svg",
+     "license": "Public domain",
+     "credit": "Reuters"
+    },
+    {
+     "id": "LT",
+     "label": "Tata Consultancy Services Logo.svg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Tata_Consultancy_Services_old_logo.svg/1920px-Tata_Consultancy_Services_old_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:Tata_Consultancy_Services_old_logo.svg",
+     "license": "Public domain",
+     "credit": "Tata Consultancy Services Ltd."
+    },
+    {
+     "id": "TH",
+     "label": "Tata Consultancy Services Madhapur Hyderabad.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tata_Consultancy_Services_Madhapur_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Tata_Consultancy_Services_Madhapur_Hyderabad.jpg",
+     "license": "Public domain",
+     "credit": "Veera.sj"
+    }
+   ]
+  }
+ ]
+}
