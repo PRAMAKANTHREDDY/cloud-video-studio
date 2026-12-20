@@ -127,10 +127,12 @@ class NewsPage(Item):
     highlighter sweeping over the key phrase, grey column rows (no filler words) and a recreation footer."""
     z = 34
 
-    def __init__(self, x, y, w, h, t_in, t_out, masthead, date, headline, hl, t_hl, rot=-1.2, source=""):
+    def __init__(self, x, y, w, h, t_in, t_out, masthead, date, headline, hl, t_hl, rot=-1.2, source="", logo=None,
+                 body="", mast_style="serif"):
         super().__init__(t_in, t_out, None, False)
         self.x, self.y, self.w, self.h, self.rot = x, y, w, h, rot
         self.masthead, self.date, self.headline, self.hl, self.t_hl, self.source = masthead, date, headline, hl, t_hl, source
+        self.logo, self.body, self.mast_style = logo, body, mast_style
 
     def bounds(self, res):
         return skia.Rect.MakeXYWH(self.x - self.w, self.y - self.h, self.w * 2, self.h * 2)
@@ -158,7 +160,15 @@ class NewsPage(Item):
         pad = w * 0.07
         x0, x1 = -w / 2 + pad, w / 2 - pad
         y = -h / 2 + pad + w * 0.06
-        draw_text(c, res, self.masthead, 0, y, w * 0.075, "serif", (24, 22, 20), u, 0.04, "center")
+        if self.logo:      # the outlet's real logo (free file), centred
+            im = res.image(self.logo)
+            lw = w * 0.50; lh = lw * im.height() / im.width()
+            p = skia.Paint(AntiAlias=True); p.setAlphaf(u)
+            c.drawImageRect(im, skia.Rect.MakeXYWH(-lw / 2, y - lh * 0.85, lw, lh), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), p)
+        elif self.mast_style == "sans_lower":   # typeset name (no free logo file), e.g. axios
+            draw_text(c, res, self.masthead, 0, y, w * 0.085, "cond", (24, 22, 20), u, 0.0, "center")
+        else:
+            draw_text(c, res, self.masthead, 0, y, w * 0.075, "serif", (24, 22, 20), u, 0.04, "center")
         y += w * 0.045
         draw_text(c, res, self.date, 0, y, w * 0.024, "mono", (90, 86, 80), u, 0.08, "center")
         y += w * 0.03
@@ -183,17 +193,31 @@ class NewsPage(Item):
             y += size * 1.12
         y += size * 0.2
         c.drawRect(skia.Rect.MakeXYWH(x0, y - size * 0.3, x1 - x0, 4), paint((180, 176, 168), u))
-        # two columns of grey copy rows (no fake words)
+        # two columns of real article text (paraphrased from the cited report; Ramakanth: no empty grey lines)
         cw = (x1 - x0 - pad * 0.6) / 2
         foot_y = h / 2 - pad * 0.7
-        for col in range(2):
-            cx = x0 + col * (cw + pad * 0.6)
-            yy = y + 20
-            k = 0
-            while yy < foot_y - 160:
-                ln = cw * (0.62 + 0.36 * ((k * 37 + col * 11) % 7) / 6)
-                c.drawRect(skia.Rect.MakeXYWH(cx, yy, ln, 26), paint((172, 168, 160), u))
-                yy += 70; k += 1
+        def layout(bs):     # word-wrap into two columns; None if it does not fit (then shrink, never cut text)
+            out, col, yy, line = [], 0, y + bs * 0.9, []
+            for wd in self.body.split():
+                trial = line + [wd]
+                if line and text_width(res, " ".join(trial), bs, "serif", 0.0) > cw:
+                    out.append((col, yy, " ".join(line))); line = [wd]; yy += bs * 1.42
+                    if yy > foot_y - bs * 2.0:
+                        col += 1; yy = y + bs * 0.9
+                        if col > 1:
+                            return None
+                else:
+                    line = trial
+            if line:
+                out.append((col, yy, " ".join(line)))
+            return out
+        lines_out, bs = None, w * 0.032
+        while lines_out is None and bs > w * 0.015:
+            lines_out = layout(bs)
+            if lines_out is None:
+                bs *= 0.94
+        for col, yy, txt in (lines_out or []):
+            draw_text(c, res, txt, x0 + col * (cw + pad * 0.6), yy, bs, "serif", (40, 38, 34), u, 0.0)
         draw_text(c, res, f"RECREATION · PARAPHRASED · {self.source}", x0, foot_y, w * 0.019, "mono", (120, 116, 108), u, 0.05)
         c.restore()
 
@@ -285,20 +309,24 @@ def build_film(doc):
     X = [i * 16000 for i in range(len(T))]
     for i in range(len(T) - 1):
         film.cut(T[i], X[i], 0, 10400 if i in (0,) else FW)
-    A = lambda i, it: film.add(living(it, T[i], T[i + 1]))
+    A = lambda i, it: film.add(living(it, T[i], T[i + 1], pre=0.3))
     film.add(Grid(X[-1] / 2, 0, X[-1] + 20000, 9000, 520, a=0.035))
 
     def dark(i, glow=0.30):
         A(i, Glow(X[i], 0, 7600, (90, 150, 255), glow))
 
-    def page(i, mast, date, head, hl, t_hl, src, strip, key=None, cw=3000, cy=250, circ_text=None):
+    def page(i, mast, date, head, hl, t_hl, src, strip, key=None, cw=3000, cy=250, circ_text=None, logo=None, body="",
+             mast_style="serif", photo=None, photo_label=None):
         x = X[i]
         A(i, PaperBG(x, 0, T[i], T[i + 1]))
         A(i, Strip(strip, x - 4250, -2050, 250, T[i], T[i + 1]))
         A(i, RedCircle(x - 2350, 100, 1750, T[i], T[i + 1], text=circ_text))
         if key:
             A(i, Cutout(film, key, x - 2350, cy, cw, t_in=T[i] + 0.12, par=0.0, rise=300))
-        A(i, NewsPage(x + 2150, 150, 4500, 4700, T[i], T[i + 1], mast, date, head, hl, t_hl, source=src))
+        if photo:
+            A(i, PrintX(photo, x - 2350, 150, 3500, rot=-2.5, t_in=T[i] + 0.1, pin=False, label=photo_label, sfx=False))
+        A(i, NewsPage(x + 2150, 150, 4500, 4700, T[i], T[i + 1], mast, date, head, hl, t_hl, source=src, logo=logo,
+                      body=body, mast_style=mast_style))
 
     # 0: link 1 (bright first frame, no fade)
     dark(0, 0.36)
@@ -308,9 +336,13 @@ def build_film(doc):
     A(0, Slam("ROBOTS DO ALL THE WORK?", X[0], 2350, 560, W(0, "రోబోట్లు") - 0.05, rgb=LIGHT, z=60))
 
     # 1: Axios, May 2025: Amodei
-    page(1, "AXIOS", "MAY 28, 2025", "Anthropic CEO: AI could wipe out half of entry-level white-collar jobs",
+    page(1, "axios", "MAY 28, 2025", "Anthropic CEO: AI could wipe out half of entry-level white-collar jobs",
          "half of entry-level white-collar jobs", W(2, "సగం") - 1.2 if W(2, "సగం") - 1.2 > T[1] + 1 else T[1] + 1.2,
-         "AXIOS", "MAY 2025 · THE WARNING", key="AM", cw=3100, cy=330)
+         "AXIOS", "MAY 2025 · THE WARNING", key="AM", cw=3100, cy=330, mast_style="sans_lower",
+         body="Dario Amodei, chief executive of the AI company Anthropic, warned that AI could eliminate half of all "
+              "entry-level white-collar jobs and push unemployment to 10% to 20% within the next one to five years. "
+              "He said technology, finance, law and consulting jobs are the most exposed, and urged AI companies and "
+              "governments to stop sugar-coating what is coming and to start preparing workers now.")
     # 2: half the desks go dark
     dark(2)
     A(2, Slam("HALF OF ENTRY-LEVEL JOBS", X[2], -1750, 520, T[2] + 0.05, rgb=LIGHT, z=60))
@@ -329,7 +361,11 @@ def build_film(doc):
     A(4, Slam("IS WARNING US", X[4] - 1900, 550, 560, W(3, "బాసే") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 5: Reuters, TCS
     page(5, "REUTERS", "JULY 2025", "TCS to cut about 12,000 jobs, cites skill mismatch", "12,000 jobs",
-         W(4, "పన్నెండు") - 0.1, "REUTERS", "INDIA · 2025", circ_text="TCS")
+         W(4, "పన్నెండు") - 0.1, "REUTERS", "TCS · HYDERABAD", logo="logo/LR.png", photo="TH", photo_label="TCS CAMPUS, MADHAPUR",
+         body="Tata Consultancy Services, India's largest IT services company, said it will cut about 12,000 jobs, "
+              "roughly 2% of its global workforce, over the year. Most of the roles are at middle and senior levels. "
+              "The company said the move follows a skill mismatch and limits on redeploying staff. Analysts warn that "
+              "four to five lakh Indian IT jobs could be at risk over the next two to three years as AI tools spread.")
     # 6: tower, 4-5 lakh at risk (badges stay left of the numbers)
     dark(6)
     tw = Tower(X[6] - 2200, 1900, 1800, 4000, T[6], badges=T[6] + 0.2, label=None)
@@ -340,7 +376,10 @@ def build_film(doc):
     A(6, Slam("IT JOBS AT RISK · 2-3 YEARS", X[6] + 2300, 950, 320, W(5, "రిస్క్‌లో") - 0.1, rgb=LIGHT, z=60))
     # 7: Fortune, Optimus
     page(7, "FORTUNE", "DECEMBER 2026", "Tesla's Optimus robot enters early production", "early production",
-         W(6, "ఎర్లీ") - 0.05, "FORTUNE", "OCT 2026 · OPTIMUS", key="OB", cw=1500, cy=250)
+         W(6, "ఎర్లీ") - 0.05, "FORTUNE", "OCT 2026 · OPTIMUS", key="OB", cw=1500, cy=250,
+         body="Tesla began early production of its Optimus humanoid robot in October 2026. The company's target is "
+              "about 20,000 robots a week by the end of 2027. Elon Musk says robots like Optimus will make goods and "
+              "services so cheap that a universal high income becomes possible within five to ten years.")
     # 8: conveyor, 20,000 a week (belt wider than the frame: robots enter from off screen)
     dark(8)
     A(8, Conveyor(X[8], 1700, 12000, T[8] - 4.0, gap=0.5, rw=600))
@@ -382,7 +421,10 @@ def build_film(doc):
     film.cue("stamp", W(10, "కాన్ఫిడెన్స్‌తో") + 0.2, 0.6)
     # 14: the boy who cried FSD
     page(14, "REUTERS", "FACTBOX · 2023", "Musk admits he has been 'the boy who cried FSD'", "boy who cried FSD",
-         W(11, "తోడేలు") - 0.1, "REUTERS FACTBOX", "2023 · MUSK ON SELF-DRIVING", key="MS", cw=2700, cy=500)
+         W(11, "తోడేలు") - 0.1, "REUTERS FACTBOX", "2023 · MUSK ON SELF-DRIVING", key="MS", cw=2700, cy=500, logo="logo/LR.png",
+         body="In 2015 Elon Musk said fully self-driving Teslas were about three years away. In 2019 he said Tesla "
+              "would have robotaxis on the road by 2020. Neither promise was met on time. In 2023 Musk acknowledged "
+              "that on full self-driving he had been like the boy who cried wolf: the boy who cried FSD.")
     # 15: software easy, plumbing hard
     dark(15)
     A(15, Slam("SOFTWARE", X[15] - 2350, -2050, 440, T[15] + 0.1, rgb=COOL, z=60))

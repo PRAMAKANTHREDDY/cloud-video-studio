@@ -1,0 +1,46 @@
+# Mistakes log: never repeat any of these
+
+Ramakanth, 20 Dec 2026: "whatever mistakes you have done should not repeat, note it down without a single one
+missed ever again". Every item below reached him in a preview. Before ANY preview is shown, go through this whole
+list against the contact sheet AND a frame grab at every cut (first frame of each shot). Add each new mistake here
+the moment he reports it.
+
+## Script and voice
+1. ChatGPT-style script, obvious opening questions, invented "story of someone" openings. Open on the hard fact.
+2. Short choppy Telugu sentences. Use natural long standard-Telugu sentences.
+3. Telangana forms (ఉన్నది / పోతది / అయితది). Use standard ఉంది / వెళ్తుంది / అవుతుంది.
+4. Mispronounced word reached the preview (అనుకుంటున్న read as "anukintuuna"). Every take goes through tools/asr_check.py.
+5. Voice changed mid-video (a separately generated retake spliced in). ONE take per chapter; provenance hashes.
+6. A line read too fast (ch2 at 1:39). Listen to the fastest lines (chars per second); slow a rushed line with voice_prep --line-tempo.
+
+## Look and motion
+7. Foggy "480p" look (heavy glow, grain, vignette, 2200 px image cap). Clean grade, full-resolution sources, 1440p CRF 17.
+8. Colours looked old (warm/brown). Blue night grade from chapter 2 on.
+9. Low intensity, template-looking styles. One strong device per beat; real photos, cut-outs, logos.
+10. One image held with a slow zoom for 15 s, and one link image held 6 s at the ch3 opening. No shot over about 3-4 s without a new element or a cut.
+11. Camera flying across a giant board ("moving like crazy"), motion-blur smears. Hard cuts between full-frame compositions, slow push only (max 5 %).
+12. Images not fully visible while moving or entering. Everything that belongs to a shot is on screen, fully formed, on its first frame (pre-roll entrances).
+13. Plain text on a flat background. Every shot is built on a real photo, cut-out, logo or footage (gate: plain_frames).
+14. Dark first frame. First frame bright (luma >= 70, aim 95), no fade from black.
+
+## Layout (check at every cut and at the end of every shot)
+15. Words cut off at the frame edge (HARD, 50 % title, OCT 2026, MUSK'S TIMELINE, SOFTWARE, PLUMBING, crane). Keep 6 % margins INCLUDING the push-in.
+16. Text running off its card (PARAPHRASE past the card edge; EVERYTHING wider than the tag). Measure text_width, wrap or shrink.
+17. Items from the previous beat leaking into the next (card over the desk grid, ENIAC sliver, "BS ☒" fragment). Every item lives only inside its shot.
+18. Two titles overlapping (ZOOM OUT under ONE SIMPLE RULE; a helper overwrote t_out). One title at a time; check the frame where they swap.
+19. Decorations over the key text (ID badges over 4-5 LAKH, string hole over TRANSLATION, MISSED stamp over the quote). Stamps go beside text, never on it.
+20. Clipped objects at the edges (robots on the belt, pipe gripper into the title).
+21. Missing glyphs drawn as boxes (↑, →, ₹ in Bebas Neue). Use plain ASCII words; test every new symbol on a still.
+22. Code typed only half before the cut. Animations finish inside their shot.
+23. Upside-down / reversed reading order (receipt printed newest row on top).
+
+## Real-world material
+24. A person named in a beat with no photo of them (Khosla page with only a red circle). Every named person gets a real cut-out.
+25. A company shown as plain text in a circle (TCS). Use the real logo or a real photo (TCS Hyderabad campus).
+26. Newspaper pages with grey placeholder lines. Pages carry real, factual article text (paraphrased from the cited report, labelled RECREATION) and the outlet's real logo where a free file exists.
+27. Facts on screen must match facts.txt; no invented quotes.
+
+## Process
+28. Previews shown without checking every frame. Contact sheet + first frame of every shot + end of every shot, then the gate.
+29. Long silences without progress. Update the checklist at every step.
+30. Voice workflow ids must be a JSON list ("[0,1,2,3]"), not "0,1,2,3".

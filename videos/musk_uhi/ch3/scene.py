@@ -259,9 +259,9 @@ def build_film(doc):
     A(0, Slam("EVERYTHING GETS CHEAP?", X[0], 2350, 560, -0.2, rgb=LIGHT, z=60, punch=0.0))
     # 1: robots do the work: Gigafactory photo, Optimus cut-out in front
     dark(1)
-    A(1, PrintX("GF1", X[1] - 1300, -250, 6200, rot=-1.5, t_in=T[1], pin=False, label="TESLA GIGAFACTORY TEXAS", sfx=False))
+    A(1, PrintX("GF1", X[1] - 1300, -350, 5600, rot=-1.5, t_in=T[1], pin=False, label=None, sfx=False))
     A(1, Cutout(film, "OB", X[1] + 3100, 500, 1500, t_in=T[1] + 0.05, par=0.0, rise=300))
-    A(1, Slam("IF ROBOTS DO THE WORK", X[1] - 1300, 2350, 480, T[1] + 0.1, rgb=LIGHT, z=60))
+    A(1, Slam("IF ROBOTS DO ALL THE WORK", X[1] - 1300, 2300, 480, T[1] + 0.1, rgb=LIGHT, z=60))
     # 2: every good, every service: cheap? (the tag from the end of chapter 2)
     dark(2)
     A(2, Slam("EVERY GOOD · EVERY SERVICE", X[2], -1950, 480, T[2] + 0.05, rgb=COOL, z=60))
@@ -276,16 +276,21 @@ def build_film(doc):
     dark(4)
     tv = ("TV  -98%", [(0, 100), (0.2, 60), (0.4, 28), (0.6, 12), (0.8, 5), (1, 2)], COOL, T[4] + 0.02, 2.2)
     A(4, Chart(X[4] - 300, 300, 7600, 3600, 120, [tv], T[4], note="US TV PRICES, 1997 = 100 · SOURCE: OUR WORLD IN DATA"))
+    A(4, TV(X[4] + 2900, -700, 2000, T[4]))
     A(4, Slam("TV PRICES -98%", X[4], -2000, 560, W(1, "తొంభై") - 0.1, rgb=LIGHT, z=60))
     A(4, Slam("100 RUPEES NOW 2", X[4] + 1800, -800, 520, W(1, "రెండు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     film.cue("impact", W(1, "తొంభై") - 0.05, 0.45)
-    # 5: Khosla page
+    # 5: Khosla page (his real photo, real article text)
     x = X[5]
     A(5, PaperBG(x, 0, T[5], T[6]))
-    A(5, Strip("EVEN MUSK'S CRITICS", x - 4250, -2050, 250, T[5], T[6]))
-    A(5, RedCircle(x - 2350, 100, 1750, T[5], T[6], text="KHOSLA"))
+    A(5, Strip("EVEN MUSK'S CRITICS AGREE", x - 4250, -2050, 250, T[5], T[6]))
+    A(5, RedCircle(x - 2350, 100, 1750, T[5], T[6]))
+    A(5, Cutout(film, "KH", x - 2350, 350, 2700, t_in=T[5] + 0.1, par=0.0, rise=300))
     A(5, NewsPage(x + 2150, 150, 4500, 4700, T[5], T[6], "FORTUNE", "JULY 2026", "Vinod Khosla: a deflationary decade is coming",
-                  "deflationary decade", W(2, "డిఫ్లేషనరీ") - 0.1, source="FORTUNE"))
+                  "deflationary decade", W(2, "డిఫ్లేషనరీ") - 0.1, source="FORTUNE",
+                  body="Billionaire investor Vinod Khosla says AI will drive down the cost of most goods and services, "
+                       "bringing a deflationary decade. But he warns the gains will reach everyone only if the politics "
+                       "permits; otherwise a small elite could capture most of the new wealth while prices fall."))
     # 6: zoom out: college x3, childcare, medical up; one simple rule
     dark(6)
     tv2 = ("TV  -98%", tv[1], COOL, T[6] - 5, 0.1)

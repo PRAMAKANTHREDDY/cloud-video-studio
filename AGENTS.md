@@ -1,5 +1,7 @@
 # AGENTS.md — Cloud Video Studio (short form)
 
+**Before ANY preview: go through `docs/MISTAKES_LOG.md` line by line (every mistake Ramakanth ever caught). Add new ones there.**
+
 Binding rules only. Everything else is in `docs/AGENTS_REFERENCE.md` (architecture, CI matrix, templates,
 media kinds, voice details): **read a section there only when the task needs it.** Nothing was relaxed.
 
