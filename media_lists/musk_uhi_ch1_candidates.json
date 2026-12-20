@@ -1,0 +1,14 @@
+{
+ "groups": [
+  {"name": "musk_years", "items": [
+   {"id": "Y16", "query": "Elon Musk 2016", "count": 5},
+   {"id": "Y23", "query": "Rishi Sunak Elon Musk AI Safety Summit 2023", "count": 5},
+   {"id": "Y15", "query": "Elon Musk 2015 Heisenberg Media", "count": 3}
+  ]},
+  {"name": "steps", "items": [
+   {"id": "SC", "query": "supermarket shelves prices", "count": 4},
+   {"id": "CK", "query": "United States Treasury check", "count": 4},
+   {"id": "PK", "query": "people relaxing park lawn", "count": 4}
+  ]}
+ ]
+}
