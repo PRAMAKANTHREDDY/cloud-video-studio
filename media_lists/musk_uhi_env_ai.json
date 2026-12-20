@@ -1,0 +1,12 @@
+{
+ "style": "Cinematic documentary background plate, photorealistic, 16:9, shot on a full-frame camera, shallow depth, subtle film grain, rich blacks, warm tungsten key light, completely EMPTY scene: no people, no robots, no text, no letters, no logos, no signs, no screens with text. Large calm empty area in the centre for graphics to be placed on top.",
+ "aspect": "16:9",
+ "images": [
+  {"out": "ai_out/env_room_cone.jpg", "prompt": "A dim empty industrial warehouse room at night, one warm tungsten overhead lamp casting a soft volumetric light cone onto a dark concrete floor, dust in the air, dark shelves fading into shadow at the edges, deep vignette."},
+  {"out": "ai_out/env_desk_glass.jpg", "prompt": "Top-down three-quarter view of a dark slate desk with a large dark glass panel lying on it, a warm desk lamp glowing from the top right corner, a few blank papers and a pen at the far edges, the centre of the glass empty and dark, moody, reflections."},
+  {"out": "ai_out/env_beam_stage.jpg", "prompt": "An empty dark stage, a single narrow overhead volumetric light beam falling to the floor in the centre, haze, deep black surroundings, faint warm rim light, dramatic theatre mood."},
+  {"out": "ai_out/env_blueprint_wall.jpg", "prompt": "A dark navy-black wall covered in an extremely faint technical blueprint grid and thin measurement lines, cool blue side light from the left, subtle concrete texture, empty, futuristic factory mood."},
+  {"out": "ai_out/env_factory_dark.jpg", "prompt": "A vast dark modern factory hall seen from far away, rows of soft ceiling lights receding into darkness, out of focus, blue and amber tones, empty floor, no machines in the foreground."},
+  {"out": "ai_out/env_vault_red.jpg", "prompt": "A dark empty steel vault room, brushed metal walls, a dim crimson red glow from below, overhead cold light, tense atmosphere, empty floor."}
+ ]
+}
