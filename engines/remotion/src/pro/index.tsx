@@ -26,6 +26,8 @@ import { FilterLook, LightSweep, TransitionWrap } from "./FxPack";
 import { TECH_STYLES } from "./TechStyles";
 import { VIRAL_STYLES } from "./ViralStyles";
 import { CASE_STYLES } from "./CaseFile";
+import { ARTHUR_BROOKS_STYLES } from "./ArthurBrooksStyles";
+import { ZANE_HOYER_STYLES } from "./ZaneHoyerStyles";
 
 /**
  * Core "pro_*" template set. Every template here is built on src/core (shared type scale,
@@ -97,6 +99,8 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   ...TECH_STYLES,
   ...VIRAL_STYLES,
   ...CASE_STYLES,
+  ...ARTHUR_BROOKS_STYLES,
+  ...ZANE_HOYER_STYLES,
 };
 
 export const ProRouter: React.FC<{

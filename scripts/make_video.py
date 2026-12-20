@@ -67,6 +67,9 @@ STYLES = {
     "odometer": "one big number rolls in on vertical scrolling digits with a light sweep (value, prefix, suffix, label in \"stat\"). Alternative to stat for money / big numbers.",
     "character": "minimal pop-out: the PERSON is cut out and stands in a coloured rounded box with the head breaking out of the top, name + role below (1 clear photo of ONE person). For introducing a person / founder.",
     "hero": "faceless steady character: big bold word + red cross on top, the person's photo framed in the middle, 2-3 floating stat badges (set \"badges\": max 3 short labels). For a person with key facts.",
+    "protocol": "Arthur Brooks 3D wireframe gravity-well funnel + pearlescent sphere connecting to 6 glass nodes + top progress stepper + glowing inline serif caption. Best for AI pipelines, how a system/network works step-by-step, or space/physics mechanisms.",
+    "orbital": "Arthur Brooks cosmic tilted orbital rings around a translucent glass sphere revealing 3 nested glowing sub-spheres + top stepper + serif caption. Best for brain/quantum/AI 3-pillar architectures.",
+    "split_pill": "Arthur Brooks uncropped 16:9 widescreen cinema frame on midnight canvas with a rounded white pill hook banner above and glowing serif caption below. Best for horizontal real footage/news clips without cropping.",
 }
 
 PLAN_PROMPT = """You are the editor of a Telugu YouTube Shorts channel (spoken Telangana Telugu, vertical 9:16).
@@ -637,6 +640,24 @@ def build_scene(name: str, i: int, sc: dict[str, Any]) -> tuple[dict[str, Any], 
         badges = [norm(str(b))[:18] for b in (sc.get("badges") or []) if str(b).strip()][:3]
         typ, props = "pro_faceless_hero", {"media": p0, "backdropWord": (kicker or sticker or "WHO")[:10],
                                            "caption": label or sticker, "badges": badges}
+    elif style == "protocol":
+        cap = norm(str(sc.get("text") or label or sticker))[:85]
+        hl = norm(str(sc.get("highlight") or sticker))[:32]
+        typ, props = "pro_ab_protocol", {"media": p0, "kicker": kicker or "SYSTEM ARCHITECTURE",
+                                         "stepTitle": (sticker or label or "HOW IT CONNECTS")[:26],
+                                         "caption": cap, "highlight": hl if hl and hl.lower() in cap.lower() else ""}
+    elif style == "orbital":
+        cap = norm(str(sc.get("text") or label or sticker))[:85]
+        hl = norm(str(sc.get("highlight") or sticker))[:32]
+        pillars = [norm(str(b))[:12] for b in (sc.get("badges") or []) if str(b).strip()][:3] or ["CORE", "DATA", "SCALE"]
+        typ, props = "pro_ab_orbital", {"media": p0, "kicker": kicker or "CORE ARCHITECTURE",
+                                        "pillars": pillars, "caption": cap,
+                                        "highlight": hl if hl and hl.lower() in cap.lower() else ""}
+    elif style == "split_pill":
+        pill = norm(str(sc.get("headline") or sticker or label or kicker))[:64]
+        cap = norm(str(sc.get("text") or label))[:85]
+        typ, props = "pro_ab_split_pill", {"media": m0, "pillText": pill or "Watch what happens here",
+                                           "caption": cap if cap != pill else ""}
     else:
         typ, props = "pro_fullbleed", {"media": m0, "kicker": kicker, "sticker": sticker}
         if len(paths) > 1:  # more pictures for this beat: the scene cuts to them (~1.2-2 s a shot)

@@ -143,3 +143,28 @@ Code: `engines/remotion/src/pro/ViralStyles.tsx`, `LightSweep` and `WindowShadow
 | `pro_glow_chapter` | `MJHpo7pOaLg` section pivot: giant metallic `#1` behind + neon-glowing title in front | `number`, `title`, `subtitle`, `accent` |
 | `pro_iman_grid_card` | `Dd_eEa_snT4`: pure black fine-grid studio + floating 3D-tilted artifact card + Light Sweep | `media`, `label`, `caption`, `accent` |
 | `pro_iman_arc_word` | `Dd_eEa_snT4`: moody dark scene + giant editorial serif word + animated hand-drawn white swoosh arc | `word`, `subtext`, `media` |
+
+## Arthur Brooks Instagram Reels Motion System (round 8)
+
+Code: `engines/remotion/src/pro/ArthurBrooksStyles.tsx` and `.claude/skills/arthur-brooks/SKILL.md` (inspected directly from `@arthurcbrooks` Instagram Reels `DgsSdPJNaAU`, `Dg2lyexMReS`, `Dc1F2ouMU8w`, `DgxblxLBtf_`). Mapped automatically in `scripts/style_map.py` and `scripts/make_video.py`.
+
+| type | Looks like | Props |
+|---|---|---|
+| `pro_ab_protocol` | 3D wireframe gravity-well funnel + pearlescent hero sphere + 6 glowing rays to glass nodes + segmented progress stepper + glowing inline serif lower-third | `kicker`, `totalSteps`, `activeStep`, `stepTitle`, `nodes`, `coreLabel`, `heroLabel`, `caption`, `highlight`, `brand`, `media`, `accent` |
+| `pro_ab_orbital` | Cosmic 3D tilted orbital ellipses + translucent coral/blue glass sphere revealing 3 nested glowing sub-spheres + top stepper + glowing serif caption | `kicker`, `subtitle`, `totalSteps`, `activeStep`, `pillars[]`, `coreLabel`, `caption`, `highlight`, `brand`, `media`, `accent` |
+| `pro_ab_carousel` | Warm off-white gallery canvas + mixed sans/royal-blue italic serif header + horizontal 4:5 uncropped photo-card carousel | `lead`, `emphasis`, `cards[]{prefix, serif, media}`, `media`, `accent`, `brand` |
+| `pro_ab_split_pill` | Uncropped 16:9 widescreen cinema frame on midnight cosmic canvas + rounded white pill-box hook banner + glowing inline serif lower-third | `pillText`, `media`, `caption`, `highlight`, `brand`, `accent` |
+| `pro_ab_matrix` | Trim-path scientific dual-curve crossover chart with sweeping pearl orb + progress stepper + glowing serif takeaway | `kicker`, `stepTitle`, `xLabel`, `yLabel`, `curveALabel`, `curveBLabel`, `caption`, `highlight`, `brand`, `media`, `accent` |
+
+## Zane Hoyer Vox Documentary Styles (round 9 — `#/banking/1..5`)
+
+Code: `engines/remotion/src/pro/ZaneHoyerStyles.tsx` (16:9 native, responsive to 9:16). Preview composition: `ZaneHoyerShowcase`. Mapped automatically in `scripts/style_map.py`.
+
+| type | Reference | Looks like | Props |
+|---|---|---|---|
+| `pro_zh_desk_collage` | `#/banking/1` (*The Birth of Banking*) | Overhead ivory graph-paper desk collage: scuffed mounted engraving/photo, peeking halftone portrait, angled vintage ledger, 4 dropping gold coins, brush title + yellow tape strips + opposing double underlines | `titlePrefix`, `stripTitle`, `bottomStrip`, `ledgerTitle`, `ledgerRows[]`, `media`, `portrait` |
+| `pro_zh_split_portrait` | `#/banking/2` (*The Aviator*) | Ivory portrait sliced along crisp white diagonal seam revealing double-exposure sky/biplane + hairline dial + dotted year timeline (`1908` / `1972`) | `nameTop`, `nameBottom`, `yearStart`, `yearEnd`, `media`, `skyMedia` |
+| `pro_zh_dual_chart` | `#/banking/3` (*After Sunset*) | Clean ivory editorial dual-line chart (`Jan`–`Dec`, navy vs terracotta) with sliding apricot highlight band, dashed ruler & navy delta pill badge | `titlePrefix`, `titleAccent`, `subtitle`, `note`, `seriesALabel`, `seriesBLabel`, `seriesA[]`, `seriesB[]`, `focusMonthIndex`, `deltaBadge`, `unitPrefix` |
+| `pro_zh_torn_clipping` | `#/banking/4` (*Market Turmoil*) | Jagged torn off-white newsprint clipping on shaded grey backing with dotted crosshair grid, heavy masthead, condensed headline & dry-brush yellow marker sweep | `brand`, `section`, `headline`, `highlight`, `date`, `bodyText` |
+| `pro_zh_sliced_diagram` | `#/banking/5` (*The Catch*) | Eggshell museum anatomy diagram: 5 monochrome slices separating to reveal persimmon-orange cross-sections + alternating vertical leader lines + wide-tracked footer | `title`, `footer`, `labels[]`, `accent` |
+| `pro_zh_two_careers` | `#/banking/10` (*Two Careers*) | Bone-paper Cartesian grid (`2015–2025`, `1,100–2,100`), dual coral (`#D84B3A`) vs teal (`#0F7380`) curves, sharp endpoint tickets & 2 foreground monochrome commuters with oval face masks + swinging briefcases | `title`, `subtitle`, `years[]`, `seriesA[]`, `seriesB[]`, `colorA`, `colorB`, `leftCutout`, `rightCutout` |

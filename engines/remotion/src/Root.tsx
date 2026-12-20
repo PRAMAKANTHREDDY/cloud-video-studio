@@ -5,6 +5,8 @@ import { ChannelIntro } from "./ChannelIntro";
 import { GodsMovieShort } from "./GodsMovieShort";
 import { BiodronePigeonsShort } from "./BiodronePigeonsShort";
 import { ViralStylesShowcase } from "./ViralStylesShowcase";
+import { ArthurBrooksShowcase } from "./ArthurBrooksShowcase";
+import { ZaneHoyerShowcase } from "./ZaneHoyerShowcase";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
 
 export const RemotionRoot: React.FC = () => {
@@ -79,6 +81,22 @@ export const RemotionRoot: React.FC = () => {
       fps={30}
       width={1080}
       height={1920}
+    />
+    <Composition
+      id="ArthurBrooksShowcase"
+      component={ArthurBrooksShowcase}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="ZaneHoyerShowcase"
+      component={ZaneHoyerShowcase}
+      durationInFrames={540}
+      fps={30}
+      width={1920}
+      height={1080}
     />
     </>
   );

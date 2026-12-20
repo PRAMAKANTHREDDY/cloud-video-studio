@@ -306,6 +306,19 @@ CATALOGUE: dict[str, Style] = {s.id: s for s in [
     S("pro_iman_grid_card", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Iman Gadzhi pure black fine-grid studio + floating 3D-tilted card/artifact + Light Sweep", hook=True),
     S("pro_iman_arc_word", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Iman Gadzhi moody dark scene + giant editorial serif word + animated hand-drawn white swoosh arc", hook=True),
     S("pro_case_file", "pro/CaseFile.tsx", "AI CASE FILE: bright paper + halftone, sticker cut-out photos, giant Anton keyword behind, US map arc, stamps, tags, bet slips, typing bubbles (one shot per scene, Grok lawsuit Short)", hook=True),
+    # ===== added Round 8 (Arthur Brooks @arthurcbrooks Instagram Reels). APPEND ONLY =====
+    S("pro_ab_protocol", "pro/ArthurBrooksStyles.tsx (@arthurcbrooks)", "Arthur Brooks 3D wireframe gravity-well funnel + pearlescent sphere + 6-node glowing ray arc + progress stepper + glowing inline serif caption", hook=True, mv="protocol"),
+    S("pro_ab_orbital", "pro/ArthurBrooksStyles.tsx (@arthurcbrooks)", "Arthur Brooks cosmic 3D tilted orbital ellipses + translucent glass sphere revealing 3 nested glowing sub-spheres + glowing serif caption", hook=True, mv="orbital"),
+    S("pro_ab_carousel", "pro/ArthurBrooksStyles.tsx (@arthurcbrooks)", "Arthur Brooks warm off-white gallery canvas + mixed sans/italic-serif header + horizontal 4:5 photo-card carousel", hook=True),
+    S("pro_ab_split_pill", "pro/ArthurBrooksStyles.tsx (@arthurcbrooks)", "Arthur Brooks uncropped 16:9 cinema frame on midnight canvas + white pill-box hook banner + glowing inline serif lower-third", hook=True, mv="split_pill"),
+    S("pro_ab_matrix", "pro/ArthurBrooksStyles.tsx (@arthurcbrooks)", "Arthur Brooks trim-path scientific dual-curve crossover chart with sweeping pearl orb + progress stepper + serif takeaway", hook=True),
+    # ===== added Round 9 (Zane Hoyer Vox Documentary — zanehoyer.com/#/banking/1..5, #10). APPEND ONLY =====
+    S("pro_zh_desk_collage", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/1)", "Overhead ivory graph-paper desk collage: scuffed mounted engraving, angled ledger, 4 dropping gold coins, brush title + yellow tape strips", hook=True),
+    S("pro_zh_split_portrait", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/2)", "Ivory portrait sliced on diagonal white seam revealing double-exposure sky/biplane + hairline dial + dotted year timeline", hook=True),
+    S("pro_zh_dual_chart", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/3)", "Editorial ivory dual-line chart (navy vs terracotta) with apricot inspection band, dashed ruler & navy delta pill badge", hook=True),
+    S("pro_zh_torn_clipping", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/4)", "Jagged torn newsprint clipping on grey backing with dotted crosshair grid, heavy masthead & dry-brush yellow marker sweep", hook=True),
+    S("pro_zh_sliced_diagram", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/5)", "Eggshell museum anatomy diagram: 5 monochrome slices separating to reveal persimmon-orange cross-sections + alternating vertical leaders", hook=True),
+    S("pro_zh_two_careers", "pro/ZaneHoyerStyles.tsx (zanehoyer #/banking/10)", "Bone-paper Cartesian grid (2015-2025), dual coral/teal curves with sharp endpoint tickets + 2 monochrome commuter cutouts with coral/teal face masks", hook=True),
 ]}
 
 # ---------------------------------------------------------------------------------------------
@@ -437,8 +450,8 @@ BEATS: list[Beat] = [
                 "చెప్పిండు", "చెప్పారు", "చెప్పింది", "ప్రకారం", "said", "says", "according to", "warned", "హెచ్చరించ"],
          regex=r"[\"“”]"),
     Beat("news", "News, report, headline, official announcement, court (proof)",
-         ["pro_vox_article", "pro_newspaper", "pro_proof_headline", "pro_news", "kaz_article", "pro_window", "pro_post_stack"],
-         ["article", "window", "typed"],
+         ["pro_vox_article", "pro_zh_torn_clipping", "pro_ab_split_pill", "pro_newspaper", "pro_proof_headline", "pro_news", "kaz_article", "pro_window", "pro_post_stack"],
+         ["article", "split_pill", "window", "typed"],
          words=["news", "న్యూస్", "వార్త", "report", "రిపోర్ట్", "headline", "హెడ్‌లైన్", "announced", "ప్రకటించ",
                 "article", "ఆర్టికల్", "published", "పబ్లిష్", "కోర్టు", "court", "lawsuit", "కేసు వేసి", "paper లో", "పేపర్"]),
     Beat("speed_test", "A measured race: X is N times faster than Y",
@@ -448,18 +461,18 @@ BEATS: list[Beat] = [
          ["pro_then_now", "pro_slider", "pro_timeline_scrub", "pro_versus"], ["slider", "versus"],
          regex=r"(ఒకప్పుడు|అప్పట్లో|అప్పుడు|then|before|ముందు).*(ఇప్పుడు|now|today|ఈరోజు)"),
     Beat("compare", "A vs B comparison",
-         ["pro_versus", "pro_slider", "pro_compare", "pro_cutout_stage", "pro_editorial_serif"], ["versus", "slider"],
+         ["pro_zh_two_careers", "pro_versus", "pro_slider", "pro_compare", "pro_cutout_stage", "pro_editorial_serif"], ["versus", "slider"],
          words=[" vs ", "versus", "వర్సెస్", "~కంటే", " than ", "compared", "పోలిస్తే", "పోల్చి", "బదులు"]),
     Beat("rank", "Biggest / top / number one / ranking",
          ["pro_reel_fan", "pro_vox_rank", "pro_rank", "pro_cutout_stage", "pro_number_stack"], ["rank", "cards", "stat"],
          words=["biggest", "అతిపెద్ద", "అతి పెద్ద", "largest", "top ", "టాప్", "number one", "నంబర్ వన్", "నంబర్ 1",
                 "మొదటి స్థానం", "రెండో స్థానం", "ranking", "ర్యాంక్", "ప్రపంచంలోనే", "world's"]),
     Beat("growth", "Something rising / falling over time",
-         ["pro_vox_line", "animated_chart", "pro_ticker", "pro_cutout_stage"], ["ticker", "stat"],
+         ["pro_zh_dual_chart", "pro_zh_two_careers", "pro_ab_matrix", "pro_vox_line", "animated_chart", "pro_ticker", "pro_cutout_stage"], ["ticker", "stat"],
          words=["పెరిగింది", "పెరుగుతున్న", "పెరిగిన", "పెరుగుతుంది", "పెరిగినయ్", "డబుల్", "double", "growth", "grew",
                 "rising", "తగ్గింది", "తగ్గుతున్న", "dropped", "falling", "speeding up"]),
     Beat("money", "Money, cost, price, salary, funding",
-         ["pro_scroll_number", "pro_cutout_stage", "pro_vox_receipt", "pro_vox_stack", "pro_stat_card", "pro_ticker", "pro_stat_slam"],
+         ["pro_scroll_number", "pro_zh_desk_collage", "pro_cutout_stage", "pro_vox_receipt", "pro_vox_stack", "pro_stat_card", "pro_ticker", "pro_stat_slam"],
          ["odometer", "stat", "ticker"],
          words=["₹", "$", "రూపాయ", "డాలర్", "dollar", "rupee", "ఖర్చు", "cost", "price", "ధర", "జీతం", "salary", "బిల్లు",
                 "funding", "ఫండింగ్", "పెట్టుబడి", "investment", "valuation", "వాల్యుయేషన్", "లాభం", "profit", "నష్టం"]),
@@ -474,7 +487,7 @@ BEATS: list[Beat] = [
     Beat("place", "A country, state, city, distance or route",
          ["pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "cinematic_map"], ["map"], words=PLACES),
     Beat("person", "Introduces a person / company founder",
-         ["pro_faceless_hero", "pro_minimal_char", "pro_freeze_intro", "pro_cutout_stage", "pro_popout", "kaz_cutout", "pro_vox_stage"], ["character", "hero", "popout", "cards", "fullbleed"],
+         ["pro_faceless_hero", "pro_minimal_char", "pro_zh_split_portrait", "pro_freeze_intro", "pro_cutout_stage", "pro_popout", "kaz_cutout", "pro_vox_stage"], ["character", "hero", "popout", "cards", "fullbleed"],
          words=["ceo", "సీఈఓ", "founder", "ఫౌండర్", "scientist", "శాస్త్రవేత్త", "engineer", "ఇంజనీర్", "musk", "మస్క్",
                 "altman", "ఆల్ట్‌మన్", "ఆల్ట్మన్", "zuckerberg", "జుకర్", "pichai", "పిచాయ్", "nadella", "నాదెళ్ల", "jensen",
                 "జెన్సన్", "bezos", "బెజోస్", "gates", "గేట్స్", "jobs", "జాబ్స్", "modi", "మోదీ", "trump", "ట్రంప్", "అనే వ్యక్తి",
@@ -499,11 +512,11 @@ BEATS: list[Beat] = [
     Beat("scam_payment", "Money transfer / UPI scam",
          ["pro_payment", "pro_cutout_stage"], ["payment"], words=["upi", "యూపీఐ", "పేమెంట్", "payment", "transfer చే", "ట్రాన్స్‌ఫర్"]),
     Beat("ai_pipeline", "How an AI / system works, step by step",
-         ["pro_xray_scan", "pro_bento_grid", "pro_iman_grid_card", "pro_node_flow", "pro_app_flow", "pro_cutout_stage"], ["window", "cards"],
+         ["pro_ab_protocol", "pro_zh_sliced_diagram", "pro_xray_scan", "pro_bento_grid", "pro_iman_grid_card", "pro_node_flow", "pro_app_flow", "pro_cutout_stage"], ["protocol", "window", "cards"],
          words=["ఎలా పని చేస్త", "ఎలా పనిచేస్త", "how it works", "how does", "step by step", "స్టెప్", "pipeline", "training",
                 "ట్రైనింగ్", "ట్రెయిన్"]),
     Beat("network", "Internet, networks, data moving",
-         ["pro_particle_network", "pro_node_flow", "pro_cutout_stage"], ["fullbleed"],
+         ["pro_ab_protocol", "pro_particle_network", "pro_node_flow", "pro_cutout_stage"], ["protocol", "fullbleed"],
          words=["internet", "ఇంటర్నెట్", "network", "నెట్‌వర్క్", "నెట్వర్క్", "connected", "కనెక్ట్", "server", "సర్వర్"]),
     Beat("app_flow", "An app or service in use",
          ["pro_app_flow", "pro_studio_white", "pro_cutout_stage"], ["window", "cards"],
@@ -516,12 +529,12 @@ BEATS: list[Beat] = [
          ["popout", "fullbleed"],
          words=["ట్విస్ట్", "twist", "అసలు", "నిజానికి", "actually", "షాక్", "shock", "ఊహించని", "కానీ", " but ", "తేలింది", "turned out"]),
     Beat("list", "Several examples / a list",
-         ["pro_minimal_bullets", "pro_glow_chapter", "pro_match_cut", "pro_montage", "pro_cards", "pro_grid_pick", "pro_archive_collage"], ["montage", "cards"],
+         ["pro_ab_carousel", "pro_minimal_bullets", "pro_glow_chapter", "pro_match_cut", "pro_montage", "pro_cards", "pro_grid_pick", "pro_archive_collage"], ["montage", "cards"],
          words=["మొదటిది", "రెండోది", "మూడోది", "first,", "second,", "ఉదాహరణ", "for example"]),
     Beat("story", "Narration of real events (default)",
-         ["pro_footage_story", "pro_cutout_stage", "pro_fullbleed", "pro_broll", "pro_window", "pro_popout", "pro_cards",
+         ["pro_footage_story", "pro_ab_split_pill", "pro_ab_carousel", "pro_cutout_stage", "pro_fullbleed", "pro_broll", "pro_window", "pro_popout", "pro_cards",
           "pro_zoom_through", "cinematic_board", "kaz_photo", "kaz_cutout", "kaz_article"],
-         ["fullbleed", "window", "popout", "cards"], strict=False),
+         ["fullbleed", "split_pill", "window", "popout", "cards"], strict=False),
 ]
 # ---- beats added in the second sweep (13 Dec 2026). strict=False = topic beats: the best style is suggested
 # ---- (and used by hand-built videos), but any photo-based style passes, because make_video can't build them.
@@ -560,24 +573,24 @@ NEW_BEATS: list[Beat] = [
          ["pro_vox_isotype", "vox_population_grid", "pro_cutout_stage", "pro_stat_card"], ["stat", "popout"],
          regex=r"(ప్రతి|every|out of|మందిలో|ఒక్కొక్కరి|per person|in every).*(\d|వంద|వేల|లక్ష|కోట్ల|మంది)"),
     Beat("distribution", "Average, spread, most vs few",
-         ["vox_dark_glow_curve", "pro_vox_isotype", "pro_number_stack"], ["stat"],
+         ["pro_ab_matrix", "vox_dark_glow_curve", "pro_vox_isotype", "pro_number_stack"], ["stat"],
          words=["average", "సగటు", "bell curve", "distribution", "median"]),
     Beat("supply_chain", "Imports, exports, where things are made, money flow between players",
          ["iso_money_flow", "pro_map", "pro_node_flow", "me_15_flowing_paths", "pro_cutout_stage"], ["map", "cards"],
          words=["supply chain", "సప్లై చైన్", "ఎగుమతి", "దిగుమతి", "export", "import", "manufactur", "తయారీ", "factory నుంచి"]),
     Beat("space", "Space, orbits, planets, black holes, NASA / ISRO",
-         ["tool_threejs_globe", "sci_starship_orbit", "sci_spacetime_well", "pro_paper_diorama", "pro_cutout_stage", "map_flyover_3d"],
-         ["popout", "fullbleed"], strict=False,
+         ["pro_ab_protocol", "pro_ab_orbital", "tool_threejs_globe", "sci_starship_orbit", "sci_spacetime_well", "pro_paper_diorama", "pro_cutout_stage", "map_flyover_3d"],
+         ["protocol", "popout", "fullbleed"], strict=False,
          words=["space", "స్పేస్", "అంతరిక్ష", "orbit", "ఆర్బిట్", "కక్ష్య", "black hole", "బ్లాక్ హోల్", "galaxy", "గెలాక్సీ",
                 "planet", "గ్రహ", "nasa", "నాసా", "isro", "ఇస్రో", "gravity", "గ్రావిటీ", "starship", "astronaut", "వ్యోమగామ"]),
     Beat("dna", "DNA, genes, embryos, gene editing",
          ["sci_dna_crispr", "pro_cutout_stage", "fs_inside_out"], ["popout", "fullbleed"], strict=False,
          words=["dna", "డీఎన్ఏ", "gene", "జీన్", "crispr", "క్రిస్పర్", "జన్యు", "embryo", "పిండ"]),
     Beat("brain", "Brain, neurons, brain chips",
-         ["pro_cutout_stage", "sci_neural_synapse", "pro_vox"], ["popout", "fullbleed"], strict=False,
+         ["pro_ab_orbital", "pro_cutout_stage", "sci_neural_synapse", "pro_vox"], ["orbital", "popout", "fullbleed"], strict=False,
          words=["brain", "బ్రెయిన్", "మెదడు", "neuron", "న్యూరాన్", "neuralink", "న్యూరాలింక్", "synapse"]),
     Beat("quantum", "Quantum computers, qubits",
-         ["sci_quantum_bloch", "pro_cutout_stage"], ["popout", "fullbleed"], strict=False,
+         ["pro_ab_orbital", "sci_quantum_bloch", "pro_cutout_stage"], ["orbital", "popout", "fullbleed"], strict=False,
          words=["quantum", "క్వాంటమ్", "క్వాంటం", "qubit", "క్యూబిట్"]),
     Beat("health", "Body, organs, disease, hospital",
          ["vox_lung_autopsy", "manim_lung_soot", "fs_inside_out", "fs_deep_dive_3d", "pro_cutout_stage"], ["popout", "fullbleed"],
@@ -845,9 +858,9 @@ def _feasible(mv: str, sc: dict[str, Any], line: str, later_same: set[int], idx:
         return bool(sc.get("amount"))
     if mv == "mystery":
         return (idx + 1) in later_same
-    if mv in ("popout", "fullbleed", "window", "cards", "typed", "article", "character", "hero"):
+    if mv in ("popout", "fullbleed", "window", "cards", "typed", "article", "character", "hero", "split_pill"):
         return bool(media) or bool(sc.get("sameAs"))
-    return True  # phone, share
+    return True  # phone, share, protocol, orbital
 
 
 def pick_make_video_styles(script: str, plan: dict[str, Any], pinned: set[int] | None = None) -> list[dict[str, Any]]:
@@ -894,7 +907,7 @@ def pick_make_video_styles(script: str, plan: dict[str, Any], pinned: set[int] |
             if run.count("popout") >= 2 and [m for m in options if m != "popout"]:  # pop-outs: 2 strongest moments,
                 options = [m for m in options if m != "popout"]                      # unless nothing else fits the beat
             # Smart sibling rotation so repeated beats (numbers, people, news) stay visually fresh instead of repeating one preset
-            for sibs in ({"stat", "odometer"}, {"character", "hero"}, {"article", "window"}):
+            for sibs in ({"stat", "odometer"}, {"character", "hero"}, {"article", "split_pill", "window"}, {"protocol", "orbital"}):
                 if len(options) >= 2 and options[0] in sibs and options[0] in run:
                     alt = [m for m in options if m not in run] or [m for m in options if m != run[-1]]
                     if alt:

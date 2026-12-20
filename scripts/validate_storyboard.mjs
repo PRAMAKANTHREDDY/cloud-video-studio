@@ -106,10 +106,22 @@ const PRO_TYPES = [
   "pro_iman_grid_card",
   "pro_iman_arc_word",
   "pro_case_file",
+  "pro_ab_protocol",
+  "pro_ab_orbital",
+  "pro_ab_carousel",
+  "pro_ab_split_pill",
+  "pro_ab_matrix",
+  "pro_zh_desk_collage",
+  "pro_zh_split_portrait",
+  "pro_zh_dual_chart",
+  "pro_zh_torn_clipping",
+  "pro_zh_sliced_diagram",
+  "pro_zh_two_careers",
 ];
-const MULTI_BEAT_TYPES = new Set(["pro_cutout_stage", "pro_footage_story", "pro_post_stack", "pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper", "pro_studio_white", "pro_benchmark", "pro_terminal", "pro_app_flow", "pro_paper_diorama", "pro_pixel", "pro_node_flow", "pro_editorial_serif", "pro_number_stack", "pro_keynote_glow", "pro_particle_network", "pro_ai_chat", "pro_vox_isotype", "pro_vox_stack", "pro_vox_line", "pro_vox_receipt", "pro_vox_rank", "pro_vox_strike", "pro_vox_stage", "pro_vox_flagmap", "pro_reel_portal", "pro_reel_offer", "pro_reel_clippings", "pro_reel_ground_punch", "pro_reel_lamp", "pro_match_cut", "pro_bento_grid", "pro_xray_scan", "pro_text_portal", "pro_scroll_number", "pro_vox_article", "pro_faceless_hero", "pro_minimal_reel", "pro_minimal_char", "pro_minimal_text", "pro_reel_fan", "pro_minimal_bullets", "pro_glow_chapter", "pro_iman_grid_card", "pro_iman_arc_word", "pro_case_file"]);
+const MULTI_BEAT_TYPES = new Set(["pro_cutout_stage", "pro_footage_story", "pro_post_stack", "pro_timeline_scrub", "pro_redacted", "pro_archive_collage", "pro_map", "pro_mystery", "pro_slider", "pro_ticker", "pro_typed", "pro_phone", "pro_voiceclone", "pro_payment", "pro_codeword", "pro_share", "pro_cards", "pro_window", "pro_versus", "pro_stat_card", "pro_timeline", "pro_list", "pro_kinetic", "pro_compare", "pro_montage", "pro_callout", "pro_zoom_through", "pro_supercut", "pro_text_match_cut", "pro_newspaper", "pro_studio_white", "pro_benchmark", "pro_terminal", "pro_app_flow", "pro_paper_diorama", "pro_pixel", "pro_node_flow", "pro_editorial_serif", "pro_number_stack", "pro_keynote_glow", "pro_particle_network", "pro_ai_chat", "pro_vox_isotype", "pro_vox_stack", "pro_vox_line", "pro_vox_receipt", "pro_vox_rank", "pro_vox_strike", "pro_vox_stage", "pro_vox_flagmap", "pro_reel_portal", "pro_reel_offer", "pro_reel_clippings", "pro_reel_ground_punch", "pro_reel_lamp", "pro_match_cut", "pro_bento_grid", "pro_xray_scan", "pro_text_portal", "pro_scroll_number", "pro_vox_article", "pro_faceless_hero", "pro_minimal_reel", "pro_minimal_char", "pro_minimal_text", "pro_reel_fan", "pro_minimal_bullets", "pro_glow_chapter", "pro_iman_grid_card", "pro_iman_arc_word", "pro_case_file", "pro_ab_protocol", "pro_ab_orbital", "pro_ab_carousel", "pro_ab_split_pill", "pro_ab_matrix", "pro_zh_desk_collage", "pro_zh_split_portrait", "pro_zh_dual_chart", "pro_zh_torn_clipping", "pro_zh_sliced_diagram", "pro_zh_two_careers"]);
 const VALID_ENGINES = new Set(["remotion", "manim", "map", "ffmpeg"]);
 const VALID_REMOTION_TYPES = new Set([
+  "industrial_documentary",
   "hook_title",
   "editorial_headline",
   "metric_counter",
@@ -624,7 +636,7 @@ function hasVisual(v) {
   return false;
 }
 // drawn-world templates that are full pictures by themselves (maps, dioramas) count as visual
-const VISUAL_TYPES = new Set(["pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "pro_paper_diorama", "map"]);
+const VISUAL_TYPES = new Set(["pro_map", "pro_atlas_zoom", "pro_vox_flagmap", "pro_paper_diorama", "pro_ab_protocol", "pro_ab_orbital", "pro_ab_matrix", "pro_zh_desk_collage", "pro_zh_dual_chart", "pro_zh_torn_clipping", "pro_zh_sliced_diagram", "pro_zh_two_careers", "map"]);
 function lintVisuals(sb, errors, warnings) {
   const meta = sb.meta || {};
   const vertical = Number(meta.height || 1920) > Number(meta.width || 1080);
