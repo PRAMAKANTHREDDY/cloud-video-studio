@@ -1,0 +1,25 @@
+{
+ "manifest": "videos/musk_uhi/ch4/delivery.json",
+ "preview": "videos/musk_uhi/ch4/out/ch4_preview_v2.mp4",
+ "time": "2026-12-20T19:35:42Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] hook: First frame is dim (luma 88/255); brighter stops more thumbs (>= 95)",
+  "[WARN] publish: [P2 title] title is 89 characters; keep it under ~70 so it is not cut on phones.",
+  "[WARN] publish: [P3 description] add a 2-3 line Telugu / Tenglish summary under the keyword line.",
+  "[WARN] style_map: s01: pinned style cinematic_board (True); best for this quote line: pro_cutout_stage",
+  "[WARN] style_map: s02: pinned style cinematic_board (True); best for this growth line: pro_zh_dual_chart",
+  "[WARN] style_map: s03: pinned style cinematic_board (True); best for this compare line: pro_zh_two_careers",
+  "[WARN] style_map: s04: pinned style cinematic_board (True); best for this compare line: pro_zh_two_careers",
+  "[WARN] style_map: s05: pinned style cinematic_board (True); best for this number line: pro_scroll_number",
+  "[WARN] style_map: s06: pinned style cinematic_board (True); best for this quote line: pro_quote",
+  "[WARN] style_map: s07: pinned style cinematic_board (True); best for this number line: pro_number_stack",
+  "[WARN] style_map: s08: pinned style cinematic_board (True); best for this place line: pro_map",
+  "[WARN] style_map: s09: pinned style cinematic_board (True); best for this timeline line: pro_timeline_scrub",
+  "[WARN] style_map: s10: pinned style cinematic_board (True); best for this list line: pro_ab_carousel",
+  "[WARN] style_map: s11: pinned style cinematic_board (True); best for this reveal line: pro_minimal_reel",
+  "[WARN] style_map: s12: pinned style cinematic_board (True); best for this robot line: pro_cutout_stage",
+  "[WARN] style_map: s13: pinned style cinematic_board (True); best for this person line: pro_faceless_hero",
+  "[WARN] style_map: s14: pinned style cinematic_board (True); best for this person line: pro_faceless_hero"
+ ]
+}
