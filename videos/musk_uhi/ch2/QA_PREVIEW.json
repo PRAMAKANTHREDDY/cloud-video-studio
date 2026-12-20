@@ -1,10 +1,11 @@
 {
  "manifest": "videos/musk_uhi/ch2/delivery.json",
- "preview": "videos/musk_uhi/ch2/out/ch2_preview_v1.mp4",
- "time": "2026-12-20T16:12:19Z",
+ "preview": "videos/musk_uhi/ch2/out/ch2_preview_v2.mp4",
+ "time": "2026-12-20T17:31:25Z",
  "errors": [],
  "warnings": [
-  "[WARN] hook: First frame is dim (luma 80/255); brighter stops more thumbs (>= 95)",
+  "[WARN] hook: First frame is dim (luma 83/255); brighter stops more thumbs (>= 95)",
+  "[WARN] voice_speed: (overridden: Ramakanth: 'at 1.39 text is read too fast for couple of seconds' (20 Dec): lines 13-15 slowed with voice_prep --line-tempo, rest at 1.15x) manifest says 1.15x but the final voice is only 1.11x the raw take: the speed-up was not applied",
   "[WARN] publish: [P3 description] add a 2-3 line Telugu / Tenglish summary under the keyword line.",
   "[WARN] style_map: s01: pinned style cinematic_board (True); best for this robot line: pro_cutout_stage",
   "[WARN] style_map: s02: pinned style cinematic_board (True); best for this number line: pro_scroll_number",

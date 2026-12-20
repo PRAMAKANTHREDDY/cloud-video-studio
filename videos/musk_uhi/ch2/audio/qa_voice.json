@@ -132,33 +132,33 @@
   },
   {
    "i": 13,
-   "dur": 4.638,
+   "dur": 4.491,
    "lead": 0.03,
    "tail": 0.03,
    "max_pause": 0.18,
    "loud": -16.0,
    "pitch": 109.1,
-   "sha256": "ed21346b674caaa8663dee3767ef644cffbe37c498fea40d90fdd355eb4054a0"
+   "sha256": "95322213390773dcd1081aab7a8c6da51c6a27703a65d19aee5f5b188d44ed03"
   },
   {
    "i": 14,
-   "dur": 4.89,
+   "dur": 4.79,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 122.1,
-   "sha256": "4a1cae5b20282ab88bd221a1fd62ad70c2ee70dee10dcbd9632cba8ac06c3675"
+   "pitch": 119.4,
+   "sha256": "24b396e4c4837dc488ea330d1969fbc63798183d4c8ff3fb8e2e9be43e317400"
   },
   {
    "i": 15,
-   "dur": 4.76,
+   "dur": 4.64,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 136.4,
-   "sha256": "da42a3da80994c502a0c3244d244ce0f5db85cd3774c6d8d2880321c52f9d385"
+   "pitch": 121.5,
+   "sha256": "a16b843d1d91502400ea8876bf417a815bfad077ecf84527b962f30198fca95d"
   }
  ],
  "takes": [

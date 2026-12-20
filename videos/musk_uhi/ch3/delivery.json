@@ -1,0 +1,158 @@
+{
+ "name": "musk_uhi_ch3",
+ "format": "long",
+ "video": "out/ch3_preview_v1.mp4",
+ "voice": {
+  "final": "audio/narration.m4a",
+  "speed": 1.15,
+  "takes": 1,
+  "raw": "audio/take_ch3.wav",
+  "lines_dir": "audio/lines",
+  "qa": "audio/qa_voice.json",
+  "asr": "audio/asr_report.json",
+  "asr_allow": {},
+  "allowed_pauses": []
+ },
+ "music": {
+  "none_reason": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 9.108,
+    "name": "impact"
+   },
+   {
+    "t": 82.396,
+    "name": "stamp"
+   }
+  ]
+ },
+ "overrides": {
+  "music": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "లింక్ నంబర్ రెండు",
+   "చీప్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Elon Musk",
+   "Universal High Income",
+   "Optimus"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "line": "లింక్ నంబర్ రెండు, రోబోట్లు పని చేస్తే ప్రతి వస్తువు, ప్రతి సర్వీస్ చాలా చీప్ అయిపోతుంది అనే మాట, దీనికి మన ఇంట్లోనే ఒక సూపర్ ప్రూఫ్ ఉంది, అదే టీవీ.",
+   "style": "cinematic_board",
+   "durationSec": 7.48,
+   "pinned": true
+  },
+  {
+   "id": "s02",
+   "line": "అమెరికాలో పంతొమ్మిది వందల తొంభై ఏడు నుంచి ఇప్పటివరకు టీవీ ధరలు తొంభై ఎనిమిది శాతం పడిపోయాయి, అంటే వంద రూపాయల వస్తువు ఇప్పుడు రెండు రూపాయలకే వస్తున్నట్టు.",
+   "style": "cinematic_board",
+   "durationSec": 7.5,
+   "pinned": true
+  },
+  {
+   "id": "s03",
+   "line": "మస్క్‌ని విమర్శించే వాళ్లు కూడా ఈ విషయం ఒప్పుకుంటున్నారు, ఏఐ ధరలను తగ్గిస్తుందని, ఇన్వెస్టర్ వినోద్ ఖోస్లా అయితే ధరలు పడిపోయే ఒక డిఫ్లేషనరీ డికేడ్ రాబోతుందని అంటున్నారు.",
+   "style": "cinematic_board",
+   "durationSec": 7.45,
+   "pinned": true
+  },
+  {
+   "id": "s04",
+   "line": "కానీ ఇదే గ్రాఫ్‌ని కొంచెం జూమ్ అవుట్ చేసి చూస్తే, టీవీ లైన్ కిందికి వెళ్తుంటే, కాలేజీ ఫీజుల లైన్ మాత్రం మూడు రెట్లకంటే ఎక్కువ పెరిగింది.",
+   "style": "cinematic_board",
+   "durationSec": 6.78,
+   "pinned": true
+  },
+  {
+   "id": "s05",
+   "line": "పిల్లల డేకేర్ ఖర్చులు, హాస్పిటల్ ఖర్చులు కూడా పైకే వెళ్తున్నాయి, ఎందుకంటే దీని వెనక ఒక సింపుల్ రూల్ ఉంది.",
+   "style": "cinematic_board",
+   "durationSec": 4.85,
+   "pinned": true
+  },
+  {
+   "id": "s06",
+   "line": "మెషీన్ తయారు చేయగలిగేది ఏదైనా చీప్ అవుతుంది, కానీ దానికి భూమి కావాలన్నా, మనిషి కావాలన్నా, ఎవరిదైనా పర్మిషన్ కావాలన్నా, అది ఇంకా కాస్ట్లీ అవుతుంది.",
+   "style": "cinematic_board",
+   "durationSec": 6.97,
+   "pinned": true
+  },
+  {
+   "id": "s07",
+   "line": "హైదరాబాద్‌లో ఒక ఫ్లాట్ గురించి ఆలోచించండి, రోబోట్లు ఇటుకలు పేర్చగలవు, కానీ ఆ లొకేషన్‌లో ఉన్న భూమిని మాత్రం ఏ ఫ్యాక్టరీ కూడా ఎక్కువగా తయారు చేయలేదు.",
+   "style": "cinematic_board",
+   "durationSec": 6.63,
+   "pinned": true
+  },
+  {
+   "id": "s08",
+   "line": "ఇంకో పెద్ద క్యాచ్ కరెంట్, రెండు వేల ఇరవై నాలుగులో ప్రపంచంలోని డేటా సెంటర్లు దాదాపు నాలుగు వందల పదిహేను టెరావాట్ అవర్ల కరెంట్ వాడాయి.",
+   "style": "cinematic_board",
+   "durationSec": 5.89,
+   "pinned": true
+  },
+  {
+   "id": "s09",
+   "line": "రెండు వేల ముప్పై కల్లా అది దాదాపు తొమ్మిది వందల నలభై ఐదుకు వెళ్తుంది, అంటే ఈరోజు జపాన్ దేశం మొత్తం వాడే కరెంట్ కంటే ఎక్కువ.",
+   "style": "cinematic_board",
+   "durationSec": 5.87,
+   "pinned": true
+  },
+  {
+   "id": "s10",
+   "line": "అంటే రోబోట్లు, ఏఐ కలిసి కరెంట్ కోసం మనతోనే పోటీ పడతాయి.",
+   "style": "cinematic_board",
+   "durationSec": 3.44,
+   "pinned": true
+  },
+  {
+   "id": "s11",
+   "line": "ఇందాక గుర్తుపెట్టుకోమన్న మాట గుర్తుందా, భవిష్యత్తులో సంపదని ఎనర్జీ అండ్ మాస్ లో లెక్కపెడతారని మస్క్ అన్నాడు.",
+   "style": "cinematic_board",
+   "durationSec": 6.15,
+   "pinned": true
+  },
+  {
+   "id": "s12",
+   "line": "ఎనర్జీ అంటే కరెంట్, మాస్ అంటే భూమి, మెటీరియల్స్, అంటే అబండెన్స్ వచ్చినా ఈ రెండు మాత్రం కొరతగానే ఉంటాయని మస్క్ స్వయంగా ఒప్పుకుంటున్నాడు.",
+   "style": "cinematic_board",
+   "durationSec": 6.69,
+   "pinned": true
+  },
+  {
+   "id": "s13",
+   "line": "అందుకే లింక్ రెండు వెర్డిక్ట్, వస్తువులకు గ్రీన్, కానీ భూమి, ఇల్లు, కరెంట్‌కి మాత్రం రెడ్.",
+   "style": "cinematic_board",
+   "durationSec": 4.48,
+   "pinned": true
+  },
+  {
+   "id": "s14",
+   "line": "చీప్ టీవీ మంచిదే, కానీ మీకు వచ్చే డబ్బు మొత్తం రెంట్‌కే పోతే, ఆ టీవీతో ఏం లాభం.",
+   "style": "cinematic_board",
+   "durationSec": 3.32,
+   "pinned": true
+  },
+  {
+   "id": "s15",
+   "line": "ఇక్కడే మూడో లింక్ మొదలవుతుంది, అసలు ఆ డబ్బు ఎక్కడి నుంచి వస్తుంది.",
+   "style": "cinematic_board",
+   "durationSec": 2.97,
+   "pinned": true
+  }
+ ]
+}

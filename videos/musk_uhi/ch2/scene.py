@@ -36,7 +36,7 @@ FW, FH = 9600, 5400          # one frame in world units (zoom 0.4 at 3840 px)
 
 
 class CutFilm(Film):
-    """Hard cuts between still compositions; inside a shot only a slow push-in (+1.2 %/s) and the usual handheld
+    """Hard cuts between still compositions; inside a shot only a slow push-in (+0.6 %/s, at most 5 %) and the usual handheld
     breath. screen_speed is 0, so the renderer never adds motion-blur sub-frames."""
 
     def __init__(self, *a, **k):
@@ -57,7 +57,7 @@ class CutFilm(Film):
 
     def camera(self, t):
         t0, x, y, fw = self._shot(t)
-        z = 3840 / fw * (1 + 0.012 * max(0.0, t - t0))
+        z = 3840 / fw * (1 + 0.006 * min(8.0, max(0.0, t - t0)))
         hx = 3 * math.sin(t * 0.83 + 1.3) + 2 * math.sin(t * 1.71 + 0.2)
         hy = 3 * math.sin(t * 0.67 + 2.1) + 2 * math.sin(t * 1.93 + 1.1)
         for (ts, amp, dur) in self.shakes:
@@ -118,7 +118,8 @@ class RedCircle(Item):
         c.drawCircle(self.x + 40, self.y + 70, r, paint((60, 10, 10), 0.35, blur=70))
         c.drawCircle(self.x, self.y, r, paint(RED, 1.0))
         if self.text:
-            draw_text(c, res, self.text, self.x, self.y + self.r * 0.28, self.r * 0.78 * u, "cond", (252, 248, 240), 1.0, 0.04, "center")
+            fs = min(self.r * 0.78, self.r * 0.78 * self.r * 1.45 / max(1, text_width(res, self.text, self.r * 0.78, "cond", 0.04)))
+            draw_text(c, res, self.text, self.x, self.y + fs * 0.36, fs * u, "cond", (252, 248, 240), 1.0, 0.04, "center")
 
 
 class NewsPage(Item):
@@ -238,7 +239,7 @@ class Tag(PriceTag):
 
 def living(item, t0, t1):
     """Limit any item to its shot: invisible before t0 and from t1 on."""
-    item.t_out = t1
+    item.t_out = t1 if item.t_out is None else min(item.t_out, t1)
     d0 = item.draw
 
     def draw(c, res, t, _d=d0):
@@ -297,6 +298,7 @@ def build_film(doc):
 
     # 0: link 1 (bright first frame, no fade)
     dark(0, 0.36)
+    A(0, Glow(X[0], 150, 9000, (110, 165, 255), 0.55))   # gate: first frame luma >= 70
     A(0, LinkHero(X[0], 150, 5000, -1.0))
     A(0, Slam("LINK 1", X[0], -1750, 800, L(0) + 0.05, rgb=OCHRE, z=60, punch=0.2))
     A(0, Slam("ROBOTS DO ALL THE WORK?", X[0], 2350, 560, W(0, "రోబోట్లు") - 0.05, rgb=LIGHT, z=60))
@@ -379,10 +381,10 @@ def build_film(doc):
          W(11, "తోడేలు") - 0.1, "REUTERS FACTBOX", "2023 · MUSK ON SELF-DRIVING", key="MS", cw=2700, cy=500)
     # 15: software easy, plumbing hard
     dark(15)
-    A(15, Slam("SOFTWARE", X[15] - 2400, -2250, 440, T[15] + 0.1, rgb=COOL, z=60))
-    A(15, CodePanel(X[15] - 2350, -250, 3900, T[15] + 0.05))
-    A(15, Slam("PLUMBING", X[15] + 2400, -2250, 440, W(12, "ప్లంబర్") - 0.4, rgb=OCHRE, z=60))
-    A(15, Pipe(X[15] + 2400, -50, 3800, W(12, "ప్లంబర్") - 0.5))
+    A(15, Slam("SOFTWARE", X[15] - 2350, -2050, 440, T[15] + 0.1, rgb=COOL, z=60))
+    A(15, CodePanel(X[15] - 2350, 0, 3900, T[15] + 0.05))
+    A(15, Slam("PLUMBING", X[15] + 2400, -2050, 440, W(12, "ప్లంబర్") - 0.4, rgb=OCHRE, z=60))
+    A(15, Pipe(X[15] + 2400, 250, 3600, W(12, "ప్లంబర్") - 0.5))
     # 16: AI hits offices first
     dark(16)
     A(16, Tower(X[16] - 2300, 2150, 2100, 4100, T[16], t_off=W(13, "ఆఫీసుల్లో") - 0.2, dur=1.6, label="OFFICE JOBS"))

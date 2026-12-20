@@ -1,7 +1,7 @@
 {
  "name": "musk_uhi_ch2",
  "format": "long",
- "video": "out/ch2_preview_v1.mp4",
+ "video": "out/ch2_preview_v2.mp4",
  "voice": {
   "final": "audio/narration.m4a",
   "speed": 1.15,
@@ -29,7 +29,12 @@
    "వెర్డిక్ట్>వర్డిక్ట్": "ASR spelling variant / AI as English, audio correct",
    "అప్పుడు అన్నీ>అప్పుడన్నీ": "ASR spelling variant / AI as English, audio correct"
   },
-  "allowed_pauses": []
+  "allowed_pauses": [
+   [
+    100.0,
+    100.65
+   ]
+  ]
  },
  "music": {
   "none_reason": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
@@ -47,7 +52,8 @@
   ]
  },
  "overrides": {
-  "music": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+  "music": "Ramakanth: 'lets make the bgm at last for whole video at one go'",
+  "voice_speed": "Ramakanth: 'at 1.39 text is read too fast for couple of seconds' (20 Dec): lines 13-15 slowed with voice_prep --line-tempo, rest at 1.15x"
  },
  "script": {
   "file": "script.txt",
@@ -162,21 +168,21 @@
    "id": "s14",
    "line": "అంటే ఏఐ ముందుగా తాకేది కూలీ పనిని కాదు, ఆఫీసుల్లో కూర్చుని పనిచేసే చదువుకున్న వాళ్ల ఉద్యోగాలను.",
    "style": "cinematic_board",
-   "durationSec": 4.24,
+   "durationSec": 4.42,
    "pinned": true
   },
   {
    "id": "s15",
    "line": "అందుకే లింక్ ఒకటి వెర్డిక్ట్, డైరెక్షన్ కరెక్టే, కానీ మస్క్ చెప్పినంత వేగంగా మాత్రం జరగకపోవచ్చు.",
    "style": "cinematic_board",
-   "durationSec": 4.29,
+   "durationSec": 4.75,
    "pinned": true
   },
   {
    "id": "s16",
    "line": "సరే, రోబోట్లు నిజంగానే వచ్చాయని అనుకుందాం, అప్పుడు అన్నీ చీప్ అయిపోతాయా, ఇక్కడే మొదటి షాక్ ఉంది.",
    "style": "cinematic_board",
-   "durationSec": 4.39,
+   "durationSec": 4.56,
    "pinned": true
   }
  ]
