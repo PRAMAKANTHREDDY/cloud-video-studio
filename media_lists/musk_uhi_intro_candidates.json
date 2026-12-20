@@ -1,0 +1,8 @@
+{"groups": [
+ {"name": "musk", "items": [{"id": "MU", "query": "Elon Musk 2023", "count": 6}, {"id": "MS", "query": "Elon Musk SpaceX", "count": 4}]},
+ {"name": "optimus", "items": [{"id": "OP", "query": "Tesla Optimus robot", "count": 6}, {"id": "HR", "query": "humanoid robot Tesla", "count": 3}]},
+ {"name": "rockets", "items": [{"id": "FL", "query": "Falcon 9 first stage landing", "count": 5}, {"id": "FH", "query": "Falcon Heavy side boosters landing", "count": 4}]},
+ {"name": "tesla", "items": [{"id": "TM", "query": "Tesla Model 3", "count": 4}, {"id": "GF", "query": "Gigafactory Texas", "count": 4}, {"id": "FR", "query": "Tesla factory robots assembly line", "count": 4}]},
+ {"name": "money", "items": [{"id": "DB", "query": "United States one hundred dollar bill", "count": 4}, {"id": "DS", "query": "stack of US dollar banknotes", "count": 4}]},
+ {"name": "chain", "items": [{"id": "CH", "query": "steel chain links close-up", "count": 5}, {"id": "BC", "query": "broken chain link", "count": 4}]}
+]}
