@@ -130,3 +130,43 @@ Sources are 1900–3800 px originals. Render 2560x1440, CRF 17. No AI plates.
 | 7 | ఐదు స్టెప్పులుగా | The receipt tears into 5 strips that fly into place as the 5 steel links (`Tear` → `Chain5`); printer drops away; snip |
 | 8–12 | ఒకటి … ఐదు | One link lit ochre per line, others dim to 0.35; picture above: Optimus + Gigafactory / price tags / cheque (illustration) / Optimus + OWNER: ? / park photo; label row builds as a checklist |
 | 13 | మొదటి లింక్ | Pull back to the whole chain, then dive into link 1 (LINK 1) |
+
+---
+
+## Look from Chapter 2 on (user: Ch1 colours "look old")
+
+Blue night grade: `look = dict(LOOKS["night"], grade=(0.98,1.0,1.05), glow=0.04, vignette=0.32, curve=0.18,
+dim=(3,5,12), grain=0.008)`, glows cool blue (90,150,255). One new visual device per beat (15+ styles per chapter),
+never the same card twice in a row. Two sound hits per chapter, no whooshes.
+
+## Chapter 2: link 1, robots and AI take the work (`videos/musk_uhi/ch2/`, about 1:49)
+
+**Voice:** one Charon take (take 1 of 4 from the 4-take run), ASR spelling-only variants listed in `delivery.json`
+`voice.asr_allow`. **Sound:** `impact` on the 10-20% unemployment beat, `stamp` on the verdict.
+
+| Line | Shot (device, from `ch2/scene.py`) |
+| --- | --- |
+| 0 | Big steel LINK 1 (`LinkHero`) turns amber; ROBOTS + AI |
+| 1-3 | Amodei cut-out (AM) beside a typed news card (`TypedCard`, marker highlights "half", "10-20%"); 50 desks go dark (`DeskGrid`); unemployment gauge into the red band (`Gauge`), impact |
+| 4-5 | Office tower, lit floors go dark top-down, ID badges rain (`Tower`): TCS 12,000 / 4-5 LAKH AT RISK |
+| 6 | Optimus cut-outs on a conveyor belt (`Conveyor`), Gigafactory print, 20,000 / WEEK |
+| 7-9 | 300-year timeline: steam (Flying Scotsman), electricity (pylons), computer (ENIAC); jobs line keeps rising (`JobsLine`) |
+| 10-11 | Translation price tag $0.20 → $0.02, MS cut-out, FSD clock spinning (`Clock`) "3 YEARS" since 2015 |
+| 12 | EASY vs HARD: code panel vs rusty pipe + gripper (`CodePanel`, `Pipe`) |
+| 13-15 | Verdict stamps (stamp sfx), link back to LinkHero, LINK 2 teaser |
+
+## Chapter 3: link 2, everything gets cheap? (`videos/musk_uhi/ch3/`)
+
+**Sound:** `impact` on TV −98% ("తొంభై"), `stamp` on the green/red verdict ("రెడ్").
+
+| Line | Shot (device, from `ch3/scene.py`) |
+| --- | --- |
+| 0-1 | Drawn TV (`TV`) at frame 0, EVERYTHING GETS CHEAP? / PROOF: YOUR TV; ₹100 → ₹2 slam, impact |
+| 2 | Khosla typed card, "deflationary" highlighted |
+| 3-4 | Price-index chart 1997 = 100 (`Chart`, OWID): TVs fall, college ×3, childcare, medical rise; ONE SIMPLE RULE |
+| 5 | Two-column ledger (`Ledger2`): CHEAPER (machine-made) vs PRICIER (land, people, permission) |
+| 6 | Bricks rise by robot arm on a glowing Hyderabad plot (`Bricks`): ROBOTS CAN BUILD IT / LAND CAN'T BE MADE |
+| 7-9 | Data-centre bars 415 → 945 TWh (IEA), > ALL OF JAPAN TODAY, Optimus cut-out, AI vs YOU: FOR POWER |
+| 10-11 | ENERGY + MASS callback from Ch1 = POWER, = LAND, STILL SCARCE, MUSK HIMSELF |
+| 12 | Verdict stamps GOODS: GREEN / LAND · HOME · POWER: RED (stamp sfx) |
+| 13-14 | RENT EATS IT ALL, cheque (illustration); LINK 3: WHERE DOES THE MONEY COME FROM? |
