@@ -224,8 +224,10 @@ def build_film(doc):
     film = CutFilm(doc.duration, fps=30, look=look)
     film.fade_in = film.fade_out = 0.0
     film.auto_cues = film.auto_whoosh = False
-    T = [-1.0,                       # 0  link 2: everything cheap?
-         W(0, "టీవీ") - 0.15,         # 1  proof: your TV
+    T = [-1.0,                       # 0  link 2
+         W(0, "రోబోట్లు") - 0.1,      # 0b robots do the work (factory + Optimus)
+         W(0, "చీప్") - 0.1,          # 0c every good, every service: cheap?
+         W(0, "ప్రూఫ్") - 0.2,         # 1  proof: your TV
          L(1) - 0.05,                # 2  chart: TV -98 %
          L(2) - 0.05,                # 3  page: Khosla, deflationary decade
          L(3) - 0.05,                # 4  chart zoomed out: college, childcare, medical
@@ -243,104 +245,114 @@ def build_film(doc):
     X = [i * 16000 for i in range(len(T))]
     for i in range(len(T) - 1):
         film.cut(T[i], X[i], 0, FW)
-    A = lambda i, it: film.add(living(it, T[i], T[i + 1]))
+    A = lambda i, it: film.add(living(it, T[i], T[i + 1], pre=0.3))
     film.add(Grid(X[-1] / 2, 0, X[-1] + 20000, 9000, 520, a=0.035))
 
     def dark(i, rgb=(90, 150, 255), a=0.30):
         A(i, Glow(X[i], 0, 7600, rgb, a))
 
-    # 0: link 2 (bright first frame)
+    # 0: link 2 (bright first frame), held only until "robots"
     dark(0, (80, 140, 255), 0.36)
     A(0, Glow(X[0], 150, 9000, (110, 165, 255), 0.55))   # gate: first frame luma >= 70
     A(0, LinkHero(X[0], 150, 5000, -1.0))
     A(0, Slam("LINK 2", X[0], -1750, 800, -0.2, rgb=OCHRE, z=60, punch=0.0))
-    A(0, Slam("EVERYTHING GETS CHEAP?", X[0], 2350, 560, W(0, "చీప్") - 0.05, rgb=LIGHT, z=60))
-    # 1: proof: your TV
+    A(0, Slam("EVERYTHING GETS CHEAP?", X[0], 2350, 560, -0.2, rgb=LIGHT, z=60, punch=0.0))
+    # 1: robots do the work: Gigafactory photo, Optimus cut-out in front
     dark(1)
-    A(1, TV(X[1] + 1500, 200, 4600, T[1]))
-    A(1, Slam("PROOF:", X[1] - 3000, -300, 700, T[1] + 0.05, rgb=COOL, z=60))
-    A(1, Slam("YOUR TV", X[1] - 3000, 700, 900, T[1] + 0.2, rgb=LIGHT, z=60))
-    # 2: chart, TV only
+    A(1, PrintX("GF1", X[1] - 1300, -250, 6200, rot=-1.5, t_in=T[1], pin=False, label="TESLA GIGAFACTORY TEXAS", sfx=False))
+    A(1, Cutout(film, "OB", X[1] + 3100, 500, 1500, t_in=T[1] + 0.05, par=0.0, rise=300))
+    A(1, Slam("IF ROBOTS DO THE WORK", X[1] - 1300, 2350, 480, T[1] + 0.1, rgb=LIGHT, z=60))
+    # 2: every good, every service: cheap? (the tag from the end of chapter 2)
     dark(2)
-    tv = ("TV  -98%", [(0, 100), (0.2, 60), (0.4, 28), (0.6, 12), (0.8, 5), (1, 2)], COOL, T[2] + 0.02, 2.2)
-    A(2, Chart(X[2] - 300, 300, 7600, 3600, 120, [tv], T[2], note="US TV PRICES, 1997 = 100 · SOURCE: OUR WORLD IN DATA"))
-    A(2, Slam("TV PRICES -98%", X[2], -2000, 560, W(1, "తొంభై") - 0.1, rgb=LIGHT, z=60))
-    A(2, Slam("100 RUPEES NOW 2", X[2] + 1800, -800, 520, W(1, "రెండు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
-    film.cue("impact", W(1, "తొంభై") - 0.05, 0.45)
-    # 3: Khosla page
-    x = X[3]
-    A(3, PaperBG(x, 0, T[3], T[4]))
-    A(3, Strip("EVEN MUSK'S CRITICS", x - 4250, -2050, 250, T[3], T[4]))
-    A(3, RedCircle(x - 2350, 100, 1750, T[3], T[4], text="KHOSLA"))
-    A(3, NewsPage(x + 2150, 150, 4500, 4700, T[3], T[4], "FORTUNE", "JULY 2026", "Vinod Khosla: a deflationary decade is coming",
-                  "deflationary decade", W(2, "డిఫ్లేషనరీ") - 0.1, source="FORTUNE"))
-    # 4: zoom out: college x3, childcare, medical up; one simple rule
+    A(2, Slam("EVERY GOOD · EVERY SERVICE", X[2], -1950, 480, T[2] + 0.05, rgb=COOL, z=60))
+    A(2, C2.Tag(X[2] - 1900, -900, 3000, -4, "$$$", "CHEAP", T[2] + 0.05, W(0, "చీప్") + 0.35, "EVERYTHING"))
+    A(2, Cutout(film, "OB", X[2] + 2700, 450, 1500, t_in=T[2] + 0.05, par=0.0, rise=300))
+    # 3: proof: your TV
+    dark(3)
+    A(3, TV(X[3] + 1500, 200, 4600, T[3]))
+    A(3, Slam("PROOF:", X[3] - 3000, -300, 700, T[3] + 0.05, rgb=COOL, z=60))
+    A(3, Slam("YOUR TV", X[3] - 3000, 700, 900, W(0, "టీవీ") - 0.05, rgb=LIGHT, z=60))
+    # 4: chart, TV only
     dark(4)
-    tv2 = ("TV  -98%", tv[1], COOL, T[4] - 5, 0.1)
+    tv = ("TV  -98%", [(0, 100), (0.2, 60), (0.4, 28), (0.6, 12), (0.8, 5), (1, 2)], COOL, T[4] + 0.02, 2.2)
+    A(4, Chart(X[4] - 300, 300, 7600, 3600, 120, [tv], T[4], note="US TV PRICES, 1997 = 100 · SOURCE: OUR WORLD IN DATA"))
+    A(4, Slam("TV PRICES -98%", X[4], -2000, 560, W(1, "తొంభై") - 0.1, rgb=LIGHT, z=60))
+    A(4, Slam("100 RUPEES NOW 2", X[4] + 1800, -800, 520, W(1, "రెండు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    film.cue("impact", W(1, "తొంభై") - 0.05, 0.45)
+    # 5: Khosla page
+    x = X[5]
+    A(5, PaperBG(x, 0, T[5], T[6]))
+    A(5, Strip("EVEN MUSK'S CRITICS", x - 4250, -2050, 250, T[5], T[6]))
+    A(5, RedCircle(x - 2350, 100, 1750, T[5], T[6], text="KHOSLA"))
+    A(5, NewsPage(x + 2150, 150, 4500, 4700, T[5], T[6], "FORTUNE", "JULY 2026", "Vinod Khosla: a deflationary decade is coming",
+                  "deflationary decade", W(2, "డిఫ్లేషనరీ") - 0.1, source="FORTUNE"))
+    # 6: zoom out: college x3, childcare, medical up; one simple rule
+    dark(6)
+    tv2 = ("TV  -98%", tv[1], COOL, T[6] - 5, 0.1)
     col = ("COLLEGE FEES  x3+", [(0, 100), (0.25, 150), (0.5, 210), (0.75, 270), (1, 320)], CRIMSON, W(3, "కాలేజీ") - 0.1, 1.6)
     day = ("CHILDCARE", [(0, 100), (0.3, 140), (0.6, 190), (1, 250)], OCHRE, W(4, "డేకేర్") - 0.1, 1.2)
     med = ("MEDICAL CARE", [(0, 100), (0.3, 135), (0.6, 175), (1, 230)], (255, 140, 170), W(4, "హాస్పిటల్") - 0.1, 1.2)
-    A(4, Chart(X[4] - 500, 450, 7000, 3600, 350, [tv2, col, day, med], T[4] - 5,
+    A(6, Chart(X[6] - 500, 450, 7000, 3600, 350, [tv2, col, day, med], T[6] - 5,
                note="US PRICE INDEX, 1997 = 100 · SHAPES SIMPLIFIED · SOURCE: OUR WORLD IN DATA"))
-    A(4, Slam("ZOOM OUT", X[4], -2000, 520, T[4] + 0.05, rgb=OCHRE, z=60, t_out=W(4, "సింపుల్") - 0.1))
-    A(4, Slam("ONE SIMPLE RULE", X[4], -2000, 520, W(4, "సింపుల్") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
-    # 5: the rule
-    dark(5)
-    A(5, Cutout(film, "OB", X[5] - 3700, 600, 1300, t_in=T[5] + 0.05, par=0.0, rise=300))
-    A(5, Ledger2(X[5] + 1000, 0, 6800, ["MACHINE-MADE", "TVs · PHONES"], ["LAND", "PEOPLE", "PERMISSION"],
+    A(6, Slam("ZOOM OUT", X[6], -2000, 520, T[6] + 0.05, rgb=OCHRE, z=60, t_out=W(4, "సింపుల్") - 0.1))
+    A(6, Slam("ONE SIMPLE RULE", X[6], -2000, 520, W(4, "సింపుల్") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    # 7: the rule
+    dark(7)
+    A(7, Cutout(film, "OB", X[7] - 3700, 600, 1300, t_in=T[7] + 0.05, par=0.0, rise=300))
+    A(7, Ledger2(X[7] + 1000, 0, 6800, ["MACHINE-MADE", "TVs · PHONES"], ["LAND", "PEOPLE", "PERMISSION"],
                  [W(5, "మెషీన్") - 0.05, W(5, "చీప్") - 0.05],
-                 [W(5, "భూమి") - 0.05, W(5, "మనిషి") - 0.05, W(5, "పర్మిషన్") - 0.05], T[5]))
-    # 6: Hyderabad flat
-    dark(6)
-    A(6, Bricks(X[6] - 2200, 2100, 2600, 15, T[6] + 0.1, W(6, "పేర్చగలవు") + 0.6, W(6, "భూమిని") - 0.05))
-    A(6, Slam("HYDERABAD FLAT", X[6] + 2400, -1900, 480, T[6] + 0.1, rgb=COOL, z=60))
-    A(6, Slam("ROBOTS CAN BUILD IT", X[6] + 2400, -700, 420, W(6, "రోబోట్లు") - 0.05, rgb=LIGHT, z=60))
-    A(6, Slam("LAND CAN'T BE MADE", X[6] + 2400, 500, 560, W(6, "ఫ్యాక్టరీ") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
-    # 7: the catch: power
-    dark(7, (255, 190, 90), 0.18)
-    A(7, PrintX("PY", X[7] - 2300, 100, 4000, rot=-2, t_in=T[7] + 0.05, pin=False, label="POWER", sfx=False))
-    A(7, Slam("THE CATCH: POWER", X[7], -2050, 520, T[7] + 0.05, rgb=OCHRE, z=60))
-    A(7, Bar(X[7] + 2600, 1700, 1500, 1500, W(7, "నాలుగు") - 0.1, COOL, "2024"))
-    A(7, Slam("415 TWh", X[7] + 2600, 0, 520, W(7, "నాలుగు"), rgb=LIGHT, z=60, punch=0.1))
-    A(7, Slam("WORLD DATA CENTRES", X[7] + 2600, -1100, 340, W(7, "డేటా") - 0.05, rgb=COOL, z=60))
-    # 8: 945 TWh > Japan
-    dark(8, (255, 120, 90), 0.20)
-    A(8, PrintX("PY", X[8] - 2600, 0, 3600, rot=2, t_in=T[8] - 0.01, pin=False, label="DATA CENTRES NEED POWER", sfx=False))
-    A(8, Slam("BY 2030 (IEA)", X[8] + 1900, -1500, 380, T[8] + 0.05, rgb=COOL, z=60))
-    A(8, Slam("945 TWh", X[8] + 1900, 0, 1100, T[8] + 0.05, rgb=OCHRE, z=60))
-    A(8, Slam("MORE THAN ALL OF JAPAN", X[8] + 1900, 1100, 400, T[8] + 0.35, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
-    # 9: AI vs you
-    dark(9)
-    A(9, Cutout(film, "OB", X[9] + 2700, 450, 1700, t_in=T[9] + 0.05, par=0.0, rise=300))
-    A(9, Slam("AI vs YOU", X[9] - 1600, -200, 1050, T[9] + 0.1, rgb=CRIMSON, z=20))
-    A(9, Slam("FIGHTING FOR POWER", X[9] - 1600, 800, 480, W(9, "పోటీ") - 0.1, rgb=LIGHT, z=60))
-    # 10: remember? energy + mass (Musk said it: his cut-out, words beside him)
-    dark(10, OCHRE, 0.16)
-    A(10, RedCircle(X[10] + 2500, 300, 2200, T[10], T[11]))
-    A(10, Cutout(film, "MS", X[10] + 2500, 500, 3500, t_in=T[10] + 0.05, par=0.0, rise=300))
-    A(10, Slam("REMEMBER?", X[10] - 1500, -900, 560, T[10] + 0.05, rgb=COOL, z=60))
-    A(10, Slam("ENERGY + MASS", X[10] - 1500, 450, 880, W(10, "ఎనర్జీ") - 0.1, rgb=OCHRE, z=60, punch=0.4))
-    # 11: energy = power, mass = land (real photos)
-    dark(11, OCHRE, 0.14)
-    A(11, PrintX("PY", X[11] - 2350, -350, 3700, rot=-2, t_in=T[11] + 0.05, pin=False, label="ENERGY = POWER", sfx=False))
-    A(11, PrintX("PK", X[11] + 2350, -350, 3700, rot=1.5, t_in=W(11, "భూమి") - 0.15, pin=False, label="MASS = LAND", sfx=False))
-    A(11, Slam("BOTH STAY SCARCE", X[11], 2250, 560, W(11, "కొరతగానే") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
-    # 12: verdict
-    A(12, Glow(X[12], 0, 7600, AMBER, 0.18))
-    A(12, LinkHero(X[12], 200, 4200, T[12]))
-    A(12, Slam("LINK 2 VERDICT", X[12], -1850, 620, T[12] + 0.1, rgb=LIGHT, z=60))
-    A(12, StampX("GOODS: GREEN", X[12] - 2000, 2050, 360, rot=-4, t_in=W(12, "గ్రీన్") - 0.1, sfx=False, rgb=GREEN))
-    A(12, StampX("LAND · HOME · POWER: RED", X[12] + 1700, 2050, 330, rot=3, t_in=W(12, "రెడ్") - 0.1, sfx=False, rgb=CRIMSON))
+                 [W(5, "భూమి") - 0.05, W(5, "మనిషి") - 0.05, W(5, "పర్మిషన్") - 0.05], T[7]))
+    # 8: Hyderabad flat
+    dark(8)
+    A(8, Bricks(X[8] - 2200, 2100, 2600, 15, T[8] + 0.1, W(6, "పేర్చగలవు") + 0.6, W(6, "భూమిని") - 0.05))
+    A(8, Slam("HYDERABAD FLAT", X[8] + 2400, -1900, 480, T[8] + 0.1, rgb=COOL, z=60))
+    A(8, Slam("ROBOTS CAN BUILD IT", X[8] + 2400, -700, 420, W(6, "రోబోట్లు") - 0.05, rgb=LIGHT, z=60))
+    A(8, Slam("LAND CAN'T BE MADE", X[8] + 2400, 500, 560, W(6, "ఫ్యాక్టరీ") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    # 9: the catch: power
+    dark(9, (255, 190, 90), 0.18)
+    A(9, PrintX("PY", X[9] - 2300, 100, 4000, rot=-2, t_in=T[9] + 0.05, pin=False, label="POWER", sfx=False))
+    A(9, Slam("THE CATCH: POWER", X[9], -2050, 520, T[9] + 0.05, rgb=OCHRE, z=60))
+    A(9, Bar(X[9] + 2600, 1700, 1500, 1500, W(7, "నాలుగు") - 0.1, COOL, "2024"))
+    A(9, Slam("415 TWh", X[9] + 2600, 0, 520, W(7, "నాలుగు"), rgb=LIGHT, z=60, punch=0.1))
+    A(9, Slam("WORLD DATA CENTRES", X[9] + 2600, -1100, 340, W(7, "డేటా") - 0.05, rgb=COOL, z=60))
+    # 10: 945 TWh > Japan
+    dark(10, (255, 120, 90), 0.20)
+    A(10, PrintX("PY", X[10] - 2600, 0, 3600, rot=2, t_in=T[10] - 0.01, pin=False, label="DATA CENTRES NEED POWER", sfx=False))
+    A(10, Slam("BY 2030 (IEA)", X[10] + 1900, -1500, 380, T[10] + 0.05, rgb=COOL, z=60))
+    A(10, Slam("945 TWh", X[10] + 1900, 0, 1100, T[10] + 0.05, rgb=OCHRE, z=60))
+    A(10, Slam("MORE THAN ALL OF JAPAN", X[10] + 1900, 1100, 400, T[10] + 0.35, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
+    # 11: AI vs you
+    dark(11)
+    A(11, Cutout(film, "OB", X[11] + 2700, 450, 1700, t_in=T[11] + 0.05, par=0.0, rise=300))
+    A(11, Slam("AI vs YOU", X[11] - 1600, -200, 1050, T[11] + 0.1, rgb=CRIMSON, z=20))
+    A(11, Slam("FIGHTING FOR POWER", X[11] - 1600, 800, 480, W(9, "పోటీ") - 0.1, rgb=LIGHT, z=60))
+    # 12: remember? energy + mass (Musk said it: his cut-out, words beside him)
+    dark(12, OCHRE, 0.16)
+    A(12, RedCircle(X[12] + 2500, 300, 2200, T[12], T[13]))
+    A(12, Cutout(film, "MS", X[12] + 2500, 500, 3500, t_in=T[12] + 0.05, par=0.0, rise=300))
+    A(12, Slam("REMEMBER?", X[12] - 1500, -900, 560, T[12] + 0.05, rgb=COOL, z=60))
+    A(12, Slam("ENERGY + MASS", X[12] - 1500, 450, 880, W(10, "ఎనర్జీ") - 0.1, rgb=OCHRE, z=60, punch=0.4))
+    # 13: energy = power, mass = land (real photos)
+    dark(13, OCHRE, 0.14)
+    A(13, PrintX("PY", X[13] - 2350, -350, 3700, rot=-2, t_in=T[13] + 0.05, pin=False, label="ENERGY = POWER", sfx=False))
+    A(13, PrintX("PK", X[13] + 2350, -350, 3700, rot=1.5, t_in=W(11, "భూమి") - 0.15, pin=False, label="MASS = LAND", sfx=False))
+    A(13, Slam("BOTH STAY SCARCE", X[13], 2250, 560, W(11, "కొరతగానే") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
+    # 14: verdict
+    A(14, Glow(X[14], 0, 7600, AMBER, 0.18))
+    A(14, LinkHero(X[14], 200, 4200, T[14]))
+    A(14, Slam("LINK 2 VERDICT", X[14], -1850, 620, T[14] + 0.1, rgb=LIGHT, z=60))
+    A(14, StampX("GOODS: GREEN", X[14] - 2000, 2050, 360, rot=-4, t_in=W(12, "గ్రీన్") - 0.1, sfx=False, rgb=GREEN))
+    A(14, StampX("LAND · HOME · POWER: RED", X[14] + 1700, 2050, 330, rot=3, t_in=W(12, "రెడ్") - 0.1, sfx=False, rgb=CRIMSON))
     film.cue("stamp", W(12, "రెడ్") - 0.1, 0.6)
-    # 13: cheap TV, rent eats it all
-    dark(13)
-    A(13, TV(X[13] - 2400, 300, 3400, T[13]))
-    A(13, Slam("CHEAP TV", X[13] - 2400, -1800, 480, T[13] + 0.1, rgb=COOL, z=60))
-    A(13, Slam("RENT", X[13] + 2300, -200, 1100, W(13, "రెంట్‌కే") - 0.1, rgb=CRIMSON, z=60))
-    A(13, Slam("EATS IT ALL", X[13] + 2300, 800, 560, W(13, "రెంట్‌కే") + 0.15, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
-    # 14: link 3 teaser
-    dark(14)
-    A(14, Slam("LINK 3", X[14], -1900, 560, T[14] + 0.05, rgb=OCHRE, z=60))
-    A(14, Check(X[14], 0, 4200, -3, T[14] + 0.1))
-    A(14, Slam("WHERE DOES THE MONEY COME FROM?", X[14], 2250, 430, W(14, "ఎక్కడి") - 0.1, rgb=LIGHT, z=60))
+    # 15: cheap TV, rent eats it all
+    dark(15)
+    A(15, TV(X[15] - 2400, 300, 3400, T[15]))
+    A(15, Slam("CHEAP TV", X[15] - 2400, -1800, 480, T[15] + 0.1, rgb=COOL, z=60))
+    A(15, Slam("RENT", X[15] + 2300, -200, 1100, W(13, "రెంట్‌కే") - 0.1, rgb=CRIMSON, z=60))
+    A(15, Slam("EATS IT ALL", X[15] + 2300, 800, 560, W(13, "రెంట్‌కే") + 0.15, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
+    # 16: link 3 teaser
+    dark(16)
+    A(16, Slam("LINK 3", X[16], -1900, 560, T[16] + 0.05, rgb=OCHRE, z=60))
+    A(16, Check(X[16], 0, 4200, -3, T[16] + 0.1))
+    A(16, Slam("WHERE DOES THE MONEY COME FROM?", X[16], 2250, 430, W(14, "ఎక్కడి") - 0.1, rgb=LIGHT, z=60))
     return film

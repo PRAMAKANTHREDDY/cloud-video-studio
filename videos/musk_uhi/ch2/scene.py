@@ -237,9 +237,13 @@ class Tag(PriceTag):
         c.restore()
 
 
-def living(item, t0, t1):
-    """Limit any item to its shot: invisible before t0 and from t1 on."""
+def living(item, t0, t1, pre=0.0):
+    """Limit any item to its shot: invisible before t0 and from t1 on. pre > 0: an item that would enter in the
+    first 0.35 s of the shot starts its entrance `pre` s before the cut, so it is already (almost) formed on the
+    shot's first frame (Ramakanth, ch3: "tv image is not shown for a sec")."""
     item.t_out = t1 if item.t_out is None else min(item.t_out, t1)
+    if pre > 0 and t0 - 0.01 <= item.t_in < t0 + 0.35:
+        item.t_in = t0 - pre
     d0 = item.draw
 
     def draw(c, res, t, _d=d0):
