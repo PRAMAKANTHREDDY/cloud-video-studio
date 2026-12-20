@@ -1,0 +1,69 @@
+{
+ "groups": [
+  {
+   "name": "hires",
+   "items": [
+    {
+     "id": "MAH",
+     "label": "MA hi-res",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Royal_Society.jpg?width=3000",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society.jpg",
+     "license": "see source page"
+    },
+    {
+     "id": "MBH",
+     "label": "MB hi-res",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Colorado_2022_%28cropped2%29.jpg?width=3000",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Colorado_2022_%28cropped2%29.jpg",
+     "license": "see source page"
+    },
+    {
+     "id": "MCH",
+     "label": "MC hi-res",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USAFA_Hosts_Elon_Musk_%28Image_1_of_17%29_%28cropped%29.jpg?width=3000",
+     "source": "https://commons.wikimedia.org/wiki/File:USAFA_Hosts_Elon_Musk_%28Image_1_of_17%29_%28cropped%29.jpg",
+     "license": "see source page"
+    },
+    {
+     "id": "OP1H",
+     "label": "OP1 hi-res",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg?width=3000",
+     "source": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+     "license": "see source page"
+    },
+    {
+     "id": "MBO",
+     "label": "MB original",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Colorado_2022.jpg?width=3000",
+     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Colorado_2022.jpg",
+     "license": "see source page"
+    }
+   ]
+  },
+  {
+   "name": "model3",
+   "items": [
+    {
+     "id": "T3",
+     "query": "Tesla Model 3 front three quarter",
+     "count": 6
+    },
+    {
+     "id": "T4",
+     "query": "Tesla Model 3 Highland",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "optimus3",
+   "items": [
+    {
+     "id": "OQ",
+     "query": "Tesla Optimus robot",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
