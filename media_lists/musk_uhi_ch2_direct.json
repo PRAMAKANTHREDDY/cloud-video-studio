@@ -1,0 +1,65 @@
+{
+ "groups": [
+  {
+   "name": "ch1",
+   "items": [
+    {
+     "id": "AM",
+     "label": "Dario Amodei at TechCrunch Disrupt 2023 06.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Dario_Amodei_at_TechCrunch_Disrupt_2023_06.jpg/3840px-Dario_Amodei_at_TechCrunch_Disrupt_2023_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_06.jpg",
+     "license": "CC BY 2.0",
+     "credit": "TechCrunch"
+    },
+    {
+     "id": "AM2",
+     "label": "Dario Amodei in 2023.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Dario_Amodei_in_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Prime Minister"
+    },
+    {
+     "id": "EN",
+     "label": "Classic shot of the ENIAC.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Classic_shot_of_the_ENIAC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Classic_shot_of_the_ENIAC.jpg",
+     "license": "Public domain",
+     "credit": "Unidentified U.S. Army photographer"
+    },
+    {
+     "id": "EN2",
+     "label": "ENIAC Penn1.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/ENIAC_Penn1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:ENIAC_Penn1.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "The original uploader was TexasDex at English Wikipedia."
+    },
+    {
+     "id": "ST2",
+     "label": "Flying Scotsman in Doncaster.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Flying_Scotsman_in_Doncaster.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Flying_Scotsman_in_Doncaster.JPG",
+     "license": "Public domain",
+     "credit": ""
+    },
+    {
+     "id": "PY",
+     "label": "Electricity pylons.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Electricity_pylons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Electricity_pylons.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Bidgee"
+    },
+    {
+     "id": "PY2",
+     "label": "Pylon ds.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Pylon_ds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "source": "https://commons.wikimedia.org/wiki/File:Pylon_ds.jpg",
+     "license": "CC BY-SA 2.5",
+     "credit": "Yummifruitbat"
+    }
+   ]
+  }
+ ]
+}
