@@ -1,0 +1,66 @@
+# Editing guide: Musk's Universal High Income (15 min, Telugu, 16:9)
+
+Status: **intro built** (61.4 s preview, gate passed). Chapters 1-7 and the full BGM come next.
+Script: `/mnt/project-files/musk_uhi/script_v1.md` (structure doc: "Musk's universal high income: 15-min Telugu video structure").
+Intro text is Ramakanth's own rewrite (standard Telugu, long sentences), with his three fixes:
+"గత ఏడాది నవంబర్‌లో", "చాలాసార్లు", "ఈ నెలలోనే" kept.
+
+## Look and rules
+
+- **Style:** Netflix-documentary / Johnny Harris board, NOT the Shorts templates. One camera glides over one paper board
+  (`cinematic-film` skill, `look="paper"`, natural colour grade). Every line has one hero; hits land on the spoken word.
+- **No static 15 s photo with slow zoom.** Camera key every 1-3 s, whip between lines, items keep arriving.
+- **Every frame has a real photo or cut-out** (rembg, white sticker outline, shadow, parallax) with big English text
+  behind the subject. No Telugu script on screen.
+- First frame bright (orange 2036 + Musk cut-out), no fade in, no black frames.
+- SFX only on beats (6 in the intro: impact, stamp, ticks, impact, impact, boom). No alarm. **No BGM until the whole film is
+  built**, then one score for the whole video (Ramakanth, 20 Dec).
+- Voice: Gemini TTS Charon, one take per section via `voice-segments.yml`, `tools/voice_prep.py --speed 1.15`.
+
+## Pipeline (per section)
+
+1. `scripts_in/musk_uhi_<section>_onetake.json` -> dispatch `voice-segments.yml` -> `voice_prep.py --ref` the single lines.
+2. `.claude/skills/cinematic-film/scripts/new_project.py videos/musk_uhi/<section>`; copy `audio/lines/segNN.wav`;
+   `build_narration.py --lead 0.12 --tail 2.0`.
+3. Photos via `media-candidates.yml` (Commons API is rate-limited from the container); cut-outs with
+   `.claude/skills/kaz-documentary-2/scripts/cutout.py`, then bake the outline into `*_s.png`.
+4. `prep_assets.py`, write `scene.py`, `render.py --probe` / `--strip` on every move, fix, full render.
+5. `render.py --cues` -> `build_sfx.py` -> `mix_soundtrack.py` (no music yet).
+6. `delivery.json` -> `scripts/final_gate.py ... --preview` before showing anything.
+
+Custom items in `videos/musk_uhi/intro/scene.py` (reuse in later chapters): `Cutout` (parallax sticker with rise-in),
+`Bill` ($100 note that blows away), `Army` (rows of Optimus pop in), `Chain` (5 steel links, one cracks red, chain sags).
+
+## Intro, shot by shot (61.4 s)
+
+| # | Time | Line (spoken) | On screen | Hit on word | SFX |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0.1-2.6 | 2036 కల్లా డబ్బుకు విలువే ఉండదు | Huge orange **2036** behind Musk cut-out (MB); four $100 bills in the corners blow away and go grey | "MONEY WON'T MATTER" yellow bar on "విలువే" | impact |
+| 2 | 2.9-9.0 | పని చెయ్యాలా వద్దా... యూనివర్సల్ ఎపిక్ ఇన్కమ్... ఐదు నుంచి పదేళ్లలోనే | Whip to cash-stack photo (DB1); **WORK?** + red **OPTIONAL** stamp; **UNIVERSAL EPIC INCOME** bar; ruler 2026-2031-2036 with **5-10 YEARS** | stamp on "ఇష్టం", ruler on "ఐదు" | stamp |
+| 3 | 9.2-15.6 | ఇది ఎవరో యూట్యూబర్ కాదు... ఎలాన్ మస్క్ స్టేట్‌మెంట్ | Typeset interview card labelled RECREATION with the Fortune words highlighted; **RICHEST ON EARTH** behind Musk cut-out (MA); label "ELON MUSK · DEC 2026" | highlight on "నెలలోనే", Musk rises on "ఎలాన్" | none |
+| 4 | 15.8-24.0 | రాకెట్లను ల్యాండ్... ఎలక్ట్రిక్ కార్లు... పిచ్చోడు... తప్పు అని నిరూపించాడు | Falcon Heavy boosters landing print, Tesla Model 3 print; two red **CRAZY** stamps; **PROVED THEM WRONG** | stamps on "పిచ్చోడు" | none |
+| 5 | 24.2-33.1 | గత ఏడాది నవంబర్‌లో... ట్రిలియన్ డాలర్ల పే ప్యాకేజ్... పది లక్షల ఆప్టిమస్ | Gigafactory Texas print; counter rolls to **$1,000,000,000,000** ("TESLA PAY PACKAGE · NOV 2025"); **1,000,000 ROBOTS** behind Optimus cut-out, army of small robots pops in | counter on "ట్రిలియన్", army on "లక్షల" | ticks |
+| 6 | 33.4-38.1 | ఉద్యోగాన్ని రీప్లేస్ చేసే రోబోట్లు చేసే మనిషే... ఫ్రీగా డబ్బులు | Musk cut-out (MC) - red string - Optimus - red string - $100 note; **SAME MAN** red bar | string draws on "రోబోట్లను", bar on "మనిషే" | impact |
+| 7 | 38.3-44.4 | అతిపెద్ద మార్పు... లేదా అతిపెద్ద సేల్స్ పిచ్ | **BIGGEST CHANGE / IN HISTORY / OR / BIGGEST SALES PITCH**, Musk cut-out left, mirrored Optimus right | each phrase on its word | none |
+| 8 | 44.7-52.6 | ఒక్క ఐడియా కాదు, ఐదు లింకుల గొలుసు... ఏ లింక్ తెగినా కూలిపోతుంది | **NOT ONE IDEA** behind Musk (MA); whip to the code-drawn chain, links light 1-5; **5 LINKS · 1 CHAIN**; link 4 flashes red and cracks, chain sags; **ONE BREAKS = IT ALL FALLS** | crack + camera shake on "తెగినా" | impact |
+| 9 | 52.8-61.4 | రియల్ డేటాతో టెస్ట్ చేద్దాం... మీరు అనుకుంటున్న లింక్ కాదు | Chain relights; **TESTED WITH REAL DATA**; Optimus left, Musk right; **WHICH LINK BREAKS?**; pull back to title **MUSK'S FREE MONEY** | title types on after the last word | boom |
+
+QA (20 Dec): contact sheet every 2 s + first 3 s checked. Fixed in v2: an empty frame during the whip into shot 7
+(text now lands as the camera arrives, cut-outs pulled into frame), "5 LINKS" heading cropped at the top (camera pulled
+back), "NOT ONE IDEA" leaking into the final frame (now exits), and the ending had no photo (Musk + Optimus added).
+`final_gate.py --preview`: 0 errors, 0 black frames.
+
+## Chapters still to build (same board, new clusters to the right)
+
+| Ch | Link | Visual plan (photos + motion) |
+| --- | --- | --- |
+| 1 | The promise timeline | Dated Musk quotes as torn clippings on a timeline string, cut-out Musk at each date |
+| 2 | Robots do the work | Optimus cut-outs, factory photos, counter of robots vs workers, the chain link 1 lights |
+| 3 | Everything gets cheap | Price receipts (Vox receipt) for food, energy, housing; Our World in Data price chart drawn on |
+| 4 | Checks without inflation | Kenya GiveDirectly / Finland / US guaranteed income study prints; inflation chart |
+| 5 | Who owns the robots | Ownership pie of Tesla, AI labs; red string from robots to a few owners |
+| 6 | Life without work | Keynes 1930 essay clipping (real), Finland study, people photos (no fake people) |
+| 7 | The man behind the promise | Unfulfilled Tesla promises factbox as stamped cards, Musk cut-outs |
+| End | Verdict scoreboard | The chain again, each link green/amber/red, the weak link breaks |
+
+Credits: `videos/musk_uhi/intro/credits.md`. Never upload to YouTube; Ramakanth uploads.

@@ -1,0 +1,36 @@
+{
+ "duration": 61.398,
+ "cues": [
+  {
+   "type": "impact",
+   "t": 1.939,
+   "gain": 0.55
+  },
+  {
+   "type": "stamp",
+   "t": 21.226,
+   "gain": 0.7
+  },
+  {
+   "type": "ticks",
+   "t": 26.757,
+   "gain": 0.45
+  },
+  {
+   "type": "impact",
+   "t": 35.758,
+   "gain": 0.5
+  },
+  {
+   "type": "impact",
+   "t": 50.681,
+   "gain": 0.85
+  },
+  {
+   "type": "boom",
+   "t": 59.548,
+   "gain": 0.8
+  }
+ ],
+ "room_tone": []
+}

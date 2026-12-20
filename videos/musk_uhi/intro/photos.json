@@ -1,0 +1,40 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "FC",
+   "file": "FC.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "FD",
+   "file": "FD.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "DA",
+   "file": "DA.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "DB1",
+   "file": "DB1.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "MB",
+   "file": "MB.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "TM2",
+   "file": "TM2.jpg",
+   "kind": "photo"
+  },
+  {
+   "id": "GF1",
+   "file": "GF1.jpg",
+   "kind": "photo"
+  }
+ ]
+}
