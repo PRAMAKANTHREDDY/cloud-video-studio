@@ -1,14 +1,15 @@
 # Editing guide: Musk's Universal High Income (15 min, Telugu, 16:9)
 
-Status: **intro built** (61.4 s preview, gate passed). Chapters 1-7 and the full BGM come next.
+Status: **intro v3 built** (62.5 s preview, dark cinematic look, gate passed). Chapters 1-7 and the full BGM come next.
 Script: `/mnt/project-files/musk_uhi/script_v1.md` (structure doc: "Musk's universal high income: 15-min Telugu video structure").
 Intro text is Ramakanth's own rewrite (standard Telugu, long sentences), with his three fixes:
 "గత ఏడాది నవంబర్‌లో", "చాలాసార్లు", "ఈ నెలలోనే" kept.
 
 ## Look and rules
 
-- **Style:** Netflix-documentary / Johnny Harris board, NOT the Shorts templates. One camera glides over one paper board
-  (`cinematic-film` skill, `look="paper"`, natural colour grade). Every line has one hero; hits land on the spoken word.
+- **Style (v3, chosen by Ramakanth 20 Dec: "A: Dark cinematic"):** Netflix-documentary board, NOT the Shorts templates.
+  One camera glides over one charcoal board (`cinematic-film` skill, charcoal look with warm grade, glow 0.26, curve 0.34;
+  `LOOK=dark` env in `scene.py`), warm/blue `Glow` key lights behind each cluster, glowing orange numbers. Every line has one hero; hits land on the spoken word.
 - **No static 15 s photo with slow zoom.** Camera key every 1-3 s, whip between lines, items keep arriving.
 - **Every frame has a real photo or cut-out** (rembg, white sticker outline, shadow, parallax) with big English text
   behind the subject. No Telugu script on screen.
@@ -30,6 +31,19 @@ Intro text is Ramakanth's own rewrite (standard Telugu, long sentences), with hi
 
 Custom items in `videos/musk_uhi/intro/scene.py` (reuse in later chapters): `Cutout` (parallax sticker with rise-in),
 `Bill` ($100 note that blows away), `Army` (rows of Optimus pop in), `Chain` (5 steel links, one cracks red, chain sags).
+
+## v3 rules learned from Ramakanth's review of v2 (20 Dec)
+
+- "Images are not totally visible when moved": every camera hold uses `fit(cx, cy, w, h)` so the whole photo or
+  cut-out is inside the frame; no hold may cut a photo at the edge. Clusters are far apart so nothing spills in.
+- "Low intensity": photos and cut-outs fill most of the frame; text uses `Slam` (snaps in from 135 % in 0.12 s,
+  glow on dark); key words get a `Flash` light burst; no slow 0.5 s fade-ins.
+- Words behind people must stay readable: the subject covers only the lower third of the word (RICHEST above
+  Musk's head, ROBOTS beside the robot).
+- Labels and small type at least ~3.5 % of frame height.
+- Every retake is pronunciation-checked with `asr-check.yml` (Gemini transcription, `--word`). Line 8 v1 said
+  "anukintunna"; retake r0 verified "అనుకుంటున్న" and is used (atempo 1.08 to keep the pace).
+- No dark dip at the first whip: the gate fails a frame darker than ~40 % of the median in 0-3 s; glows bridge it.
 
 ## Intro, shot by shot (61.4 s)
 

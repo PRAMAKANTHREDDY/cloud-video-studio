@@ -1,10 +1,15 @@
 {
- "duration": 61.398,
+ "duration": 62.458,
  "cues": [
   {
    "type": "impact",
    "t": 1.939,
    "gain": 0.55
+  },
+  {
+   "type": "stamp",
+   "t": 4.189,
+   "gain": 0.6
   },
   {
    "type": "stamp",
@@ -28,7 +33,7 @@
   },
   {
    "type": "boom",
-   "t": 59.548,
+   "t": 60.608,
    "gain": 0.8
   }
  ],

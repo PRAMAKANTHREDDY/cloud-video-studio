@@ -1,7 +1,7 @@
 {
  "name": "musk_uhi_intro",
  "format": "long",
- "video": "out/intro_preview_v2.mp4",
+ "video": "out/intro_preview_v3.mp4",
  "voice": {
   "final": "audio/voice_final.wav",
   "speed": 1.15,
@@ -15,6 +15,10 @@
    {
     "t": 1.939,
     "name": "impact"
+   },
+   {
+    "t": 4.189,
+    "name": "stamp"
    },
    {
     "t": 21.226,
@@ -33,7 +37,7 @@
     "name": "impact"
    },
    {
-    "t": 59.548,
+    "t": 60.608,
     "name": "boom"
    }
   ]
@@ -119,7 +123,7 @@
    "id": "s09",
    "line": "ఈరోజు ఆ ఐదు లింకులను రియల్ డేటాతో ఒక్కొక్కటిగా టెస్ట్ చేద్దాం. చివర్లో ఏ లింక్ తెగుతుందో మీకే అర్థమవుతుంది. కానీ అది మీరు ఇప్పుడు అనుకుంటున్న లింక్ అస్సలు కాదు.",
    "style": "cinematic_board",
-   "durationSec": 6.6,
+   "durationSec": 7.66,
    "pinned": true
   }
  ]
