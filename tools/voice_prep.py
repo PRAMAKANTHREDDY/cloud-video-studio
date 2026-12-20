@@ -271,7 +271,15 @@ def main():
     if max(louds) - min(louds) > 1.5: fails.append(f"loudness spread {max(louds) - min(louds):.1f} dB")
     warn += [f"pitch spread {min(ps):.0f}-{max(ps):.0f} Hz (listen for a voice change)"] if ps and (max(ps) - min(ps)) / np.median(ps) > 0.6 else []
     print("WARN:", *warn, sep="\n  ") if warn else None
-    json.dump({"lines": qa, "cuts": cut_log, "fails": fails, "warnings": warn}, open(os.path.join(outd, "qa_voice.json"), "w"), indent=1)
+    # provenance (Musk UHI intro, 20 Dec 2026): a separately generated retake was spliced into a one-take voice
+    # and the voice changed at 0:53. Every line records the hash of its file and of the take it was cut from, and
+    # scripts/final_gate.py refuses lines that are not all from ONE take listed here.
+    import hashlib
+    sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+    for q in qa: q["sha256"] = sha(os.path.join(outd, f"seg_{q['i']:02d}.wav"))
+    take_info = [{"file": os.path.basename(w), "sha256": sha(w), "first": fi, "n": n_} for w, fi, n_ in takes]
+    json.dump({"lines": qa, "takes": take_info, "cuts": cut_log, "fails": fails, "warnings": warn},
+              open(os.path.join(outd, "qa_voice.json"), "w"), indent=1)
     for q in qa: print(q)
     print("FAILS:" if fails else "voice QA passed", *fails, sep="\n  ")
     sys.exit(1 if fails else 0)

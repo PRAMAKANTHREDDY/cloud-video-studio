@@ -345,6 +345,44 @@ class Publish(unittest.TestCase):
             self.assertEqual(e, [])
 
 
+# ---------------------------------------------------------------- voice provenance (Musk UHI, 20 Dec 2026)
+def write_provenance(d: Path, v, n=3, mismatches=()):
+    """Lines cut from one take, as voice_prep writes them, plus a clean (or not) asr_check report."""
+    import hashlib
+    (d / "lines").mkdir(exist_ok=True)
+    write_wav(d / "take.wav", v)
+    take_sha = hashlib.sha256((d / "take.wav").read_bytes()).hexdigest()
+    qa = []
+    for i, part in enumerate(np.array_split(v, n)):
+        write_wav(d / "lines" / f"seg{i:02d}.wav", part)
+        qa.append({"i": i, "sha256": hashlib.sha256((d / "lines" / f"seg{i:02d}.wav").read_bytes()).hexdigest()})
+    (d / "lines" / "qa_voice.json").write_text(json.dumps({"lines": qa, "takes": [{"file": "take.wav", "sha256": take_sha}]}))
+    (d / "asr_report.json").write_text(json.dumps({"takes": [{"sha256": take_sha, "mismatches": list(mismatches)}]}))
+
+
+class Provenance(Tmp):
+    def test_one_clean_take_passes(self):
+        write_provenance(self.d, speech_like(n_lines=3))
+        F = audio.provenance_findings(self.d / "lines", self.d / "lines" / "qa_voice.json", self.d / "asr_report.json")
+        self.assertEqual(errors(F, "voice"), [])
+
+    def test_spliced_retake_fails(self):  # "after 0:53 voice is different from the previous"
+        write_provenance(self.d, speech_like(n_lines=3))
+        write_wav(self.d / "lines" / "seg02.wav", speech_like(n_lines=1, seed=7))  # a line from another TTS call
+        F = audio.provenance_findings(self.d / "lines", self.d / "lines" / "qa_voice.json", self.d / "asr_report.json")
+        self.assertTrue(errors(F, "voice_provenance"))
+
+    def test_misread_word_fails_and_missing_report_fails(self):  # anukintunna for అనుకుంటున్న
+        write_provenance(self.d, speech_like(n_lines=3), mismatches=[{"expected": "అనుకుంటున్న", "heard": "అనుకింటున్న"}])
+        F = audio.provenance_findings(self.d / "lines", self.d / "lines" / "qa_voice.json", self.d / "asr_report.json")
+        self.assertTrue(errors(F, "voice_words"))
+        F = audio.provenance_findings(self.d / "lines", self.d / "lines" / "qa_voice.json", None)
+        self.assertTrue(errors(F, "voice_words"))
+
+    def test_missing_provenance_fails(self):
+        self.assertTrue(errors(audio.provenance_findings(None, None, None), "voice_provenance"))
+
+
 # ---------------------------------------------------------------- end to end
 class EndToEnd(Tmp):
     def build(self):
@@ -360,8 +398,10 @@ class EndToEnd(Tmp):
         car().save(d / "jeep_full.png")
         tight(car()).save(d / "jeep.png")
         shutil.copy(ROOT / "assets/maps/india_official.json", d / "india.json")
+        write_provenance(d, v)
         m = {"name": "t", "format": "short", "video": "final.mp4",
-             "voice": {"final": "voice.wav", "speed": 1.15, "takes": 1},
+             "voice": {"final": "voice.wav", "speed": 1.15, "takes": 1,
+                       "lines_dir": "lines", "qa": "lines/qa_voice.json", "asr": "asr_report.json"},
              "music": {"stem": "music.wav"}, "sfx": {"cues": [{"t": 0.0, "name": "hit"}]},
              "script": {"file": "script.txt", "facts": "facts.txt", "payoff_keywords": ["AI"]},
              "publish": {"file": "td.txt", "keywords": ["AI Singularity", "Elon Musk", "Sam Altman"]},

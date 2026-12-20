@@ -1,42 +1,81 @@
 #!/usr/bin/env python3
-"""Ask Gemini what a voice take actually says (pronunciation check before a line goes into a film).
+"""Ask Gemini what a voice take actually says, word by word, and compare it to the script.
 
-Why: Charon read అనుకుంటున్న as "anukintunna" in the Musk UHI intro (Ramakanth, 20 Dec 2026). We cannot
-listen in the container, so every retake is transcribed here, letter by letter, and compared to the
-expected text.
+Why: Charon read అనుకుంటున్న as "anukintunna" in the Musk UHI intro (Ramakanth, 20 Dec 2026: "why this error
+resurface again and again"). We cannot listen in the container, so every take is transcribed here and
+compared with the text it should say. A take with a wrong word is not used; scripts/final_gate.py refuses a
+voice without a clean report for the exact take it was cut from.
 
-    python3 tools/asr_check.py qa_audio/a.mp3,qa_audio/b.mp3 --expect "..." --word అనుకుంటున్న
-Env: GEMINI_API_KEY. Writes the report to $GITHUB_STEP_SUMMARY when set.
+    python3 tools/asr_check.py take1.mp3,take2.mp3 --expect-file lines.json [--out qa_audio/report.json]
+A take sent as mp3 carries `take1.mp3.sha256` (sha256 of the .wav it came from) so the gate can match it.
+Env: GEMINI_API_KEY. Report: {"takes": [{"file", "sha256", "transcript", "mismatches": [...]}]}.
+Exit 1 when no take is clean. Also writes the report to $GITHUB_STEP_SUMMARY.
 """
 import argparse
+import difflib
+import hashlib
+import json
 import os
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from media_guard import gemini_client, gemini_generate  # noqa: E402
 
-ap = argparse.ArgumentParser()
-ap.add_argument("files")
-ap.add_argument("--expect", default="")
-ap.add_argument("--word", default="")
-a = ap.parse_args()
+PUNCT = re.compile(r"[\s\.,!?\u2026\u2014\-–:;\"'“”‘’()]+")
 
-from google.genai import types  # noqa: E402
 
-client = gemini_client()
-out = []
-for f in [x.strip() for x in a.files.split(",") if x.strip()]:
-    data = Path(f).read_bytes()
-    mime = "audio/mpeg" if f.endswith(".mp3") else "audio/wav"
-    prompt = ("Transcribe this Telugu speech EXACTLY as pronounced, in Telugu script, syllable by syllable. "
-              "Do not correct mispronunciations: if the speaker says a wrong vowel, write the wrong vowel.\n")
-    if a.word:
-        prompt += (f"Then on a new line write WORD: followed by exactly how the speaker pronounced the word that should be "
-                   f"'{a.word}' (Telugu script and a Latin transliteration), and VERDICT: OK if it was pronounced as "
-                   f"'{a.word}', else WRONG.")
-    r = gemini_generate(client, "pro", contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt])
-    out.append(f"### {f}\n\n{(r.text or '').strip()}\n")
-    print(out[-1], flush=True)
-if os.environ.get("GITHUB_STEP_SUMMARY"):
-    Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(out), encoding="utf-8")
+def words(t: str) -> list[str]:
+    return [w for w in PUNCT.split(t) if w]
+
+
+def diff(expect: str, got: str) -> list[dict]:
+    a, b = words(expect), words(got)
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+        if op != "equal":
+            out.append({"op": op, "expected": " ".join(a[i1:i2]), "heard": " ".join(b[j1:j2])})
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("files")
+    ap.add_argument("--expect", default="")
+    ap.add_argument("--expect-file", default="", help="JSON with segments[0] = the full take text, or a .txt")
+    ap.add_argument("--word", default="")
+    ap.add_argument("--out", default="asr_report.json")
+    a = ap.parse_args()
+    expect = a.expect
+    if a.expect_file:
+        p = Path(a.expect_file)
+        expect = json.loads(p.read_text(encoding="utf-8"))["segments"][0] if p.suffix == ".json" else p.read_text(encoding="utf-8")
+    from google.genai import types
+    from media_guard import gemini_client, gemini_generate
+    client = gemini_client()
+    rep, md = {"expect": expect, "takes": []}, []
+    for f in [x.strip() for x in a.files.split(",") if x.strip()]:
+        data = Path(f).read_bytes()
+        mime = "audio/mpeg" if f.endswith(".mp3") else "audio/wav"
+        prompt = ("Transcribe this Telugu speech EXACTLY as pronounced, in Telugu script. Do not correct mistakes: "
+                  "if a vowel or consonant is said wrong, write it the way it was said. Output only the transcript.")
+        if expect:
+            prompt += ("\nFor reference this is the text the speaker was given (it may have been misread; transcribe what you "
+                       f"HEAR, not this text):\n{expect}")
+        r = gemini_generate(client, "pro", contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt])
+        got = (r.text or "").strip()
+        mm = diff(expect, got) if expect else []
+        side = Path(f + ".sha256")  # sha256 of the original .wav take this mp3 was encoded from (voice_prep hashes the wav)
+        src = side.read_text().split()[0] if side.exists() else None
+        rep["takes"].append({"file": f, "sha256": hashlib.sha256(data).hexdigest(), "source_sha256": src,
+                             "transcript": got, "mismatches": mm})
+        md.append(f"### {f}\n\n{got}\n\nMISMATCHES: {json.dumps(mm, ensure_ascii=False) if mm else 'none'}\n")
+        print(md[-1], flush=True)
+    Path(a.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(md), encoding="utf-8")
+    return 0 if any(not t["mismatches"] for t in rep["takes"]) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

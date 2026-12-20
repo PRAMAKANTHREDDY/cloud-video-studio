@@ -5,8 +5,8 @@ on:
       files:
         description: "Comma-separated audio paths in the repo"
         required: true
-      expect:
-        description: "Expected text"
+      expect_file:
+        description: "Script JSON (segments[0] = full take text) or .txt"
         default: ""
       word:
         description: "One word to check closely"
@@ -22,4 +22,9 @@ jobs:
       - run: pip install --quiet google-genai pillow
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/asr_check.py "${{ inputs.files }}" --expect "${{ inputs.expect }}" --word "${{ inputs.word }}"
+        run: python3 tools/asr_check.py "${{ inputs.files }}" --expect-file "${{ inputs.expect_file }}" --word "${{ inputs.word }}" --out asr_report.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asr-report
+          path: asr_report.json

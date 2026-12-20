@@ -12,7 +12,8 @@ Checks (each one is a mistake that reached Ramakanth more than once, see docs/FI
   india_map     India drawn from the official boundary, nothing drawn over J&K / Ladakh
   cutout        every cut-out complete (no missing head / shoulder / half a car), no holes
   repeat        the same picture in at most one shot (plus a loop-back ending)
-  voice_*       no gaps between lines, 1.15x speed applied, one TTS take, no voice change
+  voice_*       no gaps between lines, 1.15x speed applied, one TTS take, no voice change; every line file hashed
+                to ONE take (voice.lines_dir + voice.qa) and the take word-checked (voice.asr, tools/asr_check.py)
   music         music present, 10-22 dB under the voice while he speaks
   sfx           sound only on key beats, at most one alarm
   script_*      full sentences (no baby talk), no clock-time trivia, payoff in line 1, every number sourced
@@ -96,6 +97,7 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
     else:
         F += audio.voice_findings(P(v["final"]), v.get("speed"), P(v.get("raw")), v.get("allowed_pauses", []),
                                   takes=v.get("takes"), long_form=long_form)
+        F += audio.provenance_findings(P(v.get("lines_dir")), P(v.get("qa")), P(v.get("asr")), v.get("asr_allow"))
 
     mu = m.get("music") or {}
     F += audio.music_findings(P(v.get("final")) if v.get("final") else None, P(mu.get("stem")), mu.get("none_reason", ""))
