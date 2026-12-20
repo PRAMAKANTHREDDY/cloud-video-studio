@@ -100,3 +100,33 @@ back), "NOT ONE IDEA" leaking into the final frame (now exits), and the ending h
 | End | Verdict scoreboard | The chain again, each link green/amber/red, the weak link breaks |
 
 Credits: `videos/musk_uhi/intro/credits.md`. Never upload to YouTube; Ramakanth uploads.
+
+---
+
+## Chapter 1: how the promise grew (`videos/musk_uhi/ch1/`, about 1:14)
+
+**Concept: THE RECEIPT.** A thermal receipt printer (drawn in code, `Printer` + `Receipt` in `ch1/scene.py`) prints
+Musk's promise one year at a time. Paper feeds UP out of the slot, so the paper itself is the timeline and reads
+top-down in order. The promise visibly grows on the paper, and the one line that never prints is who pays.
+
+**Look (fix for the intro's "foggy 480p"):** glow 0.03, grain 0.010, vignette 0.38, curve 0.14 (intro was
+0.24 / 0.035 / 0.6 / 0.32). `engine.Res.image` is patched in the scene to keep source resolution (no 2200 px cap).
+Sources are 1900–3800 px originals. Render 2560x1440, CRF 17. No AI plates.
+
+**Voice:** one Charon take (`audio/take_ch1.wav`, take 2 of 3), ASR word check 0 mismatches
+(`qa_audio/musk_uhi_ch1_asr.json`), `voice_prep --speed 1.15`, provenance in `audio/qa_voice.json`.
+
+**Sound:** two hits only: `impact` on EPIC (line 4) and `snip` on the tear (line 7). No whooshes.
+
+| Line | Words (spoken) | Shot |
+| --- | --- | --- |
+| 0 | ముందుగా మస్క్ … పెద్దదవుతూ వచ్చింది | Printer already printing at frame 0; THE PROMISE (ochre) / GREW / EVERY YEAR stack on the right |
+| 1 | 2016 … బేసిక్ ఇన్కమ్ … కనీస డబ్బు | Receipt: `2016 … UBI`, `UNIVERSAL BASIC INCOME`, `= ENOUGH TO SURVIVE`. Right: 2016 big, Musk 2016 cut-out (Y16), BASIC block, = SURVIVE |
+| 2 | 2023 … హై ఇన్కమ్ | BASIC line struck in crimson on "కాదు". AI Safety Summit print (B23), NOT BASIC. / HIGH |
+| 3 | జూలై … 2036 … ధరలు పడిపోవడమే | 2036 crimson, MONEY WON'T MATTER, three price tags swing in, old prices struck, new ones drop |
+| 4 | ఎపిక్ ఇన్కమ్ … పదేళ్లలోనే | EPIC INCOME prints wider than the paper (crimson block), flash + impact + shake; MS cut-out; 5-10 YRS |
+| 5 | ఎనర్జీ అండ్ మాస్ … గుర్తుపెట్టుకోండి | $100 bill eaten left to right into ~2600 particles that settle as ENERGY + MASS; REMEMBER THIS stamp |
+| 6 | బేసిక్, హై, ఎపిక్ … ఖాళీగానే | BASIC/HIGH/EPIC staircase, 3 NAMES IN 10 YEARS, receipt total, `PAID BY: ____` with blinking crimson cursor, WHO PAYS?, camera pushes into the blank |
+| 7 | ఐదు స్టెప్పులుగా | The receipt tears into 5 strips that fly into place as the 5 steel links (`Tear` → `Chain5`); printer drops away; snip |
+| 8–12 | ఒకటి … ఐదు | One link lit ochre per line, others dim to 0.35; picture above: Optimus + Gigafactory / price tags / cheque (illustration) / Optimus + OWNER: ? / park photo; label row builds as a checklist |
+| 13 | మొదటి లింక్ | Pull back to the whole chain, then dive into link 1 (LINK 1) |

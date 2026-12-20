@@ -1,0 +1,149 @@
+{
+ "name": "musk_uhi_ch1",
+ "format": "long",
+ "video": "out/ch1_preview_v1.mp4",
+ "voice": {
+  "final": "audio/narration.m4a",
+  "speed": 1.15,
+  "takes": 1,
+  "raw": "audio/take_ch1.wav",
+  "lines_dir": "audio/lines",
+  "qa": "audio/qa_voice.json",
+  "asr": "audio/asr_report.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "none_reason": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 31.044,
+    "name": "impact"
+   },
+   {
+    "t": 52.456,
+    "name": "snip"
+   }
+  ]
+ },
+ "overrides": {
+  "music": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "యూనివర్సల్ ఎపిక్ ఇన్కమ్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Elon Musk",
+   "Universal High Income",
+   "Optimus"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "line": "ముందుగా మస్క్ అసలు ఏం చెప్పాడో సరిగ్గా చూద్దాం, ఎందుకంటే ఈ ప్రామిస్ ఒక్కసారిగా పుట్టింది కాదు, ఏడాది ఏడాదికి పెద్దదవుతూ వచ్చింది.",
+   "style": "cinematic_board",
+   "durationSec": 6.34,
+   "pinned": true
+  },
+  {
+   "id": "s02",
+   "line": "రెండు వేల పదహారులో ఒక ఇంటర్వ్యూలో, భవిష్యత్తులో యూనివర్సల్ బేసిక్ ఇన్కమ్ వచ్చే అవకాశం బాగానే ఉందని అన్నాడు, అంటే బతకడానికి సరిపోయేంత కనీస డబ్బు.",
+   "style": "cinematic_board",
+   "durationSec": 7.23,
+   "pinned": true
+  },
+  {
+   "id": "s03",
+   "line": "రెండు వేల ఇరవై మూడు వచ్చేసరికి ఆ మాట మారిపోయింది, ఇది బేసిక్ ఇన్కమ్ కాదు, యూనివర్సల్ హై ఇన్కమ్ అని చెప్పడం మొదలుపెట్టాడు.",
+   "style": "cinematic_board",
+   "durationSec": 5.81,
+   "pinned": true
+  },
+  {
+   "id": "s04",
+   "line": "ఈ ఏడాది జూలైలో ఇంకో అడుగు ముందుకేసి, రెండు వేల ముప్పై ఆరు కల్లా డబ్బుకు విలువే ఉండదని, అప్పుడు సమస్య ధరలు పెరగడం కాదు, ధరలు పడిపోవడమే అని అన్నాడు.",
+   "style": "cinematic_board",
+   "durationSec": 7.88,
+   "pinned": true
+  },
+  {
+   "id": "s05",
+   "line": "ఇప్పుడు ఈ నెలలో దానికి కొత్త పేరు పెట్టాడు, యూనివర్సల్ ఎపిక్ ఇన్కమ్, అది కూడా ఐదు నుంచి మహా అయితే పదేళ్లలోనే.",
+   "style": "cinematic_board",
+   "durationSec": 4.89,
+   "pinned": true
+  },
+  {
+   "id": "s06",
+   "line": "అదే ఇంటర్వ్యూలో ఇంకో మాట కూడా అన్నాడు, భవిష్యత్తులో సంపదని డాలర్లలో కాదు, ఎనర్జీ అండ్ మాస్ లో లెక్కపెడతారని, ఈ మాట గుర్తుపెట్టుకోండి, ఈ వీడియోలో ఇది మళ్లీ వస్తుంది.",
+   "style": "cinematic_board",
+   "durationSec": 7.54,
+   "pinned": true
+  },
+  {
+   "id": "s07",
+   "line": "బేసిక్, హై, ఎపిక్, పదేళ్లలో ఈ ప్రామిస్ పేరు మూడుసార్లు పెరిగింది, కానీ ఒక్క విషయం మాత్రం ఎప్పుడూ మారలేదు, ఈ డబ్బులు అసలు ఎవరు కడతారు అనే ప్లాన్ మాత్రం ఇప్పటివరకు ఖాళీగానే ఉంది.",
+   "style": "cinematic_board",
+   "durationSec": 8.84,
+   "pinned": true
+  },
+  {
+   "id": "s08",
+   "line": "మస్క్ లాజిక్‌ని జాగ్రత్తగా విడదీస్తే అది ఐదు స్టెప్పులుగా కనిపిస్తుంది.",
+   "style": "cinematic_board",
+   "durationSec": 3.3,
+   "pinned": true
+  },
+  {
+   "id": "s09",
+   "line": "ఒకటి, రోబోట్లు మరియు ఏఐ మనుషులు చేసే పని మొత్తం చేస్తాయి.",
+   "style": "cinematic_board",
+   "durationSec": 3.02,
+   "pinned": true
+  },
+  {
+   "id": "s10",
+   "line": "రెండు, దాని వల్ల ప్రతి వస్తువు, ప్రతి సర్వీస్ చాలా చీప్ అయిపోతుంది.",
+   "style": "cinematic_board",
+   "durationSec": 3.33,
+   "pinned": true
+  },
+  {
+   "id": "s11",
+   "line": "మూడు, ప్రభుత్వం అందరికీ డబ్బులు పంపిస్తుంది, అయినా ధరలు పెరగవు.",
+   "style": "cinematic_board",
+   "durationSec": 2.91,
+   "pinned": true
+  },
+  {
+   "id": "s12",
+   "line": "నాలుగు, ఆ రోబోట్లన్నింటికీ ఓనర్ ఎవరు అనే ప్రశ్న, దీన్ని మస్క్ ఎప్పుడూ ఎత్తడు.",
+   "style": "cinematic_board",
+   "durationSec": 3.91,
+   "pinned": true
+  },
+  {
+   "id": "s13",
+   "line": "ఐదు, పని లేకపోయినా మనుషులు సంతోషంగానే ఉంటారు.",
+   "style": "cinematic_board",
+   "durationSec": 2.13,
+   "pinned": true
+  },
+  {
+   "id": "s14",
+   "line": "ఇప్పుడు మొదటి లింక్ నుంచి మొదలుపెడదాం.",
+   "style": "cinematic_board",
+   "durationSec": 1.38,
+   "pinned": true
+  }
+ ]
+}

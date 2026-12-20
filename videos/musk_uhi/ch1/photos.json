@@ -1,0 +1,10 @@
+{
+ "grade": "natural",
+ "photos": [
+  {"id": "DA", "file": "DA.jpg", "kind": "photo"},
+  {"id": "GF1", "file": "GF1.jpg", "kind": "photo"},
+  {"id": "B23", "file": "B23.jpg", "kind": "photo"},
+  {"id": "PK", "file": "PK.jpg", "kind": "photo"}
+ ],
+ "recreations": []
+}
