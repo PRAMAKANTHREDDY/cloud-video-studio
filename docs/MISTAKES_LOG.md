@@ -44,3 +44,11 @@ the moment he reports it.
 28. Previews shown without checking every frame. Contact sheet + first frame of every shot + end of every shot, then the gate.
 29. Long silences without progress. Update the checklist at every step.
 30. Voice workflow ids must be a JSON list ("[0,1,2,3]"), not "0,1,2,3".
+
+## Caught in self-review, ch4-ch8 (20-21 Dec, before any preview)
+31. Shot opens on a lone photo for 1-3 s because its big text waits for a word late in the line. Key text enters within 0.3 s of the cut; only secondary lines wait for their word.
+32. Newspaper masthead wider than the page ("THE NATION AND ATHENAEUM", "FRBSF ECONOMIC LETTER", "MOORE'S LAW FOR EVERYTHING"). Keep mastheads to one or two short words.
+33. Cut-out with a grey band at the bottom (sticker `--fade` on a low-res photo). Use `--fade 0` and crop the photo bottom instead.
+34. Text block or chain running off the frame edge (POLITICS: UNSOLVED at 640, five links at lw 1900). Size by the longest label; links lw <= 1650.
+35. Stamp too small to read on the verdict shots. Verdict words use a Slam with a colour bar (>= 480), not a StampX.
+36. Labelled print pushed against the frame edge so its red label is cut ("HELSINKI · FINLAN"). Keep prints >= 300 units inside the frame.

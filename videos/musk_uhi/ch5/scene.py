@@ -47,8 +47,8 @@ def build_film(doc):
     # 1: today: company -> salary -> you
     dark(1)
     A(1, Slam("TODAY", X[1], -2150, 480, T[1] + 0.05, rgb=COOL, z=60))
-    A(1, PrintX("GF1", X[1] - 3300, -900, 2600, rot=-2, t_in=T[1] + 0.1, pin=False, label="COMPANY", sfx=False))
-    A(1, PrintX("TH", X[1] + 3300, -900, 2600, rot=2, t_in=W(1, "జేబులోకి") - 0.4, pin=False, label="WORKERS", sfx=False))
+    A(1, PrintX("GF1", X[1] - 2900, -900, 2400, rot=-2, t_in=T[1] + 0.1, pin=False, label="COMPANY", sfx=False))
+    A(1, PrintX("TH", X[1] + 2900, -900, 2400, rot=2, t_in=W(1, "జేబులోకి") - 0.4, pin=False, label="WORKERS", sfx=False))
     A(1, Flow(X[1], 1000, 6600, T[1] + 0.3))
     # 2: robots: the pipe snaps, money to the owner
     dark(2, (255, 90, 90), 0.16)
@@ -82,7 +82,7 @@ def build_film(doc):
     A(6, Slam("THE FIX?", X[6], -2100, 560, T[6] + 0.05, rgb=OCHRE, z=60))
     A(6, Slam("FROM THE AI BOSSES", X[6], 2300, 520, W(5, "బాసులే") - 0.3, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 7: Altman's 2021 essay
-    page(7, "MOORE'S LAW FOR EVERYTHING", "SAM ALTMAN · MARCH 2021", "Tax companies and land, pay every citizen from an American Equity Fund",
+    page(7, "MOORE'S LAW", "SAM ALTMAN · MARCH 2021", "Tax companies and land, pay every citizen from an American Equity Fund",
          "American Equity Fund", W(6, "ఈక్విటీ") - 0.2, "MOORES.SAMALTMAN.COM", "2021 · OPENAI CEO'S PLAN", key="SA", cw=3200, cy=400,
          body="OpenAI's chief executive proposed an annual tax of 2.5 percent of the market value of large companies, "
               "paid in shares, and 2.5 percent of the value of privately held land. The money would go into an American "
@@ -90,33 +90,33 @@ def build_film(doc):
     A(7, StampX("2.5% + 2.5%", X[7] - 2350, 2200, 400, rot=-4, t_in=W(6, "భూమి") - 0.1, sfx=False, rgb=CRIMSON))
     # 8: $13,500 a year (number behind Altman)
     dark(8, OCHRE, 0.16)
-    A(8, Slam("$13,500", X[8] - 1000, -300, 1600, W(7, "పదమూడు") - 0.15, rgb=OCHRE, z=20, punch=0.3))
+    A(8, Slam("$13,500", X[8] - 1000, -300, 1600, T[8] + 0.2, rgb=OCHRE, z=20, punch=0.3))
     A(8, Cutout(film, "SA", X[8] + 2900, 600, 3200, t_in=T[8] + 0.05, par=0.0, rise=300))
     A(8, Slam("PER US ADULT · PER YEAR", X[8] - 1000, 1200, 460, T[8] + 0.3, rgb=LIGHT, z=60))
     A(8, Slam("ALTMAN'S ESTIMATE", X[8] - 1000, -2100, 400, T[8] + 0.1, rgb=COOL, z=60))
     # 9: Amodei: 3 % token tax
     dark(9)
-    A(9, Slam("3%", X[9] + 1700, -400, 2200, W(8, "మూడు") - 0.15, rgb=OCHRE, z=20, punch=0.3))
+    A(9, Slam("3%", X[9] + 1700, -400, 2200, T[9] + 0.3, rgb=OCHRE, z=20, punch=0.3))
     A(9, Cutout(film, "AM", X[9] - 2700, 600, 3400, t_in=T[9] + 0.05, par=0.0, rise=300))
     A(9, Slam("TOKEN TAX", X[9] + 1700, 1500, 640, W(8, "టోకెన్") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     A(9, Slam("ANTHROPIC CEO", X[9] + 1700, -2150, 420, T[9] + 0.1, rgb=COOL, z=60))
     # 10: Alaska, since 1982
     dark(10, (120, 200, 255), 0.2)
-    A(10, PrintX("AK", X[10] - 1600, -100, 5600, rot=-1.5, t_in=T[10] + 0.05, pin=False, label="ALASKA OIL PIPELINE", sfx=False))
-    A(10, Slam("ALASKA", X[10] + 3300, -700, 760, W(9, "అలాస్కా") - 0.15, rgb=LIGHT, z=60))
-    A(10, Slam("SINCE 1982", X[10] + 3300, 400, 480, W(9, "అలాస్కా") + 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    A(10, PrintX("AK", X[10] - 1900, -100, 5000, rot=-1.5, t_in=T[10] + 0.05, pin=False, label="ALASKA OIL PIPELINE", sfx=False))
+    A(10, Slam("ALASKA", X[10] + 2950, -700, 680, T[10] + 0.3, rgb=LIGHT, z=60))
+    A(10, Slam("SINCE 1982", X[10] + 2950, 400, 440, T[10] + 0.5, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 11: ~$2,000 each, kids too; jobs did not drop
     dark(11, (120, 200, 255), 0.2)
     A(11, PrintX("AK", X[11] + 2400, -200, 4200, rot=2, t_in=T[11] - 0.01, pin=False, label="OIL BELONGS TO THE PEOPLE", sfx=False))
-    A(11, Slam("~$2,000", X[11] - 2300, -700, 1300, W(10, "రెండు") - 0.15, rgb=OCHRE, z=60, punch=0.3))
+    A(11, Slam("~$2,000", X[11] - 2300, -700, 1300, T[11] + 0.2, rgb=OCHRE, z=60, punch=0.3))
     A(11, Slam("EVERY PERSON · EVERY YEAR", X[11] - 2300, 500, 400, W(10, "పిల్లలకు") - 0.1, rgb=LIGHT, z=60))
     A(11, StampX("JOBS: NO DROP", X[11] - 2300, 1700, 420, rot=-4, t_in=W(10, "ఉద్యోగాలు") - 0.1, sfx=False, rgb=GREEN))
     # 12: ownership, not charity
     dark(12)
-    A(12, PrintX("AK", X[12] - 2500, -300, 3700, rot=-2, t_in=T[12] + 0.05, pin=False, label="OWNED BY THE PEOPLE", sfx=False))
-    A(12, PrintX("DA", X[12] + 2500, -300, 3700, rot=2, t_in=W(11, "ఛారిటీ") - 0.2, pin=False, label="A HANDOUT", sfx=False))
-    A(12, Slam("OWNERSHIP", X[12] - 2500, 1700, 620, W(11, "ఓనర్లుగా") - 0.1, rgb=INK, bar=GREEN, bar_h=0.92, z=60))
-    A(12, Slam("NOT CHARITY", X[12] + 2500, 1700, 620, W(11, "ఛారిటీ") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
+    A(12, PrintX("AK", X[12] - 2500, -550, 3500, rot=-2, t_in=T[12] + 0.05, pin=False, label="OWNED BY THE PEOPLE", sfx=False))
+    A(12, PrintX("DA", X[12] + 2500, -550, 3500, rot=2, t_in=W(11, "ఛారిటీ") - 0.2, pin=False, label="A HANDOUT", sfx=False))
+    A(12, Slam("OWNERSHIP", X[12] - 2500, 2000, 620, W(11, "ఓనర్లుగా") - 0.1, rgb=INK, bar=GREEN, bar_h=0.92, z=60))
+    A(12, Slam("NOT CHARITY", X[12] + 2500, 2000, 620, W(11, "ఛారిటీ") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
     A(12, Slam("THE SECRET", X[12], -2150, 480, T[12] + 0.05, rgb=OCHRE, z=60))
     # 13: Khosla: only if the politics permits
     page(13, "FORTUNE", "JULY 27, 2026", "Musk says money won't matter by 2036. Vinod Khosla: only if the politics permits",
@@ -127,15 +127,15 @@ def build_film(doc):
     # 14: federal = USA
     dark(14)
     A(14, PrintX("FED", X[14] - 2300, -300, 4600, rot=-2, t_in=T[14] + 0.05, pin=False, label="WASHINGTON", sfx=False))
-    A(14, Slam("\"FEDERAL\"", X[14] + 2700, -700, 640, W(13, "ఫెడరల్") - 0.1, rgb=LIGHT, z=60))
+    A(14, Slam("\"FEDERAL\"", X[14] + 2700, -700, 640, T[14] + 0.3, rgb=LIGHT, z=60))
     A(14, Slam("= USA", X[14] + 2700, 400, 900, W(13, "అమెరికా") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     A(14, Slam("NOW, US", X[14], -2150, 460, T[14] + 0.05, rgb=COOL, z=60))
     # 15: India IT: 56 lakh+ jobs, 7 %+ of GDP
     dark(15, (255, 190, 90), 0.18)
     A(15, PrintX("TH", X[15] - 2300, -200, 4600, rot=-2, t_in=T[15] + 0.05, pin=False, label="TCS · HYDERABAD", sfx=False))
-    A(15, Slam("56 LAKH+", X[15] + 2700, -800, 900, W(14, "యాభై") - 0.15, rgb=OCHRE, z=60, punch=0.3))
-    A(15, Slam("INDIAN IT JOBS", X[15] + 2700, 200, 460, W(14, "యాభై") + 0.2, rgb=LIGHT, z=60))
-    A(15, Slam("7%+ OF GDP", X[15] + 2700, 1200, 560, W(14, "ఏడు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    A(15, Slam("56 LAKH+", X[15] + 2550, -800, 900, T[15] + 0.3, rgb=OCHRE, z=60, punch=0.3))
+    A(15, Slam("INDIAN IT JOBS", X[15] + 2550, 200, 460, T[15] + 0.5, rgb=LIGHT, z=60))
+    A(15, Slam("7%+ OF GDP", X[15] + 2550, 1200, 560, W(14, "ఏడు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 16: jobs lost: ours; profits: theirs; who pays the Indian worker?
     dark(16, (255, 90, 90), 0.16)
     A(16, PrintX("TH", X[16] - 2500, -500, 3600, rot=-2, t_in=T[16] + 0.05, pin=False, label="JOBS LOST: OURS", sfx=False))
@@ -145,7 +145,7 @@ def build_film(doc):
     A(17, Glow(X[17], 0, 7600, CRIMSON, 0.2))
     A(17, LinkColor(X[17], 200, 4200, T[17], CRIMSON, W(16, "రెడ్") - 0.1))
     A(17, Slam("LINK 4 VERDICT: RED", X[17], -1850, 600, T[17] + 0.1, rgb=LIGHT, z=60))
-    A(17, StampX("NO COUNTRY HAS AN ANSWER", X[17], 2100, 380, rot=-3, t_in=W(16, "దేశం") - 0.1, sfx=False, rgb=CRIMSON))
+    A(17, Slam("NO COUNTRY HAS AN ANSWER", X[17], 2150, 480, W(16, "దేశం") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
     film.cue("boom", W(16, "రెడ్") - 0.1, 0.7)
     # 18: suppose it's solved
     dark(18)

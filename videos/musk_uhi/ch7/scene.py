@@ -32,7 +32,6 @@ def build_film(doc):
     A(0, Slam("THE MAN", X[0] - 1700, -900, 1100, -0.2, rgb=OCHRE, z=20, punch=0.0))
     A(0, Slam("BEHIND THE PROMISE", X[0] - 1700, 400, 600, -0.2, rgb=LIGHT, z=20, punch=0.0))
     A(0, Cutout(film, "MH", X[0] + 2600, 600, 3600, t_in=-0.6, par=0.0, rise=300))
-    A(0, Slam("PROMISES OFTEN LATE", X[0] - 1700, 1800, 440, W(0, "లేట్") - 0.2, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
     # 1: late vs delivered
     dark(1)
     A(1, PrintX("FC", X[1] - 2400, -300, 4000, rot=-2, t_in=T[1] + 0.05, pin=False, label="ROCKETS THAT LAND", sfx=False))
@@ -43,7 +42,7 @@ def build_film(doc):
     # 2: Tesla profitable since 2019, S&P 500
     dark(2, (90, 220, 150), 0.16)
     A(2, PrintX("TF", X[2] - 2200, -200, 4600, rot=-2, t_in=T[2] + 0.05, pin=False, label="TESLA FACTORY, FREMONT", sfx=False))
-    A(2, Slam("PROFITABLE", X[2] + 2700, -900, 720, W(1, "లాభాల్లోనే") - 0.2, rgb=GREEN, z=60))
+    A(2, Slam("PROFITABLE", X[2] + 2700, -900, 720, T[2] + 0.25, rgb=GREEN, z=60))
     A(2, Slam("SINCE 2019", X[2] + 2700, 150, 720, W(1, "పందొమ్మిది") - 0.2, rgb=LIGHT, z=60))
     A(2, Slam("S&P 500 · 2020", X[2] + 2700, 1250, 520, W(1, "ఎస్") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 3: his own line, behind him
@@ -54,11 +53,11 @@ def build_film(doc):
     A(3, Slam("MUSK · DEC 2026 (FORTUNE)", X[3] - 1200, 1600, 360, T[3] + 0.3, rgb=COOL, z=60))
     # 4: remember the $1 trillion?
     dark(4, OCHRE, 0.18)
-    A(4, Slam("$1 TRILLION", X[4] - 1100, -300, 1300, W(3, "ట్రిలియన్") - 0.15, rgb=OCHRE, z=20, punch=0.3))
+    A(4, Slam("$1 TRILLION", X[4] - 1100, -300, 1300, T[4] + 0.2, rgb=OCHRE, z=20, punch=0.3))
     A(4, Cutout(film, "MC", X[4] + 2900, 600, 3000, t_in=T[4] + 0.05, par=0.0, rise=300))
     A(4, Slam("REMEMBER?", X[4] - 1100, -1900, 520, T[4] + 0.1, rgb=COOL, z=60))
     A(4, Slam("PAY PACKAGE", X[4] - 1100, 1100, 560, W(3, "ప్యాకేజ్") - 0.1, rgb=LIGHT, z=60))
-    film.cue("impact", W(3, "ట్రిలియన్") - 0.15, 0.45)
+    film.cue("impact", T[4] + 0.2, 0.45)
     # 5: shareholders approved; tied to robots and self-driving
     page(5, "YAHOO FINANCE", "NOVEMBER 6, 2025", "Tesla shareholders approve Musk's $1 trillion pay package",
          "$1 trillion pay package", T[5] + 0.8, "YAHOO FINANCE", "NOV 2025 · 75%+ SAID YES", key="MS", cw=3300, cy=420,
@@ -71,12 +70,12 @@ def build_film(doc):
     dark(6)
     A(6, Cutout(film, "OP4", X[6] - 3000, 550, 1800, t_in=T[6] + 0.05, par=0.0, rise=300))
     A(6, Slam("WORLD BELIEVES", X[6] + 1300, -1500, 520, T[6] + 0.1, rgb=COOL, z=60))
-    A(6, Slam("ROBOT VALUE UP", X[6] + 1300, -300, 720, W(5, "విలువ") - 0.15, rgb=GREEN, z=60))
+    A(6, Slam("ROBOT VALUE UP", X[6] + 1300, -300, 720, T[6] + 0.7, rgb=GREEN, z=60))
     A(6, Slam("GOOD FOR MUSK TOO", X[6] + 1300, 1000, 600, W(5, "మస్క్‌కి") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 7: always ask: who benefits?
     dark(7)
-    A(7, Slam("WHO", X[7] - 1300, -700, 1500, W(6, "లాభం") - 0.6, rgb=CRIMSON, z=20))
-    A(7, Slam("BENEFITS?", X[7] - 1300, 700, 1100, W(6, "లాభం") - 0.3, rgb=CRIMSON, z=20))
+    A(7, Slam("WHO", X[7] - 1300, -700, 1500, T[7] + 0.3, rgb=CRIMSON, z=20))
+    A(7, Slam("BENEFITS?", X[7] - 1300, 700, 1100, T[7] + 0.55, rgb=CRIMSON, z=20))
     A(7, Cutout(film, "MS", X[7] + 2700, 550, 3500, t_in=T[7] + 0.05, par=0.0, rise=300))
     A(7, Slam("NOT A LIE. BUT ALWAYS ASK:", X[7] - 1300, -2150, 440, T[7] + 0.1, rgb=LIGHT, z=60))
     # 8: the scorecard

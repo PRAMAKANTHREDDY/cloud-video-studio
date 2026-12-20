@@ -32,15 +32,15 @@ def build_film(doc):
     dark(0, (80, 140, 255), 0.36)
     A(0, Glow(X[0], 150, 9000, (110, 165, 255), 0.5))
     g, am, rd = W(0, "గ్రీన్"), W(0, "అంబర్"), W(0, "రెడ్")
-    A(0, ChainRow(X[0], -300, 1900, -1.0, cols, [am, g, am + 0.2, rd, rd + 0.2], LBL))
-    A(0, Slam("THE VERDICT", X[0], -2150, 640, -0.2, rgb=OCHRE, z=60, punch=0.0))
+    A(0, ChainRow(X[0], -300, 1650, -1.0, cols, [am, g, am + 0.2, am + 0.45, am + 0.65], LBL))
+    A(0, Slam("THE VERDICT", X[0], -2000, 560, -0.2, rgb=OCHRE, z=60, punch=0.0))
     A(0, Slam("1 GREEN · 3 AMBER · 2 RED", X[0], 2150, 520, g - 0.1, rgb=LIGHT, z=60))
     film.cue("stamp", rd - 0.05, 0.5)
     # 1: strong links: engineering
     dark(1, (90, 220, 150), 0.16)
     A(1, PrintX("GF1", X[1] - 2300, -300, 4400, rot=-2, t_in=T[1] + 0.05, pin=False, label="LINKS 1 + 2", sfx=False))
     A(1, Cutout(film, "OB", X[1] - 300, 650, 1300, t_in=T[1] + 0.1, par=0.0, rise=300))
-    A(1, Slam("ENGINEERING", X[1] + 2700, -700, 700, W(1, "ఇంజనీరింగ్") - 0.15, rgb=LIGHT, z=60))
+    A(1, Slam("ENGINEERING", X[1] + 2700, -700, 700, T[1] + 0.3, rgb=LIGHT, z=60))
     A(1, Slam("STRONG", X[1] + 2700, 450, 800, W(1, "జవాబులు") - 0.4, rgb=INK, bar=GREEN, bar_h=0.92, z=60))
     A(1, Slam("MUSK HAS ANSWERS", X[1] + 2700, 1500, 420, W(1, "మస్క్") - 0.1, rgb=COOL, z=60))
     # 2: weak links: power and human nature
@@ -60,9 +60,9 @@ def build_film(doc):
     # 4: possible as tech, unsolved as politics
     dark(4)
     A(4, Cutout(film, "MS", X[4] - 2700, 550, 3500, t_in=T[4] + 0.05, par=0.0, rise=300))
-    A(4, Slam("UNIVERSAL HIGH INCOME", X[4] + 1800, -1500, 480, T[4] + 0.1, rgb=COOL, z=60))
-    A(4, Slam("TECH: POSSIBLE", X[4] + 1800, -300, 640, W(4, "పాజిబుల్") - 0.2, rgb=INK, bar=GREEN, bar_h=0.92, z=60))
-    A(4, Slam("POLITICS: UNSOLVED", X[4] + 1800, 900, 640, W(4, "సాల్వ్") - 0.2, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
+    A(4, Slam("UNIVERSAL HIGH INCOME", X[4] + 1500, -1500, 480, T[4] + 0.1, rgb=COOL, z=60))
+    A(4, Slam("TECH: POSSIBLE", X[4] + 1500, -300, 520, T[4] + 0.4, rgb=INK, bar=GREEN, bar_h=0.92, z=60))
+    A(4, Slam("POLITICS: UNSOLVED", X[4] + 1500, 900, 520, W(4, "పాలిటిక్స్") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
     # 5: Keynes 1930
     dark(5, OCHRE, 0.16)
     A(5, Slam("1930", X[5] + 1700, -800, 1700, T[5] + 0.05, rgb=OCHRE, z=20, punch=0.2))
@@ -74,7 +74,7 @@ def build_film(doc):
     A(6, Slam("2026", X[6] - 1700, -800, 1700, T[6] + 0.05, rgb=OCHRE, z=20, punch=0.2))
     A(6, Cutout(film, "MA", X[6] + 2700, 600, 3200, t_in=T[6] + 0.05, par=0.0, rise=300))
     A(6, Slam("SAME TWO PROMISES", X[6] - 1700, 800, 520, T[6] + 0.3, rgb=LIGHT, z=60))
-    A(6, Slam("WHO OWNS THE MACHINES?", X[6] - 1700, 1800, 560, W(6, "ఓనర్") - 0.2, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    A(6, Slam("WHO OWNS THE MACHINES?", X[6] - 1700, 1800, 560, W(6, "ప్రశ్న") - 0.2, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 7: final frame: chain with link 4 glowing; who should own them?
     dark(7, (90, 150, 255), 0.3)
     A(7, ChainRow(X[7], -700, 1300, T[7] - 5, cols, [T[7] - 5] * 5, LBL, hot=3, t_hot=T[7]))

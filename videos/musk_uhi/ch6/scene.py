@@ -38,7 +38,7 @@ def build_film(doc):
     A(0, Slam("LINK 5", X[0], -1750, 800, -0.2, rgb=OCHRE, z=60, punch=0.0))
     A(0, Slam("LIFE WITHOUT WORK?", X[0], 2350, 600, -0.2, rgb=LIGHT, z=60, punch=0.0))
     # 1: Keynes, 1930
-    page(1, "THE NATION AND ATHENAEUM", "OCTOBER 1930", "Economic Possibilities for our Grandchildren, by J. M. Keynes",
+    page(1, "THE NATION", "OCTOBER 1930", "Economic Possibilities for our Grandchildren, by J. M. Keynes",
          "our Grandchildren", W(1, "మనవళ్లకు") - 0.2, "KEYNES, 1930 (ESSAY)", "1930 · THE ECONOMIST'S PROMISE", key="KY", cw=2900, cy=420,
          body="Writing in the depths of the Depression, John Maynard Keynes argued that technical progress and "
               "compound growth would make the developed world four to eight times richer within a hundred years. "
@@ -46,10 +46,10 @@ def build_film(doc):
               "fifteen hours a week, sharing out what little work remained.")
     # 2: the 15-hour week (number behind Keynes)
     dark(2, OCHRE, 0.16)
-    A(2, Slam("15", X[2] + 1500, -300, 3200, W(2, "పదిహేను") - 0.15, rgb=OCHRE, z=20, punch=0.3))
+    A(2, Slam("15", X[2] + 1500, -300, 3200, T[2] + 0.3, rgb=OCHRE, z=20, punch=0.3))
     A(2, Cutout(film, "KY", X[2] - 2500, 500, 3200, t_in=T[2] + 0.05, par=0.0, rise=300))
     A(2, Slam("HOURS OF WORK A WEEK", X[2] + 1500, 1900, 520, W(2, "గంటలు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
-    A(2, Slam("KEYNES' PREDICTION", X[2] + 1500, -2150, 420, T[2] + 0.1, rgb=COOL, z=60))
+    A(2, Slam("KEYNES' PREDICTION", X[2] - 2500, -1950, 420, T[2] + 0.1, rgb=COOL, z=60))
     # 3: first half came true: 4-8x richer
     dark(3, (90, 220, 150), 0.16)
     A(3, PrintX("GF1", X[3] - 2200, -300, 4600, rot=-2, t_in=T[3] + 0.05, pin=False, label="SINCE 1930", sfx=False))
@@ -59,13 +59,13 @@ def build_film(doc):
     # 4: second half: 15 hours?
     dark(4, (255, 90, 90), 0.16)
     A(4, PrintX("TH", X[4] - 2300, -300, 4400, rot=-2, t_in=T[4] + 0.05, pin=False, label="OFFICES, STILL FULL", sfx=False))
-    A(4, Slam("15 HOURS?", X[4] + 2700, -400, 900, W(4, "గంటలు") - 0.15, rgb=LIGHT, z=60))
-    A(4, StampX("HALF 2: NO", X[4] + 2700, 900, 480, rot=4, t_in=W(4, "జరగలేదు") - 0.1, sfx=False, rgb=CRIMSON))
+    A(4, Slam("15 HOURS?", X[4] + 2700, -400, 900, T[4] + 0.2, rgb=LIGHT, z=60))
+    A(4, StampX("HALF 2: NO", X[4] + 2700, 900, 480, rot=4, t_in=T[4] + 0.6, sfx=False, rgb=CRIMSON))
     # 5: why: not enough, more than others
     dark(5)
     A(5, PrintX("T41", X[5] - 2300, -500, 4200, rot=-2, t_in=T[5] + 0.05, pin=False, label="STATUS", sfx=False))
-    A(5, Slam("NOT \"ENOUGH\"", X[5] + 2600, -1300, 600, W(5, "సరిపోయేంత") - 0.15, rgb=COOL, z=60))
-    A(5, Slam("MORE THAN OTHERS", X[5] + 2600, -200, 620, W(5, "పక్కవాళ్ల") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    A(5, Slam("NOT \"ENOUGH\"", X[5] + 2400, -1300, 600, W(5, "సరిపోయేంత") - 0.15, rgb=COOL, z=60))
+    A(5, Slam("MORE THAN OTHERS", X[5] + 2400, -200, 520, W(5, "పక్కవాళ్ల") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     A(5, Slam("NEW PHONE · BIG HOUSE · STATUS", X[5] + 600, 2100, 440, W(5, "ఫోన్") - 0.1, rgb=LIGHT, z=60))
     # 6: the free-money experiments
     dark(6)
@@ -74,11 +74,11 @@ def build_film(doc):
     A(6, Cutout(film, "OB", X[6] + 3400, 600, 1300, t_in=T[6] + 0.05, par=0.0, rise=300))
     # 7: Finland
     dark(7, (120, 200, 255), 0.2)
-    A(7, PrintX("HEL", X[7] - 2200, -300, 4600, rot=-2, t_in=T[7] + 0.05, pin=False, label="HELSINKI · FINLAND", sfx=False))
+    A(7, PrintX("HEL", X[7] - 2300, 0, 4000, rot=-2, t_in=T[7] + 0.05, pin=False, label="HELSINKI · FINLAND", sfx=False))
     A(7, Slam("2,000 JOBLESS", X[7] + 2700, -1300, 560, W(7, "రెండు") - 0.15, rgb=LIGHT, z=60))
     A(7, Slam("560 EUROS / MONTH", X[7] + 2700, -200, 560, W(7, "ఐదు") - 0.15, rgb=OCHRE, z=60))
     A(7, StampX("WELLBEING UP", X[7] + 2700, 1100, 460, rot=-4, t_in=W(7, "సంతోషం") - 0.1, sfx=False, rgb=GREEN))
-    A(7, Slam("FINLAND · 2017-18", X[7], -2150, 460, T[7] + 0.05, rgb=COOL, z=60))
+    A(7, Slam("FINLAND · 2017-18", X[7] + 2700, -2150, 460, T[7] + 0.05, rgb=COOL, z=60))
     # 8: the biggest US study (lines 8-9)
     page(8, "ROUTE FIFTY", "JULY 2024", "Results of the biggest study on guaranteed income are finally in",
          "biggest study", T[8] + 0.8, "ROUTE FIFTY (OPENRESEARCH STUDY)", "USA · $1,000 A MONTH · 3 YEARS", photo="DA", photo_label="$1,000 / MONTH",
@@ -91,9 +91,9 @@ def build_film(doc):
     # 9: competition moves to what's scarce
     dark(9)
     A(9, Slam("COMPETITION MOVES TO WHAT'S SCARCE", X[9], -2150, 440, T[9] + 0.05, rgb=OCHRE, z=60))
-    A(9, PrintX("PK", X[9] - 2900, 0, 2700, rot=-2, t_in=W(10, "భూమి") - 0.9, pin=False, label="LAND", sfx=False))
-    A(9, PrintX("T41", X[9], 0, 2700, rot=2, t_in=W(10, "స్టేటస్") - 0.6, pin=False, label="STATUS", sfx=False))
-    A(9, PrintX("TH", X[9] + 2900, 0, 2700, rot=-1, t_in=W(10, "అటెన్షన్") - 0.4, pin=False, label="ATTENTION", sfx=False))
+    A(9, PrintX("PK", X[9] - 2900, 0, 2700, rot=-2, t_in=T[9] + 0.4, pin=False, label="LAND", sfx=False))
+    A(9, PrintX("T41", X[9], 0, 2700, rot=2, t_in=T[9] + 0.7, pin=False, label="STATUS", sfx=False))
+    A(9, PrintX("TH", X[9] + 2900, 0, 2700, rot=-1, t_in=T[9] + 1.0, pin=False, label="ATTENTION", sfx=False))
     A(9, Slam("SAME CHECK FOR ALL", X[9], 2150, 520, T[9] + 0.3, rgb=LIGHT, z=60))
     # 10: right about machines, wrong about us
     dark(10, OCHRE, 0.16)

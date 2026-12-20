@@ -1,7 +1,7 @@
 {
  "manifest": "videos/musk_uhi/ch6/delivery.json",
- "preview": "videos/musk_uhi/ch6/out/ch6_preview_v1.mp4",
- "time": "2026-12-20T20:37:31Z",
+ "preview": "videos/musk_uhi/ch6/out/ch6_preview_v2.mp4",
+ "time": "2026-12-20T21:07:35Z",
  "errors": [],
  "warnings": [
   "[WARN] hook: First frame is dim (luma 88/255); brighter stops more thumbs (>= 95)",
