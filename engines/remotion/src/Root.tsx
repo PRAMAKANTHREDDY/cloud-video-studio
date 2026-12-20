@@ -8,6 +8,7 @@ import { ViralStylesShowcase } from "./ViralStylesShowcase";
 import { ArthurBrooksShowcase } from "./ArthurBrooksShowcase";
 import { ZaneHoyerShowcase } from "./ZaneHoyerShowcase";
 import { ZaneHoyerAtlasShowcase } from "./ZaneHoyerAtlasShowcase";
+import { ZaneHoyerRealShowcase } from "./ZaneHoyerRealShowcase";
 import { ClipInputProps, DEFAULT_CLIP_PROPS } from "./types";
 
 export const RemotionRoot: React.FC = () => {
@@ -103,6 +104,14 @@ export const RemotionRoot: React.FC = () => {
       id="ZaneHoyerAtlasShowcase"
       component={ZaneHoyerAtlasShowcase}
       durationInFrames={600}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="ZaneHoyerRealShowcase"
+      component={ZaneHoyerRealShowcase}
+      durationInFrames={450}
       fps={30}
       width={1920}
       height={1080}

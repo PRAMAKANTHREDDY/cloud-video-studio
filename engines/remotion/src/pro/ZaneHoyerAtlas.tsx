@@ -478,50 +478,54 @@ export const ProZhaDotAtlas: React.FC<{
 export const ProZhaNightRoute: React.FC<{
   timeLabel?: string;
   distLabel?: string;
+  plate?: string;
 }> = ({
   timeLabel = "12 min",
   distLabel = "4.8 km",
+  plate = "assets/zanehoyer/zh_night_route_bg.jpg",
 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const u = Math.min(width, height) / 1080;
 
-  const draw = interpolate(frame, [4, 42], [0, 1], { extrapolateRight: "clamp", easing: EASE_OUT });
+  const draw = interpolate(frame, [4, 46], [0, 1], { extrapolateRight: "clamp", easing: EASE_OUT });
   const pinIn = spring({ frame: Math.max(0, frame - 32), fps, config: { damping: 12, stiffness: 140 } });
-  const uiIn = spring({ frame: Math.max(0, frame - 18), fps, config: { damping: 16, stiffness: 120 } });
+  const uiIn = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 16, stiffness: 120 } });
+  const camZoom = interpolate(frame, [0, 60], [1.08, 1.0], { extrapolateRight: "clamp", easing: EASE_OUT });
 
-  const route = "M 380 860 L 620 860 L 620 670 L 890 670 L 890 480 L 1180 480 L 1180 280 L 1430 280";
+  // Organic street-snapped amber route winding across the real photographed city map & river bridge
+  const route = "M 320 770 L 455 710 L 495 620 L 650 565 L 745 605 L 860 520 L 945 480 L 1030 410 L 1165 440 L 1280 355 L 1365 365 L 1430 275";
 
   return (
-    <AbsoluteFill style={{ background: "#0F1216", overflow: "hidden", fontFamily: FONT_SANS }}>
-      <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        {/* Broad dark winding waterway */}
-        <path d="M 0 610 Q 520 500 940 590 T 1920 430 L 1920 560 Q 1340 690 920 710 T 0 760 Z" fill="#07090C" />
+    <AbsoluteFill style={{ background: "#090B0E", overflow: "hidden", fontFamily: FONT_SANS }}>
+      <AbsoluteFill style={{ transform: `scale(${camZoom})`, transformOrigin: "50% 50%" }}>
+        {/* REAL photoreal dark European street-grid & winding river map */}
+        <Img
+          src={resolveMedia(plate)}
+          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.88) contrast(1.06)" }}
+        />
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 52% 48%, transparent 32%, rgba(5,7,10,0.68) 100%)" }} />
 
-        {/* Subtle muted graphite street grid */}
-        {Array.from({ length: 18 }).map((_, i) => (
-          <line key={`v${i}`} x1={i * 115} y1="0" x2={i * 115} y2="1080" stroke="rgba(148,163,184,0.12)" strokeWidth="3" />
-        ))}
-        {Array.from({ length: 10 }).map((_, i) => (
-          <line key={`h${i}`} x1="0" y1={i * 115} x2="1920" y2={i * 115} stroke="rgba(148,163,184,0.12)" strokeWidth="3" />
-        ))}
+        <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+          {/* Soft gold glow pool under destination pin */}
+          <ellipse cx="1430" cy="280" rx="85" ry="38" fill="#F59E0B" opacity={0.34 * pinIn} />
 
-        {/* Soft gold glow pool under destination pin */}
-        <ellipse cx="1430" cy="285" rx="70" ry="30" fill="#F59E0B" opacity={0.28 * pinIn} />
+          {/* Glowing amber street-snapped route */}
+          <path d={route} fill="none" stroke="#F59E0B" strokeWidth="22" opacity="0.28" strokeLinejoin="round" strokeLinecap="round" pathLength={100} strokeDasharray={100} strokeDashoffset={100 * (1 - draw)} />
+          <path d={route} fill="none" stroke="#FDE68A" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" pathLength={100} strokeDasharray={100} strokeDashoffset={100 * (1 - draw)} />
 
-        {/* Glowing amber street-snapped route */}
-        <path d={route} fill="none" stroke="#F59E0B" strokeWidth="18" opacity="0.22" strokeLinejoin="round" pathLength={100} strokeDasharray={100} strokeDashoffset={100 * (1 - draw)} />
-        <path d={route} fill="none" stroke="#FBBF24" strokeWidth="7" strokeLinejoin="round" pathLength={100} strokeDasharray={100} strokeDashoffset={100 * (1 - draw)} />
+          {/* White triangular traveller arrow */}
+          <g transform="translate(650, 565) rotate(68)">
+            <polygon points="0,-20 -13,16 13,16" fill="#FFFFFF" />
+          </g>
 
-        {/* White triangular traveller arrow at first quarter */}
-        <polygon points="620,708 602,746 638,746" fill="#FFFFFF" />
-
-        {/* White hollow destination pin */}
-        <g transform={`translate(1430, ${280 - interpolate(pinIn, [0, 1], [120, 0])})`} opacity={pinIn}>
-          <path d="M 0 0 C -26 -32 -34 -60 -34 -74 A 34 34 0 1 1 34 -74 C 34 -60 26 -32 0 0 Z" fill="#FFFFFF" />
-          <circle cx="0" cy="-74" r="14" fill="#0F1216" />
-        </g>
-      </svg>
+          {/* White hollow destination pin */}
+          <g transform={`translate(1430, ${275 - interpolate(pinIn, [0, 1], [110, 0])})`} opacity={pinIn}>
+            <path d="M 0 0 C -26 -32 -34 -60 -34 -74 A 34 34 0 1 1 34 -74 C 34 -60 26 -32 0 0 Z" fill="#FFFFFF" />
+            <circle cx="0" cy="-74" r="14" fill="#0F1216" />
+          </g>
+        </svg>
+      </AbsoluteFill>
 
       {/* Left-edge stacked translucent readout boxes */}
       <div
@@ -544,7 +548,8 @@ export const ProZhaNightRoute: React.FC<{
             key={i}
             style={{
               background: "rgba(18,22,28,0.82)",
-              border: "1.5px solid rgba(255,255,255,0.12)",
+              backdropFilter: "blur(10px)",
+              border: "1.5px solid rgba(255,255,255,0.14)",
               borderRadius: 14 * u,
               padding: `${18 * u}px ${28 * u}px`,
               minWidth: 210 * u,
@@ -879,74 +884,50 @@ export const ProZhaReliefDiorama: React.FC<{
 // brushed-gold/champagne-brass 3D relief peninsula + islands, warm golden
 // upper-right specular glow, engraved champagne-gold serif labels.
 // -----------------------------------------------------------------------------
-export const ProZhaGoldPeninsula: React.FC = () => {
+export const ProZhaGoldPeninsula: React.FC<{
+  plate?: string;
+}> = ({
+  plate = "assets/zanehoyer/zh_italian_relief.jpg",
+}) => {
   const frame = useCurrentFrame();
-  const lift = spring({ frame: Math.max(0, frame - 6), fps: 30, config: { damping: 14, stiffness: 95 } });
+  const zoom = interpolate(frame, [0, 60], [1.10, 1.0], { extrapolateRight: "clamp", easing: EASE_OUT });
   const sheenX = interpolate(frame, [0, 60], [-30, 125], { extrapolateRight: "clamp" });
-
-  const boot = "M 760 220 L 940 215 L 1015 305 L 1085 455 L 1190 610 L 1285 695 L 1240 735 L 1145 655 L 1130 745 L 1085 785 L 1045 735 L 1065 615 L 950 475 L 860 355 L 745 295 Z";
-  const sicily = "M 925 815 L 1055 810 L 1020 885 L 930 865 Z";
-  const sardinia = "M 710 560 L 775 555 L 785 695 L 718 705 Z";
+  const labelOp = interpolate(frame, [10, 32], [0, 0.85], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT });
 
   return (
-    <AbsoluteFill
-      style={{
-        background: "radial-gradient(ellipse at 72% 22%, #3D2C18 0%, #19120B 56%, #0B0805 100%)",
-        overflow: "hidden",
-      }}
-    >
-      <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <defs>
-          <linearGradient id="zhaGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F5DEA2" />
-            <stop offset="48%" stopColor="#C9A255" />
-            <stop offset="100%" stopColor="#7C5C24" />
-          </linearGradient>
-        </defs>
+    <AbsoluteFill style={{ background: "#0B0805", overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "54% 48%" }}>
+        {/* REAL photoreal 3D sculpted brushed-gold Italian relief photograph */}
+        <Img
+          src={resolveMedia(plate)}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
 
-        {/* Subtle graticule lines */}
-        {Array.from({ length: 10 }).map((_, i) => (
-          <line key={i} x1={i * 210} y1="0" x2={i * 210} y2="1080" stroke="rgba(229,198,132,0.07)" strokeWidth="1.5" />
-        ))}
-
-        {/* Recessed dark bronze bevel sidewalls */}
-        <g transform="translate(0, 22)" opacity={lift}>
-          <path d={boot} fill="#21160B" />
-          <path d={sicily} fill="#21160B" />
-          <path d={sardinia} fill="#21160B" />
-        </g>
-
-        {/* Raised brushed-gold Italian peninsula + Sicily + Sardinia */}
-        <g transform={`translate(0, ${-16 * lift})`}>
-          <path d={boot} fill="url(#zhaGold)" stroke="#FCE8B2" strokeWidth="2.5" />
-          <path d={sicily} fill="url(#zhaGold)" stroke="#FCE8B2" strokeWidth="2.5" />
-          <path d={sardinia} fill="url(#zhaGold)" stroke="#FCE8B2" strokeWidth="2.5" />
-        </g>
-
-        {/* Engraved pale champagne-gold serif labels */}
-        <text x="410" y="340" fill="#E9D39F" fontFamily={FONT_SERIF} fontSize="46" letterSpacing="12" opacity="0.72">FRANCE</text>
-        <text x="1030" y="135" fill="#E9D39F" fontFamily={FONT_SERIF} fontSize="44" letterSpacing="12" opacity="0.72">AUSTRIA</text>
-        <text
-          x="1285"
-          y="465"
-          fill="#E9D39F"
-          fontFamily={FONT_SERIF}
-          fontStyle="italic"
-          fontSize="38"
-          letterSpacing="11"
-          opacity="0.68"
-          transform="rotate(42 1285 465)"
-        >
-          ADRIATIC SEA
-        </text>
-      </svg>
+        {/* Engraved pale champagne-gold serif labels aligned to real terrain */}
+        <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: labelOp }}>
+          <text x="260" y="340" fill="#F2DFAF" fontFamily={FONT_SERIF} fontSize="48" letterSpacing="13">FRANCE</text>
+          <text x="980" y="130" fill="#F2DFAF" fontFamily={FONT_SERIF} fontSize="44" letterSpacing="12">AUSTRIA</text>
+          <text
+            x="1190"
+            y="430"
+            fill="#F2DFAF"
+            fontFamily={FONT_SERIF}
+            fontStyle="italic"
+            fontSize="40"
+            letterSpacing="12"
+            transform="rotate(36 1190 430)"
+          >
+            ADRIATIC SEA
+          </text>
+        </svg>
+      </AbsoluteFill>
 
       {/* Warm grazing specular sweep */}
       <AbsoluteFill
         style={{
           pointerEvents: "none",
           mixBlendMode: "screen",
-          background: `linear-gradient(112deg, transparent ${sheenX - 18}%, rgba(255,232,168,0.22) ${sheenX}%, transparent ${sheenX + 18}%)`,
+          background: `linear-gradient(112deg, transparent ${sheenX - 18}%, rgba(255,232,168,0.20) ${sheenX}%, transparent ${sheenX + 18}%)`,
         }}
       />
     </AbsoluteFill>
