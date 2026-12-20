@@ -1,0 +1,79 @@
+{
+ "groups": [
+  {
+   "name": "musk_uhi_ch4_8",
+   "items": [
+    {
+     "id": "KY",
+     "label": "Keynes 1933.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Keynes_1933.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Keynes_1933.jpg",
+     "license": "Public domain",
+     "credit": "Unknown (1933)"
+    },
+    {
+     "id": "SA",
+     "label": "Sam Altman CropEdit James Tamim.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Sam_Altman_CropEdit_James_Tamim.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sam_Altman_CropEdit_James_Tamim.jpg",
+     "license": "CC BY 2.0",
+     "credit": "TechCrunch / James Tamim"
+    },
+    {
+     "id": "AK",
+     "label": "Trans-Alaska Pipeline System Luca Galuzzi 2005.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Trans-Alaska_Pipeline_System_Luca_Galuzzi_2005.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Trans-Alaska_Pipeline_System_Luca_Galuzzi_2005.jpg",
+     "license": "CC BY-SA 2.5",
+     "credit": "Luca Galuzzi"
+    },
+    {
+     "id": "FED",
+     "label": "Marriner S. Eccles Federal Reserve Board Building.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "AgnosticPreachersKid"
+    },
+    {
+     "id": "HEL",
+     "label": "Helsinki July 2013-27a.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Helsinki_July_2013-27a.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Helsinki_July_2013-27a.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Ralf Roletschek"
+    },
+    {
+     "id": "KE",
+     "query": "Kenya village market",
+     "count": 6
+    },
+    {
+     "id": "KE2",
+     "query": "GiveDirectly",
+     "count": 4
+    },
+    {
+     "id": "CHK",
+     "query": "Economic Impact Payment check",
+     "count": 4
+    },
+    {
+     "id": "PR",
+     "query": "Bureau of Engraving and Printing currency printing",
+     "count": 5
+    },
+    {
+     "id": "TF",
+     "query": "Tesla Fremont Factory",
+     "count": 4
+    },
+    {
+     "id": "WK",
+     "query": "office workers India",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}
