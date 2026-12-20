@@ -1,7 +1,7 @@
 {
  "name": "musk_uhi_ch3",
  "format": "long",
- "video": "out/ch3_preview_v1.mp4",
+ "video": "out/ch3_preview_v3.mp4",
  "voice": {
   "final": "audio/narration.m4a",
   "speed": 1.15,

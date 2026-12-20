@@ -231,7 +231,7 @@ def build_film(doc):
          L(1) - 0.05,                # 2  chart: TV -98 %
          L(2) - 0.05,                # 3  page: Khosla, deflationary decade
          L(3) - 0.05,                # 4  chart zoomed out: college, childcare, medical
-         L(5) - 0.05,                # 5  the rule: ledger
+         W(4, "సింపుల్") - 0.15,      # 5  the rule: ledger
          L(6) - 0.05,                # 6  Hyderabad flat
          L(7) - 0.05,                # 7  the catch: power, 415 TWh
          W(8, "జపాన్") - 0.15,        # 8  945 TWh > Japan
@@ -276,7 +276,7 @@ def build_film(doc):
     dark(4)
     tv = ("TV  -98%", [(0, 100), (0.2, 60), (0.4, 28), (0.6, 12), (0.8, 5), (1, 2)], COOL, T[4] + 0.02, 2.2)
     A(4, Chart(X[4] - 300, 300, 7600, 3600, 120, [tv], T[4], note="US TV PRICES, 1997 = 100 · SOURCE: OUR WORLD IN DATA"))
-    A(4, TV(X[4] + 2900, -700, 2000, T[4]))
+    A(4, TV(X[4] + 3100, 350, 1800, T[4]))
     A(4, Slam("TV PRICES -98%", X[4], -2000, 560, W(1, "తొంభై") - 0.1, rgb=LIGHT, z=60))
     A(4, Slam("100 RUPEES NOW 2", X[4] + 1800, -800, 520, W(1, "రెండు") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     film.cue("impact", W(1, "తొంభై") - 0.05, 0.45)
@@ -299,12 +299,12 @@ def build_film(doc):
     med = ("MEDICAL CARE", [(0, 100), (0.3, 135), (0.6, 175), (1, 230)], (255, 140, 170), W(4, "హాస్పిటల్") - 0.1, 1.2)
     A(6, Chart(X[6] - 500, 450, 7000, 3600, 350, [tv2, col, day, med], T[6] - 5,
                note="US PRICE INDEX, 1997 = 100 · SHAPES SIMPLIFIED · SOURCE: OUR WORLD IN DATA"))
-    A(6, Slam("ZOOM OUT", X[6], -2000, 520, T[6] + 0.05, rgb=OCHRE, z=60, t_out=W(4, "సింపుల్") - 0.1))
-    A(6, Slam("ONE SIMPLE RULE", X[6], -2000, 520, W(4, "సింపుల్") - 0.1, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
+    A(6, Slam("ZOOM OUT", X[6], -2000, 520, T[6] + 0.05, rgb=OCHRE, z=60))
     # 7: the rule
     dark(7)
     A(7, Cutout(film, "OB", X[7] - 3700, 600, 1300, t_in=T[7] + 0.05, par=0.0, rise=300))
-    A(7, Ledger2(X[7] + 1000, 0, 6800, ["MACHINE-MADE", "TVs · PHONES"], ["LAND", "PEOPLE", "PERMISSION"],
+    A(7, Slam("ONE SIMPLE RULE", X[7] + 1000, -1900, 480, T[7], rgb=INK, bar=OCHRE, bar_h=0.92, z=60, punch=0.0))
+    A(7, Ledger2(X[7] + 1000, 450, 6800, ["MACHINE-MADE", "TVs · PHONES"], ["LAND", "PEOPLE", "PERMISSION"],
                  [W(5, "మెషీన్") - 0.05, W(5, "చీప్") - 0.05],
                  [W(5, "భూమి") - 0.05, W(5, "మనిషి") - 0.05, W(5, "పర్మిషన్") - 0.05], T[7]))
     # 8: Hyderabad flat
@@ -333,7 +333,7 @@ def build_film(doc):
     A(11, Slam("FIGHTING FOR POWER", X[11] - 1600, 800, 480, W(9, "పోటీ") - 0.1, rgb=LIGHT, z=60))
     # 12: remember? energy + mass (Musk said it: his cut-out, words beside him)
     dark(12, OCHRE, 0.16)
-    A(12, RedCircle(X[12] + 2500, 300, 2200, T[12], T[13]))
+    A(12, RedCircle(X[12] + 2400, 300, 1900, T[12], T[13]))
     A(12, Cutout(film, "MS", X[12] + 2500, 500, 3500, t_in=T[12] + 0.05, par=0.0, rise=300))
     A(12, Slam("REMEMBER?", X[12] - 1500, -900, 560, T[12] + 0.05, rgb=COOL, z=60))
     A(12, Slam("ENERGY + MASS", X[12] - 1500, 450, 880, W(10, "ఎనర్జీ") - 0.1, rgb=OCHRE, z=60, punch=0.4))

@@ -170,3 +170,24 @@ never the same card twice in a row. Two sound hits per chapter, no whooshes.
 | 10-11 | ENERGY + MASS callback from Ch1 = POWER, = LAND, STILL SCARCE, MUSK HIMSELF |
 | 12 | Verdict stamps GOODS: GREEN / LAND · HOME · POWER: RED (stamp sfx) |
 | 13-14 | RENT EATS IT ALL, cheque (illustration); LINK 3: WHERE DOES THE MONEY COME FROM? |
+
+## Chapters 4-8 (built overnight 20-21 Dec, same hard-cut style as chapters 2-3)
+
+Shared code: `videos/musk_uhi/common/kit.py` (imports ch2/ch3 items; `setup()` gives CutFilm hard cuts, `living()` per-shot
+items with 0.3 s pre-roll, `dark()` glow and `page()` S143 newspaper page; adds `LinkColor` red/amber→red links,
+`Flow` company→salary→you money pipe that snaps to an OWNER node, `ChainRow` five-link verdict chain).
+Every shot has a real photo or cut-out; big text sits beside the subject or behind it (z=20), never over a face.
+Sound: about two cues per chapter; the single intense hit of the film is the `boom` on Link 4 RED (ch5).
+
+| Ch | Folder | Shots (one per line, extra cuts on key words) | Real material |
+| --- | --- | --- | --- |
+| 4 Link 3 checks without inflation | `ch4/` | link hero → Musk + cheque → Gigafactory + Optimus → money/goods bars → Kenya 10,500 / 15% → Econometrica page → Fed + covid checks → FRBSF page (+3 points) → USA 4% vs 2.5% bars → Kenya WORKED / USA FAILED → timing → money chases land/homes/power → tax whom? → robots = owners → AMBER verdict → link 4 teaser | Kenya market (Amr F.Nagy), Fed Eccles building, $100 note, TCS Hyderabad, pylons, park |
+| 5 Link 4 who owns the robots | `ch5/` | link hero → Flow pipe → pipe snaps to OWNER (impact) → Fortune Dec 2026 page (Musk) → "YOU JUST RENT THEM" behind Musk → rent = pay the owner → Altman + Amodei → Altman essay page → $13,500 behind Altman → 3% token tax behind Amodei → Alaska pipeline → $2,000, jobs no drop → ownership vs charity → Khosla page → federal = USA → India IT 56 lakh / 7% → jobs ours, profits theirs → RED verdict (boom) → suppose it's solved → Keynes teaser | Sam Altman (TechCrunch CC BY 2.0), Trans-Alaska pipeline (Luca Galuzzi), Keynes 1933 (PD) |
+| 6 Link 5 life without work | `ch6/` | link hero → Nation & Athenaeum 1930 page (Keynes) → 15 behind Keynes → 4x-8x richer → 15 hours? → more than others → free-money tests → Finland (Helsinki) → OpenResearch page (+ health stamp) → competition moves to land/status/attention → machines right, us wrong → AMBER→RED verdict → can we trust him? | Helsinki (Ralf Roletschek), Tesla Model 3 |
+| 7 The man behind the promise | `ch7/` | title + Musk → delivered (Falcon landing) vs late (FSD) → profitable since 2019 (Fremont factory) → quote behind Musk → $1 TRILLION behind Musk (impact) → Yahoo Finance pay-package page → Optimus: belief raises robot value → WHO BENEFITS? → scorecard | Falcon Heavy landing (SpaceX CC0), Tesla Fremont (Steve Jurvetson CC BY 2.0) |
+| 8 Verdict | `ch8/` | ChainRow colours snap in on the words → engineering STRONG → power & human nature WEAK → ownership is the problem → tech possible / politics unsolved → 1930 behind Keynes → 2026 behind Musk → final chain with link 4 glowing, question to the comments (shimmer) | cut-outs only, same sources as earlier chapters |
+
+Pipeline per chapter: `scripts_in/musk_uhi_chN_onetake.json` (4 one-takes, Charon) → `tools/voice_prep.py --speed 1.15
+--max-pause 0.14` → lines with 0.06 s gaps → `build_narration.py --lead 0.12 --tail 1.0` → ASR check → scene strip review →
+`--cues`, `build_sfx`, `mix --lufs -15` → 2560x1440 render → preview gate → 64-frame sheet checked against `docs/MISTAKES_LOG.md`.
+Full film: intro v4 + ch1-ch8 joined at 2560x1440 (intro upscaled), checked again as one file.
