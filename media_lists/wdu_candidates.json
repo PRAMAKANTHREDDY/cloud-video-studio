@@ -1,5 +1,6 @@
 {"groups": [
- {"name": "HIN", "items": [{"id": "HIN", "label": "Geoffrey Hinton", "query": "Geoffrey Hinton", "count": 10}]},
- {"name": "GOO", "items": [{"id": "GOO", "label": "Googleplex Mountain View", "query": "Googleplex Mountain View", "count": 6}]},
- {"name": "PHN", "items": [{"id": "PHN", "label": "smartphone in the dark", "query": "smartphone screen night dark hand", "count": 8}]}
+ {"name": "HIN", "items": [
+  {"id": "HIN1", "label": "SD 2025 - Geoffrey Hinton 01", "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SD_2025_-_Geoffrey_Hinton_01.jpg?width=2400", "source": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Geoffrey_Hinton_01.jpg", "license": "CC BY-SA 4.0", "credit": "Xuthoria"},
+  {"id": "HINQ", "label": "Hinton search", "query": "Hinton artificial intelligence", "count": 8}
+ ]}
 ]}
