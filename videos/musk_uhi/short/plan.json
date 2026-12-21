@@ -1,0 +1,13 @@
+{
+ "renders": {"intro": "intro_preview_v4.mp4", "ch2": "ch2_preview_slow.mp4", "ch5": "ch5_preview_slow.mp4"},
+ "clips": [
+  {"chapter": "intro", "line": 0, "caption": "MONEY WON'T|MATTER BY 2036?", "color": "yellow"},
+  {"chapter": "intro", "line": 1, "caption": "\"EPIC INCOME\"|FOR ALL", "color": "white"},
+  {"chapter": "intro", "line": 5, "caption": "SAME MAN", "color": "red"},
+  {"chapter": "ch2", "line": 2, "caption": "50% OF|ENTRY JOBS", "color": "yellow"},
+  {"chapter": "ch2", "line": 5, "caption": "4-5 LAKH|IT JOBS", "color": "red"},
+  {"chapter": "ch5", "line": 2, "caption": "WHO OWNS|THE ROBOTS?", "color": "yellow"},
+  {"chapter": "ch5", "line": 15, "caption": "WHO PAYS US?", "color": "red"},
+  {"chapter": "intro", "line": 7, "caption": "WHICH LINK|BREAKS?", "color": "yellow", "tag": "FULL VIDEO ON THE CHANNEL"}
+ ]
+}

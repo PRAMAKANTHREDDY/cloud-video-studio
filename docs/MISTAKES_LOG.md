@@ -52,3 +52,9 @@ the moment he reports it.
 34. Text block or chain running off the frame edge (POLITICS: UNSOLVED at 640, five links at lw 1900). Size by the longest label; links lw <= 1650.
 35. Stamp too small to read on the verdict shots. Verdict words use a Slam with a colour bar (>= 480), not a StampX.
 36. Labelled print pushed against the frame edge so its red label is cut ("HELSINKI · FINLAN"). Keep prints >= 300 units inside the frame.
+
+## Caught by Ramakanth on the merged film (21 Dec)
+37. Voice changed at 6:58 (Ch5): one chapter set voiced on a fallback TTS model because the main one hung. Never mix models inside one film; wait for the main model (or a second key) and say so before delivering.
+38. Voice "so fast no one can understand" from 2:25 on: 1.15x speed-up + 0.06 s line gaps + pauses squeezed to 0.14 s on a long documentary. Long-form: no speed-up (1.0x), 0.25 s line gaps, word pauses up to 0.3 s. 1.15x is for Shorts only.
+39. A wait loop used `pgrep -f "<string>"` that matched its own command line and never ended (twice). Wait on a done-marker in a log or a PID, never pgrep -f.
+40. Short layout: a 4:3 centre crop of the 16:9 film cut numbers off ("036", "4-5 LAK", "10-20"). Shorts built from film footage keep the full 16:9 frame.
