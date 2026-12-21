@@ -75,10 +75,10 @@ def build_film(doc):
     # 7: Finland
     dark(7, (120, 200, 255), 0.2)
     A(7, PrintX("HEL", X[7] - 2300, 0, 4000, rot=-2, t_in=T[7] + 0.05, pin=False, label="HELSINKI · FINLAND", sfx=False))
-    A(7, Slam("2,000 JOBLESS", X[7] + 2700, -1300, 560, W(7, "రెండు") - 0.15, rgb=LIGHT, z=60))
-    A(7, Slam("560 EUROS / MONTH", X[7] + 2700, -200, 560, W(7, "ఐదు") - 0.15, rgb=OCHRE, z=60))
-    A(7, StampX("WELLBEING UP", X[7] + 2700, 1100, 460, rot=-4, t_in=W(7, "సంతోషం") - 0.1, sfx=False, rgb=GREEN))
-    A(7, Slam("FINLAND · 2017-18", X[7] + 2700, -2150, 460, T[7] + 0.05, rgb=COOL, z=60))
+    A(7, Slam("2,000 JOBLESS", X[7] + 2400, -1300, 560, W(7, "రెండు") - 0.15, rgb=LIGHT, z=60))
+    A(7, Slam("560 EUROS / MONTH", X[7] + 2400, -200, 470, W(7, "ఐదు") - 0.15, rgb=OCHRE, z=60))
+    A(7, StampX("WELLBEING UP", X[7] + 2400, 1100, 460, rot=-4, t_in=W(7, "సంతోషం") - 0.1, sfx=False, rgb=GREEN))
+    A(7, Slam("FINLAND · 2017-18", X[7] + 2400, -2150, 460, T[7] + 0.05, rgb=COOL, z=60))
     # 8: the biggest US study (lines 8-9)
     page(8, "ROUTE FIFTY", "JULY 2024", "Results of the biggest study on guaranteed income are finally in",
          "biggest study", T[8] + 0.8, "ROUTE FIFTY (OPENRESEARCH STUDY)", "USA · $1,000 A MONTH · 3 YEARS", photo="DA", photo_label="$1,000 / MONTH",

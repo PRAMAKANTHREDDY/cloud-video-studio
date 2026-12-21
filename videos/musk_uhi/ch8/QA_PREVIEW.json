@@ -1,10 +1,11 @@
 {
  "manifest": "videos/musk_uhi/ch8/delivery.json",
- "preview": "videos/musk_uhi/ch8/out/ch8_preview_v2.mp4",
- "time": "2026-12-20T21:01:17Z",
+ "preview": "videos/musk_uhi/ch8/out/ch8_preview_fin.mp4",
+ "time": "2026-12-21T10:14:20Z",
  "errors": [],
  "warnings": [
   "[WARN] hook: First frame is dim (luma 79/255); brighter stops more thumbs (>= 95)",
+  "[WARN] voice_speed: (overridden: Ramakanth: 'Why the whole video sounds like as if it is phasing so fast that no one can understand' (21 Dec 07:50 IST)) voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
   "[WARN] publish: [P3 description] add a 2-3 line Telugu / Tenglish summary under the keyword line.",
   "[WARN] style_map: s02: pinned style cinematic_board (True); best for this person line: pro_faceless_hero",
   "[WARN] style_map: s03: pinned style cinematic_board (True); best for this person line: pro_faceless_hero",

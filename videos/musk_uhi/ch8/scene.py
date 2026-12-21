@@ -47,15 +47,15 @@ def build_film(doc):
     dark(2, (255, 90, 90), 0.16)
     A(2, Cutout(film, "KY", X[2] - 2800, 500, 2800, t_in=T[2] + 0.05, par=0.0, rise=300))
     A(2, Slam("LINKS 4 + 5", X[2] + 1700, -1700, 520, T[2] + 0.1, rgb=COOL, z=60))
-    A(2, Slam("POWER &", X[2] + 1700, -600, 700, W(2, "పవర్") - 0.15, rgb=LIGHT, z=60))
-    A(2, Slam("HUMAN NATURE", X[2] + 1700, 400, 700, W(2, "స్వభావం") - 0.15, rgb=LIGHT, z=60))
+    A(2, Slam("POWER &", X[2] + 1700, -600, 700, T[2] + 0.3, rgb=LIGHT, z=60))
+    A(2, Slam("HUMAN NATURE", X[2] + 1700, 400, 700, T[2] + 0.55, rgb=LIGHT, z=60))
     A(2, Slam("WEAK", X[2] + 1700, 1600, 800, W(2, "ఇంజనీర్") - 0.2, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
     # 3: the robots aren't the problem; ownership is
     dark(3)
     A(3, Cutout(film, "OB", X[3] - 3000, 500, 1600, t_in=T[3] + 0.05, par=0.0, rise=300))
     A(3, Owner(X[3] - 1600, -1500, 380, W(3, "జేబులోకి") - 0.4))
     A(3, Slam("THE ROBOTS", X[3] + 1800, -1100, 640, T[3] + 0.1, rgb=LIGHT, z=60))
-    A(3, Slam("AREN'T THE PROBLEM", X[3] + 1800, -100, 600, W(3, "సమస్య") - 0.1, rgb=LIGHT, z=60))
+    A(3, Slam("AREN'T THE PROBLEM", X[3] + 1800, -100, 600, min(W(3, "సమస్య") - 0.1, T[3] + 0.6), rgb=LIGHT, z=60))
     A(3, Slam("OWNERSHIP IS", X[3] + 1800, 1100, 800, W(3, "జేబులోకి") - 0.2, rgb=INK, bar=OCHRE, bar_h=0.92, z=60))
     # 4: possible as tech, unsolved as politics
     dark(4)

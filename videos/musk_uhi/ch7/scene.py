@@ -80,9 +80,9 @@ def build_film(doc):
     A(7, Slam("NOT A LIE. BUT ALWAYS ASK:", X[7] - 1300, -2150, 440, T[7] + 0.1, rgb=LIGHT, z=60))
     # 8: the scorecard
     dark(8)
-    A(8, Cutout(film, "MH", X[8] - 3000, 650, 2800, t_in=T[8] + 0.05, par=0.0, rise=300))
-    A(8, Slam("DIRECTION: OFTEN RIGHT", X[8] + 1500, -1300, 560, W(7, "డైరెక్షన్") - 0.1, rgb=INK, bar=GREEN, bar_h=0.92, z=60))
-    A(8, Slam("DATES: RARELY", X[8] + 1500, -100, 560, W(7, "డేట్స్") - 0.1, rgb=INK, bar=AMBER, bar_h=0.92, z=60))
-    A(8, Slam("WHO PAYS: NO DATE", X[8] + 1500, 1100, 560, W(7, "కడతారు") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
+    A(8, Cutout(film, "MH", X[8] - 2950, 600, 3300, t_in=T[8] + 0.05, par=0.0, rise=300))
+    A(8, Slam("DIRECTION: OFTEN RIGHT", X[8] + 900, -1300, 520, min(W(7, "డైరెక్షన్") - 0.1, T[8] + 0.25), rgb=INK, bar=GREEN, bar_h=0.92, z=60))
+    A(8, Slam("DATES: RARELY", X[8] + 900, -100, 560, W(7, "డేట్స్") - 0.1, rgb=INK, bar=AMBER, bar_h=0.92, z=60))
+    A(8, Slam("WHO PAYS: NO DATE", X[8] + 900, 1100, 560, W(7, "కడతారు") - 0.1, rgb=INK, bar=CRIMSON, bar_h=0.92, z=60))
     film.cue("stamp", W(7, "కడతారు") - 0.1, 0.55)
     return film

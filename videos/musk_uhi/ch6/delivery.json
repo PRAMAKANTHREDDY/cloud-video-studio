@@ -1,0 +1,152 @@
+{
+ "name": "musk_uhi_ch6",
+ "format": "long",
+ "video": "out/ch6_preview_fin.mp4",
+ "voice": {
+  "final": "audio/narration.m4a",
+  "speed": 1.0,
+  "takes": 1,
+  "raw": "audio/take_ch6_38.wav",
+  "lines_dir": "audio/lines",
+  "qa": "audio/qa_voice.json",
+  "asr": "audio/asr_report.json",
+  "asr_allow": {
+   "ఫోన్>ఫోను": "ASR spelling variant, audio correct",
+   "అంబర్>ఆంబర్": "ASR spelling variant, audio correct",
+   "మీరు ఇప్పుడు>మీరిప్పుడు": "ASR spelling variant, audio correct"
+  },
+  "allowed_pauses": []
+ },
+ "music": {
+  "none_reason": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 82.32,
+    "name": "stamp"
+   }
+  ]
+ },
+ "overrides": {
+  "music": "Ramakanth: 'lets make the bgm at last for whole video at one go'",
+  "voice_speed": "Ramakanth: 'Why the whole video sounds like as if it is phasing so fast that no one can understand' (21 Dec 07:50 IST)"
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "లింక్ నంబర్ ఐదు",
+   "హ్యాపీగా"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Elon Musk",
+   "Universal High Income",
+   "Optimus"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "line": "లింక్ నంబర్ ఐదు, పని లేకపోయినా మనుషులు హ్యాపీగా ఉంటారా అనే ప్రశ్న.",
+   "style": "cinematic_board",
+   "durationSec": 5.05,
+   "pinned": true
+  },
+  {
+   "id": "s02",
+   "line": "పంతొమ్మిది వందల ముప్పైలో ప్రపంచ ప్రఖ్యాత ఎకనామిస్ట్ జాన్ మేనార్డ్ కీన్స్, మన మనవళ్లకు ఆర్థిక అవకాశాలు అనే ఒక వ్యాసం రాశాడు.",
+   "style": "cinematic_board",
+   "durationSec": 7.91,
+   "pinned": true
+  },
+  {
+   "id": "s03",
+   "line": "అందులో ఆయన ఒక ప్రెడిక్షన్ చేశాడు, టెక్నాలజీ వల్ల దేశాలు ఎంత రిచ్ అవుతాయంటే, జనం వారానికి పదిహేను గంటలు పని చేస్తే సరిపోతుంది అని.",
+   "style": "cinematic_board",
+   "durationSec": 8.08,
+   "pinned": true
+  },
+  {
+   "id": "s04",
+   "line": "ఆయన చెప్పిన మొదటి సగం నిజమైంది, అప్పటి నుంచి ఇండస్ట్రియల్ దేశాల సంపద నాలుగు నుంచి ఎనిమిది రెట్లు పెరిగింది.",
+   "style": "cinematic_board",
+   "durationSec": 6.21,
+   "pinned": true
+  },
+  {
+   "id": "s05",
+   "line": "కానీ రెండో సగం మాత్రం జరగలేదు, మీరు ఇప్పుడు వారానికి ఎన్ని గంటలు పని చేస్తున్నారు, పదిహేనా.",
+   "style": "cinematic_board",
+   "durationSec": 5.03,
+   "pinned": true
+  },
+  {
+   "id": "s06",
+   "line": "ఎందుకు ఫెయిల్ అయిందంటే, మనుషులకు కావాల్సింది సరిపోయేంత కాదు, పక్కవాళ్ల కంటే ఎక్కువ, కొత్త ఫోన్, పెద్ద ఇల్లు, మంచి స్టేటస్, కోరికలు పెరుగుతూనే ఉంటాయి.",
+   "style": "cinematic_board",
+   "durationSec": 9.12,
+   "pinned": true
+  },
+  {
+   "id": "s07",
+   "line": "మరి ఫ్రీ మనీ ఇచ్చిన ఎక్స్‌పెరిమెంట్లలో ఏం జరిగిందో చూద్దాం.",
+   "style": "cinematic_board",
+   "durationSec": 3.29,
+   "pinned": true
+  },
+  {
+   "id": "s08",
+   "line": "ఫిన్లాండ్‌లో రెండు వేల మంది నిరుద్యోగులకు నెలకు ఐదు వందల అరవై యూరోలు ఇచ్చారు, వాళ్ల సంతోషం, వెల్‌బీయింగ్ పెరిగింది.",
+   "style": "cinematic_board",
+   "durationSec": 6.62,
+   "pinned": true
+  },
+  {
+   "id": "s09",
+   "line": "అమెరికాలో ఇప్పటివరకు జరిగిన అతిపెద్ద స్టడీలో మూడు సంవత్సరాల పాటు నెలకు వెయ్యి డాలర్లు ఇచ్చారు, జనం వారానికి దాదాపు గంటంబావు తక్కువ పని చేశారు.",
+   "style": "cinematic_board",
+   "durationSec": 9.1,
+   "pinned": true
+  },
+  {
+   "id": "s10",
+   "line": "కానీ వాళ్ల ఫిజికల్, మెంటల్ హెల్త్‌లో శాశ్వతమైన మార్పు ఏదీ కనిపించలేదు.",
+   "style": "cinematic_board",
+   "durationSec": 5.22,
+   "pinned": true
+  },
+  {
+   "id": "s11",
+   "line": "ఇక్కడ ఒక డీప్ పాయింట్ ఉంది, అందరికీ ఒకే చెక్ వస్తే పోటీ ఆగిపోదు, అది కొరతగా ఉన్న వాటి వైపు షిఫ్ట్ అవుతుంది, మంచి లొకేషన్‌లో భూమి, స్టేటస్, అటెన్షన్.",
+   "style": "cinematic_board",
+   "durationSec": 8.93,
+   "pinned": true
+  },
+  {
+   "id": "s12",
+   "line": "కీన్స్ మెషీన్ల గురించి కరెక్ట్, కానీ మనుషుల గురించి మాత్రం తప్పు.",
+   "style": "cinematic_board",
+   "durationSec": 3.5,
+   "pinned": true
+  },
+  {
+   "id": "s13",
+   "line": "అందుకే లింక్ ఐదు వెర్డిక్ట్ అంబర్ నుంచి రెడ్.",
+   "style": "cinematic_board",
+   "durationSec": 2.7,
+   "pinned": true
+  },
+  {
+   "id": "s14",
+   "line": "ఇక ఒక్క ప్రశ్న మిగిలింది, ఈ ప్రామిస్ చేస్తున్న మనిషిని మనం ఎంతవరకు నమ్మొచ్చు.",
+   "style": "cinematic_board",
+   "durationSec": 4.42,
+   "pinned": true
+  }
+ ]
+}

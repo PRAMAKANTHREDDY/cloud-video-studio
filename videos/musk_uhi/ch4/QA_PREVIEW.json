@@ -1,10 +1,12 @@
 {
  "manifest": "videos/musk_uhi/ch4/delivery.json",
- "preview": "videos/musk_uhi/ch4/out/ch4_preview_v2.mp4",
- "time": "2026-12-20T19:35:42Z",
+ "preview": "videos/musk_uhi/ch4/out/ch4_preview_fin.mp4",
+ "time": "2026-12-21T09:15:47Z",
  "errors": [],
  "warnings": [
   "[WARN] hook: First frame is dim (luma 88/255); brighter stops more thumbs (>= 95)",
+  "[WARN] voice_speed: (overridden: Ramakanth: 'Why the whole video sounds like as if it is phasing so fast that no one can understand' (21 Dec 07:50 IST)) voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] voice_pitch: voice pitch around 15s is 204 Hz vs 138 Hz elsewhere (48%); listen there for a voice change",
   "[WARN] publish: [P2 title] title is 89 characters; keep it under ~70 so it is not cut on phones.",
   "[WARN] publish: [P3 description] add a 2-3 line Telugu / Tenglish summary under the keyword line.",
   "[WARN] style_map: s01: pinned style cinematic_board (True); best for this quote line: pro_cutout_stage",

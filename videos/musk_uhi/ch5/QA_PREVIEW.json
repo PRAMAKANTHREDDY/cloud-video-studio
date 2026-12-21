@@ -1,0 +1,31 @@
+{
+ "manifest": "videos/musk_uhi/ch5/delivery.json",
+ "preview": "videos/musk_uhi/ch5/out/ch5_preview_fin.mp4",
+ "time": "2026-12-21T09:45:21Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] hook: First frame is dim (luma 89/255); brighter stops more thumbs (>= 95)",
+  "[WARN] voice_speed: (overridden: Ramakanth: 'Why the whole video sounds like as if it is phasing so fast that no one can understand' (21 Dec 07:50 IST)) voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] voice_pitch: voice pitch around 129s is 180 Hz vs 120 Hz elsewhere (50%); listen there for a voice change",
+  "[WARN] publish: [P2 title] title is 83 characters; keep it under ~70 so it is not cut on phones.",
+  "[WARN] publish: [P3 description] add a 2-3 line Telugu / Tenglish summary under the keyword line.",
+  "[WARN] style_map: s01: pinned style cinematic_board (True); best for this rank line: pro_cutout_stage",
+  "[WARN] style_map: s02: pinned style cinematic_board (True); best for this money line: pro_scroll_number",
+  "[WARN] style_map: s03: pinned style cinematic_board (True); best for this money line: pro_scroll_number",
+  "[WARN] style_map: s04: pinned style cinematic_board (True); best for this person line: pro_faceless_hero",
+  "[WARN] style_map: s05: pinned style cinematic_board (True); best for this repeated_word line: pro_supercut",
+  "[WARN] style_map: s06: pinned style cinematic_board (True); best for this quote line: pro_quote",
+  "[WARN] style_map: s07: pinned style cinematic_board (True); best for this timeline line: pro_timeline_scrub",
+  "[WARN] style_map: s08: pinned style cinematic_board (True); best for this per_person line: pro_vox_isotype",
+  "[WARN] style_map: s09: pinned style cinematic_board (True); best for this number line: pro_scroll_number",
+  "[WARN] style_map: s10: pinned style cinematic_board (True); best for this reveal line: pro_minimal_reel",
+  "[WARN] style_map: s11: pinned style cinematic_board (True); best for this per_person line: pro_vox_isotype",
+  "[WARN] style_map: s12: pinned style cinematic_board (True); best for this secret line: pro_redacted",
+  "[WARN] style_map: s13: pinned style cinematic_board (True); best for this quote line: pro_quote",
+  "[WARN] style_map: s14: pinned style cinematic_board (True); best for this quote line: pro_quote",
+  "[WARN] style_map: s15: pinned style cinematic_board (True); best for this compare line: pro_zh_two_careers",
+  "[WARN] style_map: s16: pinned style cinematic_board (True); best for this pros_cons line: iman_icon_vs_grid",
+  "[WARN] style_map: s17: pinned style cinematic_board (True); best for this person line: pro_faceless_hero",
+  "[WARN] style_map: s18: pinned style cinematic_board (True); best for this quote line: pro_quote"
+ ]
+}

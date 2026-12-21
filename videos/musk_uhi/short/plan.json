@@ -1,5 +1,5 @@
 {
- "renders": {"intro": "intro_preview_v4.mp4", "ch2": "ch2_preview_slow.mp4", "ch5": "ch5_preview_slow.mp4"},
+ "renders": {"intro": "intro_preview_v4.mp4", "ch2": "ch2_preview_fin.mp4", "ch5": "ch5_preview_fin.mp4"},
  "clips": [
   {"chapter": "intro", "line": 0, "caption": "MONEY WON'T|MATTER BY 2036?", "color": "yellow"},
   {"chapter": "intro", "line": 1, "caption": "\"EPIC INCOME\"|FOR ALL", "color": "white"},

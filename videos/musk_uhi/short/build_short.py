@@ -87,11 +87,14 @@ def main():
         cap = work / f"cap{i}.png"
         caption_png(c["caption"], cap, {"yellow": YEL, "red": RED}.get(c.get("color"), INK), c.get("tag"))
         o = work / f"clip{i}.mp4"
+        a0 = max(0.0, a - 3.0); off = a - a0   # coarse input seek, then an exact trim (input -ss left empty first frames); video skips the
+        # first 0.12 s (the film's previous shot can still be on screen there) and holds its first frame instead
         fc = (f"color=c=0xF3EEE4:s={W}x{H}:r=30,noise=alls=7:allf=t,format=yuv420p[bgb];"
-              f"[0:v]scale=1040:585:flags=lanczos,pad=1060:605:10:10:white[f];"
+              f"[0:v]trim=start={off + 0.12:.3f}:duration={b - a - 0.12:.3f},setpts=PTS-STARTPTS,tpad=start_duration=0.12:start_mode=clone,scale=1040:585:flags=lanczos,pad=1060:605:10:10:white[f];"
+              f"[0:a]atrim=start={off:.3f}:duration={b - a:.3f},asetpts=PTS-STARTPTS[a];"
               f"[bgb][f]overlay=10:{FY}:shortest=1[v1];[v1][1:v]overlay=0:0,fps=30,format=yuv420p[v]")
-        run("-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", mp4, "-loop", "1", "-i", str(cap),
-            "-filter_complex", fc, "-map", "[v]", "-map", "0:a", "-t", f"{b - a:.3f}",
+        run("-ss", f"{a0:.3f}", "-i", mp4, "-loop", "1", "-i", str(cap),
+            "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{b - a:.3f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(o))
         clips.append(o); print(f"clip {i}: {ch} line {c['line']} {a:.2f}-{b:.2f} ({b - a:.2f}s) {c['caption']}")
     lst = work / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in clips))

@@ -1,0 +1,117 @@
+{
+ "name": "musk_uhi_ch7",
+ "format": "long",
+ "video": "out/ch7_preview_fin.mp4",
+ "voice": {
+  "final": "audio/narration.m4a",
+  "speed": 1.0,
+  "takes": 1,
+  "raw": "audio/take_ch7_38.wav",
+  "lines_dir": "audio/lines",
+  "qa": "audio/qa_voice.json",
+  "asr": "audio/asr_report.json",
+  "asr_allow": {
+   "కావచ్చు>కావొచ్చు": "ASR spelling variant, audio correct",
+   "చెబుతున్నాడని>చెబుతున్నారని": "ASR spelling variant, audio correct",
+   "ప్రశ్నకు అయితే>ప్రశ్నకైతే": "ASR spelling variant, audio correct",
+   "ఫెయిర్గా>ఫేర్గా": "ASR spelling variant, audio correct",
+   "ఎప్పుడూ>ఎప్పుడు": "ASR spelling variant, audio correct",
+   "చెబుతున్నాడని>చెప్తున్నారని": "ASR spelling variant, audio correct"
+  },
+  "allowed_pauses": []
+ },
+ "music": {
+  "none_reason": "Ramakanth: 'lets make the bgm at last for whole video at one go'"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 16.603,
+    "name": "impact"
+   },
+   {
+    "t": 44.905,
+    "name": "stamp"
+   }
+  ]
+ },
+ "overrides": {
+  "music": "Ramakanth: 'lets make the bgm at last for whole video at one go'",
+  "voice_speed": "Ramakanth: 'Why the whole video sounds like as if it is phasing so fast that no one can understand' (21 Dec 07:50 IST)"
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "మస్క్ ప్రామిస్‌లు",
+   "లేట్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Elon Musk",
+   "Universal High Income",
+   "Optimus"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "line": "మస్క్ ప్రామిస్‌లు చాలాసార్లు లేట్ అయ్యాయి, కానీ కొన్ని నిజంగా జరిగాయి కూడా, కాబట్టి ఆయన గురించి ఫెయిర్‌గా మాట్లాడుకుందాం.",
+   "style": "cinematic_board",
+   "durationSec": 5.83,
+   "pinned": true
+  },
+  {
+   "id": "s02",
+   "line": "టెస్లా లాభాల్లోకి వస్తుందని ఆయన ఏళ్ల తరబడి చెప్పాడు, రెండు వేల పందొమ్మిది నుంచి టెస్లా లాభాల్లోనే ఉంది, ఎస్ అండ్ పీ ఫైవ్ హండ్రెడ్‌లోకి కూడా వచ్చింది.",
+   "style": "cinematic_board",
+   "durationSec": 6.75,
+   "pinned": true
+  },
+  {
+   "id": "s03",
+   "line": "ఆయనే అంటాడు, నేను లేట్ కావచ్చు, కానీ ఎప్పుడూ డెలివర్ చేస్తాను అని.",
+   "style": "cinematic_board",
+   "durationSec": 3.31,
+   "pinned": true
+  },
+  {
+   "id": "s04",
+   "line": "కానీ ఇంకో విషయం కూడా చూడాలి, ఆ ట్రిలియన్ డాలర్ల పే ప్యాకేజ్ గుర్తుందా.",
+   "style": "cinematic_board",
+   "durationSec": 3.56,
+   "pinned": true
+  },
+  {
+   "id": "s05",
+   "line": "డెబ్బై ఐదు శాతం కంటే ఎక్కువ షేర్‌హోల్డర్లు దాన్ని ఓకే చేశారు, అది టెస్లా భవిష్యత్తుతో, రోబోట్లతో, సెల్ఫ్ డ్రైవింగ్‌తో ముడిపడి ఉంది.",
+   "style": "cinematic_board",
+   "durationSec": 6.53,
+   "pinned": true
+  },
+  {
+   "id": "s06",
+   "line": "రోబోట్లు అందరికీ జీతం ఇస్తాయని ప్రపంచం నమ్మితే ఆ రోబోట్ల విలువ పెరుగుతుంది, అంటే ఈ ప్రామిస్ మస్క్‌కి కూడా లాభమే.",
+   "style": "cinematic_board",
+   "durationSec": 6.42,
+   "pinned": true
+  },
+  {
+   "id": "s07",
+   "line": "ఆయన అబద్ధం చెబుతున్నాడని కాదు, కానీ ఏ ప్రెడిక్షన్ విన్నా, చెప్పే మనిషికి దాని వల్ల ఏం లాభం అని కూడా అడగాలి.",
+   "style": "cinematic_board",
+   "durationSec": 6.41,
+   "pinned": true
+  },
+  {
+   "id": "s08",
+   "line": "మస్క్ చెప్పే డైరెక్షన్ చాలాసార్లు కరెక్ట్ అవుతుంది, ఆయన చెప్పే డేట్స్ మాత్రం అరుదుగా, ఇక ఎవరు కడతారు అనే ప్రశ్నకు అయితే ఆయన ఇప్పటివరకు ఒక్క డేట్ కూడా చెప్పలేదు.",
+   "style": "cinematic_board",
+   "durationSec": 8.99,
+   "pinned": true
+  }
+ ]
+}
