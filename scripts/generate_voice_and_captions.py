@@ -296,7 +296,8 @@ def synthesize_gemini_tts(
     voice = str(tts_cfg.get("voice", "Charon"))
     style = str(tts_cfg.get("style", DEFAULT_TELANGANA_STYLE))
 
-    chunks = split_script_into_chunks(script)
+    # oneCall: a separate call per chunk is a slightly different voice each time (heard on the Telugu USA film)
+    chunks = [script.strip()] if tts_cfg.get("oneCall") else split_script_into_chunks(script)
     is_multipart = len(chunks) > 1
     default_temp = 0.85 if is_multipart else 1.1
     temperature = float(tts_cfg.get("temperature", default_temp))
