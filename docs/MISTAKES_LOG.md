@@ -63,3 +63,8 @@ the moment he reports it.
 41. Repeated sentence after a voice splice. Run speech-to-text on the final joined file, never only on its parts.
 42. Code-made drum music "like low grade disco". Never synthesize music with a beat; use real tracks, or only real-feeling effects and silence.
 43. "Not cinematic at all": white sticker outlines, a different text colour every cut, the same small move on every photo. For cinematic openings: no outlines, one text colour and one locked position, depth and focus, one film grade.
+
+## Caught in self-review, Telugu USA intro (24 Dec, before the preview)
+44. Transparent holes in cut-outs let the big text shine through faces and hands. Harden the mask (steep curve + close) and look at every face at full size.
+45. The word hid behind the subject so much it could not be read (THEY, HEALTH). At most one or two letters behind the subject, or split the words around it.
+46. Page edges mirrored into the frame (upside-down MAY 2026, a second row of passports). Give desk pages a blank border before a tilted camera films them.
