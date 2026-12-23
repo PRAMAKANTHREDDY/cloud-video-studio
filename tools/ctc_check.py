@@ -23,12 +23,12 @@ torch.set_num_threads(4)
 
 
 def chunks(x):
-    """cut at pauses, 6-20 s pieces"""
+    """cut at pauses, up to 9 s (long pieces make the model drop phrases)"""
     iv = librosa.effects.split(x, top_db=35, frame_length=1024, hop_length=256)
     out, s, e = [], None, None
     for b, c in iv:
         if s is None: s, e = b, c
-        elif c - s > 18 * SR: out.append((s, e)); s, e = b, c
+        elif c - s > 9 * SR: out.append((s, e)); s, e = b, c
         else: e = c
     out.append((s, e)); pad = int(.12 * SR)
     return [(max(0, s - pad), min(len(x), e + pad)) for s, e in out]
