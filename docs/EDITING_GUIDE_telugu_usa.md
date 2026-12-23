@@ -29,6 +29,24 @@ better style then you can go with it."
   lines, crosses or highlights. No code-made music.
 - Real places only: never label another temple, college or building as the one named.
 
+## Styles Ramakanth sent on 24 Dec (use only where the line needs it, never copy the logo)
+
+| Style | Best line for it |
+|---|---|
+| Black and white cut-outs over a document page | Part 3: President Johnson over the real text of the 1965 law |
+| One person in a dark, single-colour spotlight | Part 3: the 1960s doctor, with his name on screen |
+| Document page with photos placed in it | Part 4: the researcher's finding about who could go first |
+| Wall of photos that the camera glides over | Part 6: 87,000 grows past 400,000; again in part 9 when the whole story returns |
+| Quote over a dark blurred photo | Part 7: "What is your son doing?" at a function |
+| Headline with the rest of the page out of focus | Part 8: the refusal news, a real headline with its source |
+| Small quiet title over a dark picture | Part 8: the loan left behind |
+| Dictionary page | Part 9: OBSESSION /noun, crossed out when he says it is not an obsession |
+
+No music until Ramakanth asks for it (24 Dec).
+
+Consulate: use the real photo; the second picture is an artist's drawing, so use it only as "the plan" that turns into the real building.
+Not usable: the campus photo labelled "representative image". The other campus needs its name first.
+
 ## Tools
 
 `tools/telugu_usa_intro/`: `prep*.py` (cut-outs, depth, upscale), `b3.py` + `b4.py` (engine and grade), `tl.py` (cuts tied to the voice
