@@ -58,3 +58,8 @@ the moment he reports it.
 38. Voice "so fast no one can understand" from 2:25 on: 1.15x speed-up + 0.06 s line gaps + pauses squeezed to 0.14 s on a long documentary. Long-form: no speed-up (1.0x), 0.25 s line gaps, word pauses up to 0.3 s. 1.15x is for Shorts only.
 39. A wait loop used `pgrep -f "<string>"` that matched its own command line and never ended (twice). Wait on a done-marker in a log or a PID, never pgrep -f.
 40. Short layout: a 4:3 centre crop of the 16:9 film cut numbers off ("036", "4-5 LAK", "10-20"). Shorts built from film footage keep the full 16:9 frame.
+
+## Caught by Ramakanth on the Telugu USA opening (24 Dec)
+41. Repeated sentence after a voice splice. Run speech-to-text on the final joined file, never only on its parts.
+42. Code-made drum music "like low grade disco". Never synthesize music with a beat; use real tracks, or only real-feeling effects and silence.
+43. "Not cinematic at all": white sticker outlines, a different text colour every cut, the same small move on every photo. For cinematic openings: no outlines, one text colour and one locked position, depth and focus, one film grade.
