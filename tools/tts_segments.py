@@ -42,7 +42,7 @@ def main(spec_path: str, synth: str = "generate_voice_and_captions:synthesize_ge
         # takes: several candidates of the same short text, so the closest-sounding one can be picked
         n_takes, got = int(spec.get("takes", 1)), 0
         for k in range(n_takes):
-            if n_takes > 1:
+            if n_takes > 1 or spec.get("noCache"):
                 os.environ["CVS_CACHE_OFF"] = "tts"
             name = f"seg_{i:02d}" + (f"_t{k:02d}" if n_takes > 1 else "")
             try:

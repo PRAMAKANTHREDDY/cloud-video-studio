@@ -1,9 +1,9 @@
 {
  "voice": "Charon",
  "temperature": 0.6,
- "timeoutSec": 60,
+ "timeoutSec": 170,
  "style": "Speak casually, warmly, and naturally like a sharp 28-year-old Telugu YouTube creator telling a jaw-dropping real-life story to a friend — expressive human pitch variation, conversational rhythm, genuine curiosity and shock on plot twists, ZERO stiff news-anchor or robotic narrator tone:",
- "note": "Short units, 7 candidates each, picked by likeness to the approved intro",
+ "note": "Free plan: 10 requests a day. One take per unit per run, no retries, long timeout so no request is wasted; the take closest to the approved intro is picked",
  "segments": [
   "స్వాతంత్ర్యం వచ్చాక అమెరికా ఇండియాలో కొత్తగా ఓపెన్ చేసిన మొదటి కాన్సులేట్ ఎక్కడుందో తెలుసా? మన హైదరాబాద్‌లోనే. తర్వాత దానికోసం ఏకంగా మూడు వందల నలభై మిలియన్ డాలర్లు పెట్టి ఒక కొత్త బిల్డింగ్ కట్టారు. ఇక్కడి నుంచి వెళ్లేవాళ్లు అంతమంది ఉన్నారు మరి.\nఇది ఒక్క ఏడాదిలోనే జరిగింది కూడా కాదు. రెండు వేల ఎనిమిది నుంచి రెండు వేల పన్నెండు మధ్య లెక్కలు చూసినా ఇదే కనిపిస్తుంది. ఆ ఐదేళ్లలో సైన్స్, టెక్నాలజీ, ఇంజనీరింగ్ చదవడానికి అమెరికాకి ఎక్కువ మందిని పంపిన నగరం బీజింగ్ కాదు, ముంబై కాదు, మన హైదరాబాద్. ఇంకా ఆశ్చర్యం ఏంటంటే, వెళ్లిన స్టూడెంట్స్‌లో ఎంత శాతం మంది ఈ కోర్సుల్లో చేరారో చూస్తే, పెద్ద పెద్ద నగరాలన్నింటినీ దాటి విజయవాడ మొదటి స్థానంలో ఉంది.",
   "అయితే అమెరికాలో ఇప్పుడు చదువుతున్న ఇండియన్స్‌లో మనవాళ్లు పన్నెండున్నర శాతమే అని ఇంకో రిపోర్ట్ చెప్తోంది. లెక్కపెట్టే పద్ధతి వేరు కాబట్టి నంబర్ కూడా మారింది. కానీ ఆ చిన్న నంబర్ తీసుకున్నా, మన జనాభాతో పోలిస్తే అది దాదాపు రెట్టింపు.\nఅంటే ఇది నిన్న మొన్న మొదలైన ట్రెండ్ కాదు. దీని వెనక దాదాపు అరవై ఏళ్ల చరిత్ర ఉంది, అందులో మొదటి మలుపు వచ్చింది ఇక్కడ కాదు, అమెరికాలో.",
@@ -19,6 +19,7 @@
  ],
  "model": "gemini-3.8-flash-tts",
  "lockModel": true,
- "rounds": 2,
- "takes": 7
+ "rounds": 1,
+ "takes": 1,
+ "noCache": true
 }
