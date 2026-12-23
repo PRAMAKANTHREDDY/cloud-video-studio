@@ -39,16 +39,25 @@ def main(spec_path: str, synth: str = "generate_voice_and_captions:synthesize_ge
     for i, text in enumerate(spec["segments"]):
         if only and i not in only:
             continue
-        try:
-            parts = synth_robust(text, cfg, out / f"_raw_{i:02d}", timeout=timeout, synth=synth, models=models,
-                                 rounds=int(os.environ.get("ROUNDS") or spec.get("rounds", 2)))
-        except TTSFailed as exc:
-            print(f"FAILED segment {i}: {exc}", flush=True); missing.append(i); continue
-        wav = out / f"seg_{i:02d}.wav"
-        Path(parts[0]).replace(wav)
-        res.append({"i": i, "text": text, "file": wav.name, "dur": round(dur(wav), 3)})
-        print(res[-1], flush=True)
-        (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        # takes: several candidates of the same short text, so the closest-sounding one can be picked
+        n_takes, got = int(spec.get("takes", 1)), 0
+        for k in range(n_takes):
+            if n_takes > 1:
+                os.environ["CVS_CACHE_OFF"] = "tts"
+            name = f"seg_{i:02d}" + (f"_t{k:02d}" if n_takes > 1 else "")
+            try:
+                parts = synth_robust(text, cfg, out / f"_raw_{name}", timeout=timeout, synth=synth, models=models,
+                                     rounds=int(os.environ.get("ROUNDS") or spec.get("rounds", 2)))
+            except TTSFailed as exc:
+                print(f"FAILED segment {name}: {exc}", flush=True); continue
+            wav = out / f"{name}.wav"
+            Path(parts[0]).replace(wav); got += 1
+            res.append({"i": i, "text": text, "file": wav.name, "dur": round(dur(wav), 3)})
+            print(res[-1]["file"], res[-1]["dur"], flush=True)
+            (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        if not got:
+            missing.append(i)
+    (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "segments.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     if missing:
         print(f"MISSING SEGMENTS {missing}: rerun with ONLY={','.join(map(str, missing))}", flush=True)
