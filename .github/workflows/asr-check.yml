@@ -11,8 +11,35 @@ on:
       word:
         description: "One word to check closely"
         default: ""
+permissions:
+  contents: read
+  actions: read
 jobs:
+  acoustic:
+    # files = "run:<voice-segments run id>": word check with no language model (tools/ctc_check.py)
+    if: startsWith(inputs.files, 'run:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && pip install --quiet transformers librosa
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FILES: ${{ inputs.files }}
+          EXPECT: ${{ inputs.expect_file }}
+        run: |
+          gh run download "${FILES#run:}" -D takes
+          python3 tools/ctc_check.py --expect "$EXPECT" --out ctc.json $(find takes -name 'seg_*.wav' | sort)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctc-report
+          path: ctc.json
   check:
+    if: ${{ !startsWith(inputs.files, 'run:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
