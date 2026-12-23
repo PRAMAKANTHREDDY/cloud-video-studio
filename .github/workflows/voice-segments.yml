@@ -36,6 +36,16 @@ jobs:
           TTS_TIMEOUT: "60"
         # tools/tts_segments.py kills hung calls, rotates keys and models, and exits 1 if audio is missing
         run: python3 tools/tts_segments.py "${{ inputs.spec }}"
+      # the SDK retries quietly, so a used-up quota looks like a hang: ask once without it and print the answer
+      - if: failure()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl -sS -m 90 -o /tmp/r.json -w 'HTTP %{http_code} in %{time_total}s\n' \
+            -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' \
+            -d '{"model":"gemini-3.8-flash-tts","input":"Namaste.","response_format":{"type":"audio"},"generation_config":{"speech_config":[{"voice":"Charon"}]}}' \
+            https://generativelanguage.googleapis.com/v1beta/interactions || true
+          head -c 1500 /tmp/r.json || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
