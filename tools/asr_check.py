@@ -80,9 +80,8 @@ def main() -> int:
         mime = "audio/mpeg" if f.endswith(".mp3") else "audio/wav"
         prompt = ("Transcribe this Telugu speech EXACTLY as pronounced, in Telugu script. Do not correct mistakes: "
                   "if a vowel or consonant is said wrong, write it the way it was said. Output only the transcript.")
-        if expect:
-            prompt += ("\nFor reference this is the text the speaker was given (it may have been misread; transcribe what you "
-                       f"HEAR, not this text):\n{expect}")
+        # Never show the script to the transcriber: with it, a misread కనిపించే ("kanikichche") came back as
+        # correct on the Telugu USA intro (Ramakanth heard it, 23 Dec 2026).
         r = gemini_generate(client, "pro", contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt])
         got = (r.text or "").strip()
         mm = diff(expect, got) if expect else []

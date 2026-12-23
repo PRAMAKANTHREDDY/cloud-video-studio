@@ -29,12 +29,18 @@ def main(spec_path: str, synth: str = "generate_voice_and_captions:synthesize_ge
     only = {int(x) for x in str(os.environ.get("ONLY") or spec.get("only", "")).split(",") if x.strip()}
     # a long one-take needs more than the workflow default: the larger of the two wins
     timeout = max(float(os.environ.get("TTS_TIMEOUT") or 0), float(spec.get("timeoutSec", 0))) or 150.0
+    # lockModel: a fallback model reads Charon differently, so the voice changes mid-video. Fail instead.
+    models = None
+    if spec.get("lockModel"):
+        if not cfg.get("model"):
+            raise SystemExit("lockModel needs \"model\" in the spec")
+        models = [cfg["model"]]
     res, missing = [], []
     for i, text in enumerate(spec["segments"]):
         if only and i not in only:
             continue
         try:
-            parts = synth_robust(text, cfg, out / f"_raw_{i:02d}", timeout=timeout, synth=synth,
+            parts = synth_robust(text, cfg, out / f"_raw_{i:02d}", timeout=timeout, synth=synth, models=models,
                                  rounds=int(os.environ.get("ROUNDS") or spec.get("rounds", 2)))
         except TTSFailed as exc:
             print(f"FAILED segment {i}: {exc}", flush=True); missing.append(i); continue
