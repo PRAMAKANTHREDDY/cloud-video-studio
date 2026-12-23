@@ -68,3 +68,9 @@ the moment he reports it.
 44. Transparent holes in cut-outs let the big text shine through faces and hands. Harden the mask (steep curve + close) and look at every face at full size.
 45. The word hid behind the subject so much it could not be read (THEY, HEALTH). At most one or two letters behind the subject, or split the words around it.
 46. Page edges mirrored into the frame (upside-down MAY 2026, a second row of passports). Give desk pages a blank border before a tilted camera films them.
+
+## Caught by Ramakanth on the Telugu USA intro v1 (24 Dec)
+47. Long pauses inside the voice (0.45 to 0.95 s at 0:28, 0:38, 0:43) and a 3 s hold for the news page. Measure every silence before a preview: about 0.3 s between sentences, 0.15 s inside one, up to 1.5 s for one planned hold.
+48. A title that gave the answer before the voice said it (VISA BALAJI). Text may land with the word, never before it.
+49. Pen scratch sound on crosses and strikes: annoying. No sound on drawn lines.
+50. Data page on an empty dark desk ("background is blank"). Give it a faint related photo layer.
