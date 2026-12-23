@@ -3,9 +3,17 @@
 Status: **intro approved by Ramakanth, 24 Dec 2026** (`long_03_telugu_usa/intro/telugu_usa_intro_v2.mp4`, 53.5 s).
 Script: `long_03_telugu_usa/script_v4.md` in project files. Parts 2 to 9 below are a plan; build one part at a time and show it.
 
-## Approved look (every part must match this or beat it)
+## Style: the line decides
 
-Ramakanth, 24 Dec: "Use same, similar and different but only better styles from this."
+Ramakanth, 24 Dec: "It does not have to be a base style for all, it should be according to the requirements. If a particular line needs a
+better style then you can go with it."
+
+- For every line, first ask what would show it best (map, globe, 3D, newspaper, chart, match cut, collage, clip, photo layers), then build that.
+- The intro look below is one option and the quality bar, not a template. The pictures in the shot plan are starting ideas; replace any of them
+  when a better style fits the line.
+- Always kept, whatever the style: the pause, sound, honesty and "text lands with the word" rules.
+
+## The intro look (approved, use where it fits)
 
 - **Three layers in every shot:** real photo behind, one big word in the middle, cut-out subject in front. No white sticker outlines.
 - **Film grade:** background cool, darker, slightly soft (`gbg`); subject warm, crisp, thin sun edge (`gfg`); one `finish` for all.
