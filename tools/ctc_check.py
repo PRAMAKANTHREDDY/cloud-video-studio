@@ -14,9 +14,11 @@ from transformers import AutoProcessor, Wav2Vec2ForCTC
 SR = 16000
 ap = argparse.ArgumentParser(); ap.add_argument("files", nargs="+"); ap.add_argument("--expect", required=True); ap.add_argument("--out", default="ctc.json")
 a = ap.parse_args()
-exp = json.load(open(a.expect, encoding="utf-8"))["segments"][0]
+SEG = json.load(open(a.expect, encoding="utf-8"))["segments"]
 clean = lambda t: re.sub(r"[^\u0C00-\u0C7F ]", "", re.sub(r"[\s,.!?…\-]+", " ", unicodedata.normalize("NFC", t).replace("\u200c", "")))
-words = clean(exp).split()
+def script_of(f):      # with several script pieces, seg_03*.wav is checked against piece 3
+    m = re.search(r"seg_(\d+)", f)
+    return clean(SEG[int(m[1])] if m and len(SEG) > 1 else SEG[0]).split()
 proc = AutoProcessor.from_pretrained("facebook/mms-1b-all", target_lang="tel")
 model = Wav2Vec2ForCTC.from_pretrained("facebook/mms-1b-all", target_lang="tel", ignore_mismatched_sizes=True).eval()
 torch.set_num_threads(4)
@@ -36,6 +38,7 @@ def chunks(x):
 
 rep = []
 for f in a.files:
+    words = script_of(f)
     x, _ = librosa.load(f, sr=SR, mono=True)
     chars, times = [], []
     for s, e in chunks(x):
