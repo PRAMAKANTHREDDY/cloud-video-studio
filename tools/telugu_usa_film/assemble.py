@@ -2,7 +2,7 @@
 import json,re,sys,unicodedata,glob,numpy as np,librosa,soundfile as sf
 SR=48000; U=json.load(open('/home/user/cloud-video-studio/scripts_in/telugu_usa_units.json'))['segments']; TX=open('/tmp/fm/text.txt').read()
 R={int(re.search(r'seg_(\d+)',r['file'])[1]):r for r in json.load(open(sys.argv[1]))}; TK=json.load(open('/tmp/fm/takes.json'))      # {"0": path}
-STT=[]; out=[]; AL=np.full(len(TX)+1,np.nan); T=0.; p=0; KEEP=.42; LONG=.50
+STT=[]; out=[]; AL=np.full(len(TX)+1,np.nan); T=0.; p=0; KEEP=.36; LONG=.44
 def rms(x): f=librosa.feature.rms(y=x,frame_length=4096,hop_length=1024)[0]; return np.sqrt(np.mean(np.sort(f)[len(f)//3:]**2))
 from scipy.signal import firwin2,fftconvolve
 def ltas(x): S=librosa.feature.melspectrogram(y=librosa.resample(x,orig_sr=SR,target_sr=24000),sr=24000,n_fft=2048,hop_length=512,n_mels=24,fmin=80,fmax=10000); e=S.sum(0); S=S[:,e>np.percentile(e,95)*10**-2.5]; L=10*np.log10(S.mean(1)); return L-L.mean()
@@ -12,7 +12,8 @@ def match(x):      # gentle static tone match to the approved intro voice (no pi
 for i,u in enumerate(U):
     x,_=librosa.load(TK[str(i)],sr=SR); x=match(x); iv=librosa.effects.split(x,top_db=38,frame_length=2048,hop_length=512); a,b=iv[0][0]/SR,iv[-1][1]/SR; a=max(0,a-.05); b=min(len(x)/SR,b+.10)
     cut=[]                                     # silences longer than LONG are shortened to KEEP, cut in their middle
-    for (s0,e0),(s1,e1) in zip(iv,iv[1:]):
+    iw=librosa.effects.split(x,top_db=33,frame_length=2048,hop_length=512)
+    for (s0,e0),(s1,e1) in zip(iw,iw[1:]):
         g=(s1-e0)/SR
         if g>LONG: c=(e0+s1)/2/SR; q=(g-KEEP)/2; cut.append((c-q,c+q))
     pc=[]; s=a
