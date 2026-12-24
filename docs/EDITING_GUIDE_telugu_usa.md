@@ -47,6 +47,16 @@ No music until Ramakanth asks for it (24 Dec).
 Consulate: use the real photo; the second picture is an artist's drawing, so use it only as "the plan" that turns into the real building.
 Not usable: the campus photo labelled "representative image". The other campus needs its name first.
 
+## Not just pictures and voice (Ramakanth, 24 Dec)
+
+- Never more than two photo-layer shots in a row. Between them use a real moving clip, a map or globe move, a chart that builds, a paper or
+  document scene, or an animated drawing.
+- Quiet real-world sound under scenes (street, temple, airport, office), low, no whoosh. No music until he asks.
+- The six files in `visa_doc_clips` are slow pans over still photos, not real footage. Do not count them as clips.
+- Ameerpet lane photo (batch4) is the main Ameerpet shot: blur the phone numbers.
+- The goodbye pictures are AI-made: fine as a general family scene, needs Altered content YES. The AI temple pictures are not Chilkur
+  (invented building, wrong name board): never show them as Chilkur. Only the walking people may be cut out, as an illustration.
+
 ## Tools
 
 `tools/telugu_usa_intro/`: `prep*.py` (cut-outs, depth, upscale), `b3.py` + `b4.py` (engine and grade), `tl.py` (cuts tied to the voice
