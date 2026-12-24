@@ -74,3 +74,9 @@ the moment he reports it.
 48. A title that gave the answer before the voice said it (VISA BALAJI). Text may land with the word, never before it.
 49. Pen scratch sound on crosses and strikes: annoying. No sound on drawn lines.
 50. Data page on an empty dark desk ("background is blank"). Give it a faint related photo layer.
+
+## Caught before showing the Telugu USA full film (24 Dec)
+51. Depth parallax on uncut photos bent straight walls and railings on long shots. Keep the depth move small and eased when a photo has straight lines.
+52. A chart showed its number (37, 87,000, 4 LAKH, 178) before the voice said it. Show "?" until the word lands.
+53. A sheet stayed blank while it waited for its words. Place empty cards or a faint layer from the first frame.
+54. A voice piece above about 150 s of speech can hang on the free TTS. Split long pieces before the run, not after it fails.
