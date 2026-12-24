@@ -80,3 +80,7 @@ the moment he reports it.
 52. A chart showed its number (37, 87,000, 4 LAKH, 178) before the voice said it. Show "?" until the word lands.
 53. A sheet stayed blank while it waited for its words. Place empty cards or a faint layer from the first frame.
 54. A voice piece above about 150 s of speech can hang on the free TTS. Split long pieces before the run, not after it fails.
+
+## Caught by Ramakanth on the Telugu USA full film v1 (24 Dec)
+55. Voice changed between separately recorded parts (one part sat 4 semitones low). Record 2 or 3 takes of every part, compare pitch and voice match with the approved intro AND with the neighbouring parts, and pick the best chain before any scene is rendered (`tools/telugu_usa_film/merge.py`). Ask for one steady voice in the style prompt.
+56. The word check loses numbers and phrases at its own cut points. When words look missing, check the time gap and run the check again on a short clip before calling it missing or fine.
