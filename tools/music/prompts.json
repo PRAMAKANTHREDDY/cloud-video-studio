@@ -1,0 +1,8 @@
+[
+ {"name": "pulse", "bpm": 80, "key": "D minor", "seconds": 36, "seeds": [11, 12],
+  "prompt": "Instrumental documentary underscore, investigative journalism explainer, curious and mysterious, soft muted plucked synth ostinato, warm low cello drone, sparse felt piano notes, subtle ticking percussion, deep soft sub pulse, minimal, cinematic, clean mix, no vocals, no drums drop"},
+ {"name": "piano", "bpm": 80, "key": "A minor", "seconds": 36, "seeds": [21, 22],
+  "prompt": "Instrumental cinematic documentary music, felt piano motif repeating, pizzicato strings, soft string swells, light shaker, thoughtful, building curiosity, travel and geopolitics story, intimate, modern minimal score, no vocals"},
+ {"name": "tension", "bpm": 80, "key": "E minor", "seconds": 36, "seeds": [31, 32],
+  "prompt": "Instrumental dark documentary tension bed, pulsing analog bass arpeggio, staccato strings, low brass swell, clock tick, suspense, serious news investigation, modern film score, steady, no vocals"}
+]

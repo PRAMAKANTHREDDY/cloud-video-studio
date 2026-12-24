@@ -1,0 +1,28 @@
+name: Music loops (open model)
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/music/prompts.json"]
+permissions:
+  contents: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h / && free -g
+      - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && pip install --quiet "diffusers>=0.39" transformers accelerate soundfile
+      - run: python3 tools/music/ace_gen.py ${{ matrix.i }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-${{ matrix.i }}
+          path: music_out/
