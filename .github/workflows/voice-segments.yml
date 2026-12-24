@@ -26,21 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Which key names are set (yes or no only)
-        env:
-          S1: ${{ secrets.GEMINI_API_KEY_1 != '' }}
-          V1: ${{ vars.GEMINI_API_KEY_1 != '' }}
-          S0: ${{ secrets.GEMINI_API_KEY != '' }}
-          S2: ${{ secrets.GEMINI_API_KEY_2 != '' }}
-          S3: ${{ secrets.GEMINI_API_KEY_3 != '' }}
-          S1B: ${{ secrets.GEMINI_API_KEY1 != '' }}
-        run: echo "keyset secret_1=$S1 var_1=$V1 base=$S0 secret_2=$S2 secret_3=$S3 KEY1=$S1B"
-      - if: env.NEVER == 'x'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - if: env.NEVER == 'x'
-        run: pip install --quiet google-genai
-      - if: env.NEVER == 'x'
-        env:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install --quiet google-genai
+      - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_1 }}
           ONLY: ${{ matrix.i }}
           TTS_TIMEOUT: "60"
