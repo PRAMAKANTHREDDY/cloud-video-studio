@@ -1,1 +1,0 @@
-window.IMGS=["board.png", "caracas.png", "charminar.png", "crowd.png", "google.png", "hero.png", "inside.png", "person.png", "phoneback.png", "phoneflat.png", "phonerot.png", "ramappa.png", "servers.png", "table.png", "wall.jpg"];window.SCRN={"hero": [[0.677, 0.1049], [0.9162, 0.1804], [0.5257, 0.5653], 4], "phonerot": [[0.1512, 0.1429], [0.862, 0.145], [0.1401, 0.8472], 3]};
