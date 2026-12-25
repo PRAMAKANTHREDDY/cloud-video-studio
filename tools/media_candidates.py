@@ -15,12 +15,16 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 def get(url):
-    for i in range(3):
+    """Fetch politely: on 429 / 503 wait as long as the server asks (Retry-After) before the next try."""
+    for i in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
-            err = e; time.sleep(3)
+            err = e
+            headers = getattr(e, "headers", None)
+            wait = headers.get("Retry-After", "") if headers else ""
+            time.sleep(min(int(wait), 90) + 1 if wait.isdigit() else 3 * (i + 1))
     raise err
 
 
@@ -39,7 +43,7 @@ def expand_queries(spec):
                  "gsrnamespace": "6", "gsrlimit": "25", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
                  "iiurlwidth": "1800", "format": "json"})
             try:
-                data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+                data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q)); time.sleep(2)
             except Exception as e:  # noqa: BLE001
                 print("search failed", it["query"], e); continue
             pages = sorted(((data.get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 999))

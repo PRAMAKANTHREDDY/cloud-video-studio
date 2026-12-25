@@ -1,0 +1,49 @@
+{
+ "groups": [
+  {
+   "name": "b",
+   "items": [
+    {
+     "id": "trophy",
+     "query": "trophy cup gold",
+     "count": 5
+    },
+    {
+     "id": "magnifier",
+     "query": "magnifying glass",
+     "count": 5
+    },
+    {
+     "id": "amodei",
+     "query": "Dario Amodei",
+     "count": 5
+    },
+    {
+     "id": "papers",
+     "query": "piles of paper documents",
+     "count": 5
+    },
+    {
+     "id": "office",
+     "query": "open plan office employees",
+     "count": 5
+    },
+    {
+     "id": "stamp",
+     "query": "rubber stamp",
+     "count": 5
+    },
+    {
+     "id": "chameleon",
+     "query": "chameleon branch",
+     "count": 5
+    },
+    {
+     "id": "binoculars",
+     "query": "man with binoculars",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}

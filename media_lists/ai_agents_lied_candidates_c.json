@@ -1,0 +1,49 @@
+{
+ "groups": [
+  {
+   "name": "c",
+   "items": [
+    {
+     "id": "control",
+     "query": "control room screens operator",
+     "count": 5
+    },
+    {
+     "id": "net",
+     "query": "fishing net fisherman",
+     "count": 5
+    },
+    {
+     "id": "crowd",
+     "query": "crowd people aerial",
+     "count": 5
+    },
+    {
+     "id": "iceberg",
+     "query": "iceberg",
+     "count": 5
+    },
+    {
+     "id": "ameca",
+     "query": "Ameca robot",
+     "count": 5
+    },
+    {
+     "id": "nao",
+     "query": "Nao robot",
+     "count": 5
+    },
+    {
+     "id": "pepper",
+     "query": "Pepper robot",
+     "count": 5
+    },
+    {
+     "id": "asimo",
+     "query": "ASIMO robot",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}

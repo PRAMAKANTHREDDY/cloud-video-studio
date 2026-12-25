@@ -1,0 +1,49 @@
+{
+ "groups": [
+  {
+   "name": "d",
+   "items": [
+    {
+     "id": "icub",
+     "query": "iCub robot",
+     "count": 5
+    },
+    {
+     "id": "crossed",
+     "query": "fingers crossed",
+     "count": 5
+    },
+    {
+     "id": "mask",
+     "query": "venetian mask",
+     "count": 5
+    },
+    {
+     "id": "anthropic",
+     "query": "Anthropic company",
+     "count": 5
+    },
+    {
+     "id": "maze",
+     "query": "hedge maze",
+     "count": 5
+    },
+    {
+     "id": "karnofsky",
+     "query": "Holden Karnofsky",
+     "count": 5
+    },
+    {
+     "id": "servers",
+     "query": "server racks data center",
+     "count": 5
+    },
+    {
+     "id": "poker",
+     "query": "hand holding playing cards",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}
