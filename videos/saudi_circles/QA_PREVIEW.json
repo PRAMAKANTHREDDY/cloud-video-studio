@@ -1,7 +1,7 @@
 {
  "manifest": "videos/saudi_circles/delivery.json",
  "preview": "out/saudi_circles/preview.mp4",
- "time": "2026-12-25T19:37:28Z",
+ "time": "2026-12-25T19:49:20Z",
  "errors": [],
  "warnings": [
   "[WARN] voice_speed: (overridden: Ramakanth, 25 Dec 2026: 'Can you cut it to strict 1 minute without increasing the speed?') voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",

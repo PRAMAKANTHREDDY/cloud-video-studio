@@ -180,6 +180,61 @@
    ],
    "loop_end": false,
    "note": "NASA Earth Observatory / USGS Landsat, public domain"
+  },
+  {
+   "file": "../../assets/cutouts/sc_farm0.jpg",
+   "kind": "scene",
+   "shots": [
+    "s01",
+    "s24"
+   ],
+   "loop_end": true,
+   "note": "Tabarjal, Al-Jawf area, Sentinel-2, March 2026, contains modified Copernicus Sentinel data 2026"
+  },
+  {
+   "file": "../../assets/cutouts/sc_farm1.jpg",
+   "kind": "scene",
+   "shots": [
+    "s01"
+   ],
+   "loop_end": false,
+   "note": "Wadi ad-Dawasir area, Sentinel-2, March 2026, contains modified Copernicus Sentinel data 2026"
+  },
+  {
+   "file": "../../assets/cutouts/sc_farm2.jpg",
+   "kind": "scene",
+   "shots": [
+    "s01"
+   ],
+   "loop_end": false,
+   "note": "Tabarjal, Al-Jawf area, Sentinel-2, March 2026, contains modified Copernicus Sentinel data 2026"
+  },
+  {
+   "file": "../../assets/cutouts/sc_farm3.jpg",
+   "kind": "scene",
+   "shots": [
+    "s01"
+   ],
+   "loop_end": false,
+   "note": "Wadi ad-Dawasir area, Sentinel-2, March 2026, contains modified Copernicus Sentinel data 2026"
+  },
+  {
+   "file": "../../assets/cutouts/sc_farm4.jpg",
+   "kind": "scene",
+   "shots": [
+    "s01"
+   ],
+   "loop_end": false,
+   "note": "Tabarjal, Al-Jawf area, Sentinel-2, March 2026, contains modified Copernicus Sentinel data 2026"
+  },
+  {
+   "file": "../../assets/cutouts/sc_farm5.jpg",
+   "kind": "scene",
+   "shots": [
+    "s01"
+   ],
+   "loop_end": false,
+   "note": "Qassim area, Sentinel-2, March 2026, contains modified Copernicus Sentinel data 2026"
   }
  ],
  "overrides": {
