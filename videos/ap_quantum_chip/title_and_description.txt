@@ -1,0 +1,29 @@
+TITLE
+AP Quantum Chip: ఆంధ్ర startup తయారు చేసిన 10-qubit chip | Telugu Tech
+
+DESCRIPTION
+AP quantum chip explained in Telugu: Andhra Pradesh, Srsti Quantum, SRM, 10 qubits, Amaravati Quantum Valley, Chandrababu Naidu, Google Willow
+ఆంధ్రప్రదేశ్ లో ఒక quantum chip లాంచ్ అయింది. ఇది ఎందుకు తయారు చేశారు, దీనితో ఏం చేయొచ్చు, India ఇంకా ఏం import చేసుకుంటోంది, అన్నీ ఈ video లో.
+
+Facts:
+- 10-qubit chip by Srsti Quantum, an Andhra startup, with SRM, in about six months. Its metal enclosure was made in Machilipatnam.
+- Medicines, batteries and code breaking are possible uses of much larger quantum computers, not of this chip.
+- National Quantum Mission outlay: Rs 6,003.65 crore, 2023-24 to 2030-31.
+- Google Willow has 105 qubits. Ten ideal qubits need only 1,024 numbers, so a phone can simulate them.
+- The labs in Amaravati and Gannavaram test quantum chips. We do not claim this chip was tested there.
+- The chip pictures are illustrations. The Amaravati Quantum Valley picture is a design render.
+
+Sources:
+- https://www.youtube.com/watch?v=taUN-ARv4iU
+- https://www.siliconindia.com/news/technology/srsti-quantum-unveils-indias-first-indigenous-10qubit-processor-targets-100-qubits-by-2027-nid-243554-cid-2.html
+- https://www.businesstoday.in/technology/story/inside-indias-first-open-access-quantum-test-beds-in-amaravati-built-at-half-the-global-cost-525542-2026-04-14
+- https://blog.google/technology/research/google-willow-quantum-chip/
+
+@CREDITS@
+
+Send this to a friend in tech
+పదేళ్ల తర్వాత మన chip లు మనమే తయారు చేసుకుంటామా, లేక ఇంకా కొంటూనే ఉంటామా?
+#QuantumChip #AndhraPradesh #Amaravati #QuantumComputing #TeluguTech #Tech #Shorts
+
+TAGS
+AP quantum chip, quantum chip, Andhra Pradesh, Amaravati, Srsti Quantum, Amaravati Quantum Valley, quantum computing Telugu, 10 qubit chip, Chandrababu Naidu quantum, Google Willow, National Quantum Mission, SRM AP, qubit explained, Telugu Tech

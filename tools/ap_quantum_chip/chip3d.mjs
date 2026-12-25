@@ -1,0 +1,10 @@
+// node chip3d.mjs chip.png out_dir : the drawn chip as a thick slab from other camera angles (unlit + lit crosses), transparent PNGs
+import {chromium} from 'playwright-core';import fs from 'fs';
+const [src,out]=process.argv.slice(2),uri='data:image/png;base64,'+fs.readFileSync(src).toString('base64');
+const V={hero:'rotateX(24deg) rotateY(30deg) rotateZ(-7deg)',dia:'rotateX(46deg) rotateZ(45deg)',tilt:'rotateX(38deg) rotateY(18deg) rotateZ(12deg)',iso:'rotateX(54deg) rotateZ(-34deg)',low:'rotateX(66deg) rotateZ(18deg)',side:'rotateX(28deg) rotateY(-38deg) rotateZ(6deg)'};
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),p=await b.newPage({viewport:{width:1500,height:1500}});
+await p.setContent(`<style>body{margin:0;background:transparent}#s{position:absolute;inset:0;perspective:2600px}#c{position:absolute;left:250px;top:250px;width:1000px;height:1000px;transform-style:preserve-3d}.l{position:absolute;inset:0;border-radius:33px}</style><div id=s><div id=c></div></div>`);
+await p.evaluate(async uri=>{const im=new Image();im.src=uri;await im.decode();window.mk=(lit)=>{const c=document.createElement('canvas');c.width=c.height=1400;const g=c.getContext('2d');g.drawImage(im,0,0,1400,1400);if(lit)for(const y of[.375,.623])for(const x of[.217,.358,.5,.641,.782]){const u=x*1400,v=y*1400,a=50;g.shadowColor='#FF5468';g.shadowBlur=50;g.fillStyle='#D7263D';g.fillRect(u-a,v-a*.35,a*2,a*.7);g.fillRect(u-a*.35,v-a*1.35,a*.7,a*2.7)}return c.toDataURL()};
+  window.set=(tr,lit)=>{const e=document.getElementById('c');e.innerHTML='';e.style.transform=tr;for(let i=0;i<34;i++){const d=document.createElement('div');d.className='l';d.style.background=i>30?'#C99A4E':i%2?'#8A5E27':'#7C5320';d.style.transform=`translateZ(${i*1.6-54}px)`;e.append(d)}const t=document.createElement('img');t.src=mk(lit);t.className='l';t.style.width='1000px';t.style.transform='translateZ(1px)';e.append(t);return t.decode()}},uri);
+for(const k in V)for(const l of[0,1]){await p.evaluate(([t,l])=>set(t,l),[V[k],l]);await p.screenshot({path:`${out}/chip_${k}${l}.png`,omitBackground:true})}
+await b.close();

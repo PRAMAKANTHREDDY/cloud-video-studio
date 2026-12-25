@@ -1,0 +1,9 @@
+Andhra Pradesh: 10 (పది) qubit superconducting quantum chip by Srsti Quantum, built with SRM in six (ఆరు) months, metal enclosure made in Machilipatnam; buying such chips took up to a year (ఏడాది) to arrive. | https://www.siliconindia.com/news/technology/srsti-quantum-unveils-indias-first-indigenous-10qubit-processor-targets-100-qubits-by-2027-nid-243554-cid-2.html
+Rs 6,003.65 crore, spoken as 6,000 (ఆరు వేల) crore: National Quantum Mission outlay, 2023-24 to 2030-31, approved April 2023. | https://www.indianweb2.com/2026/12/indias-indigenous-10-qubit-processor.html
+Indian chips were sent abroad for testing, 6 to 7 (ఆరేడు) months. | https://www.etvbharat.com/en/state/andhra-pradesh-amaravati-set-to-become-indias-first-quantum-hardware-hub-enn26040901653
+Open quantum test labs at SRM Amaravati and Medha Towers, Gannavaram. The video does not say this chip was tested there. | https://www.businesstoday.in/technology/story/inside-indias-first-open-access-quantum-test-beds-in-amaravati-built-at-half-the-global-cost-525542-2026-04-14
+Google Willow has 105 (నూట ఐదు) qubits. | https://blog.google/technology/research/google-willow-quantum-chip/
+CM Naidu in his speech: "are we not capable of preparing quantum computer itself" (about 11:28) and "in quantum there are some gaps we are importing" (about 23:40), from the video's automatic captions. | https://www.youtube.com/watch?v=taUN-ARv4iU
+Medicines, batteries and code breaking are expected uses of large future quantum computers, not of this chip. | https://blog.google/technology/research/google-willow-quantum-chip/
+Phone line, own calculation: an exact simulation of 10 qubits tracks 2^10 = 1,024 numbers. | https://en.wikipedia.org/wiki/Qubit
+Ten years (పదేళ్ల) in the closing question is a question, not a forecast. | https://www.youtube.com/watch?v=taUN-ARv4iU

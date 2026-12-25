@@ -1,0 +1,30 @@
+<canvas id=c width=1400 height=1400></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const N=1400,A=170,B=N-A;
+// gold-plated copper frame (package)
+let G=g.createLinearGradient(0,0,N,N);G.addColorStop(0,'#F3CE86');G.addColorStop(.35,'#B9813A');G.addColorStop(.6,'#E9BE74');G.addColorStop(1,'#8C5A22');
+g.fillStyle=G;g.beginPath();g.roundRect(10,10,N-20,N-20,46);g.fill();
+for(let i=0;i<900;i++){g.fillStyle=`rgba(${R()>.5?'255,240,200':'80,45,10'},${R()*.07})`;g.fillRect(10+R()*1380,10+R()*1380,60+R()*260,1.5)}
+for(const[x,y]of[[70,70],[N-70,70],[70,N-70],[N-70,N-70]]){const q=g.createRadialGradient(x-8,y-8,4,x,y,36);q.addColorStop(0,'#fff0cf');q.addColorStop(.6,'#a8763a');q.addColorStop(1,'#4d2f10');g.fillStyle=q;g.beginPath();g.arc(x,y,34,0,7);g.fill();g.strokeStyle='#3d240b';g.lineWidth=7;g.beginPath();g.moveTo(x-16,y-10);g.lineTo(x+16,y+10);g.stroke()}
+// recess
+g.shadowColor='rgba(40,18,0,.8)';g.shadowBlur=40;g.fillStyle='#3a2410';g.fillRect(A-34,A-34,B-A+68,B-A+68);g.shadowColor='transparent';
+// die
+G=g.createLinearGradient(A,A,B,B);G.addColorStop(0,'#5E7C93');G.addColorStop(.3,'#2B4257');G.addColorStop(.55,'#4C6B84');G.addColorStop(1,'#1C2E40');g.fillStyle=G;g.fillRect(A,A,B-A,B-A);
+g.fillStyle='rgba(210,228,240,.07)';for(let y=A;y<B;y+=9)for(let x=A+(y/9%2)*4.5;x<B;x+=9)g.fillRect(x,y,3,3);
+const ln='#D6E4EC';const cross=(x,y,r)=>{g.save();g.translate(x,y);g.fillStyle='#16222F';const k=15;g.fillRect(-r-k,-19-k,2*r+2*k,38+2*k);g.fillRect(-19-k,-r-k,38+2*k,2*r+2*k);g.fillStyle='#EAF3F8';g.fillRect(-r,-19,2*r,38);g.fillRect(-19,-r,38,2*r);g.fillStyle='#F0B24A';g.fillRect(-6,r+2,12,12);g.restore()};
+const P=[];for(let r=0;r<2;r++)for(let i=0;i<5;i++)P.push([A+140+i*195,A+360+r*340]);
+g.lineCap='round';g.lineJoin='round';
+const tr=(f,w=7)=>{g.strokeStyle='#121C27';g.lineWidth=w+13;f();g.stroke();g.strokeStyle=ln;g.lineWidth=w;f();g.stroke()};
+// feedlines
+for(const y of[A+70,B-70])tr(()=>{g.beginPath();g.moveTo(A+16,y);g.lineTo(B-16,y)},9);
+// couplers
+for(let r=0;r<2;r++)for(let i=0;i<4;i++){const a=P[r*5+i],b=P[r*5+i+1];tr(()=>{g.beginPath();g.moveTo(a[0]+72,a[1]);g.lineTo(b[0]-72,b[1])},6)}
+for(let i=0;i<5;i++)tr(()=>{g.beginPath();g.moveTo(P[i][0],P[i][1]+78);g.lineTo(P[i][0],P[i+5][1]-78)},6);
+// meander resonators
+P.forEach((p,k)=>{const up=k<5,y0=up?A+92:B-92,d=up?1:-1;tr(()=>{g.beginPath();g.moveTo(p[0]-60,y0);g.lineTo(p[0]+52,y0);for(let j=0;j<4;j++){const y=y0+d*(28+j*34);g.arc(p[0]+(j%2?-52:52),y-d*17,17,d*-Math.PI/2,d*Math.PI/2,(j%2)==(up?1:0));g.lineTo(p[0]+(j%2?52:-52),y)}g.lineTo(p[0]-52,y0+d*130);g.lineTo(p[0],y0+d*146);g.lineTo(p[0],p[1]-d*78)},5)});
+P.forEach(p=>cross(p[0],p[1],66));
+// pads + wire bonds
+for(let i=0;i<14;i++)for(let e=0;e<4;e++){const u=A+60+i*(B-A-120)/13;g.save();g.translate(N/2,N/2);g.rotate(e*Math.PI/2);g.translate(-N/2,-N/2);g.fillStyle='#EAF3F8';g.fillRect(u-13,A+7,26,24);g.fillStyle='#F6DFA8';g.fillRect(u-15,A-76,30,26);
+ for(const o of[-6,6]){g.strokeStyle='rgba(30,14,0,.45)';g.lineWidth=4;g.beginPath();g.moveTo(u+o+4,A+18);g.quadraticCurveTo(u+o+14,A-34,u+o+4,A-60);g.stroke();g.strokeStyle='#FFE9AE';g.lineWidth=3;g.beginPath();g.moveTo(u+o,A+18);g.quadraticCurveTo(u+o+8,A-40,u+o,A-64);g.stroke()}g.restore()}
+G=g.createLinearGradient(A,A,B,B);G.addColorStop(.1,'rgba(255,255,255,0)');G.addColorStop(.32,'rgba(220,240,255,.26)');G.addColorStop(.42,'rgba(255,255,255,0)');G.addColorStop(.7,'rgba(190,220,255,.12)');G.addColorStop(.8,'rgba(255,255,255,0)');g.fillStyle=G;g.fillRect(A,A,B-A,B-A);
+</script>
