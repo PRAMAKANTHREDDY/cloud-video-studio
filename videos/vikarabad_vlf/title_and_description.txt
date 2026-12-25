@@ -22,7 +22,7 @@ Sources:
 - https://en.wikipedia.org/wiki/INS_Kattabomman
 - https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height
 
-Map credits: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data); Terrain Tiles (Mapzen, SRTM, GEBCO); Natural Earth. All other drawings, music and sounds are original.
+Map credits: Sentinel-2 cloudless, https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0; Terrain Tiles (Mapzen, SRTM, GEBCO); Natural Earth. All other drawings, music and sounds are original.
 
 Send this to a friend in tech
 కామెంట్‌లో చెప్పండి: ఈ station గురించి మీకు ముందే తెలుసా?

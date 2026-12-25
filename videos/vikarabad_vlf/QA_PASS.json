@@ -1,0 +1,33 @@
+{
+ "manifest": "videos/vikarabad_vlf/delivery.json",
+ "time": "2026-12-25T12:45:13Z",
+ "skip_video": false,
+ "errors": [],
+ "warnings": [
+  "[WARN] style_map: a1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_cutout_stage",
+  "[WARN] style_map: a2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_number_stack",
+  "[WARN] style_map: a3: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_number_stack",
+  "[WARN] style_map: b1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this money line: pro_scroll_number",
+  "[WARN] style_map: b2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this money line: pro_scroll_number",
+  "[WARN] style_map: b3: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this money line: pro_scroll_number",
+  "[WARN] style_map: c1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: c2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: d1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: d2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: e1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: e2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: f1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this place line: pro_map",
+  "[WARN] style_map: f2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this place line: pro_map",
+  "[WARN] style_map: g1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this story line: pro_footage_story",
+  "[WARN] style_map: h1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_scroll_number",
+  "[WARN] style_map: h2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_scroll_number",
+  "[WARN] style_map: i1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_scroll_number",
+  "[WARN] style_map: j1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_scroll_number",
+  "[WARN] style_map: j2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this number line: pro_scroll_number",
+  "[WARN] style_map: k1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this reveal line: pro_minimal_reel",
+  "[WARN] style_map: k2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this reveal line: pro_minimal_reel",
+  "[WARN] style_map: l1: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this place line: pro_map",
+  "[WARN] style_map: l2: pinned style pro_vlf_map (bespoke map-led look (Ramakanth, 25 Dec: 'make johnny harries style short on this, shouls use map like him and everything like him')); best for this place line: pro_map"
+ ],
+ "video_sha256": "a17c2ea5ff6e311c6928456c0dcf8d99d65c5145f854e88fefbdc02353eaa003"
+}
