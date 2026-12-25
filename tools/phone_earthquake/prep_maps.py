@@ -65,9 +65,12 @@ def simp(r, tol):
     for p in r[1:-1]:
         if abs(p[0] - k[-1][0]) + abs(p[1] - k[-1][1]) > tol: k.append(p)
     return k + [r[-1]]
+def country(n):   # India always comes from the official outline; Natural Earth cuts Gilgit-Baltistan and Aksai Chin
+    if n == 'India': return json.load(open(f'{ROOT}/assets/maps/india_official.json'))['features']
+    return [f for f in cn['features'] if n in (f['properties']['ADMIN'], f['properties']['NAME_EN'])]
 cn = ne('ne_10m_admin_0_countries'); st = json.load(open(f'{ROOT}/assets/maps/india_states.json')); V = {}
 for k, n in (('ve', 'Venezuela'), ('tr', 'Turkey')):
-    V[k] = [rnd(simp(p[0], .01)) for f in cn['features'] if n in (f['properties']['ADMIN'], f['properties']['NAME_EN']) for p in polys(f['geometry']) if len(p[0]) > 60]
+    V[k] = [rnd(simp(p[0], .01)) for f in country(n) for p in polys(f['geometry']) if len(p[0]) > 60]
 V['tg'] = [rnd(p[0]) for f in st['features'] if 'telangana' in json.dumps(f['properties']).lower() for p in polys(f['geometry']) if len(p[0]) > 25]
 print({k: [len(r) for r in v][:6] for k, v in V.items()})
 open(f'{B}/maps.js', 'w').write('window.MAPS=' + json.dumps({'b': out, 'v': V}))
