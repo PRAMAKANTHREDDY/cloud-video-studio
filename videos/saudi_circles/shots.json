@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s01",
+  "line": "సౌదీ ఎడారిలో ఈ సర్కిల్స్, స్పేస్ నుంచి కూడా కనిపిస్తాయి.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.44
+ },
+ {
+  "id": "s02",
+  "line": "ఇవి పొలాలు!",
+  "style": "pro_marker_spotlight",
+  "durationSec": 1.02
+ },
+ {
+  "id": "s03",
+  "line": "కానీ వీటి నీళ్లు, మళ్లీ తిరిగి రావు.",
+  "style": "pro_fullbleed",
+  "durationSec": 2.38
+ },
+ {
+  "id": "s04",
+  "line": "అప్పట్లో సౌదీ, గోధుమల్లో చాలా భాగం అమెరికా నుంచి కొనేది.",
+  "style": "pro_map",
+  "durationSec": 3.37
+ },
+ {
+  "id": "s05",
+  "line": "అరబ్ దేశాలు అమెరికాకి ఆయిల్ ఆపేశాయి.",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.05
+ },
+ {
+  "id": "s06",
+  "line": "అరబ్ దేశాలు అమెరికాకి ఆయిల్ ఆపేశాయి.",
+  "style": "pro_newspaper",
+  "durationSec": 1.13
+ },
+ {
+  "id": "s07",
+  "line": "తిండి ఆపేస్తామని అమెరికా బెదిరించింది.",
+  "style": "pro_newspaper",
+  "durationSec": 1.92
+ },
+ {
+  "id": "s08",
+  "line": "అందుకే సౌదీ, సొంతంగా పండించాలనుకుంది.",
+  "style": "pro_then_now",
+  "durationSec": 2.3
+ },
+ {
+  "id": "s09",
+  "line": "నదులు, వర్షం చాలా తక్కువ.",
+  "style": "pro_atlas_zoom",
+  "durationSec": 1.92
+ },
+ {
+  "id": "s10",
+  "line": "కానీ ఇసుక కింద, ఐస్ ఏజ్ నాటి నీళ్లు దొరికాయి.",
+  "style": "pro_fullbleed",
+  "durationSec": 2.84
+ },
+ {
+  "id": "s11",
+  "line": "పొలం మధ్యలో పొడవాటి పైప్,",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.77
+ },
+ {
+  "id": "s12",
+  "line": "గడియారం ముల్లులా తిరుగుతూ నీళ్లు చల్లుతుంది. నీళ్లు పడిన చోటే పంట.",
+  "style": "pro_fullbleed",
+  "durationSec": 3.37
+ },
+ {
+  "id": "s13",
+  "line": "అందుకే సర్కిల్!",
+  "style": "pro_atlas_zoom",
+  "durationSec": 1.06
+ },
+ {
+  "id": "s14",
+  "line": "సౌదీ ప్రభుత్వం, రైతులకి మార్కెట్ కన్నా ఐదు రెట్ల పైగా ధర ఇచ్చింది.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.71
+ },
+ {
+  "id": "s15",
+  "line": "ఈ ఎడారి దేశం ప్రపంచంలో ఆరో అతిపెద్ద వీట్ ఎక్స్‌పోర్టర్!",
+  "style": "pro_newspaper",
+  "durationSec": 1.55
+ },
+ {
+  "id": "s16",
+  "line": "ఈ ఎడారి దేశం ప్రపంచంలో ఆరో అతిపెద్ద వీట్ ఎక్స్‌పోర్టర్!",
+  "style": "pro_map",
+  "durationSec": 1.66
+ },
+ {
+  "id": "s17",
+  "line": "కానీ ఆ నీళ్లు, బ్యాంక్ బ్యాలెన్స్ లాంటివి. తీయడమే ఉంది, వేయడం లేదు.",
+  "style": "pro_stat_card",
+  "durationSec": 4.37
+ },
+ {
+  "id": "s18",
+  "line": "హాయిల్ ప్రాంతంలో,",
+  "style": "pro_atlas_zoom",
+  "durationSec": 1.21
+ },
+ {
+  "id": "s19",
+  "line": "పదకొండేళ్లలోనే నీళ్లు డెబ్బై ఒక్క మీటర్లు పడిపోయాయి. దాదాపు ఇరవై అంతస్తుల బిల్డింగ్ అంత!",
+  "style": "pro_stat_slam",
+  "durationSec": 6.53
+ },
+ {
+  "id": "s20",
+  "line": "అందుకే సౌదీ, గోధుమ పంటని తగ్గించింది.",
+  "style": "pro_newspaper",
+  "durationSec": 2.41
+ },
+ {
+  "id": "s21",
+  "line": "ఒకప్పుడు నలభై లక్షల టన్నులు పండించిన దేశం, ఇప్పుడు దాదాపు అంతే బయట కొంటోంది!",
+  "style": "pro_map",
+  "durationSec": 5.17
+ },
+ {
+  "id": "s22",
+  "line": "మరి ఆ నీళ్లు అయిపోయిన రోజు, వీళ్ళ పరిస్థితి ఏంటి?",
+  "style": "pro_fullbleed",
+  "durationSec": 2.87
+ },
+ {
+  "id": "s23",
+  "line": "ఆయిల్ అయిపోతే, ఇంకో దగ్గర కొనొచ్చు.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.0
+ },
+ {
+  "id": "s24",
+  "line": "నీళ్లు అయిపోతే?",
+  "style": "pro_atlas_zoom",
+  "durationSec": 0.75
+ }
+]

@@ -1,0 +1,190 @@
+{
+ "name": "saudi_circles",
+ "format": "short",
+ "video": "../../out/saudi_circles/saudi_circles_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/saudi_circles_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/saudi_circles",
+  "qa": "../../assets/voice_parts/saudi_circles/qa_voice.json",
+  "asr": "../../qa_audio/saudi_circles_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "none_reason": "Ramakanth, 25 Dec 2026: 'for now, just do not use any background music or any sounds'"
+ },
+ "sfx": {
+  "cues": []
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "సర్కిల్స్",
+   "పొలాలు"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Saudi desert circles",
+   "Saudi Arabia farming",
+   "center pivot irrigation",
+   "fossil water",
+   "1973 oil crisis"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/sc_ship.png",
+   "kind": "scene",
+   "shots": [
+    "s04"
+   ],
+   "loop_end": false,
+   "note": "Federal Margaree, Niels Johannes, CC BY-SA 4.0; checked by eye on a plain background: open crane frames, sky really shows through",
+   "full": "../../assets/cutouts/sc_ship_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_wheat.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "Tiia Monto, CC BY-SA 3.0",
+   "full": "../../assets/cutouts/sc_wheat_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_bread.png",
+   "kind": "scene",
+   "shots": [
+    "s07"
+   ],
+   "loop_end": false,
+   "note": "alixanaeuphoria, CC BY-SA 2.0; checked by eye on a plain background: real gaps between the loaves",
+   "full": "../../assets/cutouts/sc_bread_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_pivot.png",
+   "kind": "scene",
+   "shots": [
+    "s11"
+   ],
+   "loop_end": false,
+   "note": "Wikideas1, CC0; checked by eye on a plain background: open steel truss, sky really shows through",
+   "full": "../../assets/cutouts/sc_pivot_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_sack.png",
+   "kind": "object",
+   "shots": [
+    "s14"
+   ],
+   "loop_end": false,
+   "note": "Museum Rotterdam, CC BY-SA 3.0; print replaced by our word WHEAT",
+   "full": "../../assets/cutouts/sc_sack_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_combine.png",
+   "kind": "scene",
+   "shots": [
+    "s21"
+   ],
+   "loop_end": false,
+   "note": "Dan Kollmann, CC BY-SA 3.0; checked by eye on a plain background: open header reel and ladder",
+   "full": "../../assets/cutouts/sc_combine_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_barrel.png",
+   "kind": "object",
+   "shots": [
+    "s23"
+   ],
+   "loop_end": false,
+   "note": "Aashaa, CC BY-SA 3.0; brand covered, our word OIL",
+   "full": "../../assets/cutouts/sc_barrel_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/sc_tower.png",
+   "kind": "scene",
+   "shots": [
+    "s19"
+   ],
+   "loop_end": false,
+   "note": "muffinn, CC BY 2.0; podium trimmed, stands in the well"
+  },
+  {
+   "file": "../../assets/cutouts/sc_reader.jpg",
+   "kind": "scene",
+   "shots": [
+    "s05"
+   ],
+   "loop_end": false,
+   "note": "David Falconer, US National Archives, January 1974, public domain; full-frame photo"
+  },
+  {
+   "file": "../../assets/cutouts/sc_sacks.jpg",
+   "kind": "scene",
+   "shots": [
+    "s16"
+   ],
+   "loop_end": false,
+   "note": "Julian Andres Carmona Serrato, CC0; photo print"
+  },
+  {
+   "file": "../../assets/cutouts/sc_port.jpg",
+   "kind": "scene",
+   "shots": [
+    "s21"
+   ],
+   "loop_end": false,
+   "note": "Greg Goebel, CC BY-SA 2.0; photo print"
+  },
+  {
+   "file": "../../assets/cutouts/sc_nasa0.jpg",
+   "kind": "scene",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "NASA Earth Observatory / USGS Landsat, public domain"
+  },
+  {
+   "file": "../../assets/cutouts/sc_nasa1.jpg",
+   "kind": "scene",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "NASA Earth Observatory / USGS Landsat, public domain"
+  },
+  {
+   "file": "../../assets/cutouts/sc_nasa2.jpg",
+   "kind": "scene",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "NASA Earth Observatory / USGS Landsat, public domain"
+  },
+  {
+   "file": "../../assets/cutouts/sc_nasa3.jpg",
+   "kind": "scene",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "NASA Earth Observatory / USGS Landsat, public domain"
+  }
+ ],
+ "overrides": {
+  "voice_speed": "Ramakanth, 25 Dec 2026: 'Can you cut it to strict 1 minute without increasing the speed?'",
+  "style_map": "Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles",
+  "script_style": "Ramakanth approved script v3 on 25 Dec 2026 ('Okay, make a video like Johnny Harris style') after asking 'Can you cut it to strict 1 minute without increasing the speed?'"
+ }
+}

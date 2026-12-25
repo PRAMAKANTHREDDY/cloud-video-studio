@@ -1,0 +1,23 @@
+{
+ "manifest": "videos/saudi_circles/delivery.json",
+ "time": "2026-12-25T19:36:39Z",
+ "skip_video": true,
+ "errors": [
+  "[ERROR] video: video not found: ../../out/saudi_circles/saudi_circles_final.mp4",
+  "[ERROR] script_style: choppy baby-talk sentences: median 5 words, 8 of 23 sentences under 5 words. Write full, flowing sentences a tech-savvy friend would say (Jeep v1 was rejected for this)",
+  "[ERROR] cutout: sc_ship.png: holes inside the subject (13.0%), background shows through",
+  "[ERROR] cutout: sc_bread.png: holes inside the subject (1.8%), background shows through",
+  "[ERROR] cutout: sc_pivot.png: holes inside the subject (41.6%), background shows through",
+  "[ERROR] cutout: sc_combine.png: holes inside the subject (9.3%), background shows through"
+ ],
+ "warnings": [
+  "[WARN] voice_speed: (overridden: Ramakanth, 25 Dec 2026: 'Can you cut it to strict 1 minute without increasing the speed?') voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] voice_pitch: voice pitch around 15s is 200 Hz vs 136 Hz elsewhere (47%); listen there for a voice change",
+  "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s08: 'అందుకే సౌదీ, సొంతంగా పండించాలనుకుంది.' is a hierarchy line (సొంతం); best style S153 vox_org_tree, fallbacks S147 vox_concentric_hierarchy, S050 pro_node_flow, S009 pro_cards; got S023 pro_then_now",
+  "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s15: 'ఈ ఎడారి దేశం ప్రపంచంలో ఆరో అతిపెద్ద వీట్ ఎక్స్‌పోర' is a rank line (అతిపెద్ద); best style S227 pro_reel_fan, fallbacks S061 pro_vox_rank, S024 pro_rank, S001 pro_cutout_stage; got S030 pro_newspaper",
+  "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s16: 'ఈ ఎడారి దేశం ప్రపంచంలో ఆరో అతిపెద్ద వీట్ ఎక్స్‌పోర' is a rank line (అతిపెద్ద); best style S227 pro_reel_fan, fallbacks S061 pro_vox_rank, S024 pro_rank, S001 pro_cutout_stage; got S027 pro_map",
+  "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s17: 'కానీ ఆ నీళ్లు, బ్యాంక్ బ్యాలెన్స్ లాంటివి. తీయడమే ' is a reveal line (కానీ); best style S220 pro_minimal_reel, fallbacks S226 pro_minimal_text, S231 pro_iman_arc_word, S223 pro_text_portal; got S018 pro_stat_card",
+  "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s21: 'ఒకప్పుడు నలభై లక్షల టన్నులు పండించిన దేశం, ఇప్పుడు' is a then_now line ('ఒకప్పుడు నలభై లక్షల టన్నులు పండించిన దేశం, ఇప్పుడు'); best style S023 pro_then_now, fallbacks S021 pro_slider, S042 pro_timeline_scrub, S020 pro_versus; got S027 pro_map",
+  "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s24: 'నీళ్లు అయిపోతే?' is a cta line (last line asks); best style S037 pro_poll_ender, fallbacks S038 pro_cta, S036 pro_share, S001 pro_cutout_stage; got S028 pro_atlas_zoom"
+ ]
+}
