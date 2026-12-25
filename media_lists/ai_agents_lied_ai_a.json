@@ -1,0 +1,36 @@
+{
+ "aspect": "9:16",
+ "style": "Ultra sharp professional studio product photograph, single subject fully visible with generous empty margin on every side, isolated on a perfectly plain flat light grey seamless background, soft even studio light, vivid natural colours, crisp edges, very high detail. No text, no letters, no logo, no watermark, no people.",
+ "images": [
+  {
+   "out": "ai_out/trophy.jpg",
+   "prompt": "One shiny gold two-handled trophy cup on a black base, front view, standing upright.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/donkey.jpg",
+   "prompt": "Head and neck of a funny grey donkey with tall ears, looking to the left with mouth slightly open, eager expression, side three-quarter view.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/magnifier.jpg",
+   "prompt": "One large round magnifying glass with black handle and clear transparent lens, front view, handle pointing down right.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/papers.jpg",
+   "prompt": "One very tall leaning tower of stacked paper documents and office files, hundreds of sheets, messy edges.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/pinocchio.jpg",
+   "prompt": "One classic handmade wooden marionette puppet boy toy with a very long wooden nose pointing left, red shorts, yellow pointed hat, full body, standing, carved wood grain, generic folk toy.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/eye.jpg",
+   "prompt": "One robot camera eye, big round glass lens with blue glowing iris and metal aperture rings, front view, macro.",
+   "seed": 77
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "aspect": "9:16",
+ "style": "Ultra sharp professional studio product photograph, single subject fully visible with generous empty margin on every side, isolated on a perfectly plain flat light grey seamless background, soft even studio light, vivid natural colours, crisp edges, very high detail. No text, no letters, no logo, no watermark, no people.",
+ "images": [
+  {
+   "out": "ai_out/monkeys.jpg",
+   "prompt": "Three small bronze monkey statues sitting side by side on one base, the first covering its eyes, the second covering its ears, the third covering its mouth, front view.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/stamp.jpg",
+   "prompt": "One classic wooden handle rubber office stamp standing upright, vertical, round polished wooden handle, front view.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/chameleon.jpg",
+   "prompt": "One bright green chameleon with curled tail gripping a small branch, side view, full body.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/mask.jpg",
+   "prompt": "One white and gold Venetian theatre full face mask, front view, empty eye holes.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/trojan.jpg",
+   "prompt": "One giant wooden Trojan horse on wheels, plank construction, full body side view, facing left.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/net.jpg",
+   "prompt": "One empty hand fishing landing net with long handle, round hoop and mesh bag hanging, full object diagonal.",
+   "seed": 77
+  }
+ ]
+}

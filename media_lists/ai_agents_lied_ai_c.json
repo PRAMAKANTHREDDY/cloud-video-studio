@@ -1,0 +1,36 @@
+{
+ "aspect": "9:16",
+ "style": "Ultra sharp professional studio product photograph, single subject fully visible with generous empty margin on every side, isolated on a perfectly plain flat light grey seamless background, soft even studio light, vivid natural colours, crisp edges, very high detail. No text, no letters, no logo, no watermark, no people.",
+ "images": [
+  {
+   "out": "ai_out/iceberg.jpg",
+   "prompt": "One big jagged blue white iceberg, whole shape, side view.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/pepper.jpg",
+   "prompt": "One friendly white humanoid robot from head to waist holding a clipboard, inspecting it, glossy white plastic body, dark face visor with two blue round eyes, front view.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/asimo.jpg",
+   "prompt": "One white humanoid robot from head to knees pointing its finger to the right, serious, glossy white and black plastic, dark visor face, three-quarter view facing right.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/nao.jpg",
+   "prompt": "One orange and white humanoid robot from head to knees with arms crossed, facing left, three-quarter view, two round glowing eyes.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/tangle.jpg",
+   "prompt": "One huge tangled ball of colourful electric cables and wires, chaotic knot, whole ball visible.",
+   "seed": 77
+  },
+  {
+   "out": "ai_out/binoculars.jpg",
+   "prompt": "One pair of large black binoculars, front view, big reflective glass lenses facing the camera.",
+   "seed": 77
+  }
+ ]
+}
