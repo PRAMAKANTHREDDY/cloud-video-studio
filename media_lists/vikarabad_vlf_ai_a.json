@@ -1,0 +1,11 @@
+{
+ "aspect": "16:9",
+ "style": "Ultra sharp photorealistic studio photograph, single subject fully visible with generous empty margin on every side, isolated on a perfectly plain flat light grey seamless background, soft even studio light, crisp edges, very high detail. No text, no letters, no numbers, no logo, no flag, no watermark.",
+ "images": [
+  {
+   "out": "ai_out/sub_side.jpg",
+   "prompt": "Exact side profile view of one complete modern black nuclear ballistic missile submarine, full length from rounded bow on the left to propeller and tail fins on the right, sail with fairwater planes in the forward third, smooth matte dark hull with subtle panel lines, floating in empty space, no water.",
+   "seed": 41
+  }
+ ]
+}

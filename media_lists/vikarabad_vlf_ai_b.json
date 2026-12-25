@@ -1,0 +1,31 @@
+{
+ "aspect": "9:16",
+ "style": "Ultra sharp photorealistic studio photograph, single subject fully visible with generous empty margin on every side, isolated on a perfectly plain flat light grey seamless background, soft even studio light, crisp edges, very high detail. No text, no letters, no numbers, no logo, no flag, no watermark.",
+ "images": [
+  {
+   "out": "ai_out/sub_front.jpg",
+   "prompt": "One complete modern black nuclear submarine seen from a low three-quarter front angle, rounded bow close to the camera, sail behind, floating in empty space, no water.",
+   "seed": 41
+  },
+  {
+   "out": "ai_out/phone.jpg",
+   "prompt": "One modern black smartphone standing upright, front view slightly rotated, screen switched on with a plain bright cyan empty screen, thin bezels.",
+   "seed": 41
+  },
+  {
+   "out": "ai_out/palm.jpg",
+   "prompt": "One open human right hand of an Indian adult man, palm facing the camera, fingers together pointing up, wrist at the bottom.",
+   "seed": 41
+  },
+  {
+   "out": "ai_out/mast.jpg",
+   "prompt": "One very tall slender red and white painted steel lattice radio mast, complete from base to tip, straight front view.",
+   "seed": 41
+  },
+  {
+   "out": "ai_out/document.jpg",
+   "prompt": "One old brass ship periscope standing upright, complete, front view.",
+   "seed": 41
+  }
+ ]
+}
