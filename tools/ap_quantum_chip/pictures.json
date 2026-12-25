@@ -1,2 +1,49 @@
-{"prints": {"launch_dc": "ph/launch_dc.jpg", "launch_etv": "ph/launch_etv.jpg", "quantum_valley_design_render": "ph/quantum_valley_design_render.jpg", "barrage": "ph/barrage.jpg"},
- "stickers": {"naidu": ["c_naidu.png", 1300]}}
+{
+ "prints": {
+  "launch_dc": "ph/launch_dc.jpg",
+  "launch_etv": "ph/launch_etv.jpg",
+  "barrage": "ph/barrage.jpg",
+  "vault": "ph/va6.jpg",
+  "lighthouse": "ph/ma1.jpg",
+  "srm": "ph/sr1.jpg",
+  "airport": "ph/GA1.jpg"
+ },
+ "stickers": {
+  "naidu": [
+   "c_nb3.png",
+   1300
+  ],
+  "naidu2": [
+   "c_na2k.png",
+   1300
+  ],
+  "pills": [
+   "c_me1k.png",
+   900
+  ],
+  "google": [
+   "c_syck.png",
+   800
+  ],
+  "fridge": [
+   "c_ibqk.png",
+   1500
+  ],
+  "system1": [
+   "c_ibmk.png",
+   1400
+  ],
+  "naidu3": [
+   "c_nb2k.png",
+   1300
+  ],
+  "naidu4": [
+   "c_nb1k.png",
+   1200
+  ],
+  "battery": [
+   "c_ba2k.png",
+   620
+  ]
+ }
+}

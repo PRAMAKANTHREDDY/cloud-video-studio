@@ -1,0 +1,322 @@
+{
+ "name": "ap_quantum_chip",
+ "format": "short",
+ "video": "../../out/ap_quantum_chip/ap_quantum_chip_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/ap_quantum_chip_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.05,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/ap_quantum_chip",
+  "qa": "../../assets/voice_parts/ap_quantum_chip/qa_voice.json",
+  "asr": "../../qa_audio/ap_quantum_chip_asr.json",
+  "asr_allow": {
+   "ఇన్నాళ్లూ>ఇన్నాళ్లు": "same word, long or short final vowel in spelling",
+   "ఆంధ్ర>ఆంధ్రా": "same word, spoken form of Andhra",
+   "చిప్లు>చిప్పులు": "plural of chip, spelling variant"
+  },
+  "allowed_pauses": [
+   [
+    6.0,
+    13.3
+   ],
+   [
+    19.9,
+    20.4
+   ],
+   [
+    24.9,
+    25.4
+   ],
+   [
+    28.96,
+    29.52
+   ],
+   [
+    32.54,
+    33.32
+   ],
+   [
+    37.7,
+    38.2
+   ],
+   [
+    44.42,
+    45.02
+   ],
+   [
+    50.26,
+    50.78
+   ],
+   [
+    56.58,
+    57.38
+   ],
+   [
+    62.62,
+    63.78
+   ],
+   [
+    64.32,
+    64.78
+   ],
+   [
+    67.5,
+    68.36
+   ],
+   [
+    72.68,
+    73.38
+   ],
+   [
+    80.22,
+    81.02
+   ]
+  ]
+ },
+ "music": {
+  "stem": "../../out/ap_quantum_chip/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.0,
+    "name": "deep_hit"
+   },
+   {
+    "t": 28.29,
+    "name": "crack"
+   },
+   {
+    "t": 29.51,
+    "name": "paper"
+   },
+   {
+    "t": 61.89,
+    "name": "low_hit"
+   },
+   {
+    "t": 72.13,
+    "name": "verdict_hit"
+   },
+   {
+    "t": 79.93,
+    "name": "soft_chime"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "ఆంధ్రప్రదేశ్",
+   "క్వాంటమ్ చిప్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "AP quantum chip",
+   "Andhra Pradesh",
+   "Srsti Quantum",
+   "Amaravati",
+   "Google Willow"
+  ]
+ },
+ "shots": "shots.json",
+ "maps": [
+  {
+   "file": "../../assets/maps/india_official.json",
+   "overlays": [
+    [
+     80.515,
+     16.541
+    ],
+    [
+     80.8,
+     16.54
+    ],
+    [
+     81.139,
+     16.187
+    ],
+    [
+     78.5,
+     20
+    ],
+    [
+     78.5,
+     18
+    ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "file": "../../assets/cutouts/apq_naidu.png",
+   "full": "../../assets/cutouts/apq_naidu_full.png",
+   "kind": "person",
+   "shots": [
+    "s01",
+    "s29"
+   ],
+   "loop_end": true,
+   "note": "Shri Nara Chandrababu Naidu, Commons, GODL-India"
+  },
+  {
+   "file": "../../assets/cutouts/apq_naidu2.png",
+   "full": "../../assets/cutouts/apq_naidu2_full.png",
+   "kind": "person",
+   "shots": [
+    "s03"
+   ],
+   "loop_end": false,
+   "note": "Chandrababu Naidu 2017, Hemshah171095, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_naidu3.png",
+   "full": "../../assets/cutouts/apq_naidu3_full.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ],
+   "loop_end": false,
+   "note": "Naidu during cabinet meeting, Hemshah171095, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_naidu4.png",
+   "full": "../../assets/cutouts/apq_naidu4_full.png",
+   "kind": "person",
+   "shots": [
+    "s25"
+   ],
+   "loop_end": false,
+   "note": "Naidu at F1H2O Amaravati, Sumanth699, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_pills.png",
+   "full": "../../assets/cutouts/apq_pills_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "BuhaM, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_battery.png",
+   "full": "../../assets/cutouts/apq_battery_full.png",
+   "kind": "object",
+   "shots": [
+    "s09"
+   ],
+   "loop_end": false,
+   "note": "Sevenethics, public domain"
+  },
+  {
+   "file": "../../assets/cutouts/apq_google.png",
+   "full": "../../assets/cutouts/apq_google_full.png",
+   "kind": "object",
+   "shots": [
+    "s20"
+   ],
+   "loop_end": false,
+   "note": "Coldupnorth, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_fridge.png",
+   "full": "../../assets/cutouts/apq_fridge_full.png",
+   "kind": "object",
+   "shots": [
+    "s24"
+   ],
+   "loop_end": false,
+   "note": "Lars Ploughman, CC BY-SA 2.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_system1.png",
+   "full": "../../assets/cutouts/apq_system1_full.png",
+   "kind": "object",
+   "shots": [
+    "s23"
+   ],
+   "loop_end": false,
+   "note": "OJB Quantum, CC BY 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_hero.png",
+   "full": "../../assets/cutouts/apq_chip_hero_full.png",
+   "kind": "object",
+   "shots": [
+    "s01",
+    "s29"
+   ],
+   "loop_end": true,
+   "note": "original drawing of a 10-qubit chip, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_side.png",
+   "full": "../../assets/cutouts/apq_chip_side_full.png",
+   "kind": "object",
+   "shots": [
+    "s05"
+   ],
+   "loop_end": false,
+   "note": "original drawing of a 10-qubit chip, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_iso.png",
+   "full": "../../assets/cutouts/apq_chip_iso_full.png",
+   "kind": "object",
+   "shots": [
+    "s06"
+   ],
+   "loop_end": false,
+   "note": "original drawing of a 10-qubit chip, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_low.png",
+   "full": "../../assets/cutouts/apq_chip_low_full.png",
+   "kind": "object",
+   "shots": [
+    "s16"
+   ],
+   "loop_end": false,
+   "note": "original drawing of a 10-qubit chip, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_dia.png",
+   "full": "../../assets/cutouts/apq_chip_dia_full.png",
+   "kind": "object",
+   "shots": [
+    "s18"
+   ],
+   "loop_end": false,
+   "note": "original drawing of a 10-qubit chip, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_tilt.png",
+   "full": "../../assets/cutouts/apq_chip_tilt_full.png",
+   "kind": "object",
+   "shots": [
+    "s27"
+   ],
+   "loop_end": false,
+   "note": "original drawing of a 10-qubit chip, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/apq_chip_flat.png",
+   "full": "../../assets/cutouts/apq_chip_flat_full.png",
+   "kind": "object",
+   "shots": [
+    "s19"
+   ],
+   "loop_end": false,
+   "note": "original drawing, top view; also small tiles in s07"
+  }
+ ],
+ "overrides": {
+  "voice_speed": "Ramakanth, 25 Dec: 'the seriousness is missing', then 'go, make a stunning video' on script v6, which asks for natural speed, 1.0 to 1.05x"
+ }
+}
