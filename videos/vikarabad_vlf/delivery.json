@@ -1,0 +1,213 @@
+{
+ "name": "vikarabad_vlf",
+ "format": "short",
+ "video": "../../out/vikarabad_vlf/vikarabad_vlf_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/vikarabad_vlf_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.235,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/vikarabad_vlf",
+  "qa": "../../assets/voice_parts/vikarabad_vlf/qa_voice.json",
+  "asr": "../../qa_audio/vikarabad_vlf_asr.json",
+  "asr_allow": {
+   "వీ ఎల్ ఎఫ్>విఎల్ఎఫ్": "same word: the letters V L F written without spaces"
+  },
+  "allowed_pauses": [
+   [
+    52.55,
+    53.05
+   ]
+  ]
+ },
+ "music": {
+  "stem": "../../out/vikarabad_vlf/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.0,
+    "name": "subdrop"
+   },
+   {
+    "t": 13.55,
+    "name": "thud"
+   },
+   {
+    "t": 19.16,
+    "name": "alert"
+   },
+   {
+    "t": 28.0,
+    "name": "slam"
+   },
+   {
+    "t": 51.55,
+    "name": "sonar_ping"
+   },
+   {
+    "t": 52.5,
+    "name": "deep_hit"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "తెలంగాణ",
+   "నేవీ"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Vikarabad",
+   "Indian Navy",
+   "VLF",
+   "Telangana",
+   "submarine"
+  ]
+ },
+ "shots": "shots.json",
+ "maps": [
+  {
+   "file": "../../assets/maps/india_official.json",
+   "overlays": [
+    [
+     77.94,
+     17.27
+    ],
+    [
+     80.28,
+     15.7
+    ],
+    [
+     83.2,
+     13.6
+    ],
+    [
+     77.75,
+     8.39
+    ],
+    [
+     78.46,
+     17.41
+    ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "file": "../../assets/cutouts/vlf_sub_navy.png",
+   "full": "../../assets/cutouts/vlf_sub_navy_full.png",
+   "kind": "object",
+   "shots": [
+    "a3"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_hidden.png",
+   "full": "../../assets/cutouts/vlf_sub_hidden_full.png",
+   "kind": "object",
+   "shots": [
+    "b1"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_orders.png",
+   "full": "../../assets/cutouts/vlf_sub_orders_full.png",
+   "kind": "object",
+   "shots": [
+    "b2"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_rise.png",
+   "full": "../../assets/cutouts/vlf_sub_rise_full.png",
+   "kind": "object",
+   "shots": [
+    "d1"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_top.png",
+   "full": "../../assets/cutouts/vlf_sub_top_full.png",
+   "kind": "object",
+   "shots": [
+    "d2"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_depth.png",
+   "full": "../../assets/cutouts/vlf_sub_depth_full.png",
+   "kind": "object",
+   "shots": [
+    "e2"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_hears.png",
+   "full": "../../assets/cutouts/vlf_sub_hears_full.png",
+   "kind": "object",
+   "shots": [
+    "k1"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_scale.png",
+   "full": "../../assets/cutouts/vlf_sub_scale_full.png",
+   "kind": "object",
+   "shots": [
+    "k2"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_sub_oneday.png",
+   "full": "../../assets/cutouts/vlf_sub_oneday_full.png",
+   "kind": "object",
+   "shots": [
+    "l1"
+   ],
+   "loop_end": false,
+   "note": "original 3D model, its own camera angle"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_palm.png",
+   "full": "../../assets/cutouts/vlf_palm_full.png",
+   "kind": "none",
+   "shots": [
+    "f1"
+   ],
+   "loop_end": false,
+   "note": "original drawing, the sleeve ends the wrist"
+  },
+  {
+   "file": "../../assets/cutouts/vlf_eiffel.png",
+   "full": "../../assets/cutouts/vlf_eiffel_full.png",
+   "kind": "none",
+   "shots": [
+    "h2"
+   ],
+   "loop_end": false,
+   "note": "original drawing, open arches"
+  }
+ ]
+}

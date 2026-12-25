@@ -1,0 +1,7 @@
+Everything on screen was made for this video: submarine (own 3D model), palm, Eiffel Tower, masts, phone, sea and press-release recreation are original drawings. Music and sound effects are original (tools/vikarabad_vlf/mix.py).
+
+Map data (credit in the description):
+Satellite: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data), https://s2maps.eu
+Relief: Terrain Tiles on AWS (Mapzen, SRTM, GEBCO, ETOPO1), https://registry.opendata.aws/terrain-tiles/
+Coastline: Natural Earth (public domain). India boundary: assets/maps/india_official.json.
+Fonts: Anton, Instrument Serif, Inter (SIL Open Font License).

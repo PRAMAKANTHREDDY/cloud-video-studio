@@ -1,0 +1,224 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "dur": 6.41,
+   "lead": 0.0,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 117.4,
+   "sha256": "72d07a81ea046440a3ed27eafa3e6158f64fe8da675303ad23447a5582c0c740"
+  },
+  {
+   "i": 1,
+   "dur": 5.48,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 100.6,
+   "sha256": "02c0944d76c869836b0794baaa3b97a8e5d12b8dc70e3634e285d38423de5cc5"
+  },
+  {
+   "i": 2,
+   "dur": 5.13,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 112.9,
+   "sha256": "5ca2f33919aeab603ce51aefa98787bc3cb5eda0bf58417f7149525c4d12ec27"
+  },
+  {
+   "i": 3,
+   "dur": 2.9,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.12,
+   "loud": -16.0,
+   "pitch": 110.9,
+   "sha256": "ad7b391e589ec416192d9f6186a1774696c62f60d63cac7937bc131a5422c257"
+  },
+  {
+   "i": 4,
+   "dur": 5.04,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 105.3,
+   "sha256": "455dcc81b2a5330fe2720aa9951d39d5895aa2f7703ff9af817f47e9935d2528"
+  },
+  {
+   "i": 5,
+   "dur": 4.19,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 109.6,
+   "sha256": "f952de937af9ba5cc141db33a6f464322edb5141aef0982701517806d72a7d5a"
+  },
+  {
+   "i": 6,
+   "dur": 2.18,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.1,
+   "loud": -16.0,
+   "pitch": 107.6,
+   "sha256": "7861c1fd05f8096ebd9166b8188c690d993d3b1416ddea0bbca431945b463af6"
+  },
+  {
+   "i": 7,
+   "dur": 4.52,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 113.7,
+   "sha256": "e6924ce9cfec91f3fb2396df6be9b3434ec135f0d5f0eaa354cd0bd17f770f9d"
+  },
+  {
+   "i": 8,
+   "dur": 2.77,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 113.2,
+   "sha256": "b0b7347c5d0fefceb444fe899057c67d24c3f80202306e6a903a310b5f9554b5"
+  },
+  {
+   "i": 9,
+   "dur": 4.53,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 123.7,
+   "sha256": "ca1430234d7462c6495c487d8c5592b98998f2f6786992372f8ab9572e6e4fe2"
+  },
+  {
+   "i": 10,
+   "dur": 4.47,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 124.0,
+   "sha256": "f70f7304436caa38cb762b6167a28ce71823d151306ae1f03fa9cfcdeafa5331"
+  },
+  {
+   "i": 11,
+   "dur": 6.554,
+   "lead": 0.03,
+   "tail": 0.01,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 119.4,
+   "sha256": "483c9f27097366a16e69ed8181caedb3101565e192c68e76511f2615cd48f107"
+  }
+ ],
+ "takes": [
+  {
+   "file": "take1.wav",
+   "sha256": "e04d39e0c33ae1fbe925bc476165e1a4bc0e5901b96423e5baa7af173f0e3795",
+   "first": 0,
+   "n": 12
+  }
+ ],
+ "cuts": [
+  {
+   "between": [
+    0,
+    1
+   ],
+   "t": 7.05,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    1,
+    2
+   ],
+   "t": 13.68,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    2,
+    3
+   ],
+   "t": 19.72,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    3,
+    4
+   ],
+   "t": 23.205,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    4,
+    5
+   ],
+   "t": 29.45,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    5,
+    6
+   ],
+   "t": 34.74,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    6,
+    7
+   ],
+   "t": 37.595,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    7,
+    8
+   ],
+   "t": 42.87,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    8,
+    9
+   ],
+   "t": 46.065,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    9,
+    10
+   ],
+   "t": 51.265,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    10,
+    11
+   ],
+   "t": 56.475,
+   "kind": "pause"
+  }
+ ],
+ "fails": [],
+ "warnings": []
+}

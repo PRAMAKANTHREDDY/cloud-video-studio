@@ -1,0 +1,32 @@
+TITLE
+Vikarabad Navy Station: సముద్రం లేని తెలంగాణలో ఎందుకు? | Telugu Tech
+
+DESCRIPTION
+Vikarabad VLF station explained in Telugu: why the Indian Navy is building a 2,900-acre submarine communication station in Telangana, a state with no sea
+తెలంగాణలో సముద్రమే లేదు. కానీ వికారాబాద్ అడవిలో Indian Navy 3,200 కోట్లతో ఒక station కడుతోంది. సముద్రం అడుగున ఉన్న submarines కి రహస్య ఆదేశాలు పంపడానికి. Phone signal, WiFi, GPS నీళ్లలోకి వెళ్లవు, VLF radio wave వెళ్తుంది.
+
+Facts:
+- 2,900 acres in Damagundam Reserve Forest, Rs 3,200 crore. Foundation stone laid on 15 Oct 2024.
+- It is the Navy's second VLF station, after INS Kattabomman in Tamil Nadu.
+- VLF reaches submarines near the surface, roughly 30 m down, not at full depth. It is one-way: land to submarine.
+- The 16 km wavelength is worked out from 18.2 kHz, used at INS Kattabomman. The Vikarabad frequency and tower heights are not public.
+- 301 m is the central mast at INS Kattabomman. The Eiffel Tower is 330 m with antennas.
+- The plot outline is drawn to scale at an approximate location. The submarine, masts and press release are illustrations.
+- That it needs space and not a coast is our explanation. The Navy has not published its detailed reasons for choosing the site.
+
+Sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2064991
+- https://newsmeter.in/top-stories/rajnath-lays-stone-for-vlf-radar-station-in-damagudam-cm-vows-no-construction-in-1500-acres-737446
+- https://en.wikipedia.org/wiki/Communication_with_submarines
+- https://en.wikipedia.org/wiki/Very_low_frequency
+- https://en.wikipedia.org/wiki/INS_Kattabomman
+- https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height
+
+Map credits: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data); Terrain Tiles (Mapzen, SRTM, GEBCO); Natural Earth. All other drawings, music and sounds are original.
+
+Send this to a friend in tech
+కామెంట్‌లో చెప్పండి: ఈ station గురించి మీకు ముందే తెలుసా?
+#Vikarabad #IndianNavy #Telangana #VLF #TeluguTech #Tech #Shorts
+
+TAGS
+Vikarabad, Indian Navy, VLF, VLF station, Telangana, submarine, Vikarabad navy station, Damagundam forest, INS Kattabomman, VLF radar station, submarine communication, Telugu tech, Telugu facts, వికారాబాద్

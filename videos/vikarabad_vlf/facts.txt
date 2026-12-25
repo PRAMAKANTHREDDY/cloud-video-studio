@@ -1,0 +1,8 @@
+VLF station on 2,900 (రెండు వేల తొమ్మిది వందల) acres in Damagundam Reserve Forest, Vikarabad district, at Rs 3,200 (మూడు వేల రెండు వందల) crore; foundation stone 15 October 2024; second VLF station after INS Kattabomman, Tirunelveli; for secure communication with ships and submarines. | https://pib.gov.in/PressReleasePage.aspx?PRID=2064991
+Nearest sea coast is about 300 km from the site (304 km, measured from Natural Earth coastline; Telangana has no coast). | https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/
+Salt water blocks ordinary radio (phone, WiFi, GPS); VLF reaches roughly 30 (ముప్పై) metres down; the link is one-way, because a submarine cannot carry the huge transmitting antenna. | https://en.wikipedia.org/wiki/Communication_with_submarines
+Wavelength about 16 (పదహారు) km: speed of light divided by 18.2 kHz, the frequency used at INS Kattabomman. The Vikarabad frequency is not public. WiFi at 2.4 GHz is about 12 cm. VLF is received thousands of km away. | https://en.wikipedia.org/wiki/Very_low_frequency
+INS Kattabomman's central mast is 301 (మూడు వందల ఒక్క) metres tall. | https://en.wikipedia.org/wiki/INS_Kattabomman
+Eiffel Tower: 330 m with antennas, about 300 m when built. | https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height
+Antenna Park takes 1,400 (పద్నాలుగు వందల) acres of the Vikarabad site. | https://newsmeter.in/top-stories/rajnath-lays-stone-for-vlf-radar-station-in-damagudam-cm-vows-no-construction-in-1500-acres-737446
+Submarine length on the scale shot: 111 m, published length of an Arihant-class boat; the drawing is a generic submarine. | https://en.wikipedia.org/wiki/Arihant-class_submarine

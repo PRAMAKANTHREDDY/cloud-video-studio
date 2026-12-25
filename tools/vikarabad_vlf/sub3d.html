@@ -1,0 +1,35 @@
+<!DOCTYPE html><body style="margin:0;background:transparent"><script type="importmap">{"imports":{"three":"/three.module.js","three/addons/":"/addons/"}}</script><script type="module">
+// Original 3D model of a generic ballistic missile submarine (not a copy of any one class). window.shot(view) renders a transparent PNG.
+import * as T from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(2400,1200);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.25;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;document.body.append(R.domElement);
+const S=new T.Scene(),pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.55;
+const key=new T.DirectionalLight('#dffcff',4.2);key.position.set(-20,60,45);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-65,right:65,top:40,bottom:-40,near:1,far:200});key.shadow.bias=-.0006;S.add(key);const rim=new T.DirectionalLight('#58d6d6',2.2);rim.position.set(30,-30,-40);S.add(rim);
+// tile texture: rubber panels
+const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');x.fillStyle='#2c363c';x.fillRect(0,0,2048,1024);let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<64;i++)for(let j=0;j<96;j++){const v=46+r()*12;x.fillStyle=`rgb(${v},${v+15},${v+24})`;x.fillRect(i*32+1,j*10.67+1,30,8.7)}
+const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.anisotropy=8;
+const M=new T.MeshStandardMaterial({map:tx,roughness:.52,metalness:.25,side:T.DoubleSide}),P=new T.MeshStandardMaterial({color:'#35424a',roughness:.5,metalness:.3}),RD=new T.MeshStandardMaterial({color:'#7c2b22',roughness:.6}),BR=new T.MeshStandardMaterial({color:'#c08a3e',roughness:.28,metalness:.9}),DK=new T.MeshStandardMaterial({color:'#263038',roughness:.7});
+const G=new T.Group();S.add(G);const add=(g,m=P)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;G.add(o);return o};
+const L=111,Ra=5.6,pts=[];for(let i=0;i<=120;i++){const u=i/120,X=u*L;let q;if(u<.13)q=Math.sqrt(1-Math.pow(1-u/.13,2.2));else if(u<.68)q=1;else{const k=(u-.68)/.32;q=1-Math.pow(k,1.75)*.93}pts.push(new T.Vector2(Math.max(.02,q*Ra),X-L/2))}
+const hull=add(new T.LatheGeometry(pts,96),M);hull.rotation.z=-Math.PI/2; // bow at -x
+// missile deck (hump)
+const hump=add(new T.CapsuleGeometry(4,34,24,48),P);hump.rotation.z=Math.PI/2;hump.scale.set(.6,1,1);hump.position.set(1,3.75,0);
+for(let i=0;i<4;i++)for(const z of[-1.35,1.35]){const h=add(new T.CylinderGeometry(1.05,1.05,.16,32),DK);h.position.set(-6+i*6.6,6.02,z)}
+// sail
+const foil=(len,th)=>{const f=new T.Shape(),n=40;for(let i=0;i<=n;i++){const u=i/n,y=5*th*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u**3-.1036*u**4)*len;i?f.lineTo(u*len,y):f.moveTo(0,0)}for(let i=n;i>=0;i--){const u=i/n,y=-5*th*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u**3-.1036*u**4)*len;f.lineTo(u*len,y)}return f};
+const sail=add(new T.ExtrudeGeometry(foil(14,.22),{depth:7.6,bevelEnabled:true,bevelThickness:.5,bevelSize:.35,bevelSegments:6}),P);sail.rotation.x=-Math.PI/2;sail.position.set(-29,4.7,0);
+const fin=(len,span,x0,y0,z0,rx,m=P,taper=.62)=>{const g=new T.ExtrudeGeometry(foil(len,.13),{depth:span,bevelEnabled:true,bevelThickness:.15,bevelSize:.1,bevelSegments:3,steps:8});const a=g.attributes.position;for(let i=0;i<a.count;i++){const k=a.getZ(i)/span;a.setX(i,a.getX(i)*mixf(1,taper,k)+k*len*(1-taper)*.75);a.setY(i,a.getY(i)*mixf(1,taper,k))}g.computeVertexNormals();const o=add(g,m);o.position.set(x0,y0,z0);o.rotation.x=rx;return o};const mixf=(a,b,k)=>a+(b-a)*k;
+fin(4.6,6,-26.4,9.6,1,0);fin(4.6,6,-26.4,9.6,-1,Math.PI);
+fin(8,8.6,38,0,.8,0);fin(8,8.6,38,0,-.8,Math.PI);fin(9,9.2,38,1,0,-Math.PI/2);fin(8.5,7.4,38.5,-1,0,Math.PI/2,RD);
+for(const[px,h,rr]of[[-25,4.2,.22],[-23.4,3,.32],[-21.6,3.6,.18]]){const p=add(new T.CylinderGeometry(rr,rr,h,16),DK);p.position.set(px,13+h/2,0)}
+const hub=add(new T.ConeGeometry(.95,4,32),BR);hub.rotation.z=-Math.PI/2;hub.position.set(56.4,0,0);
+for(let i=0;i<7;i++){const b=new T.Shape();b.moveTo(-.5,0);b.bezierCurveTo(-1.5,2,-1.2,4.2,.9,4.9);b.bezierCurveTo(1.7,4.2,1.4,1.6,.5,0);const m=add(new T.ExtrudeGeometry(b,{depth:.1,bevelEnabled:true,bevelThickness:.07,bevelSize:.05}),BR);const o=new T.Group();G.remove(m);m.rotation.y=.9;m.position.y=.5;o.add(m);o.rotation.x=i/7*Math.PI*2;o.position.x=55.6;G.add(o)}
+// window line and draft marks
+for(let i=0;i<6;i++){const w=add(new T.BoxGeometry(.05,.5,.5),new T.MeshStandardMaterial({color:'#bff',emissive:'#8ff',emissiveIntensity:1.2}));w.position.set(-29.55+Math.abs(i-2.5)*.16,11,(i-2.5)*.42)}
+// one camera per shot, so the same picture never comes back; the lens is fitted to the boat. Returns the PNG and where the antenna tip lands (px)
+const V={navy:[-120,16,62],hidden:[78,-24,150],orders:[-104,58,96],rise:[34,34,178],top:[0,200,.1],depth:[-58,6,170],hears:[-96,-16,128],scale:[0,0,400],oneday:[92,70,118]};
+window.views=Object.keys(V);window.shot=v=>{const C=new T.PerspectiveCamera(5,2,1,900);C.position.set(...V[v]);const pts=[];for(const x of[-55.5,-28,40,46,57])for(const y of[-9,6,17.5])for(const z of[-9.5,0,9.5])if((x>-30&&x<-20)||y<10||x>39&&x<47)pts.push(new T.Vector3(x,y,z));
+ C.lookAt(0,2,0);C.updateMatrixWorld();const q=pts.map(p=>p.clone().applyMatrix4(C.matrixWorldInverse)),h=q.map(p=>p.x/-p.z),w=q.map(p=>p.y/-p.z),mid=(a)=>(Math.max(...a)+Math.min(...a))/2,sp=a=>(Math.max(...a)-Math.min(...a))/2;
+ const t=Math.max(sp(h)/2,sp(w))*1.04;C.fov=2*Math.atan(t)*180/Math.PI;C.updateProjectionMatrix();C.projectionMatrix.elements[8]+=mid(h)/(t*2);C.projectionMatrix.elements[9]+=mid(w)/t;C.projectionMatrixInverse.copy(C.projectionMatrix).invert();
+ R.render(S,C);const k=new T.Vector3(-25,17.2,0).project(C);return[R.domElement.toDataURL('image/png'),(k.x+1)*1200,(1-k.y)*600]};window.ok=1;
+</script>

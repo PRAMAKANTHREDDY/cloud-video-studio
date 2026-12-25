@@ -60,3 +60,9 @@ the map for the loop), `shorts-qa-checklist`.
 Wikimedia Commons (PD, CC0, CC BY, CC BY-SA), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0), Terrarium DEM, Natural Earth. Credits
 in `videos/vikarabad_vlf/credits.txt`. Quiet, curious bed 10 to 22 dB under the voice, 3 to 6 key sounds, one alert. Then
 `final_gate.py --preview` and every cut checked on a contact sheet (`docs/MISTAKES_LOG.md`) before Ramakanth sees it.
+
+## As built (25 Dec 2026)
+- 24 shots instead of 14, one map canvas (`tools/vikarabad_vlf/scene.html`, `renderFrame(t)`), rendered frame by frame.
+- Submarine: own 3D model (`sub3d.html`, `sub3d.mjs`, `subs.py`), a different camera angle in each of its 9 shots. Palm, Eiffel Tower and phone are original drawings, because no usable free photos could be fetched.
+- Voice 1.235x (not 1.15x) so the approved script lands on exactly 55.0 s. Music and the 6 key sounds are original (`mix.py`).
+- Rebuild (needs `playwright-core` and `three` in `tools/vikarabad_vlf/node_modules`, and Anton, InstrumentSerif, PermanentMarker .ttf in `build/fonts/`): `prep_maps.py` > `sub3d.mjs` > `subs.py` > `illus.mjs` + `sticker.py` (palm 1200 12, eiffel 1300 9) > `mix.py` > `render.mjs --out frames` > ffmpeg.
