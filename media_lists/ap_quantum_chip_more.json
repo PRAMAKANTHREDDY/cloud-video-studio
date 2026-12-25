@@ -1,0 +1,81 @@
+{
+ "groups": [
+  {
+   "name": "more",
+   "items": [
+    {
+     "id": "BA1",
+     "label": "18650 battery, 3000mAh, new in 2024.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/18650_battery%2C_3000mAh%2C_new_in_2024.jpg/1280px-18650_battery%2C_3000mAh%2C_new_in_2024.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:18650_battery%2C_3000mAh%2C_new_in_2024.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "BA2",
+     "label": "18650 and 21700 lithium ion battery cell.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/18650_and_21700_lithium_ion_battery_cell.jpg/1280px-18650_and_21700_lithium_ion_battery_cell.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "BA3",
+     "label": "Comparison of 18650 and 21700 batteries 01.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Comparison_of_18650_and_21700_batteries_01.jpg/1280px-Comparison_of_18650_and_21700_batteries_01.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Comparison_of_18650_and_21700_batteries_01.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "NB1",
+     "label": "N. Chandra Babu Naidu at F1H2O Amaravathi.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/N._Chandra_Babu_Naidu_at_F1H2O_Amaravathi.jpg/960px-N._Chandra_Babu_Naidu_at_F1H2O_Amaravathi.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:N._Chandra_Babu_Naidu_at_F1H2O_Amaravathi.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "NB2",
+     "label": "Chandrababu Naidu during cabinet meeting.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Chandrababu_Naidu_during_cabinet_meeting.jpg/960px-Chandrababu_Naidu_during_cabinet_meeting.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Chandrababu_Naidu_during_cabinet_meeting.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "NB3",
+     "label": "Shri Nara Chandrababu Naidu.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Shri_Nara_Chandrababu_Naidu.jpg/500px-Shri_Nara_Chandrababu_Naidu.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Shri_Nara_Chandrababu_Naidu.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "NB4",
+     "label": "The Chief Minister of Andhra Pradesh, Shri N. Chan",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/The_Chief_Minister_of_Andhra_Pradesh%2C_Shri_N._Chandrababu_Naidu_calling_on_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_New_Delhi_on_January_12%2C_2018_%282%29_%28cropped%29.jpg/500px-The_Chief_Minister_of_Andhra_Pradesh%2C_Shri_N._Chandrababu_Naidu_calling_on_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_New_Delhi_on_January_12%2C_2018_%282%29_%28cropped%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Chief_Minister_of_Andhra_Pradesh%2C_Shri_N._Chandrababu_Naidu_calling_on_the_Prime_Minister%2C_Shri_Narendra_Modi%2C_in_New_Delhi_on_January_12%2C_2018_%282%29_%28cropped%29.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "GA1",
+     "label": "Panorama of Vijayawada Airport 1 (November 2018).j",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Panorama_of_Vijayawada_Airport_1_%28November_2018%29.jpg/1280px-Panorama_of_Vijayawada_Airport_1_%28November_2018%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Vijayawada_Airport_1_%28November_2018%29.jpg",
+     "license": "see page",
+     "fit": "contain"
+    },
+    {
+     "id": "GA2",
+     "label": "Driveway near Vijayawada Airport (November 2018).j",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Driveway_near_Vijayawada_Airport_%28November_2018%29.jpg/1280px-Driveway_near_Vijayawada_Airport_%28November_2018%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Driveway_near_Vijayawada_Airport_%28November_2018%29.jpg",
+     "license": "see page",
+     "fit": "contain"
+    }
+   ]
+  }
+ ]
+}
