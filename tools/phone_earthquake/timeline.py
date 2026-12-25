@@ -1,9 +1,11 @@
 """Voice timeline for the phone earthquake Short.
-timeline.py vp_dir work_dir   -> work_dir/voice.wav (24 kHz) and build/lines.js (line and phrase times)"""
+timeline.py vp_dir work_dir   -> work_dir/voice.wav (24 kHz) and build/lines.js (line and phrase times).
+phrases.json = start of every phrase inside its line (seconds), so the shots keep their words when the take changes."""
 import sys, json, os, re
 import numpy as np, scipy.io.wavfile as wf
 VP, W = sys.argv[1:3]
 S = json.load(open(f'{VP}/segments.json')); SR = 24000
+PH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phrases.json')))
 GAP = {6: .2, 7: .2}   # short breaths only, around the turn to the Turkey failure
 CUT = {}
 t = .12; L = []; parts = []
@@ -25,6 +27,7 @@ for s in S:
             if m - j >= 13 or m >= n: ph.append([round(t + a / 100, 2), round(t + j / 100, 2)]); a = None
             k = m
         else: k += 1
+    st = PH[i]; ph = [[round(t + a, 2), round(t + (st[k + 1] - .05 if k + 1 < len(st) else d), 2)] for k, a in enumerate(st)]
     L.append({'i': i, 't0': round(t, 3), 't1': round(t + d, 3), 'ph': ph}); parts.append((t, x)); t += d + GAP.get(i, .14)
 T = round(L[-1]['t1'] + .1, 2); T = round(T * 30) / 30
 o = np.zeros(int(T * SR) + 1, np.float32)
