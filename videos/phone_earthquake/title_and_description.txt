@@ -1,0 +1,30 @@
+TITLE
+Android Earthquake Alert: మీ phone ముందే పట్టేస్తుంది! | Telugu Tech
+
+DESCRIPTION
+Android earthquake alert explained in Telugu: Google earthquake alerts, phone sensor, Venezuela earthquake 2026, Turkey earthquake 2023, Mulugu earthquake, Hyderabad
+భూకంపం మీ దాకా రాకముందే మీ phone ఎలా పట్టేస్తుంది? ఇది ఒకసారి ఎందుకు fail అయింది? మీ phone లో ఇది ON లో ఉందో లేదో ఎలా చూడాలి? అన్నీ ఈ video లో. PHONE SECRETS, Episode 1.
+
+Check it now: Settings > Safety and emergency > Earthquake alerts. Can't find it? Search for earthquake in Settings. Android phones only.
+
+Facts:
+- The phone does not predict earthquakes. It feels one that has already started, and the alert can travel faster than the shaking. People very close to the centre may get little or no warning.
+- Venezuela, 24 June 2026: magnitude 7.2 and 7.5. Google says 11.4 million people (1.14 crore) were alerted.
+- Turkey, February 2023: only 469 top-level alerts were sent, when about 1 crore people could have had one. About 5 lakh got a lower-level alert.
+- Mulugu, Telangana, 4 December 2024: magnitude 5.3, felt in Hyderabad. We do not claim phones gave a warning that day.
+- The phone screens and the phone map are illustrations.
+
+Sources:
+- https://research.google/blog/android-earthquake-alerts-a-global-system-for-early-warning/
+- https://thenextweb.com/news/google-earthquake-alerts-venezuela-android
+- https://9to5google.com/2025/07/28/google-android-earthquake-alerts-partial-failure-turkey-2023/
+- https://telanganatoday.com/telangana-experiences-5-3-magnitude-earthquake-for-first-time-in-55-years
+
+@@CREDITS@@
+
+Send this to a friend in tech
+మీ phone లో Earthquake alerts ON లో ఉందా, OFF లో ఉందా?
+#AndroidEarthquakeAlert #Android #PhoneSecrets #Hyderabad #TeluguTech #Tech #Shorts
+
+TAGS
+Android earthquake alert, earthquake alert, Android, Google earthquake alerts, phone sensor, accelerometer, Venezuela earthquake 2026, Turkey earthquake 2023, Mulugu earthquake, Hyderabad earthquake, phone secrets, Android settings Telugu, phone tricks Telugu, Telugu Tech
