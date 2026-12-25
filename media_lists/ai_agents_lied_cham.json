@@ -1,0 +1,33 @@
+{
+ "groups": [
+  {
+   "name": "cham",
+   "items": [
+    {
+     "id": "cham1",
+     "label": "Chameleon (PSF).jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Chameleon_%28PSF%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Chameleon_(PSF).jpg",
+     "license": "Public domain",
+     "credit": "Pearson Scott Foresman"
+    },
+    {
+     "id": "cham2",
+     "label": "Panther chameleon green-red.jpeg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Panther_chameleon_green-red.jpeg/1920px-Panther_chameleon_green-red.jpeg",
+     "source": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_green-red.jpeg",
+     "license": "CC BY-SA 3.0",
+     "credit": ""
+    },
+    {
+     "id": "cham3",
+     "label": "Cam\u00e9leon.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Cam%C3%A9leon.jpg/1920px-Cam%C3%A9leon.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Cam\u00e9leon.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Hopeandlink"
+    }
+   ]
+  }
+ ]
+}
