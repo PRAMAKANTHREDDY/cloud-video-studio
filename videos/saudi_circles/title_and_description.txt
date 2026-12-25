@@ -1,0 +1,36 @@
+TITLE
+Saudi Desert Circles: ఎడారిలో ఈ circles ఏంటి? | Telugu Tech
+
+DESCRIPTION
+Saudi desert circles explained in Telugu: Saudi Arabia farming, center pivot irrigation, fossil water, 1973 oil crisis, satellite images
+Space నుంచి కూడా కనిపించే ఈ circles నిజానికి పొలాలు. ఎడారిలో వీటిని ఎందుకు పెట్టారు? ఇప్పుడు నీళ్లు ఎందుకు అయిపోతున్నాయి? అన్నీ ఈ video లో.
+
+Facts:
+- Each circle is one field. A long pipe turns around a fixed centre, so crops grow only where its water lands.
+- In 1973 Arab producers stopped oil to America. A food embargo was threatened in answer, but it was never carried out.
+- The Saudi government paid farmers about $1,000 a ton for wheat in 1975-80, when the world price was $99 to $180.
+- In the early 1990s Saudi Arabia was the sixth-largest wheat exporter in the world.
+- In six wells in Ha'il, the water level fell 71 metres between 2002 and 2013.
+- Farms still run today, but on a much smaller wheat quota. The last scene is imagined.
+- The newspaper pages are recreations based on the sources below. The ground and well drawings are illustrations.
+
+Sources:
+- https://www.usgs.gov/news/earthview-saudi-wheat-experiment-relied-fossil-water
+- https://svs.gsfc.nasa.gov/11290
+- https://history.state.gov/milestones/1969-1976/oil-embargo
+- https://agsi.org/analysis/saudi-arabias-60-year-battle-for-food-security/
+- https://www.frontiersin.org/articles/10.3389/feart.2022.873352/full
+- https://www.hlrn.org/img/documents/woertz-arab-food-security.pdf
+- https://www.fao.org/giews/countrybrief/country.jsp?code=SAU&lang=en
+
+Photo credits (Wikimedia Commons, cut out, cropped and recoloured):
+1974 newspaper reader and petrol station: David Falconer, US National Archives (public domain). Wheat: Tiia Monto. Combine: Dan Kollmann. Oil drum: Aashaa. Sack: Museum Rotterdam (all CC BY-SA 3.0; the words on the drum and sack are ours). Ship: Niels Johannes (CC BY-SA 4.0). Grain port: Greg Goebel. Bread: alixanaeuphoria (CC BY-SA 2.0). Tower: muffinn (CC BY 2.0). Tractor: John Coppi, CSIRO (CC BY 3.0). Saudi fields: ESA (CC BY-SA 3.0 IGO). US harvest: Nyttend (public domain). Sprinkler: Wikideas1. Sack wall: Julian Andres Carmona Serrato (CC0).
+Satellite: contains modified Copernicus Sentinel data 2026. Sentinel-2 cloudless by EOX, s2maps.eu (CC BY 4.0). Landsat: NASA/USGS. Relief: Terrain Tiles on AWS. Borders: Natural Earth.
+Newspaper pages and graphics are original. Fonts: Anton, Inter, Playfair Display and others (OFL).
+
+Send this to a friend in tech
+మీ ఊరిలో borewell ఎన్ని అడుగులు వేస్తే నీళ్లు పడుతున్నాయి?
+#SaudiDesertCircles #SaudiArabia #Satellite #Water #TeluguTech #Tech #Shorts
+
+TAGS
+Saudi desert circles, Saudi Arabia farming, center pivot irrigation, fossil water, 1973 oil crisis, satellite images, Landsat, Sentinel-2, desert farming, wheat, groundwater, Saudi Arabia, water crisis, tech facts Telugu, Telugu Tech

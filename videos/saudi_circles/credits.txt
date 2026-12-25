@@ -1,0 +1,4 @@
+Photo credits (Wikimedia Commons, cut out, cropped and recoloured):
+1974 newspaper reader and petrol station: David Falconer, US National Archives (public domain). Wheat: Tiia Monto. Combine: Dan Kollmann. Oil drum: Aashaa. Sack: Museum Rotterdam (all CC BY-SA 3.0; the words on the drum and sack are ours). Ship: Niels Johannes (CC BY-SA 4.0). Grain port: Greg Goebel. Bread: alixanaeuphoria (CC BY-SA 2.0). Tower: muffinn (CC BY 2.0). Tractor: John Coppi, CSIRO (CC BY 3.0). Saudi fields: ESA (CC BY-SA 3.0 IGO). US harvest: Nyttend (public domain). Sprinkler: Wikideas1. Sack wall: Julian Andres Carmona Serrato (CC0).
+Satellite: contains modified Copernicus Sentinel data 2026. Sentinel-2 cloudless by EOX, s2maps.eu (CC BY 4.0). Landsat: NASA/USGS. Relief: Terrain Tiles on AWS. Borders: Natural Earth.
+Newspaper pages and graphics are original. Fonts: Anton, Inter, Playfair Display and others (OFL).
