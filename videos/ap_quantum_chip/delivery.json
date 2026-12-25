@@ -5,7 +5,7 @@
  "voice": {
   "final": "../../assets/voice/ap_quantum_chip_charon.wav",
   "raw": "voice_take.wav",
-  "speed": 1.05,
+  "speed": 1.15,
   "takes": 1,
   "lines_dir": "../../assets/voice_parts/ap_quantum_chip",
   "qa": "../../assets/voice_parts/ap_quantum_chip/qa_voice.json",
@@ -17,60 +17,8 @@
   },
   "allowed_pauses": [
    [
-    6.0,
-    13.3
-   ],
-   [
-    19.9,
-    20.4
-   ],
-   [
-    24.9,
-    25.4
-   ],
-   [
-    28.96,
-    29.52
-   ],
-   [
-    32.54,
-    33.32
-   ],
-   [
-    37.7,
-    38.2
-   ],
-   [
-    44.42,
-    45.02
-   ],
-   [
-    50.26,
-    50.78
-   ],
-   [
-    56.58,
-    57.38
-   ],
-   [
-    62.62,
-    63.78
-   ],
-   [
-    64.32,
-    64.78
-   ],
-   [
-    67.5,
-    68.36
-   ],
-   [
-    72.68,
-    73.38
-   ],
-   [
-    80.22,
-    81.02
+    5.28,
+    11.98
    ]
   ]
  },
@@ -84,23 +32,23 @@
     "name": "deep_hit"
    },
    {
-    "t": 28.29,
+    "t": 24.55,
     "name": "crack"
    },
    {
-    "t": 29.51,
+    "t": 25.45,
     "name": "paper"
    },
    {
-    "t": 61.89,
+    "t": 52.22,
     "name": "low_hit"
    },
    {
-    "t": 72.13,
+    "t": 59.96,
     "name": "verdict_hit"
    },
    {
-    "t": 79.93,
+    "t": 66.37,
     "name": "soft_chime"
    }
   ]
@@ -315,8 +263,5 @@
    "loop_end": false,
    "note": "original drawing, top view; also small tiles in s07"
   }
- ],
- "overrides": {
-  "voice_speed": "Ramakanth, 25 Dec: 'the seriousness is missing', then 'go, make a stunning video' on script v6, which asks for natural speed, 1.0 to 1.05x"
- }
+ ]
 }

@@ -1,10 +1,9 @@
 {
  "manifest": "videos/ap_quantum_chip/delivery.json",
  "preview": "out/ap_quantum_chip/ap_quantum_chip_preview.mp4",
- "time": "2026-12-25T14:23:37Z",
+ "time": "2026-12-25T14:44:57Z",
  "errors": [],
  "warnings": [
-  "[WARN] voice_speed: (overridden: Ramakanth, 25 Dec: 'the seriousness is missing', then 'go, make a stunning video' on script v6, which asks for natural speed, 1.0 to 1.05x) voice speed 1.05x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
   "[WARN] style_map: s01: pinned style pro_desk_map (bespoke investigator's-desk look (Ramakanth, 25 Dec: 'the seriousness is missing ... which Johnny has in his video')); best for this place line: pro_cutout_stage",
   "[WARN] style_map: s02: pinned style pro_desk_map (bespoke investigator's-desk look (Ramakanth, 25 Dec: 'the seriousness is missing ... which Johnny has in his video')); best for this place line: pro_map",
   "[WARN] style_map: s03: pinned style pro_desk_map (bespoke investigator's-desk look (Ramakanth, 25 Dec: 'the seriousness is missing ... which Johnny has in his video')); best for this place line: pro_map",

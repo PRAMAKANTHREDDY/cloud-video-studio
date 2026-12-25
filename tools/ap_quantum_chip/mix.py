@@ -1,5 +1,5 @@
 """Original score, key sounds and voice for the AP quantum chip Short. mix.py work_dir [clip.wav]
-Serious and sparse: low drone, felt-piano notes, a slow pulse; the bed drops out twice for silence. All synthesised here."""
+Serious and sparse: low drone, felt-piano notes, a slow pulse; the bed thins out but never stops (Ramakanth, 25 Dec: no silence). All synthesised here."""
 import sys, json, subprocess, os
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -17,7 +17,7 @@ def pad(m, d):
 def pulse():
     t = T(.5); return np.sin(2*np.pi*(46*t+14*(1-np.exp(-t*26))/26)) * np.exp(-t*8)
 CH = [(38, (53, 57, 62)), (34, (53, 58, 62)), (31, (50, 55, 58)), (33, (52, 57, 61))]   # Dm Bb Gm A
-bar = 4.0; Pi, Pa, Lo, Pu = (np.zeros((N, 2)) for _ in range(4))
+bar = 3.5; Pi, Pa, Lo, Pu = (np.zeros((N, 2)) for _ in range(4))
 for b in range(int(D / bar) + 1):
     r, c = CH[b % 4]; t = b * bar
     for m, pn in zip(c, (-.4, 0, .4)): put(Pa, pad(m, bar + 1.6), t, .34, pn)
@@ -31,7 +31,7 @@ def env(pts):
     x, y = zip(*pts); return np.interp(np.arange(N)/SR, x, y)[:, None]
 c0, c1 = J['clip']; g = lambda i, p=0: L[i]['ph'][p][0]
 q = L[9]['t1']                                     # the word "105"
-full = env([(0, .9), (c0-.4, .9), (c0, .28), (c1, .28), (c1+.15, .0), (c1+.65, .0), (L[1]['t0']+.6, .8), (L[3]['t0'], 1), (L[8]['t1'], 1), (g(9), .55), (q-.1, .4), (q+.12, 0), (g(10, 1), 0), (g(10, 1)+1.5, .5), (g(11, 3), .4), (g(12), .75), (L[12]['t1'], 1), (D-1.2, .9), (D, .55)])
+full = env([(0, .9), (c0-.4, .9), (c0, .28), (c1, .28), (L[1]['t0']+.5, .8), (L[3]['t0'], 1), (L[8]['t1'], 1), (g(9), .55), (q-.1, .5), (g(10, 1), .6), (g(11, 3), .5), (g(12), .75), (L[12]['t1'], 1), (D-1.2, .9), (D, .55)])
 pul = env([(0, .6), (c0-.3, .6), (c0, 0), (L[2]['t0'], 0), (L[3]['t0'], .8), (L[8]['t1'], .8), (g(9), .3), (q, 0), (L[12]['t0'], 0), (L[12]['t1'], .7), (D, .5)])
 M = (wet(Pi*.30, .55) + wet(Pa*.5, .35) + Lo*.34) * full + Pu*.42*pul; M *= .16/np.sqrt((M**2).mean())
 def boom(f, d=2.4, k=2.0): t = T(d); return np.sin(2*np.pi*(f*t + f*1.4*(1-np.exp(-t*9))/9))*np.exp(-t*k)*np.minimum(1, t/.003)

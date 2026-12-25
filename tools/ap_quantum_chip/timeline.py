@@ -4,8 +4,8 @@ import sys, json, os, re
 import numpy as np, scipy.io.wavfile as wf
 VP, W = sys.argv[1:3]; CLIP = float(sys.argv[3]) if len(sys.argv) > 3 else 8.0
 S = json.load(open(f'{VP}/segments.json')); SR = 24000
-GAP = {0: .25, 4: .55, 6: .5, 8: .7, 9: 1.05, 10: .75, 11: .6, 12: .7}   # silence after a line; 9 = after "105"
-AFTER_CLIP = .75; t = .12; L = []; parts = []
+GAP = {0: .15, 8: .22, 9: .2, 11: .25, 12: .22}   # short breaths only: Ramakanth, 25 Dec, "there is a weird silence at 1.02"
+AFTER_CLIP = .2; t = .12; L = []; parts = []
 for s in S:
     x = wf.read(f"{VP}/{s['file']}")[1].astype(np.float32) / 32768; i = s['i']; d = len(x) / SR
     h = 240; n = len(x) // h; db = 20 * np.log10(np.sqrt((x[:n*h].reshape(n, h) ** 2).mean(1)) + 1e-9); v = db > -40
@@ -17,10 +17,10 @@ for s in S:
             while j < n and v[j]: j += 1
             m = j
             while m < n and not v[m]: m += 1
-            if m - j >= 20 or m >= n: ph.append([round(t + a / 100, 2), round(t + j / 100, 2)]); a = None
+            if m - j >= 17 or m >= n: ph.append([round(t + a / 100, 2), round(t + j / 100, 2)]); a = None
             k = m
         else: k += 1
-    L.append({'i': i, 't0': round(t, 3), 't1': round(t + d, 3), 'ph': ph}); parts.append((t, x)); t += d + GAP.get(i, .4)
+    L.append({'i': i, 't0': round(t, 3), 't1': round(t + d, 3), 'ph': ph}); parts.append((t, x)); t += d + GAP.get(i, .14)
     if i == 0: C = [round(t, 3), round(t + CLIP, 3)]; t += CLIP + AFTER_CLIP
 T = round(L[-1]['t1'] + 1.6, 2); T = round(T * 30) / 30
 o = np.zeros(int(T * SR) + 1, np.float32)
