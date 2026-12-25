@@ -12,43 +12,43 @@
   },
   {
    "i": 1,
-   "dur": 1.32,
+   "dur": 1.94,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.09,
+   "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 119.1,
-   "sha256": "3520cd2c93e05295cd5f6ea533f8986ba545be5cbbc2ef8a01faeba19a480134"
+   "pitch": 121.2,
+   "sha256": "e666ab1f5d5a77f3cdbfdba3b3a6c8f1fbaadbd72a25a8c27949bc64eb8973a5"
   },
   {
    "i": 2,
-   "dur": 3.26,
+   "dur": 4.95,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 174.5,
-   "sha256": "c27b60590745b4225951126717b989072bc0a8a5247a2840bd1ab89672ac335b"
+   "pitch": 167.8,
+   "sha256": "fca1786720e4bfa11410435180865cd75dc66d899dbe7cfe041e8ff070bbee44"
   },
   {
    "i": 3,
-   "dur": 2.2,
+   "dur": 1.82,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.05,
+   "max_pause": 0.04,
    "loud": -16.0,
-   "pitch": 166.7,
-   "sha256": "1d38748f2907e9b8e63e2676b6b71d130b0695c1fc22302d7d298920889bf81b"
+   "pitch": 122.4,
+   "sha256": "83268afb56f6400e83e6466bcf50112d0f6b02f0d2145f7b8f7b5b6f150a9a7a"
   },
   {
    "i": 4,
-   "dur": 8.38,
+   "dur": 6.45,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 152.4,
-   "sha256": "6ae5444925f4a94a3ef86e212d0f003badbc8d1a81d8a3ea1a1ec37efe727a34"
+   "pitch": 165.5,
+   "sha256": "fbe95881fbd3d3e28ddd21c6c32a1da6a1507c752b76b2c3f999f0c6e2e42d27"
   },
   {
    "i": 5,
@@ -163,7 +163,7 @@
     1,
     2
    ],
-   "t": 5.445,
+   "t": 6.465,
    "kind": "pause"
   },
   {
@@ -171,7 +171,7 @@
     2,
     3
    ],
-   "t": 9.615,
+   "t": 12.215,
    "kind": "pause"
   },
   {
@@ -179,7 +179,7 @@
     3,
     4
    ],
-   "t": 12.215,
+   "t": 14.37,
    "kind": "pause"
   },
   {

@@ -1,0 +1,289 @@
+{
+ "groups": [
+  {
+   "name": "robots",
+   "items": [
+    {
+     "id": "ameca",
+     "query": "Ameca robot",
+     "count": 5
+    },
+    {
+     "id": "sophia",
+     "query": "Sophia robot",
+     "count": 5
+    },
+    {
+     "id": "nao",
+     "query": "NAO humanoid robot",
+     "count": 5
+    },
+    {
+     "id": "pepper",
+     "query": "Pepper robot",
+     "count": 5
+    },
+    {
+     "id": "asimo",
+     "query": "ASIMO",
+     "count": 5
+    },
+    {
+     "id": "icub",
+     "query": "iCub robot",
+     "count": 5
+    },
+    {
+     "id": "robots2",
+     "query": "humanoid robots exhibition",
+     "count": 5
+    },
+    {
+     "id": "atlasr",
+     "query": "humanoid robot head face",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "lie",
+   "items": [
+    {
+     "id": "crossed",
+     "query": "crossed fingers hand gesture",
+     "count": 5
+    },
+    {
+     "id": "pinocchio",
+     "query": "Pinocchio puppet wooden toy",
+     "count": 5
+    },
+    {
+     "id": "mask",
+     "query": "venetian mask white",
+     "count": 5
+    },
+    {
+     "id": "monkeys",
+     "query": "three wise monkeys carving",
+     "count": 5
+    },
+    {
+     "id": "stamp",
+     "query": "rubber stamp office wooden handle",
+     "count": 5
+    },
+    {
+     "id": "chameleon",
+     "query": "chameleon on branch",
+     "count": 5
+    },
+    {
+     "id": "poker",
+     "query": "playing cards in hand fan",
+     "count": 5
+    },
+    {
+     "id": "fox",
+     "query": "red fox portrait",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "reward",
+   "items": [
+    {
+     "id": "trophy",
+     "query": "gold trophy cup",
+     "count": 5
+    },
+    {
+     "id": "medal",
+     "query": "olympic gold medal",
+     "count": 5
+    },
+    {
+     "id": "dog",
+     "query": "dog begging sitting looking up",
+     "count": 5
+    },
+    {
+     "id": "dogsad",
+     "query": "dog lying head down sad eyes",
+     "count": 5
+    },
+    {
+     "id": "donkey",
+     "query": "donkey portrait",
+     "count": 5
+    },
+    {
+     "id": "carrot",
+     "query": "carrot isolated white background",
+     "count": 5
+    },
+    {
+     "id": "greyhound",
+     "query": "greyhound racing",
+     "count": 5
+    },
+    {
+     "id": "mazerat",
+     "query": "rat laboratory white",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "report",
+   "items": [
+    {
+     "id": "magnifier",
+     "query": "magnifying glass white background",
+     "count": 5
+    },
+    {
+     "id": "amodei",
+     "query": "Dario Amodei",
+     "count": 5
+    },
+    {
+     "id": "anthropic",
+     "query": "Anthropic headquarters San Francisco",
+     "count": 5
+    },
+    {
+     "id": "papers",
+     "query": "stacks of paper documents archive piles",
+     "count": 5
+    },
+    {
+     "id": "servers",
+     "query": "data center servers rack aisle",
+     "count": 5
+    },
+    {
+     "id": "office",
+     "query": "open plan office people working",
+     "count": 5
+    },
+    {
+     "id": "cotra",
+     "query": "Ajeya Cotra",
+     "count": 5
+    },
+    {
+     "id": "karnofsky",
+     "query": "Holden Karnofsky",
+     "count": 5
+    },
+    {
+     "id": "ethernet",
+     "query": "server room cables",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "watch",
+   "items": [
+    {
+     "id": "cctv",
+     "query": "CCTV camera",
+     "count": 5
+    },
+    {
+     "id": "binoculars",
+     "query": "man looking through binoculars",
+     "count": 5
+    },
+    {
+     "id": "trojan",
+     "query": "Trojan horse Canakkale",
+     "count": 5
+    },
+    {
+     "id": "control",
+     "query": "control room monitors operators",
+     "count": 5
+    },
+    {
+     "id": "net",
+     "query": "fishing net fisherman throwing",
+     "count": 5
+    },
+    {
+     "id": "crowd",
+     "query": "crowd of people aerial",
+     "count": 5
+    },
+    {
+     "id": "guard",
+     "query": "security guard",
+     "count": 5
+    },
+    {
+     "id": "sleeping",
+     "query": "sleeping man at desk",
+     "count": 5
+    },
+    {
+     "id": "eye",
+     "query": "human eye macro",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "answer",
+   "items": [
+    {
+     "id": "maze",
+     "query": "hedge maze aerial view",
+     "count": 5
+    },
+    {
+     "id": "brain",
+     "query": "human brain anatomical model",
+     "count": 5
+    },
+    {
+     "id": "iceberg",
+     "query": "iceberg",
+     "count": 5
+    },
+    {
+     "id": "matryoshka",
+     "query": "matryoshka dolls row",
+     "count": 5
+    },
+    {
+     "id": "blackbox",
+     "query": "cube black",
+     "count": 5
+    },
+    {
+     "id": "mirror",
+     "query": "infinity mirror",
+     "count": 5
+    },
+    {
+     "id": "rubik",
+     "query": "Rubik's cube scrambled",
+     "count": 5
+    },
+    {
+     "id": "knot",
+     "query": "tangled cables wires",
+     "count": 5
+    },
+    {
+     "id": "gauge",
+     "query": "pressure gauge dial",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}
