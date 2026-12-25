@@ -1,0 +1,114 @@
+{
+ "groups": [
+  {
+   "name": "people",
+   "items": [
+    {
+     "id": "NA",
+     "label": "NA",
+     "query": "N. Chandrababu Naidu",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "chips",
+   "items": [
+    {
+     "id": "SY",
+     "label": "SY",
+     "query": "Sycamore Quantum Chip",
+     "count": 4
+    },
+    {
+     "id": "DR",
+     "label": "DR",
+     "query": "dilution refrigerator quantum computer",
+     "count": 8
+    },
+    {
+     "id": "IB",
+     "label": "IB",
+     "query": "IBM quantum computer",
+     "count": 6
+    },
+    {
+     "id": "CP",
+     "label": "CP",
+     "query": "smartphone system on chip processor macro",
+     "count": 5
+    },
+    {
+     "id": "DI",
+     "label": "DI",
+     "query": "silicon die shot macro processor",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "uses",
+   "items": [
+    {
+     "id": "ME",
+     "label": "ME",
+     "query": "medicine capsules pills blister",
+     "count": 7
+    },
+    {
+     "id": "BA",
+     "label": "BA",
+     "query": "lithium-ion battery cell",
+     "count": 7
+    },
+    {
+     "id": "VA",
+     "label": "VA",
+     "query": "bank vault door",
+     "count": 8
+    },
+    {
+     "id": "PH",
+     "label": "PH",
+     "query": "smartphone in hand blank screen",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "andhra",
+   "items": [
+    {
+     "id": "MA",
+     "label": "MA",
+     "query": "Machilipatnam",
+     "count": 7
+    },
+    {
+     "id": "SR",
+     "label": "SR",
+     "query": "SRM University Andhra Pradesh",
+     "count": 6
+    },
+    {
+     "id": "AM",
+     "label": "AM",
+     "query": "Amaravati Andhra Pradesh capital building",
+     "count": 7
+    },
+    {
+     "id": "VI",
+     "label": "VI",
+     "query": "Vijayawada aerial city",
+     "count": 6
+    },
+    {
+     "id": "GA",
+     "label": "GA",
+     "query": "Vijayawada airport Gannavaram terminal",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}
