@@ -1,0 +1,9 @@
+{
+ "manifest": "videos/phone_earthquake/delivery.json",
+ "preview": "out/phone_earthquake/phone_earthquake_preview.mp4",
+ "time": "2026-12-25T16:54:14Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] script_style: (overridden: Ramakanth chose 'Keep the script as approved' on 25 Dec 2026 when asked about the short sentences) choppy baby-talk sentences: median 6 words, 6 of 21 sentences under 5 words. Write full, flowing sentences a tech-savvy friend would say (Jeep v1 was rejected for this)"
+ ]
+}
