@@ -1,0 +1,377 @@
+{
+ "groups": [
+  {
+   "name": "direct",
+   "items": [
+    {
+     "id": "ameca",
+     "label": "Ameca Generation 1.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ameca_Generation_1.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Willy Jackson"
+    },
+    {
+     "id": "ameca2",
+     "label": "Ameca 001.PNG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Ameca_001.PNG",
+     "source": "https://commons.wikimedia.org/wiki/File:Ameca_001.PNG",
+     "license": "Public domain",
+     "credit": "No machine-readable author provided. Efckos~commonswiki assumed (based on copyri"
+    },
+    {
+     "id": "pin1",
+     "label": "Pinocchio.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pinocchio.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Pinocchio.jpg",
+     "license": "Public domain",
+     "credit": "Enrico Mazzanti (1852-1910)"
+    },
+    {
+     "id": "pin2",
+     "label": "Pinocchio 3ak.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Pinocchio_3ak.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Pinocchio_3ak.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "André Koehne"
+    },
+    {
+     "id": "amodei1",
+     "label": "Dario Amodei at TechCrunch Disrupt 2023 01.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg/1920px-Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg",
+     "license": "CC BY 2.0",
+     "credit": "TechCrunch"
+    },
+    {
+     "id": "amodei2",
+     "label": "Dario Amodei in 2023.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Dario_Amodei_in_2023.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg",
+     "license": "CC BY 2.0",
+     "credit": "UK Prime Minister"
+    },
+    {
+     "id": "trojan1",
+     "label": "Trojan horse in Canakkale, Turkey.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Trojan_horse_in_Canakkale%2C_Turkey.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Trojan_horse_in_Canakkale,_Turkey.jpg",
+     "license": "Copyrighted free use",
+     "credit": "Fredrik Posse"
+    },
+    {
+     "id": "trojan2",
+     "label": "Replica of Trojan Horse - Canakkale Waterfront - Dardan",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Replica_of_Trojan_Horse_-_Canakkale_Waterfront_-_Dardanelles_-_Turkey_%285747677790%29.jpg/1920px-Replica_of_Trojan_Horse_-_Canakkale_Waterfront_-_Dardanelles_-_Turkey_%285747677790%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Replica_of_Trojan_Horse_-_Canakkale_Waterfront_-_Dardanelles_-_Turkey_(5747677790).jpg",
+     "license": "CC BY-SA 2.0",
+     "credit": "Adam Jones from Kelowna, BC, Canada"
+    },
+    {
+     "id": "trojan3",
+     "label": "Trojan horse Çanakkale.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Trojan_horse_%C3%87anakkale.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Trojan_horse_Çanakkale.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Ross Burgess"
+    },
+    {
+     "id": "monk1",
+     "label": "See No Evil, Hear No Evil, Speak No Evil.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/See_No_Evil%2C_Hear_No_Evil%2C_Speak_No_Evil.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:See_No_Evil,_Hear_No_Evil,_Speak_No_Evil.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "John Snape"
+    },
+    {
+     "id": "monk2",
+     "label": "Three wise monkeys figure.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Three_wise_monkeys_figure.JPG/1920px-Three_wise_monkeys_figure.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Three_wise_monkeys_figure.JPG",
+     "license": "Public domain",
+     "credit": "Tumi-1983"
+    },
+    {
+     "id": "monk3",
+     "label": "Thrice Wise (53051320).jpeg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Thrice_Wise_%2853051320%29.jpeg",
+     "source": "https://commons.wikimedia.org/wiki/File:Thrice_Wise_(53051320).jpeg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Anoop Mukundan"
+    },
+    {
+     "id": "mag1",
+     "label": "Magnifying-glass.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Magnifying-glass.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Magnifying-glass.jpg",
+     "license": "Public domain",
+     "credit": "Endofskull"
+    },
+    {
+     "id": "mag2",
+     "label": "Magnifying Glass Photo.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Magnifying_Glass_Photo.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Magnifying_Glass_Photo.jpg",
+     "license": "Public domain",
+     "credit": "The original uploader was Mis306 at English Wikibooks."
+    },
+    {
+     "id": "mag3",
+     "label": "Lupa . Magnifying glass.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Lupa_._Magnifying_glass.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Lupa_._Magnifying_glass.JPG",
+     "license": "CC BY-SA 4.0",
+     "credit": "!KrzysiekBu!"
+    },
+    {
+     "id": "donk1",
+     "label": "Donkey head.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Donkey_head.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Donkey_head.jpg",
+     "license": "Public domain",
+     "credit": "Dusan Bicanski"
+    },
+    {
+     "id": "donk2",
+     "label": "Donkey 002.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Donkey_002.jpg/1920px-Donkey_002.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Donkey_002.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Ltshears"
+    },
+    {
+     "id": "cross1",
+     "label": "Hands-Fingers-Crossed.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Hands-Fingers-Crossed.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Hands-Fingers-Crossed.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Evan-Amos"
+    },
+    {
+     "id": "cross2",
+     "label": "Crossed fingers P1442.jpeg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Crossed_fingers_P1442.jpeg",
+     "source": "https://commons.wikimedia.org/wiki/File:Crossed_fingers_P1442.jpeg",
+     "license": "CC BY-SA 3.0",
+     "credit": "EncMstr"
+    },
+    {
+     "id": "cross3",
+     "label": "Fingers Crossed.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Fingers_Crossed.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Fingers_Crossed.jpg",
+     "license": "Public domain",
+     "credit": "Mjt16"
+    },
+    {
+     "id": "cham1",
+     "label": "Chameleon (PSF).jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Chameleon_%28PSF%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Chameleon_(PSF).jpg",
+     "license": "Public domain",
+     "credit": "Pearson Scott Foresman"
+    },
+    {
+     "id": "cham2",
+     "label": "Panther chameleon green-red.jpeg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Panther_chameleon_green-red.jpeg/1920px-Panther_chameleon_green-red.jpeg",
+     "source": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_green-red.jpeg",
+     "license": "CC BY-SA 3.0",
+     "credit": ""
+    },
+    {
+     "id": "cham3",
+     "label": "Caméleon.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Cam%C3%A9leon.jpg/1920px-Cam%C3%A9leon.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Caméleon.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Hopeandlink"
+    },
+    {
+     "id": "bino1",
+     "label": "Boy-with-binoculars.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Boy-with-binoculars.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Boy-with-binoculars.jpg",
+     "license": "CC BY 3.0",
+     "credit": "E.Lie"
+    },
+    {
+     "id": "bino2",
+     "label": "President Barack Obama uses binoculars.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/President_Barack_Obama_uses_binoculars.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama_uses_binoculars.jpg",
+     "license": "Public domain",
+     "credit": "Chuck Kennedy"
+    },
+    {
+     "id": "bino3",
+     "label": "Boy watching with binoculars.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Boy_watching_with_binoculars.jpg/1920px-Boy_watching_with_binoculars.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Boy_watching_with_binoculars.jpg",
+     "license": "Public domain",
+     "credit": "U.S. Fish and Wildlife Service"
+    },
+    {
+     "id": "ctrl1",
+     "label": "CCTV control room monitor wall.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/CCTV_control_room_monitor_wall.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:CCTV_control_room_monitor_wall.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Mark Yeomans"
+    },
+    {
+     "id": "ctrl2",
+     "label": "Television News Control Room.png",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Television_News_Control_Room.png/1920px-Television_News_Control_Room.png",
+     "source": "https://commons.wikimedia.org/wiki/File:Television_News_Control_Room.png",
+     "license": "CC0",
+     "credit": "Asterzenback"
+    },
+    {
+     "id": "ice1",
+     "label": "Iceberg Antarctica edit1.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Iceberg_Antarctica_edit1.jpg/1920px-Iceberg_Antarctica_edit1.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Iceberg_Antarctica_edit1.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Iceberg_Antarctica.jpg: Ben Stephenson from Beltsville, Maryland\nderivative work"
+    },
+    {
+     "id": "ice2",
+     "label": "Antarctic Iceberg (11010187683).jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Antarctic_Iceberg_%2811010187683%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Antarctic_Iceberg_(11010187683).jpg",
+     "license": "CC BY-SA 2.0",
+     "credit": "Gregory \"Slobirdr\" Smith"
+    },
+    {
+     "id": "pep1",
+     "label": "SoftBank pepper.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/SoftBank_pepper.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:SoftBank_pepper.JPG",
+     "license": "CC0",
+     "credit": "Tokumeigakarinoaoshima"
+    },
+    {
+     "id": "pep2",
+     "label": "Pepper the Robot.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Pepper_the_Robot.jpg/1920px-Pepper_the_Robot.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Pepper_the_Robot.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Softbank Robotics Europe"
+    },
+    {
+     "id": "pep3",
+     "label": "Innorobo 2015 - Aldebaran - Pepper (face).JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Innorobo_2015_-_Aldebaran_-_Pepper_%28face%29.JPG/1920px-Innorobo_2015_-_Aldebaran_-_Pepper_%28face%29.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Innorobo_2015_-_Aldebaran_-_Pepper_(face).JPG",
+     "license": "CC BY-SA 4.0",
+     "credit": "This picture belongs to Xavier Caré.\nPlease credit : Xavier Caré / Wikimedia Com"
+    },
+    {
+     "id": "pap1",
+     "label": "FileStack.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/FileStack.jpg/1920px-FileStack.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:FileStack.jpg",
+     "license": "CC BY-SA 2.0",
+     "credit": "Niklas Bildhauer  (who also is User gerolsteiner91."
+    },
+    {
+     "id": "pap2",
+     "label": "A stack of newspapers.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/A_stack_of_newspapers.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:A_stack_of_newspapers.jpg",
+     "license": "CC BY-SA 2.0",
+     "credit": "Daniel R. Blume from Orange County,  California, USA"
+    },
+    {
+     "id": "stamp1",
+     "label": "Rubber stamp IMG 20190427 113849721 HDR.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Rubber_stamp_IMG_20190427_113849721_HDR.jpg/1920px-Rubber_stamp_IMG_20190427_113849721_HDR.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Rubber_stamp_IMG_20190427_113849721_HDR.jpg",
+     "license": "CC BY 4.0",
+     "credit": "Dvortygirl"
+    },
+    {
+     "id": "stamp2",
+     "label": "LECAV Stempel.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/LECAV_Stempel.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:LECAV_Stempel.JPG",
+     "license": "Public domain",
+     "credit": "Qasinka"
+    },
+    {
+     "id": "mask1",
+     "label": "Benátská karnevalová maska.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ben%C3%A1tsk%C3%A1_karnevalov%C3%A1_maska.jpg/1920px-Ben%C3%A1tsk%C3%A1_karnevalov%C3%A1_maska.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Benátská_karnevalová_maska.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Dobroš"
+    },
+    {
+     "id": "mask2",
+     "label": "Venetian Carnival Mask - Maschera di Carnevale - Venice",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Venetian_Carnival_Mask_-_Maschera_di_Carnevale_-_Venice_Italy_-_Creative_Commons_by_gnuckx_%284701310729%29.jpg/1920px-Venetian_Carnival_Mask_-_Maschera_di_Carnevale_-_Venice_Italy_-_Creative_Commons_by_gnuckx_%284701310729%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Venetian_Carnival_Mask_-_Maschera_di_Carnevale_-_Venice_Italy_-_Creative_Commons_by_gnuckx_(4701310729).jpg",
+     "license": "CC BY 2.0",
+     "credit": "gnuckx"
+    },
+    {
+     "id": "crowd1",
+     "label": "Crowd of people.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Crowd_of_people.jpg/1920px-Crowd_of_people.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Crowd_of_people.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Robertgombos"
+    },
+    {
+     "id": "crowd2",
+     "label": "Crowd (613445810).jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Crowd_%28613445810%29.jpg/1920px-Crowd_%28613445810%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Crowd_(613445810).jpg",
+     "license": "CC BY 2.0",
+     "credit": "James Cridland from Brisbane, AU"
+    },
+    {
+     "id": "net1",
+     "label": "Fishing net IMGP8396.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Fishing_net_IMGP8396.jpg/1920px-Fishing_net_IMGP8396.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Fishing_net_IMGP8396.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Nikodem Nijaki"
+    },
+    {
+     "id": "asimo",
+     "label": "HONDA ASIMO.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/HONDA_ASIMO.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:HONDA_ASIMO.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Gnsin"
+    },
+    {
+     "id": "nao1",
+     "label": "NAO Robot .jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/NAO_Robot_.jpg/1920px-NAO_Robot_.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:NAO_Robot_.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Softbank Robotics Europe"
+    },
+    {
+     "id": "nao2",
+     "label": "Nao humanoid robot.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Nao_humanoid_robot.jpg/1920px-Nao_humanoid_robot.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Nao_humanoid_robot.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Jiuguang Wang"
+    },
+    {
+     "id": "trophy1",
+     "label": "Gold Trophy.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Gold_Trophy.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Gold_Trophy.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Wikirishiaacharya"
+    }
+   ]
+  }
+ ]
+}
