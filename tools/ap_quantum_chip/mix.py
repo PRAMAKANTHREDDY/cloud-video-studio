@@ -1,9 +1,9 @@
-"""Original score, key sounds and voice for the AP quantum chip Short. mix.py work_dir [clip.wav]
+"""Original score, key sounds and voice for the AP quantum chip Short. mix.py work_dir
 Serious and sparse: low drone, felt-piano notes, a slow pulse; the bed thins out but never stops (Ramakanth, 25 Dec: no silence). All synthesised here."""
 import sys, json, subprocess, os
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-W = sys.argv[1]; CL = sys.argv[2] if len(sys.argv) > 2 else None
+W = sys.argv[1]
 J = json.load(open(f'{W}/lines.json')); L = J['L']; SR = 48000; D = J['T']; N = int(round(D * SR)); rs = np.random.default_rng(9)
 hz = lambda m: 440 * 2 ** ((m - 69) / 12); T = lambda d: np.arange(int(d * SR)) / SR
 flt = lambda x, f, k: sosfilt(butter(2, f, k, fs=SR, output='sos'), x)
@@ -29,10 +29,10 @@ def wet(x, g, s=2.6):
     return x + g*np.stack([fftconvolve(x[:, i], ir[:, i])[:N] for i in (0, 1)], 1)
 def env(pts):
     x, y = zip(*pts); return np.interp(np.arange(N)/SR, x, y)[:, None]
-c0, c1 = J['clip']; g = lambda i, p=0: L[i]['ph'][p][0]
+g = lambda i, p=0: L[i]['ph'][p][0]
 q = L[9]['t1']                                     # the word "105"
-full = env([(0, .9), (c0-.4, .9), (c0, .28), (c1, .28), (L[1]['t0']+.5, .8), (L[3]['t0'], 1), (L[8]['t1'], 1), (g(9), .55), (q-.1, .5), (g(10, 1), .6), (g(11, 3), .5), (g(12), .75), (L[12]['t1'], 1), (D-1.2, .9), (D, .55)])
-pul = env([(0, .6), (c0-.3, .6), (c0, 0), (L[2]['t0'], 0), (L[3]['t0'], .8), (L[8]['t1'], .8), (g(9), .3), (q, 0), (L[12]['t0'], 0), (L[12]['t1'], .7), (D, .5)])
+full = env([(0, .9), (L[3]['t0'], 1), (L[8]['t1'], 1), (g(9), .55), (q-.1, .5), (g(10, 1), .6), (g(11, 3), .5), (g(12), .75), (L[12]['t1'], 1), (D-1.2, .9), (D, .55)])
+pul = env([(0, .6), (L[3]['t0'], .8), (L[8]['t1'], .8), (g(9), .3), (q, 0), (L[12]['t0'], 0), (L[12]['t1'], .7), (D, .5)])
 M = (wet(Pi*.30, .55) + wet(Pa*.5, .35) + Lo*.34) * full + Pu*.42*pul; M *= .16/np.sqrt((M**2).mean())
 def boom(f, d=2.4, k=2.0): t = T(d); return np.sin(2*np.pi*(f*t + f*1.4*(1-np.exp(-t*9))/9))*np.exp(-t*k)*np.minimum(1, t/.003)
 def hit(): t = T(2.6); return .95*boom(41, 2.6, 1.8) + .22*lp(rs.standard_normal(len(t)), 1500)*np.exp(-t*8)
@@ -43,9 +43,6 @@ cues = [(0.0, 'deep_hit', hit(), .55), (g(3, 1), 'crack', crack(), .6), (g(4), '
 X = np.zeros((N, 2)); [put(X, x, t, a) for t, _, x, a in cues]; X = wet(X, .14)
 v, sr = sf.read(f'{W}/voice.wav'); v = np.interp(np.arange(N)/SR, np.arange(len(v))/sr, v); sf.write(f'{W}/v48.wav', v, SR)
 v = hp(v, 70); v *= .125/np.sqrt((v[np.abs(v) > .01]**2).mean())
-if CL:                                             # the speech clip sits at the same loudness as the narrator
-    k, sr = sf.read(CL); k = k.mean(1) if k.ndim > 1 else k; k = np.interp(np.arange(int(len(k)/sr*SR))/SR, np.arange(len(k))/sr, k); k = hp(k, 110)
-    k *= .118/np.sqrt((k[np.abs(k) > .01]**2).mean()); f = np.minimum(1, np.minimum(np.arange(len(k)), np.arange(len(k))[::-1])/(.06*SR)); k *= f; i = int(c0*SR); k = k[:int((c1-c0)*SR)]; v[i:i+len(k)] += k
 e = np.sqrt(np.maximum(lp(v**2, 4), 1e-9)); M *= (1 - .45*np.clip(e/.07, 0, 1))[:, None]
 sp = e > .03; M *= 10**(-16/20)*.125/np.sqrt((M[sp]**2).mean())
 for n, x in (('music_ducked', M), ('sfx', X), ('voice_mix', np.stack([v, v], 1))): sf.write(f'{W}/{n}.wav', x, SR)

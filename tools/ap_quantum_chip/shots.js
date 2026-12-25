@@ -1,23 +1,12 @@
 /* Shot table. L[i].ph[j][0] = start of phrase j in line i, so every cut and every pop sits on the spoken word. */
-const TT=TL.L.map(l=>l.ph.map(p=>p[0])),CL=TL.clip,END=TL.T;
+const TT=TL.L.map(l=>l.ph.map(p=>p[0])),END=TL.T;
 const HC={c:[AP[0]+.0028,AP[1]+.0006],w:.0285,a:.5};
 function hookMap(k){cam={c:HC.c,w:HC.w*(1-.035*k),a:HC.a};map()}
 const SHOTS=[
 [0,t=>{ // 1 hook: Andhra lifted out of the map, Naidu, the chip
-  const b=TT[0][1];hookMap(seg(t,0,b));T('QUANTUM',W/2,330,300,{c:WH,st:18,max:950});raise(44);T('CHIP',W/2,648,330,{c:WH,st:18,k:1+.02*seg(t,0,b)});
+  const b=TT[1][0]-.08;hookMap(seg(t,0,b));T('QUANTUM',W/2,330,300,{c:WH,st:18,max:950});raise(44);T('CHIP',W/2,648,330,{c:WH,st:18,k:1+.02*seg(t,0,b)});
   im('naidu',606-10*seg(t,0,b),1990,1075,{ay:1,k:1+.03*seg(t,0,b)});
   chip3('hero',215,1590,340*(1+.05*seg(t,0,b)),{r:-.03+.03*seg(t,0,b),l:seg(t,.6,1.8)});tag('ANDHRA PRADESH',W/2,122,{sz:50,bg:RED});tag('CHIP: ILLUSTRATION',215,1815,{sz:20})}],
-[TT[0][1],t=>{ // 2 why did it start
-  const a=TT[0][1],b=TT[0][2];paperBG();push(t,a,b);T('WHY?',W/2,520,560,{c:RED,max:960});print('launch_dc',[.12,.02,.68,.98],W/2,1090,900,{r:-.025,pz:1+.06*seg(t,a,b)});tag('THE LAUNCH DAY STAGE',W/2,1560,{sz:34,k:1});tag('PHOTO: DECCAN CHRONICLE, BY ARRANGEMENT',W/2,1640,{sz:22,bg:'rgba(20,32,43,.75)'})}],
-[TT[0][2],t=>{ // 3 in his own words
-  const a=TT[0][2],b=CL[0];paperBG();push(t,a,b,.05);T('IN HIS',W/2,300,250,{c:INK});T('OWN WORDS',W/2,560,250,{c:RED});im('naidu2',W/2,1985,1260,{ay:1});tag('N. CHANDRABABU NAIDU',W/2,1560,{sz:40});tag('CHIEF MINISTER, ANDHRA PRADESH',W/2,1636,{sz:28,bg:RED})}],
-[CL[0],t=>{ // 4 the speech
-  const a=CL[0],b=CL[1];dark(t);const f=window.CLIPF&&I['clip'];
-  if(window.CLIPN){const n=clamp(Math.floor((t-a)*30),0,CLIPN-1),i=window.CLIPIM[n];g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=50;g.drawImage(i,0,420,W,W*i.height/i.width);g.restore()}
-  else{T('“',165,330,560,{f:'ISerif',c:RED});im('naidu3',W/2+20,1990,1130,{ay:1,k:1+.05*seg(t,a,b)})}
-  const q=window.CLIPN?1190:300,L=['Are we not capable','of preparing quantum','computer itself?'];let s=0;L.forEach((x,i)=>{const st=a-.75+s/24;T(typed(x,t,st,24),80,q+i*112,104,{f:'ISerif',c:WH,al2:'left',max:920});s+=x.length});
-  if(t>b-1.5){g.fillStyle=RED;g.fillRect(80,q+2*112+48,560*eo(seg(t,b-1.5,b-.9)),9)};
-  tag('CM NAIDU, SPEECH AT THE LAUNCH',80,window.CLIPN?1560:650,{sz:30,bg:RED,al2:'left'});tag(window.CLIPN?'VIDEO: SUMANTV DIGITAL NEWS':'SPEECH VIDEO: SUMANTV · FILE PHOTO',80,window.CLIPN?1625:712,{sz:22,al2:'left'})}],
 [TT[1][0]-.08,t=>{ // 5 not like the phone chip
   const a=TT[1][0]-.08,b=TT[1][2];paperBG();push(t,a,b);T('NOT THE',W/2,320,280,{max:940});T('SAME CHIP',W/2,620,280,{c:RED,max:940});
   im('phoneback',318,1150,820,{r:-.07+.01*seg(t,a,b)});const q=eo(seg(t,TT[1][1]-.1,TT[1][1]+.5));if(q>0){g.save();g.translate(318,1235);g.rotate(-.07);const z=190*q;g.shadowColor=RED;g.shadowBlur=30;g.fillStyle='#101820';g.fillRect(-z/2,-z/2,z,z);g.shadowBlur=0;g.strokeStyle=WH;g.lineWidth=5;g.strokeRect(-z/2,-z/2,z,z);g.strokeStyle='#8FA6B5';g.lineWidth=3;for(let i=0;i<9;i++)for(const s of[-1,1]){const u=(i/8-.5)*z*.85;g.beginPath();g.moveTo(u,s*z*.5);g.lineTo(u,s*z*.6);g.moveTo(s*z*.5,u);g.lineTo(s*z*.6,u);g.stroke()}T('PHONE CHIP',0,0,42,{c:WH,max:z*.86});g.restore()}
@@ -72,7 +61,7 @@ const SHOTS=[
 [TT[12][0]-.08,t=>{ // 24 some parts still imported
   const a=TT[12][0]-.08,b=TT[12][2]-.05,n=TT[12][1];paperBG();push(t,a,b,.05);T('STILL',W/2,330,390,{max:900});T('IMPORTED',W/2,700,360,{c:RED,max:950});im('fridge',W/2,1290,1020,{});tag('SOME QUANTUM PARTS',W/2,1770,{sz:44,bg:t<n?INK:RED})}],
 [TT[12][2]-.05,t=>{ // 25 the CM said so too
-  const a=TT[12][2]-.05,b=TT[12][3]-.05;paperBG();push(t,a,b,.05);T('HE SAID SO',W/2,360,330,{max:950,c:INK});T('in the same speech',W/2,560,130,{f:'ISerif',c:RED});im('naidu4',W/2,1990,1180,{ay:1});tag('CM NAIDU ON IMPORTED PARTS',W/2,1730,{sz:40,bg:RED});tag('FILE PHOTO',W/2,1800,{sz:22})}],
+  const a=TT[12][2]-.05,b=TT[12][3]-.05;paperBG();push(t,a,b,.05);T('EVEN THE CM',W/2,350,300,{c:INK});T('said so himself',W/2,560,150,{f:'ISerif',c:RED});im('naidu3',W/2+20,1990,1180,{ay:1});tag('CM N. CHANDRABABU NAIDU',W/2,1740,{sz:42,bg:RED});tag('FILE PHOTO',W/2,1812,{sz:22})}],
 [TT[12][3]-.05,t=>{ // 26 the first step
   const a=TT[12][3]-.05,b=TT[13][0]-.08,n=TT[12][4];hookMap(.2+.8*seg(t,a,b));T('FIRST',W/2,330,340,{c:WH,st:18});raise(44);const q=P(AMA,44);T('STEP',W/2,690,380,{c:WH,st:18});dot(q[0],q[1],20,WH,t);print('barrage',[.1,.1,.8,.8],620,1290,700,{r:-.03,pz:1+.05*seg(t,a,b)});tag('PRAKASAM BARRAGE, VIJAYAWADA',620,1590,{sz:24});if(t>=n)tag('TAKEN',W/2,1730,{sz:84,bg:RED,k:pop(t,n)});else 0}],
 [TT[13][0]-.08,t=>{ // 27 ten years on: make

@@ -20,11 +20,11 @@ Sources:
 - https://blog.google/technology/research/google-willow-quantum-chip/
 
 Photo credits (Wikimedia Commons unless noted, cut out and cropped):
-Chandrababu Naidu: official portrait (GODL-India); Hemshah171095 (CC BY-SA 4.0); Sumanth699 (CC BY-SA 4.0)
+Chandrababu Naidu: official portrait (GODL-India); Hemshah171095 (CC BY-SA 4.0)
 Google Sycamore chip: Coldupnorth (CC BY-SA 4.0). IBM Quantum System One: OJB Quantum (CC BY 4.0). IBM Q: Lars Ploughman (CC BY-SA 2.0)
 Medicines: BuhaM (CC BY-SA 4.0). Batteries: Sevenethics. Vault door: Buffy May (CC BY-SA 2.0)
 SRM University AP and Machilipatnam lighthouse: iMahesh (CC BY-SA 4.0). Vijayawada Airport: IM3847 (CC BY-SA 4.0). Prakasam Barrage: Commons (CC BY-SA 4.0)
-Launch photos: Deccan Chronicle (by arrangement), IANS / ETV Bharat
+Launch photo: IANS / ETV Bharat
 Satellite: Sentinel-2 cloudless 2016 by EOX, s2maps.eu (modified Copernicus Sentinel data 2016 and 2017), CC BY 4.0. Relief: Terrain Tiles on AWS
 
 Send this to a friend in tech
