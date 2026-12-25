@@ -305,6 +305,7 @@ CATALOGUE: dict[str, Style] = {s.id: s for s in [
     S("pro_glow_chapter", "pro/ViralStyles.tsx (MJHpo7pOaLg)", "Dark vignette + giant metallic #1/#2/#3 behind + neon-glowing section title", photo=False),
     S("pro_iman_grid_card", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Iman Gadzhi pure black fine-grid studio + floating 3D-tilted card/artifact + Light Sweep", hook=True),
     S("pro_iman_arc_word", "pro/ViralStyles.tsx (Dd_eEa_snT4)", "Iman Gadzhi moody dark scene + giant editorial serif word + animated hand-drawn white swoosh arc", hook=True),
+    S("pro_liar_file", "pro/LiarFile.tsx", "Liar file: flat colour worlds with rays, die-cut photos, extruded Anton word behind the subject, growing Pinocchio nose, 2 s shots (AI agents lied Short)", hook=True),
     S("pro_case_file", "pro/CaseFile.tsx", "AI CASE FILE: bright paper + halftone, sticker cut-out photos, giant Anton keyword behind, US map arc, stamps, tags, bet slips, typing bubbles (one shot per scene, Grok lawsuit Short)", hook=True),
     # ===== added Round 8 (Arthur Brooks @arthurcbrooks Instagram Reels). APPEND ONLY =====
     S("pro_ab_protocol", "pro/ArthurBrooksStyles.tsx (@arthurcbrooks)", "Arthur Brooks 3D wireframe gravity-well funnel + pearlescent sphere + 6-node glowing ray arc + progress stepper + glowing inline serif caption", hook=True, mv="protocol"),
@@ -536,7 +537,7 @@ BEATS: list[Beat] = [
          ["pro_mystery", "pro_marker_spotlight", "pro_cutout_stage", "pro_footage_story"], ["fullbleed"],
          strict=False, regex=r"\?"),
     Beat("reveal", "Twist / reveal / 'but actually'",
-         ["pro_minimal_reel", "pro_minimal_text", "pro_iman_arc_word", "pro_text_portal", "pro_popout", "pro_cutout_stage", "pro_case_file", "pro_split_reveal", "pro_text_match_cut", "pro_keynote_glow", "pro_footage_story"],
+         ["pro_minimal_reel", "pro_minimal_text", "pro_iman_arc_word", "pro_text_portal", "pro_popout", "pro_cutout_stage", "pro_case_file", "pro_liar_file", "pro_split_reveal", "pro_text_match_cut", "pro_keynote_glow", "pro_footage_story"],
          ["popout", "fullbleed"],
          words=["ట్విస్ట్", "twist", "అసలు", "నిజానికి", "actually", "షాక్", "shock", "ఊహించని", "కానీ", " but ", "తేలింది", "turned out"]),
     Beat("list", "Several examples / a list",

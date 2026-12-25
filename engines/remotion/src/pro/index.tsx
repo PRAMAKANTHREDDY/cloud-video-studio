@@ -26,6 +26,7 @@ import { FilterLook, LightSweep, TransitionWrap } from "./FxPack";
 import { TECH_STYLES } from "./TechStyles";
 import { VIRAL_STYLES } from "./ViralStyles";
 import { CASE_STYLES } from "./CaseFile";
+import { LIAR_STYLES } from "./LiarFile";
 import { ARTHUR_BROOKS_STYLES } from "./ArthurBrooksStyles";
 import { ZANE_HOYER_STYLES } from "./ZaneHoyerStyles";
 import { ZANE_HOYER_ATLAS_STYLES } from "./ZaneHoyerAtlas";
@@ -100,6 +101,7 @@ export const PRO_TEMPLATES: Record<string, React.FC<ProTemplateProps>> = {
   ...TECH_STYLES,
   ...VIRAL_STYLES,
   ...CASE_STYLES,
+  ...LIAR_STYLES,
   ...ARTHUR_BROOKS_STYLES,
   ...ZANE_HOYER_STYLES,
   ...ZANE_HOYER_ATLAS_STYLES,

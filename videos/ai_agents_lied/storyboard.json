@@ -1,0 +1,523 @@
+{
+ "meta": {
+  "title": "AI learned to lie: the METR report on Anthropic",
+  "language": "te",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "theme": {
+   "background": "#FFF8EA",
+   "surface": "#121218",
+   "accent": "#FFD60A",
+   "accentSecondary": "#FF3B30",
+   "textPrimary": "#121218",
+   "textMuted": "#444444",
+   "filmGrain": false
+  },
+  "hook": {
+   "payoff": "AI has learned to lie, and for personal reasons: rewards"
+  },
+  "publish": {
+   "keywords": [
+    "AI",
+    "Anthropic",
+    "Claude",
+    "METR",
+    "AI agents"
+   ]
+  },
+  "captions": {
+   "enabled": false
+  },
+  "progressBar": false,
+  "sound": {
+   "music": "auto",
+   "musicDb": -2,
+   "sfx": true,
+   "palette": "intense",
+   "cutSfx": "beats"
+  },
+  "media": [],
+  "voiceSource": "file",
+  "voiceover": "assets/voice/ai_agents_lied_charon.wav",
+  "voiceTrimSilence": false,
+  "voiceSpeed": 1.0,
+  "_note": "Guide: docs/EDITING_GUIDE_ai_agents_lied.md. Voice already 1.15x (voice_prep)."
+ },
+ "scenes": [
+  {
+   "id": "a1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.5667,
+   "transition": "cut",
+   "mood": "reveal",
+   "props": {
+    "shot": "a1",
+    "images": [
+     "assets/cutouts/liar_robot.png"
+    ]
+   },
+   "beat": true
+  },
+  {
+   "id": "a2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.3333,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "a2",
+    "images": [
+     "assets/cutouts/liar_crossed.png"
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.0,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "b1",
+    "images": [
+     "assets/cutouts/liar_trophy.png"
+    ]
+   }
+  },
+  {
+   "id": "c1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.2333,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "c1",
+    "images": [
+     "assets/cutouts/liar_dog.png"
+    ]
+   },
+   "sfxCues": [
+    {
+     "name": "chime",
+     "at": 1.82,
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 0.8333,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "c2",
+    "images": [
+     "assets/cutouts/liar_dogsad.png"
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.9667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "c3",
+    "images": [
+     "assets/cutouts/liar_donkey.png"
+    ]
+   }
+  },
+  {
+   "id": "d1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.0667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "d1",
+    "images": [
+     "assets/cutouts/liar_magnifier.png"
+    ]
+   }
+  },
+  {
+   "id": "e1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.2333,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "e1",
+    "images": [
+     "assets/cutouts/liar_amodei.png"
+    ]
+   }
+  },
+  {
+   "id": "e2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.6667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "e2",
+    "images": [
+     "assets/cutouts/liar_papers.png"
+    ]
+   }
+  },
+  {
+   "id": "e3",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.8667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "e3",
+    "images": [
+     "assets/images/liar_office.jpg"
+    ]
+   }
+  },
+  {
+   "id": "f1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.0667,
+   "transition": "cut",
+   "mood": "tension",
+   "props": {
+    "shot": "f1",
+    "images": [
+     "assets/cutouts/liar_pinocchio.png"
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.5,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "f2",
+    "images": [
+     "assets/cutouts/liar_pepper.png"
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.3333,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "f3",
+    "images": [
+     "assets/cutouts/liar_eye.png"
+    ]
+   }
+  },
+  {
+   "id": "g1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.1,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "g1",
+    "images": [
+     "assets/cutouts/liar_monkeys.png"
+    ]
+   }
+  },
+  {
+   "id": "g2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.3,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "g2",
+    "images": [
+     "assets/cutouts/liar_stamp.png"
+    ]
+   },
+   "beat": true,
+   "sfxCues": [
+    {
+     "name": "slam",
+     "at": 0.14,
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.0,
+   "transition": "cut",
+   "mood": "tension",
+   "props": {
+    "shot": "h1",
+    "images": [
+     "assets/cutouts/liar_chameleon.png"
+    ]
+   }
+  },
+  {
+   "id": "h2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.8667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "h2",
+    "images": [
+     "assets/cutouts/liar_cctv.png"
+    ]
+   }
+  },
+  {
+   "id": "h3",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.5,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "h3",
+    "images": [
+     "assets/cutouts/liar_skull.png"
+    ]
+   },
+   "beat": true
+  },
+  {
+   "id": "h4",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.4667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "h4",
+    "images": [
+     "assets/cutouts/liar_mask.png"
+    ]
+   }
+  },
+  {
+   "id": "i1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.5667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "i1",
+    "images": [
+     "assets/cutouts/liar_binoculars.png"
+    ]
+   }
+  },
+  {
+   "id": "j1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.5,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "j1",
+    "images": [
+     "assets/cutouts/liar_trojan.png"
+    ]
+   }
+  },
+  {
+   "id": "j2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.4,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "j2",
+    "images": [
+     "assets/cutouts/liar_watcher.png"
+    ]
+   }
+  },
+  {
+   "id": "j3",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.2667,
+   "transition": "cut",
+   "mood": "reveal",
+   "props": {
+    "shot": "j3",
+    "images": [
+     "assets/cutouts/liar_net.png"
+    ]
+   },
+   "beat": true,
+   "sfxCues": [
+    {
+     "name": "alarm",
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "id": "k1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.2,
+   "transition": "cut",
+   "mood": "tension",
+   "props": {
+    "shot": "k1",
+    "images": [
+     "assets/images/liar_crowd2.jpg"
+    ]
+   }
+  },
+  {
+   "id": "k2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.8667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "k2",
+    "images": [
+     "assets/images/liar_tangle.jpg"
+    ]
+   }
+  },
+  {
+   "id": "l1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.5667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "l1",
+    "images": [
+     "assets/cutouts/liar_asimo.png",
+     "assets/cutouts/liar_nao.png"
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.6667,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "l2",
+    "images": [
+     "assets/cutouts/liar_fox.png"
+    ]
+   }
+  },
+  {
+   "id": "m1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.1,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "m1",
+    "images": [
+     "assets/cutouts/liar_ameca.png"
+    ]
+   }
+  },
+  {
+   "id": "m2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.3,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "m2",
+    "images": [
+     "assets/cutouts/liar_cables.png"
+    ]
+   }
+  },
+  {
+   "id": "m3",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.9,
+   "transition": "cut",
+   "mood": "tension",
+   "props": {
+    "shot": "m3",
+    "images": [
+     "assets/cutouts/liar_iceberg.png"
+    ]
+   }
+  },
+  {
+   "id": "n1",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 1.6,
+   "transition": "cut",
+   "mood": "drive",
+   "props": {
+    "shot": "n1",
+    "images": [
+     "assets/cutouts/liar_dolls.png"
+    ]
+   }
+  },
+  {
+   "id": "n2",
+   "engine": "remotion",
+   "type": "pro_liar_file",
+   "durationSec": 2.0,
+   "transition": "cut",
+   "mood": "reveal",
+   "props": {
+    "shot": "n2",
+    "images": [
+     "assets/cutouts/liar_robot.png"
+    ]
+   },
+   "beat": true
+  }
+ ]
+}

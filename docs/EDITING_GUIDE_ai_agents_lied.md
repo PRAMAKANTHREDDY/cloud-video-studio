@@ -4,7 +4,8 @@ Status (25 Dec 2026): script v7 approved by Ramakanth with "go ahead make a stun
 u ever made for me, every 2 sec there should be an image change". **Never upload to YouTube.**
 
 Format: 1080x1920, 30 fps, about 55 s. Voice: Gemini `Charon`, one take (`scripts_in/ai_agents_lied_onetake.json`), cut by
-`tools/voice_prep.py --speed 1.15`. METR is spoken "meter", as METR itself says it.
+`tools/voice_prep.py --speed 1.15`. METR is
+spelled out M-E-T-R in the voice, because the first take ("meter") was heard as "Meta".
 
 ## Look: "The robot that learned to lie"
 
@@ -12,7 +13,7 @@ One running idea: a **real humanoid robot photo whose nose grows like Pinocchio*
 grows at every reveal and closes the loop. New template `pro_liar_file` (`engines/remotion/src/pro/LiarFile.tsx`), one `shot`
 per scene, so an edit re-renders only that shot.
 
-- **A new image at least every 2 seconds** (about 30 shots, hard cuts on the spoken word, no picture used twice except the loop-back).
+- **A new image at least every 2 seconds** (32 shots, hard cuts on the spoken word, no picture used twice except the loop-back).
 - Real photos, background removed, white die-cut edge, long soft shadow. Three depths: backdrop, giant word, subject, then a
   blurred foreground piece. Each depth moves at a different speed.
 - Flat, bright colour worlds that change with the chapter: yellow (lie), sky blue (METR), coral (hide), mint (humans), violet (quotes).
@@ -53,3 +54,18 @@ Skills used: `tech-shorts-playbook`, `shorts-qa-checklist`, `vox-explainer` (pap
 Wikimedia Commons only (public domain, CC0, CC BY, CC BY-SA), credits in `videos/ai_agents_lied/credits.txt`. Dark, mysterious
 synth bed 10 to 22 dB under the voice, 3 to 6 beat sounds, one alert. Then `preflight.py`, `validate_storyboard.mjs`,
 `final_gate.py --preview`, and every cut checked on a contact sheet before Ramakanth sees it.
+
+## As built (32 shots, 53.8 s of scenes, `tools/ai_agents_lied/build.py`)
+
+Shot ids in order: a1 robot, a2 crossed fingers, b1 trophy, c1 dog, c2 sad dog, c3 donkey and coin, d1 report and magnifier, e1 Dario
+Amodei, e2 paper tower, e3 server room with chat bubbles (tag ILLUSTRATION), f1 Pinocchio, f2 Pepper robot, f3 NAO and 2+2=5,
+g1 three monkeys and the AI's own words, g2 stamp, h1 chameleon, h2 CCTV, h3 open robot head, h4 mask and Subscribe, i1 man with
+binoculars, j1 Trojan horses, j2 control room operator, j3 fisherman's net and 0, k1 Ajeya Cotra quote, k2 man in cables, l1 ASIMO and NAO,
+l2 fox, m1 Ameca, m2 cables and Karnofsky quote, m3 iceberg, n1 nesting dolls, n2 the robot again.
+
+- Rebuild: `python3 tools/ai_agents_lied/build.py`, then `scripts/render_local.py --storyboard videos/ai_agents_lied/storyboard.json
+  --out-dir out/ai_agents_lied --preview --skip-cutouts`, then `bash tools/ai_agents_lied/gate.sh --preview` (drop `--preview` for the final).
+- Trophy, paper tower, magnifier, stamp and iceberg are original drawings. The other 27 pictures are Wikimedia Commons photos.
+- A photo that was cropped by its photographer must leave our frame on the same side (or sit behind the headline), so no flat cut
+  edge floats in the picture. Those cut-outs are listed in `BLEED` in `build.py` with the reason.
+- Labels never cover a face: check eyes and mouth on the first and last frame of each shot.

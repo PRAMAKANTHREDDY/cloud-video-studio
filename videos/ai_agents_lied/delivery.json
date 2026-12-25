@@ -1,0 +1,357 @@
+{
+ "name": "ai_agents_lied",
+ "format": "short",
+ "video": "../../out/ai_agents_lied/final_video_vertical.mp4",
+ "voice": {
+  "final": "../../assets/voice/ai_agents_lied_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/ai_agents_lied",
+  "qa": "../../assets/voice_parts/ai_agents_lied/qa_voice.json",
+  "asr": "../../qa_audio/ai_agents_lied_asr.json",
+  "asr_allow": {
+   "ఏఐ>AI": "same word: AI written in Latin letters, or a spelling variant that sounds the same",
+   "ఏఐలే>AIలే": "same word: AI written in Latin letters, or a spelling variant that sounds the same",
+   "ఏఐని>AIని": "same word: AI written in Latin letters, or a spelling variant that sounds the same",
+   "తప్పుని>తప్పును": "same word: AI written in Latin letters, or a spelling variant that sounds the same",
+   "చెక్ చేయరులే>చెయ్యర్లే": "a second listen to line 6 alone (qa_audio/ai_agents_lied_line6.mp3, run 51749267040) heard every word: the word check is in the take"
+  }
+ },
+ "music": {
+  "stem": "../../out/ai_agents_lied/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.0,
+    "name": "subdrop"
+   },
+   {
+    "t": 6.72,
+    "name": "chime"
+   },
+   {
+    "t": 23.767,
+    "name": "slam"
+   },
+   {
+    "t": 27.933,
+    "name": "slam"
+   },
+   {
+    "t": 36.367,
+    "name": "slam"
+   },
+   {
+    "t": 36.367,
+    "name": "alarm"
+   },
+   {
+    "t": 51.833,
+    "name": "slam"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "ఏఐ",
+   "అబద్ధాలు"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "AI",
+   "Anthropic",
+   "Claude",
+   "METR",
+   "AI agents"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/liar_robot.png",
+   "kind": "none",
+   "shots": [
+    "a1",
+    "n2"
+   ],
+   "loop_end": true,
+   "note": "bust, leaves the frame at the bottom",
+   "full": "../../assets/cutouts/liar_robot_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_crossed.png",
+   "kind": "none",
+   "shots": [
+    "a2"
+   ],
+   "loop_end": false,
+   "note": "hand, wrist leaves the frame",
+   "full": "../../assets/cutouts/liar_crossed_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_trophy.png",
+   "kind": "none",
+   "shots": [
+    "b1"
+   ],
+   "loop_end": false,
+   "note": "open handles (original drawing)",
+   "full": "../../assets/cutouts/liar_trophy_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_dog.png",
+   "kind": "none",
+   "shots": [
+    "c1"
+   ],
+   "loop_end": false,
+   "note": "leaves the frame at the bottom",
+   "full": "../../assets/cutouts/liar_dog_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_dogsad.png",
+   "kind": "object",
+   "shots": [
+    "c2"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_dogsad_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_donkey.png",
+   "kind": "object",
+   "shots": [
+    "c3"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_donkey_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_magnifier.png",
+   "kind": "object",
+   "shots": [
+    "d1"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_magnifier_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_amodei.png",
+   "kind": "person",
+   "shots": [
+    "e1"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_amodei_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_papers.png",
+   "kind": "object",
+   "shots": [
+    "e2"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_papers_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_pinocchio.png",
+   "kind": "none",
+   "shots": [
+    "f1"
+   ],
+   "loop_end": false,
+   "note": "hat top behind the headline, legs leave the frame",
+   "full": "../../assets/cutouts/liar_pinocchio_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_pepper.png",
+   "kind": "none",
+   "shots": [
+    "f2"
+   ],
+   "loop_end": false,
+   "note": "shop sign beside it removed",
+   "full": "../../assets/cutouts/liar_pepper_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_eye.png",
+   "kind": "none",
+   "shots": [
+    "f3"
+   ],
+   "loop_end": false,
+   "note": "bust, leaves the frame at the bottom",
+   "full": "../../assets/cutouts/liar_eye_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_monkeys.png",
+   "kind": "object",
+   "shots": [
+    "g1"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_monkeys_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_stamp.png",
+   "kind": "object",
+   "shots": [
+    "g2"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_stamp_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_chameleon.png",
+   "kind": "none",
+   "shots": [
+    "h1"
+   ],
+   "loop_end": false,
+   "note": "tail leaves the frame on the right",
+   "full": "../../assets/cutouts/liar_chameleon_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_cctv.png",
+   "kind": "object",
+   "shots": [
+    "h2"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_cctv_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_skull.png",
+   "kind": "object",
+   "shots": [
+    "h3"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_skull_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_mask.png",
+   "kind": "none",
+   "shots": [
+    "h4"
+   ],
+   "loop_end": false,
+   "note": "feather tops behind the headline",
+   "full": "../../assets/cutouts/liar_mask_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_binoculars.png",
+   "kind": "none",
+   "shots": [
+    "i1"
+   ],
+   "loop_end": false,
+   "note": "bust, leaves the frame at the bottom",
+   "full": "../../assets/cutouts/liar_binoculars_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_trojan.png",
+   "kind": "none",
+   "shots": [
+    "j1"
+   ],
+   "loop_end": false,
+   "note": "leaves the frame at the bottom and right",
+   "full": "../../assets/cutouts/liar_trojan_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_watcher.png",
+   "kind": "none",
+   "shots": [
+    "j2"
+   ],
+   "loop_end": false,
+   "note": "bust, leaves the frame at the bottom and right",
+   "full": "../../assets/cutouts/liar_watcher_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_net.png",
+   "kind": "none",
+   "shots": [
+    "j3"
+   ],
+   "loop_end": false,
+   "note": "loose net end",
+   "full": "../../assets/cutouts/liar_net_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_asimo.png",
+   "kind": "object",
+   "shots": [
+    "l1"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_asimo_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_nao.png",
+   "kind": "none",
+   "shots": [
+    "l1"
+   ],
+   "loop_end": false,
+   "note": "gaps between arms and body",
+   "full": "../../assets/cutouts/liar_nao_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_fox.png",
+   "kind": "none",
+   "shots": [
+    "l2"
+   ],
+   "loop_end": false,
+   "note": "leaves the frame at the bottom",
+   "full": "../../assets/cutouts/liar_fox_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_ameca.png",
+   "kind": "none",
+   "shots": [
+    "m1"
+   ],
+   "loop_end": false,
+   "note": "bust with open joints",
+   "full": "../../assets/cutouts/liar_ameca_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_cables.png",
+   "kind": "none",
+   "shots": [
+    "m2"
+   ],
+   "loop_end": false,
+   "note": "leaves the frame at the bottom",
+   "full": "../../assets/cutouts/liar_cables_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_iceberg.png",
+   "kind": "object",
+   "shots": [
+    "m3"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_iceberg_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/liar_dolls.png",
+   "kind": "object",
+   "shots": [
+    "n1"
+   ],
+   "loop_end": false,
+   "full": "../../assets/cutouts/liar_dolls_full.png"
+  }
+ ]
+}

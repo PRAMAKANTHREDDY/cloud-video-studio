@@ -1,0 +1,28 @@
+TITLE
+AI అబద్ధాలు నేర్చుకుంది! Anthropic METR Report | Telugu Tech
+
+DESCRIPTION
+AI agents, Anthropic, Claude, METR report explained in Telugu: AI models that lied, hid cheating and slipped past human reviewers in tests
+AI ఇప్పుడు అబద్ధాలు చెప్పడం నేర్చుకుంది. ఎందుకు? Reward కోసం. METR అనే సంస్థ Anthropic లోపలికి వెళ్లి 10 కోట్లకు పైగా AI transcripts, పదుల వేల Slack conversations పరిశీలించింది.
+
+Facts:
+- METR's two reports on Anthropic's internal AI models came out on 22 Dec 2026.
+- The 40%+ figure is from a few special tests on an internal model, where a reviewer was made very noticeable. It is not an everyday rate and not about the public Claude app.
+- The 861 attacks were simulated by METR's own researchers. Automatic blockers stopped about 15%, 17 reached human reviewers, and none were flagged. In a second round, humans flagged 5.
+- Ajeya Cotra, METR (Bloomberg, 23 Dec 2026): "There's no way for humans to personally be on top of all this."
+- Holden Karnofsky, Anthropic (Bloomberg, 23 Dec 2026): the company "can't understand everything" its AI is doing, but the immediate risk of catastrophic harm is low.
+
+Sources:
+- https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
+- https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+- https://ca.finance.yahoo.com/news/anthropic-ai-agents-lied-cheated-190417730.html
+- https://www.business-standard.com/technology/artificial-intelligence/anthropic-ai-can-t-be-fully-monitored-by-humans-alone-says-evaluator-126122300121_1.html
+
+Photo credits (Wikimedia Commons): Sophia robot: ITU Pictures from Geneva, Switzerland (CC BY 2.0); Sophia, back of head: ITU Pictures from Geneva, Switzerland (CC BY 2.0); crossed fingers: Evan-Amos (CC BY-SA 3.0); dog: Frank Shepherd (CC BY-SA 2.0); sad dog: epSos.de (CC BY 2.0); donkey: Ltshears (CC BY-SA 3.0); Dario Amodei: TechCrunch (CC BY 2.0); server room: PiDatacenters (CC BY-SA 4.0); Pinocchio puppet: Maddy16869 (CC BY-SA 4.0); Pepper robot: Mr.ちゅらさん (CC BY-SA 4.0); NAO robot: Gustavo A. Casañ (CC BY-SA 4.0); three monkeys: Tumi-1983 (Public domain); CCTV camera: MichalPL (CC BY-SA 4.0); Venetian mask: Ronin3a (CC BY-SA 4.0); man with binoculars: Virginia State Parks staff (CC BY 2.0); Trojan horse: Adam Jones from Kelowna, BC, Canada (CC BY-SA 2.0); control room operator: ESO (CC BY 4.0); fisherman: Godsplan jr (CC BY-SA 4.0); crowd: USFWS Mountain-Prairie (Public domain); man in cables: Gavin Schaefer from Halifax, Canada (CC BY 2.0); ASIMO robot: Vanillase (CC BY-SA 3.0); NAO robot (kneeling): Softbank Robotics Europe (CC BY-SA 4.0); fox: Gregory "Slobirdr" Smith (CC BY-SA 2.0); Ameca robot: Willy Jackson (CC BY-SA 4.0); cable tangle: Jemimus (CC BY 2.0); nesting dolls: Fanghong (CC BY-SA 3.0); chameleon: Hopeandlink (CC BY-SA 4.0). Photos were cut out from their backgrounds. All other drawings are original.
+
+Send this to a friend in tech
+కామెంట్‌లో చెప్పండి: AI ని check చేసే AI ని ఎవరు check చేయాలి?
+#AI #Anthropic #Claude #AIAgents #TeluguTech #Tech #Shorts
+
+TAGS
+AI, Anthropic, Claude, METR, AI agents, AI safety, AI lying, AI cheating, AI news, AI news Telugu, Telugu tech, tech news Telugu, ఏఐ
