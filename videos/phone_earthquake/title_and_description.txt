@@ -20,7 +20,10 @@ Sources:
 - https://9to5google.com/2025/07/28/google-android-earthquake-alerts-partial-failure-turkey-2023/
 - https://telanganatoday.com/telangana-experiences-5-3-magnitude-earthquake-for-first-time-in-55-years
 
-@@CREDITS@@
+Photo credits (Wikimedia Commons, cut out and cropped):
+Hand with phone: Santeri Viinamäki. Phones: Pc1878, ShadowRobotnikULF, X-SHLIED. Man in white cap: DERDAKI ILIAS. Man with bag: Solomon203. Woman with phone: Jules Verne Times Two. Circuit board: TorQue Astur. Seismograph: Ilyacadiz. Ramappa Temple: Rangan Datta Wiki. Charminar: iMahesh, Kdas1977. Istanbul street: Valen1988. Googleplex: Asoundd (all CC BY-SA 4.0)
+Caracas tower: Wilfredo Rodríguez (CC BY-SA 3.0). Caracas skyline: Wilfredo Rodríguez (CC0). Weston Observatory drum: Z22 (CC BY-SA 3.0). Open phone: Fairphone (CC BY-SA 2.0). Server rack: Tony Webster (CC BY 2.0). Table: Sundae2Sundae (public domain)
+Relief: Terrain Tiles on AWS. Music, sounds and graphics are original.
 
 Send this to a friend in tech
 మీ phone లో Earthquake alerts ON లో ఉందా, OFF లో ఉందా?

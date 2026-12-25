@@ -1,0 +1,275 @@
+{
+ "name": "phone_earthquake",
+ "format": "short",
+ "video": "../../out/phone_earthquake/phone_earthquake_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/phone_earthquake_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/phone_earthquake",
+  "qa": "../../assets/voice_parts/phone_earthquake/qa_voice.json",
+  "asr": "../../qa_audio/phone_earthquake_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/phone_earthquake/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.0,
+    "name": "alert_hit"
+   },
+   {
+    "t": 6.0,
+    "name": "low_hit"
+   },
+   {
+    "t": 23.57,
+    "name": "quake_hit"
+   },
+   {
+    "t": 32.7,
+    "name": "chime"
+   },
+   {
+    "t": 40.21,
+    "name": "deep_hit"
+   },
+   {
+    "t": 53.45,
+    "name": "click"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "భూకంపం",
+   "ఫోన్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Android earthquake alert",
+   "Google earthquake alerts",
+   "Turkey earthquake 2023",
+   "Mulugu earthquake",
+   "phone sensor"
+  ]
+ },
+ "shots": "shots.json",
+ "maps": [
+  {
+   "file": "../../assets/maps/india_official.json",
+   "overlays": [
+    [
+     80.2,
+     18.35
+    ],
+    [
+     78.47,
+     17.37
+    ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "file": "../../assets/cutouts/peq_person.png",
+   "full": "../../assets/cutouts/peq_person_full.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ],
+   "loop_end": false,
+   "note": "WikiCamp Morocco 2026, DERDAKI ILIAS, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_man.png",
+   "full": "../../assets/cutouts/peq_man_full.png",
+   "kind": "person",
+   "shots": [
+    "s12"
+   ],
+   "loop_end": false,
+   "note": "man with phone, Taiwan 2025, Solomon203, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_crowdsolo.png",
+   "full": "../../assets/cutouts/peq_crowdsolo_full.png",
+   "kind": "object",
+   "shots": [
+    "s17"
+   ],
+   "loop_end": false,
+   "note": "woman with phone, Lisbon, Jules Verne Times Two, CC BY-SA 4.0, whole seated figure"
+  },
+  {
+   "file": "../../assets/cutouts/peq_phonerot.png",
+   "full": "../../assets/cutouts/peq_phonerot_full.png",
+   "kind": "object",
+   "shots": [
+    "s05"
+   ],
+   "loop_end": false,
+   "note": "Google Pixel XL, Pc1878, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_seismo.png",
+   "full": "../../assets/cutouts/peq_seismo_full.png",
+   "kind": "object",
+   "shots": [
+    "s07"
+   ],
+   "loop_end": false,
+   "note": "Ilyacadiz, CC BY-SA 4.0; base plate trimmed, hidden behind the paper strip"
+  },
+  {
+   "file": "../../assets/cutouts/peq_phoneflat.png",
+   "full": "../../assets/cutouts/peq_phoneflat_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "Google Pixel 5, ShadowRobotnikULF, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_servers.png",
+   "full": "../../assets/cutouts/peq_servers_full.png",
+   "kind": "object",
+   "shots": [
+    "s11"
+   ],
+   "loop_end": false,
+   "note": "Tony Webster, CC BY 2.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_inside.png",
+   "full": "../../assets/cutouts/peq_inside_full.png",
+   "kind": "object",
+   "shots": [
+    "s13"
+   ],
+   "loop_end": false,
+   "note": "Fairphone 5, Fairphone, CC BY-SA 2.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_phoneback.png",
+   "full": "../../assets/cutouts/peq_phoneback_full.png",
+   "kind": "object",
+   "shots": [
+    "s15"
+   ],
+   "loop_end": false,
+   "note": "Google Pixel, X-SHLIED, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_ramappa.png",
+   "full": "../../assets/cutouts/peq_ramappa_full.png",
+   "kind": "object",
+   "shots": [
+    "s19"
+   ],
+   "loop_end": false,
+   "note": "Rangan Datta Wiki, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_charminar.png",
+   "full": "../../assets/cutouts/peq_charminar_full.png",
+   "kind": "object",
+   "shots": [
+    "s21"
+   ],
+   "loop_end": false,
+   "note": "iMahesh, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_hero.png",
+   "kind": "scene",
+   "shots": [
+    "s01",
+    "s23"
+   ],
+   "loop_end": true,
+   "note": "Santeri Viinamaki, CC BY-SA 4.0; forearm runs off the left of the video frame, last shot loops into the first"
+  },
+  {
+   "file": "../../assets/cutouts/peq_board.png",
+   "kind": "scene",
+   "shots": [
+    "s06"
+   ],
+   "loop_end": false,
+   "note": "TorQue Astur, CC BY-SA 4.0; right end of the board is covered by a hand in the photo"
+  },
+  {
+   "file": "../../assets/cutouts/peq_table.png",
+   "kind": "scene",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "Sundae2Sundae, public domain; legs run off the bottom of the frame"
+  },
+  {
+   "file": "../../assets/cutouts/peq_caracas2.png",
+   "kind": "scene",
+   "shots": [
+    "s02"
+   ],
+   "loop_end": false,
+   "note": "Caracas Central Park, Wilfredor, CC0; bottom runs off the frame"
+  },
+  {
+   "file": "../../assets/cutouts/peq_caracas.png",
+   "kind": "scene",
+   "shots": [
+    "s03"
+   ],
+   "loop_end": false,
+   "note": "Caracas tower, Wilfredor, CC BY-SA 3.0; bottom runs off the frame"
+  },
+  {
+   "file": "../../assets/cutouts/peq_crowd.png",
+   "kind": "scene",
+   "shots": [
+    "s16"
+   ],
+   "loop_end": false,
+   "note": "Istiklal street, Istanbul, Valen1988, CC BY-SA 4.0; torn photo strip"
+  },
+  {
+   "file": "../../assets/cutouts/peq_google.png",
+   "kind": "scene",
+   "shots": [
+    "s18"
+   ],
+   "loop_end": false,
+   "note": "Googleplex, Asoundd, CC BY-SA 4.0; full-width photo, sky cut away"
+  },
+  {
+   "file": "../../assets/cutouts/peq_drum.png",
+   "kind": "scene",
+   "shots": [
+    "s20"
+   ],
+   "loop_end": false,
+   "note": "Weston Observatory drum, Z22, CC BY-SA 3.0"
+  },
+  {
+   "file": "../../assets/cutouts/peq_wall.jpg",
+   "kind": "scene",
+   "shots": [
+    "s05"
+   ],
+   "loop_end": false,
+   "note": "Charminar from the air, Kdas1977, CC BY-SA 4.0, on the phone screen"
+  }
+ ]
+}

@@ -11,8 +11,10 @@ for k, o in P['stickers'].items():
     src = f'{C}/{k}_full.png'
     if not os.path.exists(src) or (only and k not in only): continue
     m = Image.open(src).convert('RGBA'); a = np.asarray(m)[..., 3].copy()
-    if o.get('trim'):                                           # keep only one side of a line (x1,y1,x2,y2 as 0..1), or below/above a height
-        yy, xx = np.mgrid[0:m.height, 0:m.width]; x1, y1, x2, y2 = [v * s for v, s in zip(o['trim'], (m.width, m.height) * 2)]; a[(x2 - x1) * (yy - y1) - (y2 - y1) * (xx - x1) > 0] = 0
+    if o.get('trim'):                                           # keep only one side of a line (x1,y1,x2,y2 as 0..1); a list of lines trims more than once
+        yy, xx = np.mgrid[0:m.height, 0:m.width]
+        for q in ([o['trim']] if not isinstance(o['trim'][0], list) else o['trim']):
+            x1, y1, x2, y2 = [v * s for v, s in zip(q, (m.width, m.height) * 2)]; a[(x2 - x1) * (yy - y1) - (y2 - y1) * (xx - x1) > 0] = 0
     a[a < o.get('cut', 90)] = 0; s = a > 0; l, n = nd.label(s); sz = nd.sum(s, l, range(1, n + 1)); s = np.isin(l, 1 + np.nonzero(sz >= sz.max() * o.get('keep', .5))[0])
     if o.get('solid', 1): fill = nd.binary_fill_holes(s); a[fill & ~s] = 255; a[fill & (a > 40)] = 255
     else: fill = s
