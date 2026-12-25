@@ -23,7 +23,7 @@ def main(spec_path: str, synth: str = "generate_voice_and_captions:synthesize_ge
     spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     out = Path(os.environ.get("OUT_DIR", "voice_out")); out.mkdir(exist_ok=True)
     cfg = {"voice": spec.get("voice", "Charon"), "temperature": spec.get("temperature", 0.85)}
-    for k in ("model", "style"):
+    for k in ("model", "style", "allowModelFallback"):
         if spec.get(k):
             cfg[k] = spec[k]
     only = {int(x) for x in str(os.environ.get("ONLY") or spec.get("only", "")).split(",") if x.strip()}

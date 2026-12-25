@@ -52,11 +52,12 @@ def api_keys() -> list[str]:
 
 
 def model_chain(cfg: dict) -> list[str]:
-    first = os.environ.get("MODEL") or cfg.get("model")
-    chain = list(MODEL_CHAIN)
-    if first:
-        chain = [first] + [m for m in chain if m != first]
-    return chain
+    """Only the channel's regular model. Older models also have a "Charon", but it is audibly another voice
+    (MISTAKES_LOG 37 and 41), so they are used only when the spec says "allowModelFallback": true."""
+    first = os.environ.get("MODEL") or cfg.get("model") or MODEL_CHAIN[0]
+    if not cfg.get("allowModelFallback"):
+        return [first]
+    return [first] + [m for m in MODEL_CHAIN if m != first]
 
 
 def _child(synth_path: str, text: str, cfg: dict, out_dir: str, key: str, result_file: str) -> None:

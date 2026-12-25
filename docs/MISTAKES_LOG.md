@@ -58,3 +58,6 @@ the moment he reports it.
 38. Voice "so fast no one can understand" from 2:25 on: 1.15x speed-up + 0.06 s line gaps + pauses squeezed to 0.14 s on a long documentary. Long-form: no speed-up (1.0x), 0.25 s line gaps, word pauses up to 0.3 s. 1.15x is for Shorts only.
 39. A wait loop used `pgrep -f "<string>"` that matched its own command line and never ended (twice). Wait on a done-marker in a log or a PID, never pgrep -f.
 40. Short layout: a 4:3 centre crop of the 16:9 film cut numbers off ("036", "4-5 LAK", "10-20"). Shorts built from film footage keep the full 16:9 frame.
+
+## Caught by Ramakanth on the phone earthquake Short (25 Dec)
+41. "Why the voice changed from the regular one?" The regular model (gemini-3.8-flash-tts) hung, and the tool quietly used gemini-2.5-flash-preview-tts, whose Charon sounds different (median pitch 163 Hz against 107-113 Hz on the two Shorts before it). The tool now uses only the regular model and fails instead of switching. Before any preview, read "TTS ok with <model>" in the workflow log and compare the take's pitch with the last Shorts.
