@@ -43,7 +43,11 @@ def expand_queries(spec):
                  "gsrnamespace": "6", "gsrlimit": "25", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
                  "iiurlwidth": "1800", "format": "json"})
             try:
-                data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q)); time.sleep(2)
+                for _ in range(5):  # a busy API answers 200 with an error body and no "query"
+                    data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q)); time.sleep(2)
+                    if "query" in data:
+                        break
+                    print("no result yet for", it["query"], str(data)[:160], flush=True); time.sleep(15)
             except Exception as e:  # noqa: BLE001
                 print("search failed", it["query"], e); continue
             pages = sorted(((data.get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 999))

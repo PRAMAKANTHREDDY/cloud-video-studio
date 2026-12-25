@@ -5,7 +5,7 @@
    "items": [
     {
      "id": "control",
-     "query": "control room screens operator",
+     "query": "control room operator",
      "count": 5
     },
     {
@@ -20,7 +20,7 @@
     },
     {
      "id": "iceberg",
-     "query": "iceberg",
+     "query": "iceberg Antarctica",
      "count": 5
     },
     {

@@ -5,17 +5,12 @@
    "items": [
     {
      "id": "pinocchio",
-     "query": "Pinocchio puppet",
+     "query": "Pinocchio wooden",
      "count": 5
     },
     {
      "id": "trojan",
-     "query": "Trojan horse Canakkale",
-     "count": 5
-    },
-    {
-     "id": "cctv",
-     "query": "CCTV camera",
+     "query": "Trojan horse",
      "count": 5
     },
     {
@@ -24,23 +19,28 @@
      "count": 5
     },
     {
-     "id": "dog",
-     "query": "dog begging treat",
-     "count": 5
-    },
-    {
-     "id": "dogsad",
-     "query": "sad dog lying",
-     "count": 5
-    },
-    {
      "id": "donkey",
-     "query": "donkey head portrait",
+     "query": "donkey head",
      "count": 5
     },
     {
-     "id": "carrot",
-     "query": "carrot white background",
+     "id": "trophy",
+     "query": "trophy cup",
+     "count": 5
+    },
+    {
+     "id": "magnifier",
+     "query": "magnifying glass",
+     "count": 5
+    },
+    {
+     "id": "crossed",
+     "query": "fingers crossed",
+     "count": 5
+    },
+    {
+     "id": "mask",
+     "query": "venetian mask",
      "count": 5
     }
    ]
