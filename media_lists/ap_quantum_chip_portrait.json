@@ -1,0 +1,33 @@
+{
+ "groups": [
+  {
+   "name": "portrait",
+   "items": [
+    {
+     "id": "P1920",
+     "label": "1920",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Shri_Nara_Chandrababu_Naidu.jpg/1920px-Shri_Nara_Chandrababu_Naidu.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Shri_Nara_Chandrababu_Naidu.jpg",
+     "license": "GODL-India",
+     "fit": "contain"
+    },
+    {
+     "id": "P1280",
+     "label": "1280",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Shri_Nara_Chandrababu_Naidu.jpg/1280px-Shri_Nara_Chandrababu_Naidu.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Shri_Nara_Chandrababu_Naidu.jpg",
+     "license": "GODL-India",
+     "fit": "contain"
+    },
+    {
+     "id": "P960",
+     "label": "960",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Shri_Nara_Chandrababu_Naidu.jpg/960px-Shri_Nara_Chandrababu_Naidu.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Shri_Nara_Chandrababu_Naidu.jpg",
+     "license": "GODL-India",
+     "fit": "contain"
+    }
+   ]
+  }
+ ]
+}
