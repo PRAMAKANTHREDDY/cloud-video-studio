@@ -1,0 +1,191 @@
+{
+ "groups": [
+  {
+   "name": "hand",
+   "items": [
+    {
+     "id": "hand",
+     "label": "hand",
+     "query": "hand holding smartphone",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "hand2",
+   "items": [
+    {
+     "id": "hand2",
+     "label": "hand2",
+     "query": "holding mobile phone blank screen",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "items": [
+    {
+     "id": "phone",
+     "label": "phone",
+     "query": "Google Pixel smartphone front",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "phoneback",
+   "items": [
+    {
+     "id": "phoneback",
+     "label": "phoneback",
+     "query": "smartphone rear camera back view Samsung Galaxy",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "board",
+   "items": [
+    {
+     "id": "board",
+     "label": "board",
+     "query": "smartphone motherboard",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "accel",
+   "items": [
+    {
+     "id": "accel",
+     "label": "accel",
+     "query": "MEMS accelerometer",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "inside",
+   "items": [
+    {
+     "id": "inside",
+     "label": "inside",
+     "query": "disassembled smartphone",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "caracas",
+   "items": [
+    {
+     "id": "caracas",
+     "label": "caracas",
+     "query": "Parque Central Caracas torre",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "caracas2",
+   "items": [
+    {
+     "id": "caracas2",
+     "label": "caracas2",
+     "query": "Caracas skyline Avila",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "crowd",
+   "items": [
+    {
+     "id": "crowd",
+     "label": "crowd",
+     "query": "crowd of people Istiklal Istanbul",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "person",
+   "items": [
+    {
+     "id": "person",
+     "label": "person",
+     "query": "man using smartphone standing",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "woman",
+   "items": [
+    {
+     "id": "woman",
+     "label": "woman",
+     "query": "woman using smartphone",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "table",
+   "items": [
+    {
+     "id": "table",
+     "label": "table",
+     "query": "wooden table",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "google",
+   "items": [
+    {
+     "id": "google",
+     "label": "google",
+     "query": "Googleplex sign",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "ramappa",
+   "items": [
+    {
+     "id": "ramappa",
+     "label": "ramappa",
+     "query": "Ramappa temple",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "charminar",
+   "items": [
+    {
+     "id": "charminar",
+     "label": "charminar",
+     "query": "Charminar Hyderabad",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "seismo",
+   "items": [
+    {
+     "id": "seismo",
+     "label": "seismo",
+     "query": "seismograph",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
