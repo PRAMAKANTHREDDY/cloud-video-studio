@@ -32,3 +32,12 @@ Sound: low tense pulse, real quiet after "silent", warm chord from "The next day
 
 Accuracy: Coast Guard statement as reported by CBS News and NPR (10 and 11 Oct 2024). 75 to 90 mph winds and 20 to 25 ft seas are the Coast Guard's estimate, so the voice says "thinks".
 The captain is not named.
+
+## As built (preview, 26 Dec 2026)
+
+- 18 shots, 40.3 s, voice at 1.0x, no clip faster than real speed.
+- "Fishing boat breaks down" is a full-screen file photo of a similar boat (name blurred); the captain is a red dot on the maps, so the boat cut-out is used once.
+- "Hurricane Milton is closing in" uses NASA's real satellite picture of 9 October 2024 (`prep_media.py ... storm`).
+- "A rope jams the rudder" is a drawn cutaway, labelled as a diagram.
+- "Thirty miles from land" is a map with the distance drawn in, then back to the real rescue video.
+- Sounds: pen circle, radio cut-out, thunder, one beacon beep. All sound stops after "silent" until "That night".

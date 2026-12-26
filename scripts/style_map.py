@@ -783,6 +783,9 @@ def classify(line: str, index: int = 1, n: int = 3, seen_places: set[str] | None
             hits = _hit(b, low) + ([f"x3 '{rep}'"] if rep else [])
         else:
             hits = _hit(b, low)
+        if b.id == "place" and hits:  # "ninety miles an hour" is a speed, not a place
+            speed = re.sub(r"\b(?:miles|km)\s*(?:an|per|/)\s*h(?:our)?\b", " ", low)
+            hits = hits if speed == low else _hit(b, speed)
         if b.id == "place" and hits and seen_places is not None:
             new = [p[0] for p in places_in(line) if p[0] not in seen_places]
             hits = new + [h for h in hits if h in DISTANCE]

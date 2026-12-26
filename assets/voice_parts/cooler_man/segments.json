@@ -1,0 +1,44 @@
+[
+ {
+  "i": 0,
+  "text": "This man is floating on a cooler, and he just survived a hurricane at sea.",
+  "file": "seg_00.wav",
+  "dur": 4.33
+ },
+ {
+  "i": 1,
+  "text": "Two days before the storm, his fishing boat breaks down off Florida, and the Coast Guard rescues him. But the captain goes back to fix the boat.",
+  "file": "seg_01.wav",
+  "dur": 6.94
+ },
+ {
+  "i": 2,
+  "text": "A rope jams the rudder, and Hurricane Milton is closing in.",
+  "file": "seg_02.wav",
+  "dur": 3.38
+ },
+ {
+  "i": 3,
+  "text": "By radio, the Coast Guard tells the captain to put on a life jacket and stay with his emergency beacon. Then the radio goes silent.",
+  "file": "seg_03.wav",
+  "dur": 6.96
+ },
+ {
+  "i": 4,
+  "text": "That night, the Coast Guard thinks he faced winds of up to ninety miles an hour, and waves as tall as a two-story house.",
+  "file": "seg_04.wav",
+  "dur": 6.39
+ },
+ {
+  "i": 5,
+  "text": "The next day, a helicopter picks up his signal, about once a minute. The crew follows it, and sees his arms in the air.",
+  "file": "seg_05.wav",
+  "dur": 6.41
+ },
+ {
+  "i": 6,
+  "text": "Thirty miles from land, the captain is still holding on to that cooler.",
+  "file": "seg_06.wav",
+  "dur": 3.75
+ }
+]

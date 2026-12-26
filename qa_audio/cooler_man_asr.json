@@ -1,0 +1,13 @@
+{
+ "expect": "This man is floating on a cooler, and he just survived a hurricane at sea.\nTwo days before the storm, his fishing boat breaks down off Florida, and the Coast Guard rescues him.\nBut the captain goes back to fix the boat. A rope jams the rudder, and Hurricane Milton is closing in.\nBy radio, the Coast Guard tells the captain to put on a life jacket and stay with his emergency beacon. Then the radio goes silent.\nThat night, the Coast Guard thinks he faced winds of up to ninety miles an hour, and waves as tall as a two-story house.\nThe next day, a helicopter picks up his signal, about once a minute. The crew follows it, and sees his arms in the air.\nThirty miles from land, the captain is still holding on to that cooler.",
+ "model": "gemini-3.6-flash",
+ "takes": [
+  {
+   "file": "qa_audio/cooler_man_take1.mp3",
+   "sha256": "fb9d105f636a5abbea5c7d4d92bff3237c628d3a21d2eb22dac6d3a07c2fd81e",
+   "source_sha256": "ebd1e8653b64c0f875bdce9f72cc9c039f8da97d2f97bfac67d4b760b6768658",
+   "transcript": "This man is floating on a cooler, and he just survived a hurricane at sea. Two days before the storm, his fishing boat breaks down off Florida, and the Coast Guard rescues him. But the captain goes back to fix the boat. A rope jams the rudder, and Hurricane Milton is closing in. By radio, the Coast Guard tells the captain to put on a life jacket and stay with his emergency beacon. Then, the radio goes silent. That night, the Coast Guard thinks he faced winds of up to 90 mph, and waves as tall as a two-story house. The next day, a helicopter picks up his signal, about once a minute. The crew follows it, and sees his arms in the air. 30 miles from land, the captain is still holding on to that cooler.",
+   "mismatches": []
+  }
+ ]
+}
