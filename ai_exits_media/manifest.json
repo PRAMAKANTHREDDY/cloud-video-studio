@@ -120,6 +120,105 @@
   "pixels": "2460x4200"
  },
  {
+  "file": "empty_chair_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Almost_There_(1181508062).jpg",
+  "page_title": "File:Almost There (1181508062).jpg",
+  "author": "Martin Cathrae from Charlottetown, PE, Canada",
+  "licence": "CC BY-SA 2.0",
+  "date": "2007-08-14 08:27",
+  "pixels": "1920x1280"
+ },
+ {
+  "file": "empty_chair_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:East_Sweden_Game_kontorsinteri%C3%B6r_20170907_1.jpg",
+  "page_title": "File:East Sweden Game kontorsinteriör 20170907 1.jpg",
+  "author": "LA2",
+  "licence": "CC BY-SA 4.0",
+  "date": "2017-09-07 17:02:01",
+  "pixels": "1920x2560"
+ },
+ {
+  "file": "empty_chair_3.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Hexacta_offices.jpg",
+  "page_title": "File:Hexacta offices.jpg",
+  "author": "Rfarias8",
+  "licence": "Public domain",
+  "date": "2010-05",
+  "pixels": "1920x2868"
+ },
+ {
+  "file": "exam_hall_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Examination_method_in_india_and_invigilation.jpg",
+  "page_title": "File:Examination method in india and invigilation.jpg",
+  "author": "Raju Aluka",
+  "licence": "CC BY-SA 4.0",
+  "date": "2020-02-28 09:53:38",
+  "pixels": "1920x2560"
+ },
+ {
+  "file": "exam_hall_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Examination_methods_in_india.jpg",
+  "page_title": "File:Examination methods in india.jpg",
+  "author": "Raju Aluka",
+  "licence": "CC BY-SA 4.0",
+  "date": "2020-02-28 09:54:01",
+  "pixels": "1920x2560"
+ },
+ {
+  "file": "filing_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:File_Cabinet.jpg",
+  "page_title": "File:File Cabinet.jpg",
+  "author": "rrafson",
+  "licence": "CC BY-SA 3.0",
+  "date": "9 November 2014 (according to Exif data)",
+  "pixels": "1920x1440"
+ },
+ {
+  "file": "filing_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Card_Filing_Cabinet.jpg",
+  "page_title": "File:Card Filing Cabinet.jpg",
+  "author": "Watty62",
+  "licence": "CC BY-SA 4.0",
+  "date": "2017-09-28 16:53:40",
+  "pixels": "1920x1440"
+ },
+ {
+  "file": "filing_3.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:File_Cabinet_.jpg",
+  "page_title": "File:File Cabinet .jpg",
+  "author": "rrafson",
+  "licence": "CC BY-SA 3.0",
+  "date": "9 November 2014 (according to Exif data)",
+  "pixels": "1920x1440"
+ },
+ {
+  "file": "hand_phone_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Hand_holding_smartphone_with_blank_white_screen.jpg",
+  "page_title": "File:Hand holding smartphone with blank white screen.jpg",
+  "author": "Santeri Viinamäki",
+  "licence": "CC BY-SA 4.0",
+  "date": "2016-11-14 17:36:21",
+  "pixels": "1920x1442"
+ },
+ {
+  "file": "hand_phone_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Black_smartphone_in_hand_(Unsplash).jpg",
+  "page_title": "File:Black smartphone in hand (Unsplash).jpg",
+  "author": "Dennis Cortés cortes",
+  "licence": "CC0",
+  "date": "2016-10-09",
+  "pixels": "1920x1280"
+ },
+ {
+  "file": "hand_phone_3.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Smartphone_in_Hand_(Unsplash).jpg",
+  "page_title": "File:Smartphone in Hand (Unsplash).jpg",
+  "author": "NeONBRAND neonbrand",
+  "licence": "CC0",
+  "date": "2017-05-09",
+  "pixels": "1920x1280"
+ },
+ {
   "file": "hq_anthropic_1.jpg",
   "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54098999333).jpg",
   "page_title": "File:Secretary of State Peter Kyle visits Anthropic in San Francisco. (54098999333).jpg",
@@ -209,12 +308,36 @@
   "date": ""
  },
  {
+  "file": "lg_deepmind.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_DeepMind_logo.svg",
+  "page_title": "File:Google DeepMind logo.svg",
+  "author": "Google DeepMind",
+  "licence": "Public domain",
+  "date": "2023-11-07"
+ },
+ {
   "file": "lg_deepmind_2026.svg",
   "source_url": "https://commons.wikimedia.org/wiki/File:Google_DeepMind_2026.svg",
   "page_title": "File:Google DeepMind 2026.svg",
   "author": "Google",
   "licence": "Public domain",
   "date": "2026-10-12"
+ },
+ {
+  "file": "lg_google.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg",
+  "page_title": "File:Google 2015 logo.svg",
+  "author": "Google LLC",
+  "licence": "Public domain",
+  "date": "2015-09-01"
+ },
+ {
+  "file": "lg_google_2026.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_2026_logo.svg",
+  "page_title": "File:Google 2026 logo.svg",
+  "author": "Google LLC",
+  "licence": "Public domain",
+  "date": "2026-05-22"
  },
  {
   "file": "lg_huggingface.svg",
@@ -247,6 +370,15 @@
   "author": "Sawyer Merritt on Twitter",
   "licence": "Public domain",
   "date": "2023-07-28"
+ },
+ {
+  "file": "office_night_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:275_Seventh_Avenue_(50511415022).jpg",
+  "page_title": "File:275 Seventh Avenue (50511415022).jpg",
+  "author": "Eden, Janine and Jim from New York City",
+  "licence": "CC BY 2.0",
+  "date": "2020-10-20 18:40",
+  "pixels": "1920x2560"
  },
  {
   "file": "ph_engels_1.jpg",
@@ -391,6 +523,15 @@
   "licence": "profile picture, copyright of its owner; news commentary use",
   "date": "captured 2026-12-26",
   "pixels": "400x400"
+ },
+ {
+  "file": "server_room_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg",
+  "page_title": "File:CERN Server 03.jpg",
+  "author": "Florian Hirzinger - www.fh-ap.com",
+  "licence": "CC BY-SA 3.0",
+  "date": "2009-02-25",
+  "pixels": "1920x1280"
  },
  {
   "file": "server_room_2.jpg",
