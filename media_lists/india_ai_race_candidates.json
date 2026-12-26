@@ -1,0 +1,149 @@
+{
+ "groups": [
+  {
+   "name": "people",
+   "items": [
+    {
+     "id": "ALT",
+     "query": "Sam Altman 2025",
+     "count": 3
+    },
+    {
+     "id": "VAS",
+     "query": "Ashish Vaswani",
+     "count": 3
+    },
+    {
+     "id": "PAR",
+     "query": "Niki Parmar",
+     "count": 2
+    },
+    {
+     "id": "PRA",
+     "query": "Pratyush Kumar Sarvam",
+     "count": 3
+    },
+    {
+     "id": "VIV",
+     "query": "Vivek Raghavan Sarvam",
+     "count": 3
+    },
+    {
+     "id": "SAR",
+     "query": "Sarvam AI",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "items": [
+    {
+     "id": "BLR",
+     "query": "Bengaluru skyline",
+     "count": 5
+    },
+    {
+     "id": "BLT",
+     "query": "Bengaluru tech park office",
+     "count": 3
+    },
+    {
+     "id": "BIT",
+     "query": "Birla Institute of Technology Mesra",
+     "count": 4
+    },
+    {
+     "id": "PIC",
+     "query": "Pune Institute of Computer Technology",
+     "count": 3
+    },
+    {
+     "id": "GOO",
+     "query": "Googleplex headquarters building",
+     "count": 3
+    },
+    {
+     "id": "OAI",
+     "query": "OpenAI headquarters San Francisco",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "tech",
+   "items": [
+    {
+     "id": "H1",
+     "query": "Nvidia H100 GPU",
+     "count": 4
+    },
+    {
+     "id": "GPU",
+     "query": "Nvidia GPU chip die closeup",
+     "count": 4
+    },
+    {
+     "id": "RACK",
+     "query": "data center server racks",
+     "count": 4
+    },
+    {
+     "id": "DC",
+     "query": "data center aerial view",
+     "count": 4
+    },
+    {
+     "id": "ABI",
+     "query": "Stargate data center Abilene Texas",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "items": [
+    {
+     "id": "HP",
+     "query": "hand holding smartphone blank screen",
+     "count": 5
+    },
+    {
+     "id": "IP",
+     "query": "India man using smartphone",
+     "count": 5
+    },
+    {
+     "id": "IW",
+     "query": "Indian woman using mobile phone",
+     "count": 4
+    },
+    {
+     "id": "IS",
+     "query": "India students mobile phone",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "paper",
+   "items": [
+    {
+     "id": "ATT",
+     "query": "Attention Is All You Need",
+     "count": 4
+    },
+    {
+     "id": "TRF",
+     "query": "Transformer deep learning architecture diagram",
+     "count": 3
+    },
+    {
+     "id": "SUM",
+     "query": "India AI Impact Summit 2026",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}
