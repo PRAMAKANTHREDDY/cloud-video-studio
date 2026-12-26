@@ -1,0 +1,170 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "dur": 5.41,
+   "lead": 0.01,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 119.4,
+   "sha256": "80dd2da7baca57d9b019475e4e9d147110834124b3191d2c7d759fc77ba69f0b"
+  },
+  {
+   "i": 1,
+   "dur": 4.73,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 115.9,
+   "sha256": "f3ff3e73cc276dc28369a41c497adcb97c7b2d69eb3a4f907a1c1552160c6ca1"
+  },
+  {
+   "i": 2,
+   "dur": 3.95,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 131.9,
+   "sha256": "dbaf158a10f8f57f5e01dfee144c5696123785efaae7da0a5b042c918e41ee45"
+  },
+  {
+   "i": 3,
+   "dur": 4.3,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 110.6,
+   "sha256": "f8aff941c577ea5a0de9bb1f23f9015c82b854f067a397979c124111d17387f8"
+  },
+  {
+   "i": 4,
+   "dur": 5.45,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 110.6,
+   "sha256": "0bd03b50ae32385b755aeb82590a14ae658b137896e5d4b3f6f537dbec73dc97"
+  },
+  {
+   "i": 5,
+   "dur": 4.06,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 113.2,
+   "sha256": "10822666c3081b162cd95544ec59b1137263e1239b35a7824adacf0eeef85d71"
+  },
+  {
+   "i": 6,
+   "dur": 7.19,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 114.8,
+   "sha256": "1405ca5a52d140d968d9e0547bb82f921809ac1365157e5d915deae0462d0ee8"
+  },
+  {
+   "i": 7,
+   "dur": 6.03,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 113.7,
+   "sha256": "e73fccadba01b2a55610857ee987160856722881e54cf9484b84929e87fdb74b"
+  },
+  {
+   "i": 8,
+   "dur": 4.47,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 110.6,
+   "sha256": "94dfda5aa77b54e98cf3cf62f6701691672565b11ddf92b826b3d8fc5f09fe7a"
+  }
+ ],
+ "takes": [
+  {
+   "file": "seg_00.wav",
+   "sha256": "c3a280fdbb78da10b600cc0ad59bc8893103677645fa744c2755c547f026a5ab",
+   "first": 0,
+   "n": 9
+  }
+ ],
+ "cuts": [
+  {
+   "between": [
+    0,
+    1
+   ],
+   "t": 6.74,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    1,
+    2
+   ],
+   "t": 13.11,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    2,
+    3
+   ],
+   "t": 18.085,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    3,
+    4
+   ],
+   "t": 23.39,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    4,
+    5
+   ],
+   "t": 30.97,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    5,
+    6
+   ],
+   "t": 36.38,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    6,
+    7
+   ],
+   "t": 45.525,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    7,
+    8
+   ],
+   "t": 52.84,
+   "kind": "pause"
+  }
+ ],
+ "fails": [],
+ "warnings": []
+}
