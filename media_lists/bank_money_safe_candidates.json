@@ -1,0 +1,205 @@
+{
+ "groups": [
+  {
+   "name": "canada",
+   "items": [
+    {
+     "id": "canaa",
+     "label": "Tiff Macklem",
+     "query": "Tiff Macklem",
+     "count": 6
+    },
+    {
+     "id": "canab",
+     "label": "Bank of Canada building Ottawa",
+     "query": "Bank of Canada building Ottawa",
+     "count": 6
+    },
+    {
+     "id": "canac",
+     "label": "Canadian banknotes cash hand",
+     "query": "Canadian banknotes cash hand",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "sweden",
+   "items": [
+    {
+     "id": "sweda",
+     "label": "Riksbank Stockholm building",
+     "query": "Riksbank Stockholm building",
+     "count": 6
+    },
+    {
+     "id": "swedb",
+     "label": "Swedish krona banknotes",
+     "query": "Swedish krona banknotes",
+     "count": 6
+    },
+    {
+     "id": "swedc",
+     "label": "Stockholm street people",
+     "query": "Stockholm street people",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "ecb",
+   "items": [
+    {
+     "id": "ecba",
+     "label": "European Central Bank Frankfurt building",
+     "query": "European Central Bank Frankfurt building",
+     "count": 6
+    },
+    {
+     "id": "ecbb",
+     "label": "Anneli Tuominen",
+     "query": "Anneli Tuominen",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "india_bank",
+   "items": [
+    {
+     "id": "india",
+     "label": "Bank of India branch",
+     "query": "Bank of India branch",
+     "count": 6
+    },
+    {
+     "id": "indib",
+     "label": "Bank of India building Mumbai",
+     "query": "Bank of India building Mumbai",
+     "count": 6
+    },
+    {
+     "id": "indic",
+     "label": "ATM India bank customer",
+     "query": "ATM India bank customer",
+     "count": 6
+    },
+    {
+     "id": "indid",
+     "label": "bank queue India",
+     "query": "bank queue India",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "rbi",
+   "items": [
+    {
+     "id": "rbia",
+     "label": "Reserve Bank of India building Mumbai",
+     "query": "Reserve Bank of India building Mumbai",
+     "count": 6
+    },
+    {
+     "id": "rbib",
+     "label": "Reserve Bank of India headquarters",
+     "query": "Reserve Bank of India headquarters",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "rupee",
+   "items": [
+    {
+     "id": "rupea",
+     "label": "Indian 500 rupee notes",
+     "query": "Indian 500 rupee notes",
+     "count": 6
+    },
+    {
+     "id": "rupeb",
+     "label": "Indian rupee banknotes hand counting",
+     "query": "Indian rupee banknotes hand counting",
+     "count": 6
+    },
+    {
+     "id": "rupec",
+     "label": "Indian currency notes wallet",
+     "query": "Indian currency notes wallet",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "upi",
+   "items": [
+    {
+     "id": "upia",
+     "label": "UPI QR code shop India",
+     "query": "UPI QR code shop India",
+     "count": 6
+    },
+    {
+     "id": "upib",
+     "label": "Paytm QR code vendor",
+     "query": "Paytm QR code vendor",
+     "count": 6
+    },
+    {
+     "id": "upic",
+     "label": "street vendor India market customer paying",
+     "query": "street vendor India market customer paying",
+     "count": 6
+    },
+    {
+     "id": "upid",
+     "label": "tea stall India",
+     "query": "tea stall India",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "items": [
+    {
+     "id": "phona",
+     "label": "hand holding smartphone screen",
+     "query": "hand holding smartphone screen",
+     "count": 6
+    },
+    {
+     "id": "phonb",
+     "label": "person using smartphone India",
+     "query": "person using smartphone India",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "hack",
+   "items": [
+    {
+     "id": "hacka",
+     "label": "bank vault door",
+     "query": "bank vault door",
+     "count": 6
+    },
+    {
+     "id": "hackb",
+     "label": "server room data center",
+     "query": "server room data center",
+     "count": 6
+    },
+    {
+     "id": "hackc",
+     "label": "hands typing laptop dark",
+     "query": "hands typing laptop dark",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
