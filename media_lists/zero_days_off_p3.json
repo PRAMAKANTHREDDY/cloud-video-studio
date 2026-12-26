@@ -1,0 +1,39 @@
+{
+ "groups": [
+  {
+   "name": "p3",
+   "items": [
+    {
+     "id": "RA",
+     "query": "deckchair",
+     "count": 5
+    },
+    {
+     "id": "RB",
+     "query": "hammock beach",
+     "count": 5
+    },
+    {
+     "id": "RC",
+     "query": "nurse portrait scrubs",
+     "count": 5
+    },
+    {
+     "id": "RD",
+     "query": "chef portrait kitchen uniform",
+     "count": 5
+    },
+    {
+     "id": "RE",
+     "query": "warehouse worker",
+     "count": 5
+    },
+    {
+     "id": "RF",
+     "query": "mechanic portrait garage",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

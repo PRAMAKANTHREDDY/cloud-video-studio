@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "name": "p1",
+   "items": [
+    {
+     "id": "PA",
+     "query": "businessman unsplash",
+     "count": 6
+    },
+    {
+     "id": "PB",
+     "query": "stressed man laptop unsplash",
+     "count": 6
+    },
+    {
+     "id": "PC",
+     "query": "man suit tie portrait standing studio",
+     "count": 6
+    },
+    {
+     "id": "PD",
+     "query": "waitress apron",
+     "count": 5
+    },
+    {
+     "id": "PE",
+     "query": "construction worker helmet portrait",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}

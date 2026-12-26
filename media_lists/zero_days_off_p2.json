@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "name": "p2",
+   "items": [
+    {
+     "id": "QA",
+     "query": "headache man office",
+     "count": 5
+    },
+    {
+     "id": "QB",
+     "query": "Sydney Opera House",
+     "count": 5
+    },
+    {
+     "id": "QC",
+     "query": "El \u00c1ngel Independencia Ciudad de M\u00e9xico columna",
+     "count": 5
+    },
+    {
+     "id": "QD",
+     "query": "Routemaster bus",
+     "count": 5
+    },
+    {
+     "id": "QE",
+     "query": "hand holding smartphone",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
