@@ -4,7 +4,7 @@ import sys, json, os
 import numpy as np, scipy.io.wavfile as wf
 VP, AL, W = sys.argv[1:4]; H = os.path.dirname(os.path.abspath(__file__)); SR = 24000; os.makedirs(W, exist_ok=True)
 S = json.load(open(f'{VP}/segments.json')); A = json.load(open(AL))
-GAP = {0: .2, 1: .2, 2: .2, 3: .2, 4: .24, 5: .24}; BEAT = {4: (1.84, 1.3)}; t = .06; L = []; parts = []; beats = []
+GAP = {0: .2, 1: .2, 2: .2, 3: .2, 4: .24, 5: .24}; BEAT = {4: (2.74, 1.05)}; t = .06; L = []; parts = []; beats = []
 for s, a in zip(S, A):
     x = wf.read(f"{VP}/{s['file']}")[1].astype(np.float32) / 32768; at, ex = BEAT.get(s['i'], (9e9, 0))
     if ex: k = int(at * SR); assert np.abs(x[k-200:k+200]).max() < .02; x = np.concatenate([x[:k], np.zeros(int(ex * SR), np.float32), x[k:]]); beats.append([round(t + at - .2, 2), round(t + at + ex + .2, 2)])

@@ -1,23 +1,24 @@
 {
  "name": "yacht_wave",
  "format": "short",
- "video": "../../out/yacht_wave/yacht_wave_preview.mp4",
+ "video": "../../out/yacht_wave/yacht_wave_preview_v2.mp4",
  "voice": {
   "final": "../../assets/voice/yacht_wave_charon.wav",
   "raw": "voice_take.wav",
-  "speed": 1.15,
+  "speed": 1.0,
   "takes": 1,
   "allowed_pauses": [
    [
-    17.58,
-    19.28
+    21.68,
+    23.13
    ]
   ],
   "lines_dir": "../../assets/voice_parts/yacht_wave",
   "qa": "../../assets/voice_parts/yacht_wave/qa_voice.json",
   "asr": "../../qa_audio/yacht_wave_asr.json",
   "asr_allow": {
-   "And>and": "same word, capital letter only"
+   "that>That": "same word, capital letter only",
+   "a>": "the unstressed a in for a rescue; aligned at 0.98, meaning unchanged"
   }
  },
  "music": {
@@ -30,15 +31,15 @@
     "name": "pen_circle"
    },
    {
-    "t": 17.28,
+    "t": 21.24,
     "name": "wave_hit"
    },
    {
-    "t": 24.8,
+    "t": 30.08,
     "name": "stolen_stamp"
    },
    {
-    "t": 28.32,
+    "t": 34.88,
     "name": "fish_slap"
    }
   ]
@@ -62,6 +63,7 @@
   ]
  },
  "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about this Short: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'",
   "publish": "Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Leave them off, this video only' (no #Tech tag or \"friend in tech\" line)"
  },
  "shots": "shots.json",
