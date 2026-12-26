@@ -1,0 +1,31 @@
+TITLE
+400 Robots గిన్నెలు ఎందుకు కడుగుతున్నాయి? | Telugu Tech
+
+DESCRIPTION
+400 robots washing dishes: Figure AI humanoid robots, The Loop, robot learning and AI explained in Telugu
+ఒక robot తప్పు చేస్తే, మిగతా 399 robots ఎలా నేర్చుకుంటాయి? ఇవి రేపే మన ఇంటికి వచ్చేస్తాయా? Figure company కొత్త lab గురించి real pages తో ఈ video లో చూడండి.
+
+Facts:
+- Figure showed its new lab, The Loop, on 22 December 2026. It says 400 robots run there continuously, washing dishes and loading dishwashers.
+- Every five minutes all 400 robots upload what they did, successes and failures, and updated software goes back to every robot.
+- 400 days of practice in one day is our arithmetic: 400 robots x 1 day.
+- In an earlier test in 30 new homes, Figure's robots finished 56% of the jobs. Those jobs were tidying, folding towels and making beds, not dishes.
+- Figure has not published a success rate for the dishwashing, and nobody outside the company has checked it yet.
+- The falling plate, the red and blue marks and the AI box are our illustrations.
+
+Sources:
+- https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+- https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
+- https://www.techtimes.com/articles/332915/20261223/figure-ai-puts-400-humanoid-robots-dishwashing-loop-publishes-no-success-rate.htm
+- https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning
+
+Credits:
+Robot lab pictures: Figure, shown for news reporting and comment. CREDITS_HERE
+Music: original score made for this video.
+
+Send this to a friend in tech
+మీ ఇంట్లో robot కి ముందుగా ఏ పని నేర్పిస్తారు?
+#Robots #FigureAI #HumanoidRobots #AI #TeluguTech #Tech #Shorts
+
+TAGS
+400 robots, Figure AI, humanoid robots, Figure 03, The Loop, robots washing dishes, robot learning, AI robots, Helix AI, home robots, reinforcement learning, robots Telugu, AI Telugu, tech news Telugu, Telugu Tech, రోబోలు

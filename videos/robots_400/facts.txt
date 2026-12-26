@@ -1,0 +1,9 @@
+Figure, 22 December 2026 (డిసెంబర్ ఇరవై రెండున): "Inside, 400 robots (నాలుగు వందల) run continuously on a task you would see in any home: washing dishes and loading the dishwasher." | https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+"Every five minutes (ఐదు నిమిషాలకి), all 400 robots upload their experience, both successes and failures, to the same place." The voice speaks of the failures; the page on screen shows both. | https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+"We use that data to fine-tune our largest models, then send updated policies straight back to the fleet over the air." | https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+One robot drops a plate, the other 399 (మూడు వందల తొంభై తొమ్మిది) learn from it: our example of that loop, tagged Example on screen. 400 - 1 = 399. | https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+400 robots x 1 day = 400 robot-days (నాలుగు వందల రోజుల) of practice in one day: our arithmetic.
+Helix 2.5, 17 September 2026: the policy "succeeded on 56%" (యాభై ఆరు out of వంద) of trials in 30 homes it had not seen: tidying, towels, beds. Not dishwashing. | https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
+Figure has not published a success rate for the dishwashing in The Loop. | https://www.techtimes.com/articles/332915/20261223/figure-ai-puts-400-humanoid-robots-dishwashing-loop-publishes-no-success-rate.htm
+No independent check of the results so far. | https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning
+"400 robots in 400 homes. And eventually, millions." (లక్షల రోబోలు) | https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
