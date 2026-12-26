@@ -31,3 +31,10 @@ wet fish slap. No alarm, no whoosh.
 Accuracy: 3 Feb 2023. Swimmer details (rock, paper, scissors) from
 https://www.dvidshub.net/news/438651/meet-rescue-swimmer-who-saved-man-after-massive-wave-capsized-yacht . Stolen report, fish and hospital from CBS
 and AP, as police statements. We do not name the man. He was arrested that same evening; the description says so.
+
+## Version 2 (26 Dec 2026)
+Ramakanth: "we cannot understand which one is sailor and which one is thief when you are mentioning he" and "the video looks quick ... keep it at a normal pace".
+- The voice says "the swimmer" or "the man from the yacht" where it used to say "he". We never say "thief": the theft is a police report.
+- Colour code on screen: the swimmer is always the yellow label, the man from the yacht is always the red label.
+- Voice at 1.0x (not 1.15x) and every piece of footage at real speed; only the opening wave stays in slow motion.
+- Words follow the new `scripts_in/yacht_wave_segments.json`.
