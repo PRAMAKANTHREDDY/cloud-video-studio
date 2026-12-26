@@ -100,6 +100,207 @@
   "pixels": "2460x4200"
  },
  {
+  "file": "hq_anthropic_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54098999333).jpg",
+  "page_title": "File:Secretary of State Peter Kyle visits Anthropic in San Francisco. (54098999333).jpg",
+  "author": "Department for Science, Innovation and Technology",
+  "licence": "CC BY 2.0",
+  "date": "2024-10-25 19:41",
+  "pixels": "3000x2001"
+ },
+ {
+  "file": "hq_anthropic_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54099081629).jpg",
+  "page_title": "File:Secretary of State Peter Kyle visits Anthropic in San Francisco. (54099081629).jpg",
+  "author": "Department for Science, Innovation and Technology",
+  "licence": "CC BY 2.0",
+  "date": "2024-10-25 19:41",
+  "pixels": "3000x2001"
+ },
+ {
+  "file": "hq_deepmind_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google-Deep_Mind_headquarters_in_London,_6_Pancras_Square.jpg",
+  "page_title": "File:Google-Deep Mind headquarters in London, 6 Pancras Square.jpg",
+  "author": "Gciriani",
+  "licence": "CC BY-SA 4.0",
+  "date": "2017-12-21 11:47:54",
+  "pixels": "2250x3000"
+ },
+ {
+  "file": "hq_google_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_Headquarters_Google_Logo_(52639793897).jpg",
+  "page_title": "File:Google Headquarters Google Logo (52639793897).jpg",
+  "author": "Anthony Quintano from Mount Laurel, United States",
+  "licence": "CC BY 2.0",
+  "date": "2014-04-02 16:59",
+  "pixels": "3000x1736"
+ },
+ {
+  "file": "hq_google_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_Headquarters_Google_Logo_(52640780843).jpg",
+  "page_title": "File:Google Headquarters Google Logo (52640780843).jpg",
+  "author": "Anthony Quintano from Mount Laurel, United States",
+  "licence": "CC BY 2.0",
+  "date": "2014-04-02 16:56",
+  "pixels": "3000x1808"
+ },
+ {
+  "file": "hq_google_3.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_1600_Amphitheatre_(4136750386).jpg",
+  "page_title": "File:Google 1600 Amphitheatre (4136750386).jpg",
+  "author": "Håkan Dahlström from Malmö, Sweden",
+  "licence": "CC BY 2.0",
+  "date": "2009-11-14 14:49",
+  "pixels": "3000x2000"
+ },
+ {
+  "file": "hq_openai_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+  "page_title": "File:1515 Third Street.jpg",
+  "author": "Coolcaesar",
+  "licence": "CC BY 4.0",
+  "date": "2025-06-15 18:12:34",
+  "pixels": "3000x2000"
+ },
+ {
+  "file": "hq_openai_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-3.jpg",
+  "page_title": "File:Pioneer Building, San Francisco (2019) -3.jpg",
+  "author": "HaeB",
+  "licence": "CC BY-SA 4.0",
+  "date": "2019-07-27 16:41:50",
+  "pixels": "3000x2623"
+ },
+ {
+  "file": "hq_openai_3.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+  "page_title": "File:OpenAI logo with magnifying glass (52916339167).jpg",
+  "author": "Jernej Furman from Slovenia",
+  "licence": "CC BY 2.0",
+  "date": "2023-05-22 12:54",
+  "pixels": "3000x2000"
+ },
+ {
+  "file": "lg_anthropic.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg",
+  "page_title": "File:Anthropic logo.svg",
+  "author": "Anthropic",
+  "licence": "Public domain",
+  "date": ""
+ },
+ {
+  "file": "lg_deepmind_2026.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Google_DeepMind_2026.svg",
+  "page_title": "File:Google DeepMind 2026.svg",
+  "author": "Google",
+  "licence": "Public domain",
+  "date": "2026-10-12"
+ },
+ {
+  "file": "lg_huggingface.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Hf-logo-with-title.svg",
+  "page_title": "File:Hf-logo-with-title.svg",
+  "author": "Victor (Hugging Face Staff)",
+  "licence": "Public domain",
+  "date": "2024-06-05"
+ },
+ {
+  "file": "lg_openai.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(wordmark).svg",
+  "page_title": "File:OpenAI logo 2025 (wordmark).svg",
+  "author": "OpenAI",
+  "licence": "Public domain",
+  "date": "2025-02-05"
+ },
+ {
+  "file": "lg_openai_symbol.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(symbol).svg",
+  "page_title": "File:OpenAI logo 2025 (symbol).svg",
+  "author": "OpenAI",
+  "licence": "Public domain",
+  "date": "2025-02-05"
+ },
+ {
+  "file": "lg_x.svg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:X_logo_2023.svg",
+  "page_title": "File:X logo 2023.svg",
+  "author": "Sawyer Merritt on Twitter",
+  "licence": "Public domain",
+  "date": "2023-07-28"
+ },
+ {
+  "file": "ph_engels_1.jpg",
+  "source_url": "https://www.joshengels.com/",
+  "page_title": "Josh Engels",
+  "author": "Josh Engels (own site)",
+  "licence": "person's own website photo; no free licence stated, used for news commentary",
+  "date": "captured 2026-12-26",
+  "pixels": "1206x1480"
+ },
+ {
+  "file": "ph_engels_2.jpg",
+  "source_url": "https://metr.org/team/josh-engels/",
+  "page_title": "Josh Engels - METR",
+  "author": "METR staff page",
+  "licence": "no free licence stated, used for news commentary",
+  "date": "captured 2026-12-26",
+  "pixels": "1024x1024"
+ },
+ {
+  "file": "ph_lecun_1.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg",
+  "page_title": "File:Laura Chaubard & Yann Le Cun - 2024 (53814052697) (cropped).jpg",
+  "author": "Jérémy Barande",
+  "licence": "CC BY-SA 2.0",
+  "date": "2024-06-24 19:51",
+  "pixels": "2082x2635"
+ },
+ {
+  "file": "ph_lecun_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_(55670676680).jpg",
+  "page_title": "File:Yann LeCun (55670676680).jpg",
+  "author": "Steve Jurvetson",
+  "licence": "CC BY 4.0",
+  "date": "2026-11-17 16:17:41",
+  "pixels": "2496x3000"
+ },
+ {
+  "file": "ph_lecun_3.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2018_(cropped).jpg",
+  "page_title": "File:Yann LeCun - 2018 (cropped).jpg",
+  "author": "Jérémy Barande",
+  "licence": "CC BY-SA 2.0",
+  "date": "2018-06-25 10:19",
+  "pixels": "1297x1490"
+ },
+ {
+  "file": "ph_nanda_1.jpg",
+  "source_url": "https://www.neelnanda.io/about",
+  "page_title": "Neel Nanda",
+  "author": "Neel Nanda (own site)",
+  "licence": "person's own website photo; no free licence stated, used for news commentary",
+  "date": "captured 2026-12-26",
+  "pixels": "1711x2280"
+ },
+ {
+  "file": "ph_nanda_2.jpg",
+  "source_url": "https://80000hours.org/podcast/episodes/neel-nanda-mechanistic-interpretability/",
+  "page_title": "Neel Nanda on the race to read AI minds (part 1) | 80,000 Hours",
+  "author": "80,000 Hours (episode thumbnail, has text on the left)",
+  "licence": "no free licence stated, used for news commentary",
+  "date": "captured 2026-12-26",
+  "pixels": "2560x1440"
+ },
+ {
+  "file": "ph_sharma_1.jpg",
+  "source_url": "https://www.mrinanksharma.net/",
+  "page_title": "Mrinank Sharma",
+  "author": "Mrinank Sharma (own site)",
+  "licence": "person's own website photo; no free licence stated, used for news commentary",
+  "date": "captured 2026-12-26",
+  "pixels": "1364x1364"
+ },
+ {
   "file": "pp_tw_chughtai.jpg",
   "source_url": "https://pbs.twimg.com/profile_images/1631955003555315719/qpQ1_WLJ_400x400.jpg",
   "page_title": "X profile picture",
@@ -161,6 +362,15 @@
   "licence": "profile picture, copyright of its owner; news commentary use",
   "date": "captured 2026-12-26",
   "pixels": "400x400"
+ },
+ {
+  "file": "server_room_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:CGRB_server_room.jpg",
+  "page_title": "File:CGRB server room.jpg",
+  "author": "Shawn O'Neil",
+  "licence": "CC BY 2.0",
+  "date": "2013-01-21",
+  "pixels": "3000x1410"
  },
  {
   "file": "tw_chughtai.png",
