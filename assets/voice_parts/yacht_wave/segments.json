@@ -1,0 +1,44 @@
+[
+ {
+  "i": 0,
+  "text": "Watch this yacht. That wave is about to roll it completely over, with a man still on board.",
+  "file": "seg_00.wav",
+  "dur": 4.89
+ },
+ {
+  "i": 1,
+  "text": "This is the mouth of the Columbia River. Sailors call it the Graveyard of the Pacific.",
+  "file": "seg_01.wav",
+  "dur": 3.7
+ },
+ {
+  "i": 2,
+  "text": "The seas are too rough for a rescue by boat, so the Coast Guard lowers a swimmer from a helicopter.",
+  "file": "seg_02.wav",
+  "dur": 4.08
+ },
+ {
+  "i": 3,
+  "text": "He got this job by winning a game of rock, paper, scissors.",
+  "file": "seg_03.wav",
+  "dur": 2.41
+ },
+ {
+  "i": 4,
+  "text": "He reaches the yacht just as the wave hits. It throws the man into the sea. But the swimmer gets to him, and they both make it out.",
+  "file": "seg_04.wav",
+  "dur": 5.17
+ },
+ {
+  "i": 5,
+  "text": "Then it gets strange. The yacht is reported stolen. And police say they were already looking for this man, for leaving a dead fish at the Goonies house.",
+  "file": "seg_05.wav",
+  "dur": 6.86
+ },
+ {
+  "i": 6,
+  "text": "By the time they worked out who he was, the hospital had already let him go.",
+  "file": "seg_06.wav",
+  "dur": 2.699
+ }
+]

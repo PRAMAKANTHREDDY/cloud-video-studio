@@ -1,0 +1,19 @@
+{
+ "expect": "Watch this yacht. That wave is about to roll it completely over, with a man still on board.\nThis is the mouth of the Columbia River. Sailors call it the Graveyard of the Pacific.\nThe seas are too rough for a rescue by boat, so the Coast Guard lowers a swimmer from a helicopter.\nHe got this job by winning a game of rock, paper, scissors.\nHe reaches the yacht just as the wave hits. It throws the man into the sea. But the swimmer gets to him, and they both make it out.\nThen it gets strange. The yacht is reported stolen. And police say they were already looking for this man, for leaving a dead fish at the Goonies house.\nBy the time they worked out who he was, the hospital had already let him go.",
+ "model": "gemini-3.6-flash",
+ "takes": [
+  {
+   "file": "qa_audio/yacht_wave_take1.mp3",
+   "sha256": "89c7962edda6decf8bc9ba4d5f490ae73e1ad19e2907a683e9290daad33881ee",
+   "source_sha256": "c77caee859f9d438684576c49b85bae087275ee5ecccc843213c0d76c46515a9",
+   "transcript": "Watch this yacht. That wave is about to roll it completely over with a man still on board. This is the mouth of the Columbia River. Sailors call it the Graveyard of the Pacific. The seas are too rough for a rescue by boat, so the Coast Guard lowers a swimmer from a helicopter. He got this job by winning a game of rock paper scissors. He reaches the yacht just as the wave hits. It throws the man into the sea. But the swimmer gets to him and they both make it out. Then it gets strange. The yacht is reported stolen and police say they were already looking for this man for leaving a dead fish at the Goonies house. By the time they worked out who he was, the hospital had already let him go.",
+   "mismatches": [
+    {
+     "op": "replace",
+     "expected": "And",
+     "heard": "and"
+    }
+   ]
+  }
+ ]
+}

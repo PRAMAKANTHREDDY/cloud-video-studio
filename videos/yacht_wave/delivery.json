@@ -1,0 +1,118 @@
+{
+ "name": "yacht_wave",
+ "format": "short",
+ "video": "../../out/yacht_wave/yacht_wave_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/yacht_wave_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "allowed_pauses": [
+   [
+    17.58,
+    19.28
+   ]
+  ],
+  "lines_dir": "../../assets/voice_parts/yacht_wave",
+  "qa": "../../assets/voice_parts/yacht_wave/qa_voice.json",
+  "asr": "../../qa_audio/yacht_wave_asr.json",
+  "asr_allow": {
+   "And>and": "same word, capital letter only"
+  }
+ },
+ "music": {
+  "stem": "../../out/yacht_wave/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.04,
+    "name": "pen_circle"
+   },
+   {
+    "t": 17.28,
+    "name": "wave_hit"
+   },
+   {
+    "t": 24.8,
+    "name": "stolen_stamp"
+   },
+   {
+    "t": 28.32,
+    "name": "fish_slap"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "wave",
+   "roll"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "Yacht vs Giant Wave",
+   "Coast Guard rescue",
+   "Giant wave"
+  ]
+ },
+ "overrides": {
+  "publish": "Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Leave them off, this video only' (no #Tech tag or \"friend in tech\" line)"
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/yw_crew.png",
+   "full": "../../assets/cutouts/yw_crew_full.png",
+   "kind": "person",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/yw_yacht.png",
+   "full": "../../assets/cutouts/yw_yacht_full.png",
+   "kind": "object",
+   "shots": [
+    "s14"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/yw_fist.png",
+   "full": "../../assets/cutouts/yw_fist_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/yw_palm.png",
+   "full": "../../assets/cutouts/yw_palm_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/yw_sci.png",
+   "full": "../../assets/cutouts/yw_sci_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/yw_fish.png",
+   "full": "../../assets/cutouts/yw_fish_full.png",
+   "kind": "object",
+   "shots": [
+    "s16"
+   ]
+  }
+ ]
+}

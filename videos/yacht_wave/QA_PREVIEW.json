@@ -1,0 +1,10 @@
+{
+ "manifest": "videos/yacht_wave/delivery.json",
+ "preview": "out/yacht_wave/yacht_wave_preview.mp4",
+ "time": "2026-12-26T15:15:06Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Leave them off, this video only' (no #Tech tag or \"friend in tech\" line)) [P3 description] needs the share prompt 'Send this to a friend in tech' exactly once (found 0).",
+  "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Leave them off, this video only' (no #Tech tag or \"friend in tech\" line)) [P4 hashtags] missing #Tech (always #Tech #Shorts)."
+ ]
+}

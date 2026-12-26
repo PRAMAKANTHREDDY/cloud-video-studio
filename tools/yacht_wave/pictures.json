@@ -1,0 +1,6 @@
+{"yacht":{"h":1200,"kind":"object"},
+ "crew":{"h":1100,"kind":"person"},
+ "fist":{"h":620,"kind":"object","poly":[[0,0],[1,0],[1,0.83],[0,0.83]]},
+ "palm":{"h":620,"kind":"object","poly":[[0,0],[1,0],[1,0.83],[0,0.83]]},
+ "sci":{"h":620,"kind":"object","poly":[[0,0],[1,0],[1,0.83],[0,0.83]]},
+ "fish":{"h":420,"kind":"object"}}

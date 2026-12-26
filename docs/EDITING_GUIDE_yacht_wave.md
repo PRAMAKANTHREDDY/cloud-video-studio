@@ -22,8 +22,8 @@ Skills: `cinematic-film` (real footage, labels on the word), `map-backgrounds` (
 | 7 | He reaches the yacht just as the wave hits. It throws the man into the sea. | He swims to the yacht, then the whole hit, uncut | Arrow on him; no text over the hit; real water sound |
 | 8 | But the swimmer gets to him, and they both make it out. | Hoist, cabin, landing | Fast cuts |
 | 9 | Then it gets strange. The yacht is reported stolen. | Yacht cut-out | STOLEN stamp |
-| 10 | And police say they were already looking for this man, for leaving a dead fish at the Goonies house. | Fish cut-out, house | Fish lands on the porch |
-| 11 | By the time they worked out who he was, the hospital had already let him go. | Landing, people walking away, rolled yacht | "ALREADY GONE"; last frame matches the first shot, so it loops |
+| 10 | And police say they were already looking for this man, for leaving a dead fish at the Goonies house. | Oregon police car, then a house in Astoria (labelled as a different house, number blurred) | Blue lights flash; fish lands on the steps |
+| 11 | By the time they worked out who he was, the hospital had already let him go. | Landing photo, his face blurred, then the wide view | "WHO IS HE?", then "HOSPITAL LET HIM GO" |
 
 Sound: original tense pulse, 14 dB or more under the voice. Real sound of the footage under the hit. Key sounds: circle tick, sub hit on the wave, stamp,
 wet fish slap. No alarm, no whoosh.
@@ -31,3 +31,5 @@ wet fish slap. No alarm, no whoosh.
 Accuracy: 3 Feb 2023. Swimmer details (rock, paper, scissors) from
 https://www.dvidshub.net/news/438651/meet-rescue-swimmer-who-saved-man-after-massive-wave-capsized-yacht . Stolen report, fish and hospital from CBS
 and AP, as police statements. We do not name the man. He was arrested that same evening; the description says so.
+
+Build: `prep_media.py FOOTAGE`, `prep_photos.py PHOTOS`, `prep_images.py CUTS`, `timeline.py`, `mix.py WORK SOUND.wav`, `film.sh WORK OUT.mp4`. Script line 1 is written with a comma after "yacht" because it is one spoken hook.
