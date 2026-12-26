@@ -9,7 +9,7 @@ const bigBox=(y,h)=>{rr(0,y-h/2,W,h,0,WH)};
 function firm(t,a,b,k,lg,o={}){cam(t,a,b,1.02,1.06);cover(k,o);g.setTransform(1,0,0,1,0,0);const y=o.y||1330;bigBox(y,250);logo(lg,y,o.w||620,o.h||130)}
 /* a captured page filmed like a screen. view = [centre x, centre y, width shown] in 0..1 of the page */
 function page(k,t,a,b,v0,v1,hl=[]){const i=I[k];g.fillStyle=WH;g.fillRect(0,0,W,H);if(!i){T('MISSING '+k,80,900,60,{c:RED});return}const p=ios(seg(t,a,b)),vw=mix(v0[2],v1[2],p)*i.width,s=W/vw,cx=clamp(mix(v0[0],v1[0],p)*i.width,vw/2+4/s,i.width-vw/2-4/s),cy=Math.max(mix(v0[1],v1[1],p)*i.height,H*.45/s+4/s),dx=Math.sin(t*1.1)*2,dy=Math.cos(t*.9)*2;g.save();g.translate(W/2+dx,H*.45+dy);g.scale(s,s);g.translate(-cx,-cy);g.imageSmoothingQuality='high';g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle='rgba(255,70,70,.52)';for(const [x,y,w,h,t0,d=.35] of hl){const e=eo(seg(t,t0,t0+d));if(e<=0)continue;const X=x*i.width,Y=y*i.height,ww=w*i.width*e,hh=h*i.height,q=i.width/300;g.beginPath();g.moveTo(X-q,Y-q*.4);g.lineTo(X+ww+q*.6,Y-q*.9);g.lineTo(X+ww+q,Y+hh+q*.4);g.lineTo(X-q*.8,Y+hh+q);g.fill()}g.restore()}
-const NAMES={coxon:['Jacob Coxon','Left Anthropic, September','pp_tw_coxon'],mccoy:['Vie McCoy','Left OpenAI, December'],chughtai:['Bilal Chughtai','Left Google DeepMind','pp_tw_chughtai'],weinberg:['Gavin Weinberg','Left Anthropic, September','pp_tw_weinberg'],sharma:['Mrinank Sharma','Left Anthropic, February','ph_sharma_1'],engels:['Josh Engels','Left Google DeepMind','ph_engels_1'],nanda:['Neel Nanda','Left Google DeepMind, December','ph_nanda_1']};
+const NAMES={lecun:['Yann LeCun','AI pioneer, Turing Award winner','pp_tw_lecun'],coxon:['Jacob Coxon','Left Anthropic, September','pp_tw_coxon'],mccoy:['Vie McCoy','Left OpenAI, December'],chughtai:['Bilal Chughtai','Left Google DeepMind','pp_tw_chughtai'],weinberg:['Gavin Weinberg','Left Anthropic, September','pp_tw_weinberg'],sharma:['Mrinank Sharma','Left Anthropic, February','ph_sharma_1'],engels:['Josh Engels','Left Google DeepMind','ph_engels_1'],nanda:['Neel Nanda','Left Google DeepMind, December','ph_nanda_1']};
 /* one person: whole photo, name, real post under it with the words marked */
 function person(n,t,a,b,o={}){const [nm,job,p0]=NAMES[n],ph=o.photo||p0;const tw=I['tw_'+n],c=o.c||[0,0,1,1],h=1000*(c[3]*tw.height)/(c[2]*tw.width);cam(t,a,b,1,1.03);ph?back(ph):light();if(ph){const s=photo(ph,W/2,o.py??540,760,o.ph??760,{b:12});}const top=ph?(o.py??540)+(o.ph??760)/2-10:o.top??420;g.save();third(nm,job,t,a-1,top-30);g.restore();ev('tw_'+n,W/2,top+130+h/2,1000,t,{c,hl:o.hl||[],r:o.r||0})}
 /* counter in the corner */
@@ -56,17 +56,18 @@ S(at(4,5.94),(t,a,b)=>{page('ar_cnbc_hack',t,a,b,[.44,.43,.86],[.44,.43,.80],[[.
 S(at(4,7.55),(t,a,b)=>{cam(t,a,b,1.02,1.06);cover('exam_hall')});
 S(at(4,9.22),(t,a,b)=>{cam(t,a,b,1.02,1.07);cover('filing');subscribe(t,a+.2,a+2.9)});
 /* 6-7: the phone */
-S(at(5),(t,a,b)=>phone(t,a,at(6,3.66)));
+S(at(5),(t,a,b)=>phone(t,a,b));
+S(at(5,2.78),(t,a,b)=>{page('ar_portside_months',t,a,b,[.5,.31,.86],[.5,.32,.80],[[.352,.27,.415,.0175,at(5,3.5)],[.808,.337,.03,.018,at(5,5)],[.131,.36,.63,.018,at(5,5.1)],[.131,.382,.51,.017,at(5,5.6)]]);src('What an AI wrote while thinking, quoted by Neel Nanda',1500)});
+S(at(6),(t,a,b)=>phone(t,a,b,1));
 S(at(6,3.66),(t,a,b)=>{page('ar_portside_months',t,a,b,MO.v0,MO.v1,MO.hl.map(h=>[...h.slice(0,4),a+h[4]]));src('His estimate. Neel Nanda, The Guardian, December 2026',1500)});
 /* 8: the other side */
 S(at(7),(t,a,b)=>{cam(t,a,b,1,1.04);back('ph_lecun_2');photo('ph_lecun_2',W/2,840,1000,1180,{b:12});g.setTransform(1,0,0,1,0,0);key('NOT EVERYONE AGREES',1560,{sz:60})});
 S(at(7,2.18),(t,a,b)=>{cam(t,a,b,1,1.05,W/2,500);back('ph_lecun_1');photo('ph_lecun_1',W/2,800,1000,1260,{b:12});g.setTransform(1,0,0,1,0,0);third('Yann LeCun','AI pioneer, Turing Award winner',t,a+.3,1400)});
-S(at(7,4.66),(t,a,b)=>lecun(t,a,b));
+S(at(7,4.66),(t,a,b)=>{person('lecun',t,a,b,{py:480,ph:680,c:[0,0,1,.68],hl:[[.03,.52,.456,.062,at(7,6.1)]]});g.setTransform(1,0,0,1,0,0);if(t>at(7,6.17))key('\u201CMAKE FUN OF THEM NOW\u201D',1440,{sz:64})});
 /* 9: the question */
 S(at(8),(t,a,b)=>{cam(t,a,b,1,1.03);wall(t,-9,0)});
 S(at(8,2.85),(t,a,b)=>{cam(t,a,b,1.02,1.05);cover('empty_chair');g.setTransform(1,0,0,1,0,0);key('WOULD YOU TRUST IT?',1330,{sz:72})});
-const MO={v0:[.49,.45,.9],v1:[.49,.45,.8],hl:[]};
-function lecun(t,a,b){light();T('LECUN POST',80,900,80)}
+const MO={v0:[.5,.53,.86],v1:[.5,.535,.80],hl:[[.385,.536,.215,.0175,.35],[.131,.559,.56,.0175,1.7]]};
 function phone(t,a,b){light();T('PHONE',80,900,80)}
 window.CUTS=SHOTS.map(s=>s[0]);
 window.renderFrame=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#E9E9E7';g.fillRect(0,0,W,H);let i=0;while(i+1<SHOTS.length&&t>=SHOTS[i+1][0]-1e-4)i++;g.save();SHOTS[i][1](t,SHOTS[i][0],SHOTS[i+1]?SHOTS[i+1][0]:TL.T);g.restore();finish(t)};

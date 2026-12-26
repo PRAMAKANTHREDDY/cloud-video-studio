@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__)); V = f'{H}/../../videos/ai_exits'
 c = json.loads(subprocess.run(['node', f'{H}/cuts.mjs'], capture_output=True, text=True, check=True).stdout); cuts = c['cuts'] + [c['T']]
 seg = json.load(open(f'{H}/../../scripts_in/ai_exits_segments.json')); seg = seg['segments'] if isinstance(seg, dict) else seg; text = [s if isinstance(s, str) else s['text'] for s in seg]
 P, A, B, S = 'pro_post_stack', 'pro_newspaper', 'pro_fullbleed', 'pro_split_reveal'
-style = ['pro_cold_open', B, B, B, P, P, P, P, A, P, P, A, A, A, P, P, B, 'pro_cutout', A, P, 'vox_grid_portrait', B, B, A, B, A, B, B, 'pro_phone', A, 'pro_cutout', 'pro_cutout', P, 'vox_grid_portrait', 'pro_poll_ender']
+style = ['pro_cold_open', B, B, B, P, P, P, P, A, P, P, A, A, A, P, P, B, 'pro_cutout', A, P, 'vox_grid_portrait', B, B, A, B, A, B, B, 'pro_phone', A, 'pro_phone', A, 'pro_cutout', 'pro_cutout', P, 'vox_grid_portrait', 'pro_poll_ender']
 assert len(style) == len(cuts) - 1, (len(style), len(cuts) - 1)
 shots = [{'id': f's{i+1:02d}', 'line': text[max(j for j, s in enumerate(c['L']) if s - .1 <= a or not j)], 'style': style[i], 'durationSec': round(b - a, 2)} for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]
 json.dump(shots, open(f'{V}/shots.json', 'w'), ensure_ascii=False, indent=1)
