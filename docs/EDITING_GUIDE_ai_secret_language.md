@@ -33,3 +33,9 @@ Accuracy
 - Script change after approval: "Nobody can read that. Not even the researchers." became "Even the researchers can't read that", because someone online has proposed a translation that is not confirmed.
 - Microsoft: Brad Smith, 8 Dec 2026. https://www.pcworld.com/article/3309053/microsoft-says-ai-is-starting-to-think-in-a-language-we-cant-comprehend.html and https://www.axios.com/2026/12/08/neuralese-ai-agents-language-msft (he did not say which agents, or how common it is; the voice says "warns").
 - The robots are photos of real robots used as a symbol, tagged "Illustration".
+
+## As built (26 Dec 2026)
+- Voice: take 1, normal speed (1.0); line 1 set 5% quicker to match its neighbours. Length 39.3 s, 13 shots.
+- Line 2 is now "Even the researchers can't read that." (someone online proposed an unconfirmed reading, so "nobody" was too strong).
+- Brad Smith photo: Doc Searls, CC BY-SA 2.0. Robots are illustrations and are labelled as such.
+- Tool: `tools/ai_secret_language/` (prep_media, prep_images, timeline, mix, film.sh).

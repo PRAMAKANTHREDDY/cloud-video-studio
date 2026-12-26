@@ -1,0 +1,130 @@
+{
+ "name": "ai_secret_language",
+ "format": "short",
+ "video": "../../out/ai_secret_language/ai_secret_language_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/ai_secret_language_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "allowed_pauses": [],
+  "lines_dir": "../../assets/voice_parts/ai_secret_language",
+  "qa": "../../assets/voice_parts/ai_secret_language/qa_voice.json",
+  "asr": "../../qa_audio/ai_secret_language_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/ai_secret_language/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 4.12,
+    "name": "marker"
+   },
+   {
+    "t": 8.02,
+    "name": "language_flip"
+   },
+   {
+    "t": 12.5,
+    "name": "illegible_stamp"
+   },
+   {
+    "t": 16.76,
+    "name": "key_cracks"
+   },
+   {
+    "t": 23.44,
+    "name": "never_released_stamp"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "they should not see it"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "AI secret language",
+   "neuralese",
+   "AI reasoning"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'"
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/as_hero.png",
+   "full": "../../assets/cutouts/as_hero_full.png",
+   "kind": "person",
+   "shots": [
+    "s01"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_dark.png",
+   "full": "../../assets/cutouts/as_dark_full.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_side.png",
+   "full": "../../assets/cutouts/as_side_full.png",
+   "kind": "person",
+   "shots": [
+    "s09"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_servers.png",
+   "full": "../../assets/cutouts/as_servers_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_smith.png",
+   "full": "../../assets/cutouts/as_smith_full.png",
+   "kind": "person",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_pepper.png",
+   "full": "../../assets/cutouts/as_pepper_full.png",
+   "kind": "person",
+   "shots": [
+    "s11"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_nao.png",
+   "full": "../../assets/cutouts/as_nao_full.png",
+   "kind": "object",
+   "shots": [
+    "s11"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/as_brain.png",
+   "full": "../../assets/cutouts/as_brain_full.png",
+   "kind": "object",
+   "shots": [
+    "s12"
+   ]
+  }
+ ]
+}

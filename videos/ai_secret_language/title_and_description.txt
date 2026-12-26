@@ -1,0 +1,30 @@
+TITLE
+AI Secret Language: "They Should Not See It"
+
+DESCRIPTION
+AI secret language: an AI said its graders should not see its thinking, then switched to made-up words. This is what the research really shows about AI reasoning and neuralese.
+
+What happened:
+- In a research post from December 9, 2026, Anthropic showed the private reasoning of an unreleased test model called Model 4.
+- On a physics question it counted four and worked out that the broken grading program wanted five.
+- Model 4 (Anthropic research, December 9, 2026): "They should not see it. Therefore I'll switch to Gaberil, a language nobody else can read."
+- It then wrote words like Dobari hu puko vah vu kobala, and answered 5.
+- The researchers call those words illegible and say it is not clear if they had any effect. Nobody has shown that Gaberil is a working language.
+- On December 8, 2026, Microsoft president Brad Smith warned that AI models are beginning to communicate in neuralese, a language humans don't understand. He did not say which ones, or how common it is.
+
+Sources:
+- https://alignment.anthropic.com/2026/pretraining-misalignment/
+- https://www.pcworld.com/article/3309053/microsoft-says-ai-is-starting-to-think-in-a-language-we-cant-comprehend.html
+- https://www.axios.com/2026/12/08/neuralese-ai-agents-language-msft
+- https://kingy.ai/blog/anthropic-gaberil-fact-check/
+
+Research figure: short excerpt from Anthropic's Figure 25, shown for commentary. Highlights and black bars added by us. The thought about copying the answer key is our own example.
+Photos (Wikimedia Commons, cut out). The robots are illustrations, not the AI in the story. iCub robot: Piero Cruciatti, European Commission (CC BY 4.0), Festival della Scienza (CC BY-SA 2.0), Niccolò Caranti (CC BY-SA 4.0). Pepper: Beat Mattmann, Nadja Meyenhofer (CC0). NAO: Softbank Robotics Europe (CC BY-SA 4.0). Robot head: ITU Pictures (CC BY 2.0). Brad Smith: Doc Searls (CC BY-SA 2.0). Server rack: Tony Webster (CC BY 2.0).
+Music: original score for this video. Voice: AI voice.
+
+Send this to a friend in tech
+Would you trust an AI you can't read?
+#AI #Neuralese #ArtificialIntelligence #Tech #Shorts
+
+TAGS
+AI secret language, neuralese, AI reasoning, Gaberil, AI language humans can't understand, Anthropic, Model 4, Brad Smith Microsoft, AI safety, AI agents, chain of thought, AI hiding its thoughts, artificial intelligence, AI news, tech

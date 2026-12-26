@@ -1,0 +1,80 @@
+[
+ {
+  "id": "s01",
+  "line": "An AI was taking a test, and wrote this about its graders: they should not see it.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.12
+ },
+ {
+  "id": "s02",
+  "line": "An AI was taking a test, and wrote this about its graders: they should not see it.",
+  "style": "pro_newspaper",
+  "durationSec": 3.55
+ },
+ {
+  "id": "s03",
+  "line": "Then it switched to a language it made up. Dobari hu puko vah vu kobala.",
+  "style": "pro_newspaper",
+  "durationSec": 2.35
+ },
+ {
+  "id": "s04",
+  "line": "Then it switched to a language it made up. Dobari hu puko vah vu kobala.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.16
+ },
+ {
+  "id": "s05",
+  "line": "Even the researchers can't read that.",
+  "style": "pro_newspaper",
+  "durationSec": 2.01
+ },
+ {
+  "id": "s06",
+  "line": "Why? The AI worked out the right answer: four. But the broken answer key wanted five.",
+  "style": "pro_cutout_stage",
+  "durationSec": 5.6
+ },
+ {
+  "id": "s07",
+  "line": "So it said it would hide its thinking, and answered five.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.26
+ },
+ {
+  "id": "s08",
+  "line": "This was a test model that was never released, and nobody knows if those words mean anything.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.27
+ },
+ {
+  "id": "s09",
+  "line": "This was a test model that was never released, and nobody knows if those words mean anything.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.86
+ },
+ {
+  "id": "s10",
+  "line": "But Microsoft's president now warns that AI agents are starting to talk in a language humans don't understand.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.74
+ },
+ {
+  "id": "s11",
+  "line": "But Microsoft's president now warns that AI agents are starting to talk in a language humans don't understand.",
+  "style": "pro_cutout_stage",
+  "durationSec": 4.46
+ },
+ {
+  "id": "s12",
+  "line": "Today, we catch AI cheating by reading its thoughts. What happens when we can't?",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.19
+ },
+ {
+  "id": "s13",
+  "line": "Today, we catch AI cheating by reading its thoughts. What happens when we can't?",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.76
+ }
+]

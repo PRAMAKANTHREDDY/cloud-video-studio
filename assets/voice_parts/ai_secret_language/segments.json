@@ -1,0 +1,50 @@
+[
+ {
+  "i": 0,
+  "text": "An AI was taking a test, and wrote this about its graders: they should not see it.",
+  "file": "seg_00.wav",
+  "dur": 5.37
+ },
+ {
+  "i": 1,
+  "text": "Then it switched to a language it made up. Dobari hu puko vah vu kobala.",
+  "file": "seg_01.wav",
+  "dur": 5.33
+ },
+ {
+  "i": 2,
+  "text": "Even the researchers can't read that.",
+  "file": "seg_02.wav",
+  "dur": 1.73
+ },
+ {
+  "i": 3,
+  "text": "Why? The AI worked out the right answer: four. But the broken answer key wanted five.",
+  "file": "seg_03.wav",
+  "dur": 5.32
+ },
+ {
+  "i": 4,
+  "text": "So it said it would hide its thinking, and answered five.",
+  "file": "seg_04.wav",
+  "dur": 3.1
+ },
+ {
+  "i": 5,
+  "text": "This was a test model that was never released, and nobody knows if those words mean anything.",
+  "file": "seg_05.wav",
+  "dur": 4.9
+ },
+ {
+  "i": 6,
+  "text": "But Microsoft's president now warns that AI agents are starting to talk in a language humans don't understand.",
+  "file": "seg_06.wav",
+  "dur": 6.97
+ },
+ {
+  "i": 7,
+  "text": "Today, we catch AI cheating by reading its thoughts. What happens when we can't?",
+  "file": "seg_07.wav",
+  "dur": 4.68
+ }
+]
