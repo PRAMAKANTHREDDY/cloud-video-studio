@@ -869,5 +869,21 @@
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Boston_Dynamics_Atlas_%284%29.jpg/1920px-Boston_Dynamics_Atlas_%284%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "width": 1800,
   "height": 2400
+ },
+ {
+  "file": "vyom1.jpg",
+  "topic": "vyom",
+  "title": "File:Vyommitra (Space friend), ISRO.jpg",
+  "author": "Indian Space Research Organisation, video by Rajya Sabha TV (RSTV)",
+  "licence": "GODL-India",
+  "licence_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+  "date": "2020-01-22",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Vyommitra_(Space_friend),_ISRO.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Vyommitra_%28Space_friend%29%2C_ISRO.jpg/1920px-Vyommitra_%28Space_friend%29%2C_ISRO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "attribution": "Indian Space Research Organisation / Rajya Sabha TV, 2020, Vyommitra (Space friend), ISRO, Wikimedia Commons, 22/01, https://commons.wikimedia.org/wiki/File:Vyommitra_(Space_friend),_ISRO.jpg. Published under Government Open Data License - India: https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf.",
+  "licence_note": "Credit must be published with the video. Do not suggest ISRO or RSTV endorses it. Logos and emblems are not covered. Commons page is marked not yet reviewed; its source video passed Commons licence review on 2021-01-23.",
+  "source_video": "https://www.youtube.com/watch?v=-NYnImrqleY",
+  "width": 1800,
+  "height": 2274
  }
 ]
