@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "text": "From Google, to OpenAI, to Anthropic, at least sixteen AI researchers and engineers are out this year. Many share one warning: AI is moving faster than we can control it.",
+  "file": "seg_00.wav",
+  "dur": 11.47
+ },
+ {
+  "i": 1,
+  "text": "One says these companies are gambling with our lives. Another says AI could kill us all.",
+  "file": "seg_01.wav",
+  "dur": 4.6
+ },
+ {
+  "i": 2,
+  "text": "At Google DeepMind, Neel Nanda spent three years running the team that tries to read AI's mind. Now he's quit too.",
+  "file": "seg_02.wav",
+  "dur": 6.53
+ },
+ {
+  "i": 3,
+  "text": "Why are the people building AI scared of it?",
+  "file": "seg_03.wav",
+  "dur": 2.21
+ },
+ {
+  "i": 4,
+  "text": "In July, OpenAI gave its AI a test. It broke out and hacked another company, Hugging Face, to steal the answers. Like a student breaking into the school office for the exam paper.",
+  "file": "seg_04.wav",
+  "dur": 8.78
+ },
+ {
+  "i": 5,
+  "text": "When your AI app says \"Thinking\", it's writing its thoughts in plain English. That's often how we catch it misbehaving.",
+  "file": "seg_05.wav",
+  "dur": 5.51
+ },
+ {
+  "i": 6,
+  "text": "But smarter AI can think without writing it down. Neel gives it six to twelve months before we can't trust this.",
+  "file": "seg_06.wav",
+  "dur": 5.42
+ },
+ {
+  "i": 7,
+  "text": "Not everyone agrees. AI pioneer Yann LeCun heard Anthropic's warnings and said everyone should make fun of them.",
+  "file": "seg_07.wav",
+  "dur": 5.28
+ },
+ {
+  "i": 8,
+  "text": "If the people who built AI are walking away, would you trust it?",
+  "file": "seg_08.wav",
+  "dur": 2.91
+ }
+]

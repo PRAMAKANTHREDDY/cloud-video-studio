@@ -122,7 +122,7 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
     if not pub.get("file"):
         F.append(err("publish", "publish.file (title_and_description.txt) missing"))
     else:
-        errors, warnings = check_publish_text.check(P(pub["file"]), pub.get("keywords", []))
+        errors, warnings = check_publish_text.check(P(pub["file"]), pub.get("keywords", []), pub.get("language", "te"))
         F += [err("publish", e) for e in errors] + [warn("publish", w) for w in warnings]
 
     shots = m.get("shots")
