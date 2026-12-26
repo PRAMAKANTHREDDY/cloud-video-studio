@@ -1,0 +1,44 @@
+{
+ "groups": [
+  {
+   "name": "workers",
+   "items": [
+    {
+     "id": "TA",
+     "query": "tired man sitting desk office",
+     "count": 5
+    },
+    {
+     "id": "TB",
+     "query": "exhausted office worker desk head hands",
+     "count": 5
+    },
+    {
+     "id": "TC",
+     "query": "office worker laptop portrait shirt tie",
+     "count": 5
+    },
+    {
+     "id": "TD",
+     "query": "tired waitress restaurant",
+     "count": 4
+    },
+    {
+     "id": "TE",
+     "query": "warehouse worker hi-vis standing",
+     "count": 4
+    },
+    {
+     "id": "TF",
+     "query": "nurse scrubs standing portrait",
+     "count": 4
+    },
+    {
+     "id": "TG",
+     "query": "barista apron portrait",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "name": "places",
+   "items": [
+    {
+     "id": "LA",
+     "query": "Elizabeth Tower Big Ben London blue sky",
+     "count": 5
+    },
+    {
+     "id": "LB",
+     "query": "Sydney Opera House close harbour sunny",
+     "count": 5
+    },
+    {
+     "id": "LC",
+     "query": "Angel de la Independencia monument Mexico City sky",
+     "count": 5
+    },
+    {
+     "id": "LD",
+     "query": "AEC Routemaster London bus red side front",
+     "count": 5
+    },
+    {
+     "id": "LE",
+     "query": "red telephone box London",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

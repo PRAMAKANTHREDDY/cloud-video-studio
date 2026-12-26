@@ -1,0 +1,29 @@
+{
+ "groups": [
+  {
+   "name": "boss",
+   "items": [
+    {
+     "id": "BA",
+     "query": "businessman suit arms crossed portrait",
+     "count": 6
+    },
+    {
+     "id": "BB",
+     "query": "man in suit standing full length isolated",
+     "count": 5
+    },
+    {
+     "id": "BC",
+     "query": "businessman pointing finger suit",
+     "count": 5
+    },
+    {
+     "id": "BD",
+     "query": "business man in suit holding paper",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "groups": [
+  {
+   "name": "objects",
+   "items": [
+    {
+     "id": "OA",
+     "query": "hand holding smartphone blank screen",
+     "count": 5
+    },
+    {
+     "id": "OB",
+     "query": "deckchair beach striped",
+     "count": 4
+    },
+    {
+     "id": "OC",
+     "query": "vintage suitcase isolated",
+     "count": 4
+    },
+    {
+     "id": "OD",
+     "query": "padlock closed isolated",
+     "count": 4
+    },
+    {
+     "id": "OE",
+     "query": "wall calendar month hanging",
+     "count": 4
+    },
+    {
+     "id": "OF",
+     "query": "passport boarding pass sunglasses",
+     "count": 3
+    },
+    {
+     "id": "OG",
+     "query": "rubber stamp wooden handle",
+     "count": 3
+    },
+    {
+     "id": "OH",
+     "query": "people standing group white background full length",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}
