@@ -1,0 +1,334 @@
+{
+ "groups": [
+  {
+   "name": "robot",
+   "items": [
+    {
+     "id": "robot",
+     "label": "robot",
+     "query": "humanoid robot upper body",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "robothand",
+   "items": [
+    {
+     "id": "robothand",
+     "label": "robothand",
+     "query": "robotic hand",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "vyom",
+   "items": [
+    {
+     "id": "vyom",
+     "label": "vyom",
+     "query": "Vyommitra",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "lvm3",
+   "items": [
+    {
+     "id": "lvm3",
+     "label": "lvm3",
+     "query": "LVM3 rocket launch pad",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "gagan",
+   "items": [
+    {
+     "id": "gagan",
+     "label": "gagan",
+     "query": "Gaganyaan crew module",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "gagcrew",
+   "items": [
+    {
+     "id": "gagcrew",
+     "label": "gagcrew",
+     "query": "Gaganyaan astronauts",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "sls",
+   "items": [
+    {
+     "id": "sls",
+     "label": "sls",
+     "query": "Space Launch System Artemis rocket launch pad",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "orion",
+   "items": [
+    {
+     "id": "orion",
+     "label": "orion",
+     "query": "Orion spacecraft Artemis",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "musk",
+   "items": [
+    {
+     "id": "musk",
+     "label": "musk",
+     "query": "Elon Musk portrait 2022",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "bezos",
+   "items": [
+    {
+     "id": "bezos",
+     "label": "bezos",
+     "query": "Jeff Bezos portrait",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "crew3",
+   "items": [
+    {
+     "id": "crew3",
+     "label": "crew3",
+     "query": "Artemis III crew Bresnik Parmitano",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "starship",
+   "items": [
+    {
+     "id": "starship",
+     "label": "starship",
+     "query": "Starship SpaceX rocket launch",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "bluemoon",
+   "items": [
+    {
+     "id": "bluemoon",
+     "label": "bluemoon",
+     "query": "Blue Moon lander Blue Origin",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "earth",
+   "items": [
+    {
+     "id": "earth",
+     "label": "earth",
+     "query": "Earth from space blue marble",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "luxor",
+   "items": [
+    {
+     "id": "luxor",
+     "label": "luxor",
+     "query": "Luxor Temple facade statues",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "eclipse",
+   "items": [
+    {
+     "id": "eclipse",
+     "label": "eclipse",
+     "query": "total solar eclipse corona",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "glasses",
+   "items": [
+    {
+     "id": "glasses",
+     "label": "glasses",
+     "query": "eclipse glasses people watching",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "charminar",
+   "items": [
+    {
+     "id": "charminar",
+     "label": "charminar",
+     "query": "Charminar Hyderabad front",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "items": [
+    {
+     "id": "phone",
+     "label": "phone",
+     "query": "smartphone in hand",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "items": [
+    {
+     "id": "wallet",
+     "label": "wallet",
+     "query": "wallet indian rupees",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "servers",
+   "items": [
+    {
+     "id": "servers",
+     "label": "servers",
+     "query": "server rack data center",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "ram",
+   "items": [
+    {
+     "id": "ram",
+     "label": "ram",
+     "query": "DDR5 RAM module",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "dram",
+   "items": [
+    {
+     "id": "dram",
+     "label": "dram",
+     "query": "memory chip DRAM package",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "koko",
+   "items": [
+    {
+     "id": "koko",
+     "label": "koko",
+     "query": "Daniel Kokotajlo",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "scientist",
+   "items": [
+    {
+     "id": "scientist",
+     "label": "scientist",
+     "query": "scientist laboratory portrait",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "calendar",
+   "items": [
+    {
+     "id": "calendar",
+     "label": "calendar",
+     "query": "wall calendar page",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "book",
+   "items": [
+    {
+     "id": "book",
+     "label": "book",
+     "query": "stack of printed paper report",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "ameca",
+   "items": [
+    {
+     "id": "ameca",
+     "label": "ameca",
+     "query": "Ameca robot",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "atlas",
+   "items": [
+    {
+     "id": "atlas",
+     "label": "atlas",
+     "query": "humanoid robot Unitree G1",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "brain",
+   "items": [
+    {
+     "id": "brain",
+     "label": "brain",
+     "query": "Orion docking lunar lander illustration",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}
