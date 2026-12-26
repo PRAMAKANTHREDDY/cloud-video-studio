@@ -50,6 +50,16 @@
   "pixels": "2460x4200"
  },
  {
+  "file": "ar_lecun.png",
+  "source_url": "https://techstartups.com/2026/09/14/china-michael-burry-and-yann-lecun-reject-openai-and-anthropic-calls-to-slow-ai-development-lecun-calls-warnings-fake/",
+  "page_title": "China, Michael Burry, and Yann LeCun reject OpenAI and Anthropic calls to slow AI development; LeCun calls warnings ‘fake’ - Tech Startups",
+  "author": "Daniel Levi",
+  "licence": "screenshot for news commentary",
+  "date": "2026-09-14",
+  "note": "scrolled to the quoted paragraph: “Right. Dario was already claiming that GPT2 was too dangerous to open source back in 2019. I made fun of them then. Everyone should make fun of them now.”",
+  "pixels": "2460x2125"
+ },
+ {
   "file": "ar_portside.png",
   "source_url": "https://portside.org/2026-12-20/sunday-science-im-resigning-google-deepmind-we-must-slow-ai-development-now",
   "page_title": "Sunday Science: I’m Resigning From Google DeepMind. We Must Slow AI Development – Now | Portside",
@@ -57,6 +67,16 @@
   "licence": "screenshot for news commentary",
   "date": "2026-12-20",
   "note": "advert slots hidden",
+  "pixels": "2460x4200"
+ },
+ {
+  "file": "ar_portside_months.png",
+  "source_url": "https://portside.org/2026-12-20/sunday-science-im-resigning-google-deepmind-we-must-slow-ai-development-now",
+  "page_title": "Sunday Science: I’m Resigning From Google DeepMind. We Must Slow AI Development – Now | Portside",
+  "author": "Neel Nanda, republished from The Guardian",
+  "licence": "screenshot for news commentary",
+  "date": "2026-12-20",
+  "note": "scrolled to the quoted paragraph: age tasks half the time when told to evade its monitor. I estimate that we have six to 12 months until chain of thought stops being a reliable source of safety.",
   "pixels": "2460x4200"
  },
  {
@@ -328,6 +348,15 @@
   "pixels": "400x400"
  },
  {
+  "file": "pp_tw_lecun.jpg",
+  "source_url": "https://pbs.twimg.com/profile_images/1483577865056702469/rWA-3_T7_400x400.jpg",
+  "page_title": "X profile picture",
+  "author": "Yann LeCun (@ylecun)",
+  "licence": "profile picture, copyright of its owner; news commentary use",
+  "date": "captured 2026-12-26",
+  "pixels": "400x400"
+ },
+ {
   "file": "pp_tw_mccoy.jpg",
   "source_url": "https://pbs.twimg.com/profile_images/2094566642823172096/yWX_iM5B_400x400.jpg",
   "page_title": "X profile picture",
@@ -425,6 +454,24 @@
   "author": "Josh Engels (@JoshAEngels)",
   "licence": "screenshot for news commentary",
   "date": "2026-09-12T21:45:16.000Z"
+ },
+ {
+  "file": "tw_lecun.png",
+  "source_url": "https://x.com/ylecun/status/2099248236074545576",
+  "captured_via": "https://platform.twitter.com/embed/Tweet.html?id=2099248236074545576&theme=light&hideThread=true",
+  "page_title": "X post embed",
+  "author": "Yann LeCun (@ylecun)",
+  "licence": "screenshot for news commentary",
+  "date": "2026-09-13T21:25:56.000Z",
+  "pixels": "1662x879"
+ },
+ {
+  "file": "tw_lecun.txt",
+  "source_url": "https://x.com/ylecun/status/2099248236074545576",
+  "page_title": "visible embed text",
+  "author": "Yann LeCun (@ylecun)",
+  "licence": "screenshot for news commentary",
+  "date": "2026-09-13T21:25:56.000Z"
  },
  {
   "file": "tw_mccoy.png",
