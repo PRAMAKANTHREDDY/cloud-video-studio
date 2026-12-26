@@ -1,10 +1,8 @@
 {
  "manifest": "videos/saudi_circles/delivery.json",
- "time": "2026-12-25T19:47:17Z",
- "skip_video": true,
- "errors": [
-  "[ERROR] video: video not found: ../../out/saudi_circles/saudi_circles_final.mp4"
- ],
+ "time": "2026-12-26T04:14:10Z",
+ "skip_video": false,
+ "errors": [],
  "warnings": [
   "[WARN] voice_speed: (overridden: Ramakanth, 25 Dec 2026: 'Can you cut it to strict 1 minute without increasing the speed?') voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
   "[WARN] voice_pitch: voice pitch around 15s is 200 Hz vs 136 Hz elsewhere (47%); listen there for a voice change",
@@ -15,5 +13,6 @@
   "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s17: 'కానీ ఆ నీళ్లు, బ్యాంక్ బ్యాలెన్స్ లాంటివి. తీయడమే ' is a reveal line (కానీ); best style S220 pro_minimal_reel, fallbacks S226 pro_minimal_text, S231 pro_iman_arc_word, S223 pro_text_portal; got S018 pro_stat_card",
   "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s21: 'ఒకప్పుడు నలభై లక్షల టన్నులు పండించిన దేశం, ఇప్పుడు' is a then_now line ('ఒకప్పుడు నలభై లక్షల టన్నులు పండించిన దేశం, ఇప్పుడు'); best style S023 pro_then_now, fallbacks S021 pro_slider, S042 pro_timeline_scrub, S020 pro_versus; got S027 pro_map",
   "[WARN] style_map: (overridden: Ramakanth, 25 Dec 2026: 'make a video like Johnny Harris style. If you get any newspaper articles, use them ... And I want realistic maps', so maps and newspaper pages replace the mapped styles) s24: 'నీళ్లు అయిపోతే?' is a cta line (last line asks); best style S037 pro_poll_ender, fallbacks S038 pro_cta, S036 pro_share, S001 pro_cutout_stage; got S028 pro_atlas_zoom"
- ]
+ ],
+ "video_sha256": "681d3f236724f55bfb92da8cfa3bb30a9d101aa98a83a7842201235b5fc13b8e"
 }
