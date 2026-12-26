@@ -804,5 +804,70 @@
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg/1920px-AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "width": 1800,
   "height": 1205
+ },
+ {
+  "file": "bluemoon1.jpg",
+  "topic": "bluemoon",
+  "title": "File:Blue Moon Mk 2 lander full-size prototype May 2026.webp",
+  "author": "NASA",
+  "licence": "Public domain",
+  "licence_url": "",
+  "date": "2026-05-07",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Blue_Moon_Mk_2_lander_full-size_prototype_May_2026.webp",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Blue_Moon_Mk_2_lander_full-size_prototype_May_2026.webp/1920px-Blue_Moon_Mk_2_lander_full-size_prototype_May_2026.webp?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1800,
+  "height": 1200
+ },
+ {
+  "file": "bluemoon2.jpg",
+  "topic": "bluemoon",
+  "title": "File:NASA 2 HLS (cropped) Blue Moon MK2.webp",
+  "author": "NASA",
+  "licence": "Public domain",
+  "licence_url": "",
+  "date": "2025-05-06",
+  "source_page": "https://commons.wikimedia.org/wiki/File:NASA_2_HLS_(cropped)_Blue_Moon_MK2.webp",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/NASA_2_HLS_%28cropped%29_Blue_Moon_MK2.webp/1920px-NASA_2_HLS_%28cropped%29_Blue_Moon_MK2.webp?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1800,
+  "height": 2395
+ },
+ {
+  "file": "bluemoon3.jpg",
+  "topic": "bluemoon",
+  "title": "File:Blue Moon Mark 1 (mo8a3794-26).jpg",
+  "author": "NASA",
+  "licence": "Public domain",
+  "licence_url": "",
+  "date": "Taken on 12 February 2026",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Blue_Moon_Mark_1_(mo8a3794-26).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Blue_Moon_Mark_1_%28mo8a3794-26%29.jpg/1920px-Blue_Moon_Mark_1_%28mo8a3794-26%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1800,
+  "height": 2700
+ },
+ {
+  "file": "ameca1.jpg",
+  "topic": "ameca",
+  "title": "File:Sophia at the AI for Good Global Summit 2018 (27254369347) (cropped).jpg",
+  "author": "ITU Pictures from Geneva, Switzerland",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "date": "2018-05-15 11:12",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Sophia_at_the_AI_for_Good_Global_Summit_2018_(27254369347)_(cropped).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sophia_at_the_AI_for_Good_Global_Summit_2018_%2827254369347%29_%28cropped%29.jpg/1920px-Sophia_at_the_AI_for_Good_Global_Summit_2018_%2827254369347%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1800,
+  "height": 2285
+ },
+ {
+  "file": "ameca2.jpg",
+  "topic": "ameca",
+  "title": "File:Boston Dynamics Atlas (4).jpg",
+  "author": "Damian B Oh",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date": "2026-07-21 10:39:31",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Boston_Dynamics_Atlas_(4).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Boston_Dynamics_Atlas_%284%29.jpg/1920px-Boston_Dynamics_Atlas_%284%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1800,
+  "height": 2400
  }
 ]
