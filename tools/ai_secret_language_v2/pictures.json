@@ -1,0 +1,4 @@
+{"sophia":{"h":1700,"kind":"person","poly":[[0.03,0],[0.74,0],[0.745,0.46],[0.94,0.62],[0.94,0.93],[0.03,0.93]]},
+"back":{"h":1500,"kind":"person","src":"back2"},
+"smith":{"h":1450,"kind":"person"},
+"servers":{"h":1500,"kind":"object","src":"@peq_servers"}}

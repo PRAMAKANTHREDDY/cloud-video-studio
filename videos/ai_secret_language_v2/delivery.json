@@ -1,0 +1,102 @@
+{
+ "name": "ai_secret_language_v2",
+ "format": "short",
+ "video": "../../out/ai_secret_language_v2/ai_secret_language_v2_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/ai_secret_language_v2_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "allowed_pauses": [],
+  "lines_dir": "../../assets/voice_parts/ai_secret_language_v2",
+  "qa": "../../assets/voice_parts/ai_secret_language_v2/qa_voice.json",
+  "asr": "../../qa_audio/ai_secret_language_v2_asr.json",
+  "asr_allow": {
+   "they>They": "capital letter only, same word",
+   "vah vu>vavu": "invented words with no fixed spelling; word alignment finds both, vah at 11.94 s and vu at 12.18 s"
+  }
+ },
+ "music": {
+  "stem": "../../out/ai_secret_language_v2/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 7.15,
+    "name": "marker"
+   },
+   {
+    "t": 10.37,
+    "name": "language_flip"
+   },
+   {
+    "t": 14.18,
+    "name": "illegible_hit"
+   },
+   {
+    "t": 18.25,
+    "name": "key_breaks"
+   },
+   {
+    "t": 27.98,
+    "name": "warning_hit"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "language",
+   "humans can't understand"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "AI secret language",
+   "neuralese",
+   "AI reasoning"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'"
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/asv_sophia.png",
+   "full": "../../assets/cutouts/asv_sophia_full.png",
+   "kind": "person",
+   "shots": [
+    "s01"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/asv_back.png",
+   "full": "../../assets/cutouts/asv_back_full.png",
+   "kind": "person",
+   "shots": [
+    "s02"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/asv_servers.png",
+   "full": "../../assets/cutouts/asv_servers_full.png",
+   "kind": "object",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/asv_smith.png",
+   "full": "../../assets/cutouts/asv_smith_full.png",
+   "kind": "person",
+   "shots": [
+    "s12"
+   ]
+  }
+ ]
+}

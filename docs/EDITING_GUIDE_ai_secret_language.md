@@ -39,3 +39,11 @@ Accuracy
 - Line 2 is now "Even the researchers can't read that." (someone online proposed an unconfirmed reading, so "nobody" was too strong).
 - Brad Smith photo: Doc Searls, CC BY-SA 2.0. Robots are illustrations and are labelled as such.
 - Tool: `tools/ai_secret_language/` (prep_media, prep_images, timeline, mix, film.sh).
+
+## Serious cut (v2, 26 Dec 2026): use this one
+Ramakanth: "The theme of the video does not look serious. It looks like a animated for kids kind of stuff." and "let's start saying ... AI is speaking in a language that we humans cannot understand now."
+- Tool `tools/ai_secret_language_v2/`, manifest `videos/ai_secret_language_v2/`, 15 shots, 38.7 s, voice at normal speed.
+- Opening: "An AI has started writing in a language that we humans can't understand." First frame: lifelike robot, "HUMANS CAN'T READ THIS", the AI's real words.
+- Look: graded real photos as blurred or sharp plates, cut-outs with no white outline, Inter headlines (fade and rise, no bounce), JetBrains Mono in ice blue for the made-up words, amber marker for readable words. No sunbursts, dots, stamps, toy robots or exam paper.
+- Pictures: robot Sophia front and back (ITU, CC BY 2.0, always labelled illustration), Alps supercomputer (CSCS), Blue Waters cabinets (Stevek ncsa), Brad Smith (Microsoft, CC BY-SA 3.0).
+- Sound: slower pulse (92 bpm), cold drone under the made-up language, two low hits in place of the stamps.

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "s01",
+  "line": "An AI has started writing in a language that we humans can't understand.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.39
+ },
+ {
+  "id": "s02",
+  "line": "An AI has started writing in a language that we humans can't understand.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.04
+ },
+ {
+  "id": "s03",
+  "line": "During a test, it wrote this about its graders: they should not see it.",
+  "style": "pro_newspaper",
+  "durationSec": 4.16
+ },
+ {
+  "id": "s04",
+  "line": "Then it switched to a language it made up. Dobari hu puko vah vu kobala.",
+  "style": "pro_newspaper",
+  "durationSec": 1.78
+ },
+ {
+  "id": "s05",
+  "line": "Then it switched to a language it made up. Dobari hu puko vah vu kobala.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.87
+ },
+ {
+  "id": "s06",
+  "line": "Even the researchers can't read that.",
+  "style": "pro_newspaper",
+  "durationSec": 1.66
+ },
+ {
+  "id": "s07",
+  "line": "And here's the crazy part. It had the right answer: four. But the broken answer key wanted five.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.57
+ },
+ {
+  "id": "s08",
+  "line": "And here's the crazy part. It had the right answer: four. But the broken answer key wanted five.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.73
+ },
+ {
+  "id": "s09",
+  "line": "So it said it would hide its thinking, and answered five.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.12
+ },
+ {
+  "id": "s10",
+  "line": "This was a test model that was never released, and nobody knows if those words mean anything.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.23
+ },
+ {
+  "id": "s11",
+  "line": "This was a test model that was never released, and nobody knows if those words mean anything.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.43
+ },
+ {
+  "id": "s12",
+  "line": "But Microsoft's president warns AI agents are now starting to talk in a language humans don't understand.",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.93
+ },
+ {
+  "id": "s13",
+  "line": "But Microsoft's president warns AI agents are now starting to talk in a language humans don't understand.",
+  "style": "pro_cutout_stage",
+  "durationSec": 4.17
+ },
+ {
+  "id": "s14",
+  "line": "Today, we catch AI cheating by reading its thoughts. What happens when we can't?",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.21
+ },
+ {
+  "id": "s15",
+  "line": "Today, we catch AI cheating by reading its thoughts. What happens when we can't?",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.41
+ }
+]
