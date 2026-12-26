@@ -1,7 +1,7 @@
 {
  "manifest": "videos/zero_days_off/delivery.json",
  "preview": "out/zero_days_off/zero_days_off_preview.mp4",
- "time": "2026-12-26T13:23:35Z",
+ "time": "2026-12-26T13:25:02Z",
  "errors": [],
  "warnings": [
   "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (no #Tech tag or \"friend in tech\" line)) [P3 description] needs the share prompt 'Send this to a friend in tech' exactly once (found 0).",
