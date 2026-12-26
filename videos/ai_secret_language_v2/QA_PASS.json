@@ -1,0 +1,10 @@
+{
+ "manifest": "videos/ai_secret_language_v2/delivery.json",
+ "time": "2026-12-26T17:46:06Z",
+ "skip_video": false,
+ "errors": [],
+ "warnings": [
+  "[WARN] voice_speed: (overridden: Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.') voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting"
+ ],
+ "video_sha256": "a9a2fd3d1a7238bd1975d0840182069e2bcc6ef732823c4499c4e93790bc6e1d"
+}

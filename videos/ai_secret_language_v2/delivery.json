@@ -1,7 +1,7 @@
 {
  "name": "ai_secret_language_v2",
  "format": "short",
- "video": "../../out/ai_secret_language_v2/ai_secret_language_v2_preview.mp4",
+ "video": "../../out/ai_secret_language_v2/ai_secret_language_v2_final.mp4",
  "voice": {
   "final": "../../assets/voice/ai_secret_language_v2_charon.wav",
   "raw": "voice_take.wav",
