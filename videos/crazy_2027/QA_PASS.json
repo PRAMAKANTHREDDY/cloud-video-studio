@@ -1,8 +1,8 @@
 {
  "manifest": "videos/crazy_2027/delivery.json",
- "time": "2026-12-26T06:08:04Z",
+ "time": "2026-12-26T06:10:04Z",
  "skip_video": false,
  "errors": [],
  "warnings": [],
- "video_sha256": "bda90f77601e76b4ae95ed9a42a3d8d1dba10a91fa49c04ecb10ebdd97439f10"
+ "video_sha256": "14b19a49b39e7e264c4b822e1d4e418bcbf36f2be5fd87ceca146c1eaec4509b"
 }
