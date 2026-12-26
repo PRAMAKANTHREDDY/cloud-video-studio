@@ -33,3 +33,10 @@ https://www.dvidshub.net/news/438651/meet-rescue-swimmer-who-saved-man-after-mas
 and AP, as police statements. We do not name the man. He was arrested that same evening; the description says so.
 
 Build: `prep_media.py FOOTAGE`, `prep_photos.py PHOTOS`, `prep_images.py CUTS`, `timeline.py`, `mix.py WORK SOUND.wav`, `film.sh WORK OUT.mp4`. Script line 1 is written with a comma after "yacht" because it is one spoken hook.
+
+## Version 2 (26 Dec 2026)
+Ramakanth: "we cannot understand which one is sailor and which one is thief when you are mentioning he" and "the video looks quick ... keep it at a normal pace".
+- The voice says "the swimmer" or "the man from the yacht" where it used to say "he". We never say "thief": the theft is a police report.
+- Colour code on screen: the swimmer is always the yellow label, the man from the yacht is always the red label.
+- Voice at 1.0x (not 1.15x) and no footage runs faster than real speed; the opening wave and the lifeboat view stay a little slow.
+- Words follow the new `scripts_in/yacht_wave_segments.json`.

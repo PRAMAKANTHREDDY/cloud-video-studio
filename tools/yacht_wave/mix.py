@@ -18,7 +18,7 @@ def pad(m, d):
 def pulse():
     t = T(.5); return np.sin(2*np.pi*(46*t+14*(1-np.exp(-t*26))/26)) * np.exp(-t*8)
 w = lambda i, k: L[i]['w'][k][1]
-hit, back, odd = w(4, 8), w(4, 16), w(5, 0)          # wave hits, "But the swimmer", "Then it gets strange"
+hit, back, odd = w(4, 9), w(4, 19), w(5, 0)          # wave hits, "But the swimmer", "Then it gets strange"
 bt = 60 / 108; Lo, Hi, Pl, Wa = (np.zeros((N, 2)) for _ in range(4))
 def bass(m, d=.24): t = T(d); f = hz(m); x = sum(np.sin(2*np.pi*f*h*t)/h for h in range(1, 8)); return lp(np.tanh(x), 520)*np.minimum(1, t/.006)*np.exp(-t*7)
 def pluck(m, d=.5): t = T(d); f = hz(m); return sum(a*np.sin(2*np.pi*f*k*t)*np.exp(-t*(9+5*k)) for k, a in ((1, 1), (2, .5), (3, .3), (4, .12)))*np.minimum(1, t/.002)
@@ -48,9 +48,9 @@ def crash(): t = T(2.6); return (lp(rs.standard_normal(len(t)), 1500)*1.5+.25*hp
 def pen(): t = T(.3); return hp(lp(rs.standard_normal(len(t)), 5200), 1500)*np.sin(np.pi*t/.3)**2*(.6+.4*np.sin(2*np.pi*23*t))
 def stamp(): t = T(.45); return boom(70, .45, 11)+.5*lp(rs.standard_normal(len(t)), 1800)*np.exp(-t*38)
 def slap(): t = T(.4); return lp(rs.standard_normal(len(t)), 2600)*np.exp(-t*34)*1.1+.7*np.sin(2*np.pi*(150*t+30*(1-np.exp(-t*30))/30))*np.exp(-t*20)
-cues = [(.04, 'pen_circle', pen(), .3), (hit-.12, 'wave_hit', crash(), .85), (w(5, 8)-.04, 'stolen_stamp', stamp(), .7), (w(5, 23)-.03, 'fish_slap', slap(), .7)]
+cues = [(.04, 'pen_circle', pen(), .3), (hit-.12, 'wave_hit', crash(), .85), (w(5, 8)-.04, 'stolen_stamp', stamp(), .7), (w(5, 26)-.03, 'fish_slap', slap(), .7)]
 X = np.zeros((N, 2)); [put(X, x, t, a) for t, _, x, a in cues]; X = wet(X, .14)
-sea, sr = sf.read(sys.argv[2]); sea = sea.mean(1) if sea.ndim > 1 else sea; t0 = w(4, 6)-.05; s0 = 21.2+116/30; d = back-t0+.3
+sea, sr = sf.read(sys.argv[2]); sea = sea.mean(1) if sea.ndim > 1 else sea; t0 = w(4, 7)-.05; s0 = 21.2+116/30; d = back-t0+.3
 sea = np.interp(np.arange(int(d*SR))/SR, np.arange(int(d*sr))/sr, sea[int(s0*sr):int(s0*sr)+int(d*sr)]); q = np.arange(len(sea))/SR
 put(X, lp(sea, 800)*np.interp(q, [0, .4, d-.5, d], [0, 1, 1, 0]), t0, .55)
 v, sr = sf.read(f'{W}/voice.wav'); v = np.interp(np.arange(N)/SR, np.arange(len(v))/sr, v); sf.write(f'{W}/v48.wav', v, SR)
