@@ -1,0 +1,134 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "dur": 6.21,
+   "lead": 0.0,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 174.5,
+   "sha256": "d9498e25e79e464de4db385498f989ae45487f76e918f4d97b73f19402d4ce70"
+  },
+  {
+   "i": 1,
+   "dur": 8.37,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 156.9,
+   "sha256": "7d0e7aadfe493f41686b0247de746f0f90305dce59b624ef4ea81ad22c497273"
+  },
+  {
+   "i": 2,
+   "dur": 6.75,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 111.1,
+   "sha256": "68c9c19d576e6306200c8675c6f4f4c13f5b0cec6e4a86df62469c397d27b2ef"
+  },
+  {
+   "i": 3,
+   "dur": 6.94,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 137.1,
+   "sha256": "a44770d87f47e6896bb0aab6949aa0797dfaa6ced0f60fded3d4b4f8471c4bfd"
+  },
+  {
+   "i": 4,
+   "dur": 9.96,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 132.6,
+   "sha256": "bee124280d021d8c3cc646cbef76c49b337191941d1e8e2a28478192f906f2fb"
+  },
+  {
+   "i": 5,
+   "dur": 5.52,
+   "lead": 0.03,
+   "tail": 0.04,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 133.3,
+   "sha256": "97d990e6bb572b2a2e5a44c7fd6dc4950f93fc41d2ef66ffb122fe47970caaa3"
+  },
+  {
+   "i": 6,
+   "dur": 5.702,
+   "lead": 0.03,
+   "tail": 0.01,
+   "max_pause": 0.18,
+   "loud": -16.0,
+   "pitch": 138.7,
+   "sha256": "206861ddab5c8611d1753f09a50b5a983321dd9cd9b57ef1ce8038b05d0eca1d"
+  }
+ ],
+ "takes": [
+  {
+   "file": "voice_take.wav",
+   "sha256": "4a6ac2c0cc2c5f0a127ea0f2af2c417c1b4d31cc9d1a14b6a3c84fe365325841",
+   "first": 0,
+   "n": 7
+  }
+ ],
+ "cuts": [
+  {
+   "between": [
+    0,
+    1
+   ],
+   "t": 6.695,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    1,
+    2
+   ],
+   "t": 15.805,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    2,
+    3
+   ],
+   "t": 23.24,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    3,
+    4
+   ],
+   "t": 30.73,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    4,
+    5
+   ],
+   "t": 42.345,
+   "kind": "pause"
+  },
+  {
+   "between": [
+    5,
+    6
+   ],
+   "t": 48.945,
+   "kind": "pause"
+  }
+ ],
+ "fails": [],
+ "warnings": []
+}
