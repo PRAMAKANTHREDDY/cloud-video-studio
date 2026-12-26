@@ -1,0 +1,36 @@
+TITLE
+India AI vs ChatGPT: మన సొంత AI ఎక్కడ ఉంది? | Telugu Tech
+
+DESCRIPTION
+India AI vs ChatGPT: Sarvam AI, DeepSeek, Claude, Gemini, AI race, America vs China vs India explained in Telugu
+ChatGPT ని ఎక్కువ మంది వాడుతున్నది మన India లోనే. మరి మనం సొంతంగా తయారు చేసిన AI ఎక్కడ ఉంది? ఒకే test లో America, China, India కి ఎన్ని మార్కులు వచ్చాయో ఈ video లో చూడండి.
+
+Facts:
+- India was ChatGPT's largest market by weekly users in September 2026, according to OpenAI. OpenAI did not give India's user number.
+- The Transformer, the technology behind ChatGPT, was invented at Google in 2017 by 8 people. Two of them, Ashish Vaswani and Niki Parmar, studied in India.
+- The marks are each country's best model on the Artificial Analysis Intelligence Index in April 2026: Gemini 3.1 Pro 57, GLM-5 50, Sarvam 105B 18. Newer models have come out since.
+- Sarvam had 4,096 Nvidia H100 chips for six months under the IndiaAI Mission. OpenAI's data centre in Abilene, Texas has computing power equal to about 250,000 H100 chips, an Epoch AI estimate. It is not a count of chips.
+- Sarvam's next model is planned to be about 10 times bigger. February 2027 is the company's target and may change. Bigger does not always mean smarter.
+- Chips are one big reason for the gap, not the only one.
+- Sarvam is not India's only AI. BharatGen, Soket and others are also building models.
+
+Sources:
+- https://www.freepressjournal.in/tech/india-emerges-as-chatgpts-largest-market-by-weekly-active-users
+- https://en.wikipedia.org/wiki/Attention_Is_All_You_Need
+- https://officechai.com/stories/the-indian-researchers-whose-work-led-to-the-creation-of-chatgpt
+- https://officechai.com/ai/india-ranks-6th-among-countries-with-ai-models-with-sarvam-105b/
+- https://artificialanalysis.ai/articles/sarvam-105b-Sarvam-30b-everything-you-need-to-know
+- https://inc42.com/buzz/sarvam-ai-defends-token-factory-says-homegrown-models-remain-core-focus/
+- https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand
+- https://lapaasvoice.com/sarvams-trillion-parameter-ai-model-to-cost-150-200-million
+
+Photo credits:
+CREDITS_HERE
+Music: original score made for this video. Logos belong to their owners.
+
+Send this to a friend in tech
+మీ phone లో మీరు ఎక్కువగా వాడే AI ఏది? అది ఏ దేశానిది?
+#IndiaAI #SarvamAI #ChatGPT #DeepSeek #TeluguTech #Tech #Shorts
+
+TAGS
+India AI, Sarvam AI, ChatGPT, ChatGPT India, India vs China AI, AI race, DeepSeek, Claude AI, Gemini, Qwen, Kimi AI, Transformer, IndiaAI Mission, OpenAI, AI Telugu, tech news Telugu, Telugu Tech, భారత్ ఏఐ

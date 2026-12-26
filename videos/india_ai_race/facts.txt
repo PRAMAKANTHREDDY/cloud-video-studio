@@ -1,0 +1,11 @@
+India (ఇండియా) was ChatGPT's largest market by weekly users in September 2026, ahead of America (OpenAI impact report, reported 22 December 2026). | https://www.freepressjournal.in/tech/india-emerges-as-chatgpts-largest-market-by-weekly-active-users
+The Transformer was introduced in 2017 at Google by 8 (ఎనిమిది) authors, equal contributors. OpenAI's GPT models, and ChatGPT, are built on it. | https://en.wikipedia.org/wiki/Attention_Is_All_You_Need
+2 (ఇద్దరు) of the 8 (ఎనిమిది మందిలో) studied in India: Ashish Vaswani, BIT Mesra; Niki Parmar, Pune Institute of Computer Technology. | https://officechai.com/stories/the-indian-researchers-whose-work-led-to-the-creation-of-chatgpt
+Sarvam's model team was 15 (పదిహేను) people, its co-founder's words, February 2026. | https://x.com/pratykumar/status/2024234607475118548
+Artificial Analysis Intelligence Index, best model per country, April 2026: US 57 (యాభై ఏడు), China 50 (యాభై), India 18 (పద్దెనిమిది). | https://officechai.com/ai/india-ranks-6th-among-countries-with-ai-models-with-sarvam-105b/
+The 57 is Gemini 3.1 Pro and the 50 is GLM-5. | https://the-decoder.com/googles-gemini-3-1-pro-preview-tops-artificial-analysis-intelligence-index-at-less-than-half-the-cost-of-its-rivals/
+The 18 is Sarvam 105B, trained in India from scratch. | https://artificialanalysis.ai/articles/sarvam-105b-Sarvam-30b-everything-you-need-to-know
+Sarvam had access to 4,096 (నాలుగు వేల) Nvidia H100 chips for six months. | https://inc42.com/buzz/sarvam-ai-defends-token-factory-says-homegrown-models-remain-core-focus/
+OpenAI's Abilene, Texas site has computing power equal to 250,000 H100 chips (రెండున్నర లక్షల), an Epoch AI estimate, April 2026. | https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand
+Sarvam plans a 1 trillion parameter model, about 10 times (పది రెట్లు) its 105 billion one, targeted for February 2027 (ఫిబ్రవరి). It could slip. | https://lapaasvoice.com/sarvams-trillion-parameter-ai-model-to-cost-150-200-million
+"One big reason is chips" is our reading, not a proven single cause.
