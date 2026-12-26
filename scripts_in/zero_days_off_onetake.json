@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Speak in clear, natural international English, at a calm, unhurried pace, about 135 words per minute. You are a warm, trusted storyteller talking to one tired worker, on their side. Human and close to the mic, a little quiet anger at unfairness, never shouting, never like an advertisement. A tiny beat before 'zero', then say 'zero' flat and heavy. Slight surprise on 'Even Mexico'. Soft and kind on 'that's not you being lazy'. Firm on 'It's not a right'. Smooth sentences, brief pause at each full stop.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "If you work in America, the law gives you this many paid days off: zero.\nIn Britain, it's twenty-eight. In Australia, about twenty. Even Mexico gives you twelve.\nSo if you feel guilty asking for one week off, that's not you being lazy.\nThat's a system where your rest is somebody else's decision.\nNow, most workers do get some days. But outside a few states, that's a perk. It's not a right.\nTake the same job in London, and more than five weeks off is the law.\nSo before you feel bad about taking a break, ask how many days the law gives you.",
+  "If you work in America, the law gives you this many paid days off: zero.\nIn Britain, it's twenty-eight. In Australia, about twenty. Even Mexico gives you twelve.\nSo if you feel guilty asking for one week off, that's not you being lazy.\nThat's a system where your rest is somebody else's decision.\nNow, most workers do get some days. But outside a few states, that's a perk. It's not a right.\nTake the same job in London, and more than five weeks off is the law.\nSo before you feel bad about taking a break, ask how many days the law gives you."
+ ]
+}
