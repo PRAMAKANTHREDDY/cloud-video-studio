@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Speak in clear, natural international English, about 165 words per minute, relaxed and unhurried. You are the completely serious narrator of a true-crime show, deadpan, calm and close to the mic, never laughing, never shouting, never like an advertisement. The joke is that you treat animals like dangerous criminals. Grave and dramatic on the first sentence, with a tiny pause before 'not one suspect is human'. Dry and flat on 'But it's a turkey'. Very solemn on 'with four charges'. Quiet disbelief on 'both goats really go to jail'. The last sentence is a dry, friendly warning.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "These are real police cases from Florida, and not one suspect is human.\nSuspect one sneaks up on a deputy during a traffic stop.\nBut it's a turkey. His own office says it got mad, because he called it a chicken.\nSuspect two is a baby goat that breaks out. Two deputies chase it for five minutes.\nSuspect three, an iguana, swings its tail at an officer, runs, and gets stuck in a fence. Police post its mugshot, with four charges.\nThen someone calls nine one one about a fight. It's these two. And yes, both goats really go to jail.\nSo in Florida, be careful who you call a chicken.",
+  "These are real police cases from Florida, and not one suspect is human.\nSuspect one sneaks up on a deputy during a traffic stop.\nBut it's a turkey. His own office says it got mad, because he called it a chicken.\nSuspect two is a baby goat that breaks out. Two deputies chase it for five minutes.\nSuspect three, an iguana, swings its tail at an officer, runs, and gets stuck in a fence. Police post its mugshot, with four charges.\nThen someone calls nine one one about a fight. It's these two. And yes, both goats really go to jail.\nSo in Florida, be careful who you call a chicken."
+ ]
+}
