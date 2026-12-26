@@ -25,3 +25,12 @@ Format: real news told as comedy, for viewers in the US, UK, Canada and Australi
 13. Ramakanth reads the script first, then sees the preview. The final gate must pass. He uploads as Unlisted, waits for YouTube's checks, then publishes. Claude never uploads.
 
 These rules lower the risk. YouTube still decides on monetization, and views are never guaranteed.
+
+## Second format: real footage, explained (agreed 26 Dec 2026)
+Ramakanth: "let's make some kind of videos where we would take some real footage and we would give voiceover kind of explanation videos."
+All rules above still apply, with these changes:
+- **Footage may fill the screen and run longer than 3 seconds, but only when it is public domain or free-licence** (DVIDS, Coast Guard, NASA and similar). Never TikTok, TV news, YouTube creators or paid stock.
+- **The voice must add what the picture does not show:** who, why, what nearly went wrong, what happened next. A voiceover that only describes the picture fails.
+- Our own maps, labels, arrows and drawn scenes appear through the whole video, so it is never a re-upload.
+- Rescues only when the people survived. Suspects are never named, and claims are worded as "police say".
+- Show the source of the footage on screen once, and credit it in the description with the DVIDS no-endorsement line.
