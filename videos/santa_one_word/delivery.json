@@ -1,0 +1,172 @@
+{
+ "name": "santa_one_word",
+ "format": "short",
+ "video": "../../out/santa_one_word/santa_one_word_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/santa_one_word_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "allowed_pauses": [
+   [
+    18.28,
+    19.53
+   ]
+  ],
+  "lines_dir": "../../assets/voice_parts/santa_one_word",
+  "qa": "../../assets/voice_parts/santa_one_word/qa_voice.json",
+  "asr": "../../qa_audio/santa_one_word_asr.json",
+  "asr_allow": {
+   "President>president": "same word, capital letter only",
+   "It>it": "same word, capital letter only"
+  }
+ },
+ "music": {
+  "stem": "../../out/santa_one_word/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 3.07,
+    "name": "one_hit"
+   },
+   {
+    "t": 6.91,
+    "name": "phone_ring"
+   },
+   {
+    "t": 13.04,
+    "name": "sad_slide"
+   },
+   {
+    "t": 13.72,
+    "name": "drum_roll"
+   },
+   {
+    "t": 16.18,
+    "name": "cymbal"
+   },
+   {
+    "t": 24.78,
+    "name": "score_ding"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "shut down",
+   "one word"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "Trump's Santa Calls",
+   "Trump",
+   "Santa"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/sow_tphone.png",
+   "full": "../../assets/cutouts/sow_tphone_full.png",
+   "kind": "person",
+   "shots": [
+    "s01"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_house.png",
+   "full": "../../assets/cutouts/sow_house_full.png",
+   "kind": "object",
+   "shots": [
+    "s02"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_rsanta.png",
+   "full": "../../assets/cutouts/sow_rsanta_full.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_redphone.png",
+   "full": "../../assets/cutouts/sow_redphone_full.png",
+   "kind": "object",
+   "shots": [
+    "s05"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_ttalk.png",
+   "full": "../../assets/cutouts/sow_ttalk_full.png",
+   "kind": "person",
+   "shots": [
+    "s06"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_santa.png",
+   "full": "../../assets/cutouts/sow_santa_full.png",
+   "kind": "person",
+   "shots": [
+    "s07"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_tsmall.png",
+   "full": "../../assets/cutouts/sow_tsmall_full.png",
+   "kind": "person",
+   "shots": [
+    "s07"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_teddy.png",
+   "full": "../../assets/cutouts/sow_teddy_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_dice.png",
+   "full": "../../assets/cutouts/sow_dice_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_board.png",
+   "full": "../../assets/cutouts/sow_board_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_mel.png",
+   "full": "../../assets/cutouts/sow_mel_full.png",
+   "kind": "person",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/sow_mic.png",
+   "full": "../../assets/cutouts/sow_mic_full.png",
+   "kind": "object",
+   "shots": [
+    "s15"
+   ]
+  }
+ ]
+}
