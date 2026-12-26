@@ -1,0 +1,8 @@
+import {chromium} from 'playwright-core';import fs from 'fs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',proxy:{server:process.env.HTTPS_PROXY},args:['--no-sandbox']});const c=await b.newContext({viewport:{width:430,height:900},deviceScaleFactor:3});const p=await c.newPage();
+await p.goto('https://news24online.com/india/bank-of-india-suspends-online-fund-transfers-qr-payments-after-suspected-cyberattack-which-services-are-affected/966029',{waitUntil:'domcontentloaded'});await p.waitForTimeout(3000);
+await p.evaluate(()=>{for(const e of document.querySelectorAll('*')){const s=getComputedStyle(e);if(s.position=='fixed')e.style.display='none';if(s.position=='sticky')e.style.position='static'}});
+const l=p.locator('p',{hasText:'Customers using the Omni Neo'}).first();await l.scrollIntoViewIfNeeded();await p.waitForTimeout(3000);
+const r=await l.evaluate(el=>{const P=el.getBoundingClientRect(),o={h:Math.round(P.height+40),q:{}};const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())for(const q of ['can still access their accounts','transaction facilities on the application have been temporarily disabled']){const i=n.data.indexOf(q);if(i<0)continue;const R=document.createRange();R.setStart(n,i);R.setEnd(n,i+q.length);o.q[q]=[...R.getClientRects()].map(b=>[b.x/430,(b.y-P.y+20)/(P.height+40),b.width/430,b.height/(P.height+40)].map(v=>+v.toFixed(4)))}return o});
+const B=await l.boundingBox();await p.screenshot({path:'/root/w/pages/ar_news24_b.png',clip:{x:0,y:B.y-20,width:430,height:r.h}});
+const F='/root/w/pages/boxes.json',J=JSON.parse(fs.readFileSync(F));J.ar_news24_b=r;fs.writeFileSync(F,JSON.stringify(J));console.log(JSON.stringify(r));await b.close();

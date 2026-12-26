@@ -1,0 +1,45 @@
+{
+ "name": "bank_money_safe",
+ "format": "short",
+ "video": "../../out/bank_money_safe/bank_money_safe_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/bank_money_safe_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/bank_money_safe",
+  "qa": "../../assets/voice_parts/bank_money_safe/qa_voice.json",
+  "asr": "../../qa_audio/bank_money_safe_asr.json",
+  "asr_allow": {
+   "బ్యాంక్లో>బ్యాంకులో": "the same word, two spellings"
+  }
+ },
+ "music": {
+  "stem": "../../out/bank_money_safe/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": []
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "మనీ",
+   "సేఫ"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Bank Cyber Attack",
+   "keep cash at home",
+   "Bank of India"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [],
+ "overrides": {
+  "style_map": "Ramakanth, 26 Dec 2026: 'Do not use that comic style yellow backgrounds and blue backgrounds with some circular animation or like that stuff. Make it serious. Use articles, news articles, all this stuff to get the serious vibe.'"
+ }
+}

@@ -1,0 +1,14 @@
+ph_rupee.jpg: 5-500 Indian Rupees by HuangWending18072009, CC0, https://commons.wikimedia.org/wiki/File:5-500_Indian_Rupees.jpg
+ph_hand.jpg: A forced perspective of the Red Fort in Old Delhi, India by Waitforyuvi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_forced_perspective_of_the_Red_Fort_in_Old_Delhi,_India.jpg
+ph_cashroom.jpg: Banknote Processing in India with BPS 200 by SchmiAlf, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Banknote_Processing_in_India_with_BPS_200.jpg
+ph_macklem.jpg: Governor Tiff Macklem - Governor Gouverneur (51442525396) by Bank of Canada - Banque du Canada from Canada, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Governor_Tiff_Macklem_-_Governor_Gouverneur_(51442525396).jpg
+hq_ecb.jpg: European Central Bank - Frankfurt - Germany - March 8th 2026 by NorbertNagel, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_Central_Bank_-_Frankfurt_-_Germany_-_March_8th_2026.jpg
+hq_riks.jpg: Gamla Riksbankshuset, Nyköping by I99pema, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gamla_Riksbankshuset,_Nyk%C3%B6ping.jpg
+hq_boi.jpg: Chati Gobindpur, Jharkhand 828109, India - panoramio by sanjeew singh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Chati_Gobindpur,_Jharkhand_828109,_India_-_panoramio.jpg
+hq_boi2.jpg: Bank of India Darwha by Ganesh Dhamodkar, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bank_of_India_Darwha.jpg
+hq_rbi.jpg: RBI Patna by Shivamsetu, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RBI_Patna.JPG
+ph_upi1.jpg: Local Sweet Shop - North 24 Parganas by Yooktashree barai, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Local_Sweet_Shop_-_North_24_Parganas.jpg
+ph_upi2.jpg: Amber, India (23611383725) by Juan Antonio Segal from Madrid, Spain, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Amber,_India_(23611383725).jpg
+hq_boc.jpg: Bank of Canada building (8348999282) by shankar s. from Dubai, united arab emirates, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Bank_of_Canada_building_(8348999282).jpg
+hand_phone_3.jpg: Smartphone in Hand (Unsplash) by NeONBRAND neonbrand, CC0, https://commons.wikimedia.org/wiki/File:Smartphone_in_Hand_(Unsplash).jpg
+server_room_1.jpg: CERN Server 03 by Florian Hirzinger - www.fh-ap.com, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg
