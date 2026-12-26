@@ -5,6 +5,8 @@ description: Channel rules for every new Short (tech and interesting tech facts)
 
 # Tech Shorts playbook
 
+**Read `docs/STORY_RULES.md` first:** it is binding for every new script and wins on story, length, pacing and the ending.
+
 Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a storyboard. Why they exist: the SpaceX space data centre Short lost 55% of viewers in 3 s (problem-first line, dark first frame, a black frame at 2.9 s).
 
 ## Default look (since 13 Dec 2026)
@@ -14,7 +16,7 @@ Reference build: the Jeep AI Short ("this format or style is stunning"). Templat
 0. Full natural sentences (median >= 7 words, not baby talk), no clock times or other needless details, every number in `facts.txt` with a URL (`scripts/gate/script_lint.py`).
 1. Topic is tech or a surprising tech fact. One idea per Short.
 2. **Line 1 = the payoff or shock** ("Musk is putting 10 lakh AI satellites in space!"), never the problem. Put it in `meta.hook.payoff` in English.
-3. Then why, twist, and a comment question that loops back to frame 1.
+3. Then proof, why or how, the "but", and a closing thought that loops back to frame 1. The comment question goes in the description and pinned comment, never in the voice.
 
 ## Storyboard
 - **Pick every shot's style from the style map** (`docs/STYLE_MAP.md`): run `python3 scripts/style_map.py --script <script.txt>` and use each line's best style (fallbacks only when the best can't be built). List the shots in `delivery.json` `"shots"`; the final gate fails a shot that is not its beat's best style or a listed fallback. The editing guide's shot table names the style per shot from the same map.
@@ -49,4 +51,4 @@ Reference build: the Jeep AI Short ("this format or style is stunning"). Templat
 - Reference: `python3 tools/demos/tech_hook_sound_demo.py --out out/demo` renders an 11 s "after" that passes QA and a SpaceX-style "before" that fails it.
 
 ## Subs and likes (since 12 Dec 2026)
-Every Short is a numbered series episode (top-left tag). One <= 2 s subscribe line naming the series goes right after the payoff/fix, never in the first 15 s or as the loop line. A like cue only on a useful takeaway (`SAVE THIS`). End with an easy yes/no comment question (description + pinned comment) and tease the next episode in the pinned comment. Details: `docs/TECH_SHORTS_PLAYBOOK.md` section 9.
+Every Short is a numbered series episode (top-left tag). No spoken subscribe, follow, like or comment line (`docs/STORY_RULES.md`); a silent on-screen subscribe animation mid-video is fine. A like cue only on a useful takeaway (`SAVE THIS`). Put an easy yes/no comment question in the description and pinned comment and tease the next episode in the pinned comment. Details: `docs/TECH_SHORTS_PLAYBOOK.md` section 9.

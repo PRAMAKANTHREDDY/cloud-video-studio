@@ -16,13 +16,15 @@ These rules come from the SpaceX space data centre Short: 1.2K views, because **
 
 ---
 
+> **Since 26 Dec 2026, `docs/STORY_RULES.md` wins on story, length, pacing and the ending.** Read it first.
+
 ## 1. Topic and script
 
 - **Topics:** tech that makes someone say "wait, what?". Each Short is one surprising fact, a number, a product, or a "how does this work". Science and space are in when the angle is the tech.
 - **Line 1 is the payoff.** Open on the result or the shock, then explain. Bad: "Earth doesn't have enough power for AI..." Good: "Musk is putting 10 lakh AI satellites in space!"
 - Put the payoff in `meta.hook.payoff` (one English line). The first spoken line and the first frame both say it.
 - Problem → why → twist → question comes **after** the payoff, never before it.
-- End on a comment-driving question that loops back to the first frame.
+- End on a closing thought that loops back to the first frame. The comment question goes in the description and pinned comment.
 
 ## 2. Hook (first 3 s)
 
@@ -153,9 +155,9 @@ Check: `python scripts/check_publish_text.py videos/<name>/title_and_description
 
 Views come from the feed; subs and likes come from giving the viewer a reason to act. Every new Short does all of these. Each costs no extra render time.
 
-1. **Series promise = the subscribe reason.** Every video belongs to a numbered series (`HIDDEN COST #2`, `SCAM ALERT #1`, `AI vs US #1`) shown as the small top-left tag on every scene. The spoken subscribe line names the series, not the channel: "ఇలాంటి hidden costs ఇంకా ఉన్నాయ్, follow చేయండి." A generic "subscribe చేయండి" is not allowed.
-2. **Where the ask goes:** one short line (<= 2 s) **right after the payoff/fix line, before the loop line**. Never in the first 15 s and never as the last line (the last line stays the loop into frame 1). Mark it in the storyboard as its own scene with a real picture and the caption `FOLLOW FOR #N+1`. No animated subscribe-button stock graphic.
-3. **Like = useful takeaway.** When the video gives a fix or a tip (like "turn ACR off"), add the cue on screen with the fix: caption `SAVE THIS` or `DONE? LIKE` for <= 1.2 s. Spoken only if it fits in under 1 s. Never beg ("please like").
+1. **Series promise = the subscribe reason.** Every video belongs to a numbered series (`HIDDEN COST #2`, `SCAM ALERT #1`, `AI vs US #1`) shown as the small top-left tag on every scene. No spoken subscribe or follow line (`docs/STORY_RULES.md`).
+2. **Where the ask goes:** on screen only and silent, mid-video, never in the first 15 s and never on the last line (the last line stays the loop into frame 1).
+3. **Like = useful takeaway.** When the video gives a fix or a tip (like "turn ACR off"), add the cue on screen with the fix: caption `SAVE THIS` or `DONE? LIKE` for <= 1.2 s. Never spoken.
 4. **Comment question that is easy to answer.** End the description and the pinned comment with a yes/no or one-word question about the viewer ("మీ TV లో ACR off చేశారా? Yes / No"). Ramakanth pins it after upload. Replies in the first hour count most.
 5. **Tease the next episode.** The pinned comment names the next episode in the series ("Next: Hidden Cost #2, your phone keyboard"). When the next one is out, link it with the Shorts "related video" field.
 6. **Measure after 48 hours** in YouTube Studio: subscribers gained per 1,000 views and likes per 100 views (plus stayed-to-watch). Write them in the growth plan scorecard. Keep the version of the ask that wins; change one thing at a time.

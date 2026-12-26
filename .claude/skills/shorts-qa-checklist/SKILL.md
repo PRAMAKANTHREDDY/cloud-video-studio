@@ -60,7 +60,7 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 
 ## Learned from Neuralink v5 (user: "animations primitive, no modern editing")
 - [ ] Hook: the first 1 s must MOVE (start mid-action, fast punch-in or speed ramp) and show a big question/claim on screen. A static laptop shot with a drawn circle is not a hook.
-- [ ] Visual change every 1.5-2 s, not every 4 s: punch-in/out, reframe, speed ramp, new layer, SFX hit. Same frame for 5 s = scroll-away.
+- [ ] Something new every 2-3 s, not every 4 s (a steady explanation scene counts when it gains a part, `docs/STORY_RULES.md`): punch-in/out, reframe, speed ramp, new layer, SFX hit. Same frame for 5 s = scroll-away.
 - [ ] Cut-out collages must have depth and movement: 2.5D parallax (subject, paper, doodles on separate layers drifting at different speeds), a slight 3D tilt, and an outline/glow draw-on. A cut-out sitting still in one corner with empty paper is primitive.
 - [ ] Balance the frame: the subject fills the free area (no half-empty paper). Strips never overlap the subject's head.
 - [ ] No flat placeholder graphics: thread fans, plain bars and grey inset boxes need depth (shadow, glow, light sweep, 3D), or replace them with real footage.

@@ -7,7 +7,7 @@ media kinds, voice details): **read a section there only when the task needs it.
 
 ## 1. Workflow per video (never skip a step)
 
-1. **Script first.** Write the script, show it, stop. No render or build until Ramakanth says **go**.
+1. **Script first.** Write the script following `docs/STORY_RULES.md` (binding for every new video), show it, stop. No render or build until Ramakanth says **go**.
 2. After the script is approved: commit `docs/EDITING_GUIDE_<name>.md` (shot by shot, which skill / style /
    template, from `.claude/skills/` and `docs/STYLE_MAP.md`) to `main`.
 3. **Pre-flight** before any download, TTS call or render: `python3 scripts/preflight.py <storyboard.json>`
@@ -36,6 +36,8 @@ media kinds, voice details): **read a section there only when the task needs it.
 
 - **No final without** `QA_PASS.json` whose `video_sha256` matches the MP4. Previews must pass `--preview`.
 - **Hook:** payoff / shock is line 1 and frame 1; frame 1 bright and complete; no black / fade frame in the first 3 s.
+- **Story, length, pacing, ending:** `docs/STORY_RULES.md` (Johnny Harris style) wins over older docs. One question,
+  explain why / how, something new every 2-3 s (not always a cut), Shorts 32-42 s, no spoken request.
 - **On screen English / Tenglish only**, big keywords (`captions.mode: "keywords"`), never Telugu script.
 - **Voice:** Gemini **Charon** via `scripts/tts_robust.py`, one take per Short, final at **1.15x**
   (`atempo`, never pitch-shift), spoken Telangana Telugu, numbers/acronyms written phonetically in Telugu.
@@ -57,6 +59,7 @@ media kinds, voice details): **read a section there only when the task needs it.
 
 | Need | File |
 | --- | --- |
+| Story rules for every script (read first) | `docs/STORY_RULES.md` |
 | Gate checks and delivery.json format | `docs/FINAL_GATE.md`, `scripts/final_gate.py` docstring |
 | Style per beat (S001-S216) | `docs/STYLE_MAP.md` (large: search it, don't read it all) |
 | Telugu voice / script rules | `TELUGU_VOICE_GUIDE.md` |
