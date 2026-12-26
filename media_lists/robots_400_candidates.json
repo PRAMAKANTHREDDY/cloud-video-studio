@@ -1,0 +1,96 @@
+{
+ "groups": [
+  {
+   "name": "robots",
+   "items": [
+    {
+     "id": "fig",
+     "label": "Figure 03 humanoid robot",
+     "query": "Figure 03 humanoid robot",
+     "count": 8
+    },
+    {
+     "id": "figb",
+     "label": "Figure 02 humanoid robot",
+     "query": "Figure 02 humanoid robot",
+     "count": 6
+    },
+    {
+     "id": "hum",
+     "label": "humanoid robot standing",
+     "query": "humanoid robot standing",
+     "count": 8
+    },
+    {
+     "id": "humb",
+     "label": "humanoid robot kitchen dishes",
+     "query": "humanoid robot kitchen dishes",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "dishes",
+   "items": [
+    {
+     "id": "sink",
+     "label": "dirty dishes kitchen sink",
+     "query": "dirty dishes kitchen sink",
+     "count": 8
+    },
+    {
+     "id": "plate",
+     "label": "empty white dinner plate",
+     "query": "empty white dinner plate",
+     "count": 8
+    },
+    {
+     "id": "broken",
+     "label": "broken plate floor",
+     "query": "broken plate floor",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "home",
+   "items": [
+    {
+     "id": "wash",
+     "label": "woman washing dishes kitchen sink",
+     "query": "woman washing dishes kitchen sink",
+     "count": 8
+    },
+    {
+     "id": "washb",
+     "label": "washing utensils India",
+     "query": "washing utensils India",
+     "count": 8
+    },
+    {
+     "id": "home",
+     "label": "Indian house living room",
+     "query": "Indian house living room",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "scale",
+   "items": [
+    {
+     "id": "wh",
+     "label": "large empty warehouse interior white",
+     "query": "large empty warehouse interior white",
+     "count": 6
+    },
+    {
+     "id": "serv",
+     "label": "data center server racks",
+     "query": "data center server racks",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
