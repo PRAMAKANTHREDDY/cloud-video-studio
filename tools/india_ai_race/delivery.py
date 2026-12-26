@@ -19,6 +19,7 @@ d = {'name': 'india_ai_race', 'format': 'short', 'video': f'{O}/india_ai_race_fi
      'voice': {'final': '../../assets/voice/india_ai_race_charon.wav', 'raw': f'{O}/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/india_ai_race_asr.json', 'asr_allow': {}},
      'music': {'stem': f'{O}/music_ducked.wav'}, 'sfx': {'cues': [{'name': 'deep_hit', 't': round(c['CUES'][k], 2)} for k in ('hit1', 'hit2')]},
      'script': {'file': 'script.txt', 'facts': 'facts.txt', 'payoff_keywords': ['చాట్‌జీపీటీ', 'ఇండియా'], 'allow': []},
-     'publish': {'file': 'title_and_description.txt', 'keywords': ['India AI', 'Sarvam AI', 'ChatGPT']}, 'shots': 'shots.json', 'images': []}
+     'publish': {'file': 'title_and_description.txt', 'keywords': ['India AI', 'Sarvam AI', 'ChatGPT']}, 'shots': 'shots.json', 'images': [],
+     'overrides': {'style_map': "Ramakanth, 27 Dec 2026, about the bank Short built the same night: 'Do not use that comic style yellow backgrounds and blue backgrounds ... Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' Then for this one: 'Make the video.' So country lines use article cards, a marks chart and real photos in place of map or chat templates."}}
 json.dump(d, open(f'{V}/delivery.json', 'w'), ensure_ascii=False, indent=1); print(len(shots), 'shots', c['T'], c['CUES'])
 for s in shots: print(s['id'], s['durationSec'], s['style'], s['line'])

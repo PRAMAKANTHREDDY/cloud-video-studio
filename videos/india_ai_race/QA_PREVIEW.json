@@ -1,0 +1,21 @@
+{
+ "manifest": "videos/india_ai_race/delivery.json",
+ "preview": "out/india_ai_race/preview.mp4",
+ "time": "2026-12-26T21:12:41Z",
+ "errors": [
+  "[ERROR] voice_provenance: 1 line file(s) were not cut by voice_prep from the listed take: _tempo.wav. A separately generated retake changes the voice; regenerate the whole take and pick a clean one with tools/asr_check.py",
+  "[ERROR] voice_words: voice.asr (tools/asr_check.py report for the take) is missing: every take is word-checked so a misread word cannot reach a preview",
+  "[ERROR] script_facts: 1 fact line(s) without a source URL, e.g. \"\"One big reason is chips\" is our reading, not a proven single cause.\"",
+  "[ERROR] style_map: s02: 'అమెరికాలో కాదు, మన ఇండియాలో!' is a place line (India, United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S030 pro_newspaper",
+  "[ERROR] style_map: s03: 'కానీ మనం సొంతంగా తయారు చేసిన ఏఐ ఎక్కడ ఉంది?' is a hierarchy line (సొంతం); best style S153 vox_org_tree, fallbacks S147 vox_concentric_hierarchy, S050 pro_node_flow, S009 pro_cards; got S033 pro_phone",
+  "[ERROR] style_map: s05: 'కానీ దాని వెనక ఉన్న ట్రాన్స్‌ఫార్మర్ అనే టెక్నాలజీ' is a compare line (~కంటే); best style S244 pro_zh_two_careers, fallbacks S020 pro_versus, S021 pro_slider, S022 pro_compare; got S030 pro_newspaper",
+  "[ERROR] style_map: s06: 'ఆ ఎనిమిది మందిలో ఇద్దరు, ఇండియాలో చదువుకున్న వాళ్ల' is a place line (India); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S061 pro_vox_rank",
+  "[ERROR] style_map: s07: 'అమెరికా దగ్గర చాట్‌జీపీటీ, క్లాడ్ ఉన్నాయి. చైనా దగ' is a ai_chat line (చాట్‌జీపీటీ, క్లాడ్); best style S046 pro_ai_chat, fallbacks S026 pro_typed, S001 pro_cutout_stage, S093 me_02_search_results; got S020 pro_versus",
+  "[ERROR] style_map: s08: 'మన దగ్గర, బెంగళూరులో కేవలం పదిహేను మంది కలిసి తయార' is a place line (Bengaluru); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S017 pro_stat_slam",
+  "[ERROR] style_map: s09: 'కానీ ఈ ఏఐలు ఎంత తెలివైనవో ఒక పరీక్షలో పోల్చి చూస్త' is a compare line (పోల్చి); best style S244 pro_zh_two_careers, fallbacks S020 pro_versus, S021 pro_slider, S022 pro_compare; got S058 pro_vox_stack",
+  "[ERROR] style_map: s14: 'ఆ కొత్త ఏఐ, అమెరికా ఏఐని అందుకుంటుందా? రిజల్ట్ వచ్' is a place line (United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S058 pro_vox_stack",
+  "[ERROR] style_map: s14: two illustrated / text styles in a row; every other shot needs real photos or cut-outs (channel rule)",
+  "[ERROR] style_map: 5/15 shots use illustrated / text styles; at most 20 % may (>= 80 % real photos, footage or cut-outs)"
+ ],
+ "warnings": []
+}
