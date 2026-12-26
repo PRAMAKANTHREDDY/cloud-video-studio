@@ -1,0 +1,49 @@
+{
+ "name": "india_ai_race",
+ "format": "short",
+ "video": "../../out/india_ai_race/india_ai_race_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/india_ai_race_charon.wav",
+  "raw": "../../out/india_ai_race/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/india_ai_race",
+  "qa": "../../assets/voice_parts/india_ai_race/qa_voice.json",
+  "asr": "../../qa_audio/india_ai_race_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/india_ai_race/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "deep_hit",
+    "t": 31.79
+   },
+   {
+    "name": "deep_hit",
+    "t": 41.63
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "చాట్‌జీపీటీ",
+   "ఇండియా"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "India AI",
+   "Sarvam AI",
+   "ChatGPT"
+  ]
+ },
+ "shots": "shots.json",
+ "images": []
+}

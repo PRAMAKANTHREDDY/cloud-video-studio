@@ -1,0 +1,8 @@
+ph_blr.jpg: Mahalakshi Layout stitch by Shyamal, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Mahalakshi_Layout_stitch.jpg
+ph_google.jpg: 41 - panoramio (2) by Gianluca Cogoli, CC BY 3.0, https://commons.wikimedia.org/wiki/File:41_-_panoramio_(2).jpg
+ph_chip.jpg: Dell Latitude E6400, model no. PP27L - motherboard - nvidia G98-920-U2-7046 by Raimond Spekking, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dell_Latitude_E6400,_model_no._PP27L_-_motherboard_-_nvidia_G98-920-U2-7046.jpg
+ph_street.jpg: Bangalore Colour XEROX LAMINATION November 2011 -27 by Victorgrigas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bangalore_Colour_XEROX_LAMINATION_November_2011_-27.jpg
+co_altman.png: Sam Altman speaking at TED (cropped) by Steve Jurvetson, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED_(cropped).jpg
+co_hand.png: Smartphone in Hand (Unsplash) by NeONBRAND neonbrand, CC0, https://commons.wikimedia.org/wiki/File:Smartphone_in_Hand_(Unsplash).jpg
+ph_dc.jpg: CERN Server 03 by Florian Hirzinger - www.fh-ap.com, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg
+Logos: trademarks of their owners, shown to identify the products.

@@ -29,6 +29,8 @@ def main(spec_path: str, synth: str = "generate_voice_and_captions:synthesize_ge
     only = {int(x) for x in str(os.environ.get("ONLY") or spec.get("only", "")).split(",") if x.strip()}
     # a long one-take needs more than the workflow default: the larger of the two wins
     timeout = max(float(os.environ.get("TTS_TIMEOUT") or 0), float(spec.get("timeoutSec", 0))) or 150.0
+    # a good take answers in 13-20 s and a hung call never does, so a spec may give up on each try sooner and try more often
+    timeout = float(spec.get("attemptSec") or timeout)
     res, missing = [], []
     for i, text in enumerate(spec["segments"]):
         if only and i not in only:
