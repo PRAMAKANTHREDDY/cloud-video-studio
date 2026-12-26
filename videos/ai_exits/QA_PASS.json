@@ -1,6 +1,6 @@
 {
  "manifest": "videos/ai_exits/delivery.json",
- "time": "2026-12-26T07:59:19Z",
+ "time": "2026-12-26T08:08:40Z",
  "skip_video": false,
  "errors": [],
  "warnings": [
@@ -16,5 +16,5 @@
   "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026: 'Less animated. I mean, it should not look like an animated video. Like it should look like a real human-made video, like a serious YouTuber.') s36: 'అయితే ఇదంతా అనవసరమైన భయం అనేవాళ్లు కూడా ఉన్నారు. ఈ' is a quote line (అన్నారు); best style S015 pro_quote, fallbacks S016 pro_vox_stage, S001 pro_cutout_stage, S014 pro_freeze_intro; got S077 pro_cutout",
   "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026: 'Less animated. I mean, it should not look like an animated video. Like it should look like a real human-made video, like a serious YouTuber.') s37: 'అయితే ఇదంతా అనవసరమైన భయం అనేవాళ్లు కూడా ఉన్నారు. ఈ' is a quote line (అన్నారు); best style S015 pro_quote, fallbacks S016 pro_vox_stage, S001 pro_cutout_stage, S014 pro_freeze_intro; got S040 pro_post_stack"
  ],
- "video_sha256": "a902b96110b62ccd9c460ae565e8385c9cb4c214a9dcc33f31b1741fbaf30841"
+ "video_sha256": "fdf2f2b1db2975cb77ad1cc33ebcbd1bd6198be7bd81bbbbd3559bd4b2899e03"
 }

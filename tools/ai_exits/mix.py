@@ -21,7 +21,7 @@ def play(t, m, a, hold=2.2):                               # a = loudness 0..1; 
     r = int(.5 * SR); x[-r:] *= np.linspace(1, 0, r)[:, None] ** 2; i = int(t * SR); n = min(n, len(M) - i); M[i:i+n] += x[:n]
 CH = {'Am': (33, 45, 57, 64, 71, 72), 'F': (29, 41, 57, 64, 69, 72), 'Dm': (26, 38, 57, 62, 65, 72), 'E': (28, 40, 56, 62, 64, 71), 'C': (24, 36, 55, 64, 67, 72), 'G': (31, 43, 55, 62, 67, 71), 'Fm': (29, 41, 56, 60, 63, 72)}
 A, B, C_ = (2, 4, 3, 5, 2, 4, 3, 4), (2, 5, 3, 2, 5, 3, 2, 5), (3, 5, 3, 5, 3, 5, 3, 5)
-def run(t0, t1, halves, chords, pat, a, bass=.6, mel=(), thin=lambda k: True, a1=None):
+def run(t0, t1, halves, chords, pat, a, bass=.6, mel=(), thin=lambda k: True, a1=None, up=0):
     """halves = number of 4-note groups that fill t0..t1; one chord per 2 groups; mel = {eighth: midi}"""
     e = (t1 - t0) / (halves * 4); mel = dict(mel); bass *= .42; a *= 1.35; a1 = a1 and a1 * 1.35    # the pattern leads, the bass only supports it
     for k in range(halves * 4):
@@ -29,15 +29,16 @@ def run(t0, t1, halves, chords, pat, a, bass=.6, mel=(), thin=lambda k: True, a1
         if k % 8 == 0: play(t, c[1], bass, left * e); play(t, c[0], bass * .8, left * e)
         if k % 8 == 5 and bass > .21: play(t, c[1] + 7 if c[1] + 7 in (52, 48, 45, 47, 43, 50) else c[1], bass * .5, left * e)
         if thin(k): play(t, c[pat[k % 8]], g * (1.25 if k % 8 in (0, 3, 6) else .85), max(left * e, .5))
+        if thin(k) and up: play(t, c[pat[k % 8]] + 12, g * up * (1.25 if k % 8 in (0, 3, 6) else .9), 1.2)
         if k in mel: play(t, mel[k], g * 1.45, 2.4)
 s = L; s[0] = 0
-# Ramakanth, 26 Dec: keep the regular speed, loop the first 10 seconds for the whole video. Four chords = one 9.49 s loop,
-# played on (not pasted), so the notes ring across every join. Speed and loudness never change.
-HALF = s[1] / 10
-run(0, HALF * 60, 60, ['Am', 'F', 'Dm', 'E'], A, .47, .62)
+# Ramakanth, 26 Dec: loop the first 10 seconds for the whole video, 20 % quieter; then "in the video the BGM is very slow".
+# The file ran at the same speed, but the voice (same 100-700 Hz band) hid the quick notes and left only the slow bass.
+# So: lighter bass, the quick notes doubled one octave up where the voice is weak, and a quicker pulse. 9 loops of 4 chords fill T exactly.
+run(0, D, 72, ['Am', 'F', 'Dm', 'E'], A, .47, .40, up=1.5)
 ir = rs.standard_normal((int(2.6 * SR), 2)) * np.exp(-np.arange(int(2.6 * SR)) / SR * 2.6)[:, None]; ir = flt(flt(ir, 220, 'high'), 4200, 'low'); ir /= np.sqrt((ir ** 2).sum(0))
-M = M + .30 * np.stack([fftconvolve(M[:, c], ir[:, c])[:len(M)] for c in (0, 1)], 1); tail = M[N:]; M = M[:N]
-M = flt(flt(M, 45, 'high'), 6500, 'low'); M[-int(.03*SR):] *= np.linspace(1, 0, int(.03*SR))[:, None]; sf.write(f'{W}/music_solo.wav', M * .5 / np.abs(M).max(), SR)
+M = M + .30 * np.stack([fftconvolve(M[:, c], ir[:, c])[:len(M)] for c in (0, 1)], 1); tail = M[N:]; M = M[:N]; M[:len(tail)] += tail
+M = flt(flt(M, 45, 'high'), 10000, 'low'); sf.write(f'{W}/music_solo.wav', M * .5 / np.abs(M).max(), SR)
 v, sr = sf.read(f'{W}/voice.wav'); v = np.interp(np.arange(N) / SR, np.arange(len(v)) / sr, v); v = flt(v, 70, 'high'); v *= .125 / np.sqrt((v[np.abs(v) > .01] ** 2).mean())
 e = np.sqrt(np.maximum(flt(v ** 2, 4, 'low'), 1e-9)); M *= (1 - .12 * np.clip(e / .07, 0, 1))[:, None]; sp = e > .03
 M *= 10 ** (-14.5 / 20) * GAIN * .125 / np.sqrt((M[sp] ** 2).mean())
