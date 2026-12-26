@@ -1,0 +1,72 @@
+/* The edit. TL.L = start of each spoken line; at(line, seconds into the line). MK = marker boxes (0..1 of the picture), written by hand from the captures. */
+const at=(l,s=0)=>TL.L[l]+s-.04;
+const light=()=>{g.fillStyle='#E9E9E7';g.fillRect(-60,-60,W+120,H+120)};
+const back=k=>{I['bg_'+k]?cover('bg_'+k):light()};
+/* logo on white paper, as printed */
+function logo(k,y,w,h){const i=I[k];if(!i){T('MISSING '+k,80,y,60,{c:RED});return}const s=Math.min(w/i.width,h/i.height);g.drawImage(i,(W-i.width*s)/2,y-i.height*s/2,i.width*s,i.height*s)}
+const bigBox=(y,h)=>{rr(0,y-h/2,W,h,0,WH)};
+/* a company: its building, its logo on a white band */
+function firm(t,a,b,k,lg,o={}){cam(t,a,b,1.02,1.06);cover(k,o);g.setTransform(1,0,0,1,0,0);const y=o.y||1330;bigBox(y,250);logo(lg,y,o.w||620,o.h||130)}
+/* a captured page filmed like a screen. view = [centre x, centre y, width shown] in 0..1 of the page */
+function page(k,t,a,b,v0,v1,hl=[]){const i=I[k];g.fillStyle=WH;g.fillRect(0,0,W,H);if(!i){T('MISSING '+k,80,900,60,{c:RED});return}const p=ios(seg(t,a,b)),vw=mix(v0[2],v1[2],p)*i.width,s=W/vw,cx=clamp(mix(v0[0],v1[0],p)*i.width,vw/2+4/s,i.width-vw/2-4/s),cy=Math.max(mix(v0[1],v1[1],p)*i.height,H*.45/s+4/s),dx=Math.sin(t*1.1)*2,dy=Math.cos(t*.9)*2;g.save();g.translate(W/2+dx,H*.45+dy);g.scale(s,s);g.translate(-cx,-cy);g.imageSmoothingQuality='high';g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle='rgba(255,70,70,.52)';for(const [x,y,w,h,t0,d=.35] of hl){const e=eo(seg(t,t0,t0+d));if(e<=0)continue;const X=x*i.width,Y=y*i.height,ww=w*i.width*e,hh=h*i.height,q=i.width/300;g.beginPath();g.moveTo(X-q,Y-q*.4);g.lineTo(X+ww+q*.6,Y-q*.9);g.lineTo(X+ww+q,Y+hh+q*.4);g.lineTo(X-q*.8,Y+hh+q);g.fill()}g.restore()}
+const NAMES={coxon:['Jacob Coxon','Left Anthropic, September','pp_tw_coxon'],mccoy:['Vie McCoy','Left OpenAI, December'],chughtai:['Bilal Chughtai','Left Google DeepMind','pp_tw_chughtai'],weinberg:['Gavin Weinberg','Left Anthropic, September','pp_tw_weinberg'],sharma:['Mrinank Sharma','Left Anthropic, February','ph_sharma_1'],engels:['Josh Engels','Left Google DeepMind','ph_engels_1'],nanda:['Neel Nanda','Left Google DeepMind, December','ph_nanda_1']};
+/* one person: whole photo, name, real post under it with the words marked */
+function person(n,t,a,b,o={}){const [nm,job,p0]=NAMES[n],ph=o.photo||p0;const tw=I['tw_'+n],c=o.c||[0,0,1,1],h=1000*(c[3]*tw.height)/(c[2]*tw.width);cam(t,a,b,1,1.03);ph?back(ph):light();if(ph){const s=photo(ph,W/2,o.py??540,760,o.ph??760,{b:12});}const top=ph?(o.py??540)+(o.ph??760)/2-10:o.top??420;g.save();third(nm,job,t,a-1,top-30);g.restore();ev('tw_'+n,W/2,top+130+h/2,1000,t,{c,hl:o.hl||[],r:o.r||0})}
+/* counter in the corner */
+function count(t,a){if(t<a)return;rr(60,1480,250,130,0,RED);T('16+',185,1548,110,{c:WH,w:900,al:'center',max:220});rr(310,1480,560,130,0,INK);T('quit or pushed out in 2026',340,1547,42,{c:WH,w:600,ls:0,max:510})}
+const FACES=['pp_tw_coxon','pp_tw_weinberg','pp_tw_chughtai','ph_sharma_1','ph_engels_2','pp_tw_nanda'];
+function wall(t,a,st){light();FACES.forEach((k,i)=>{if(t>=a+i*st)photo(k,W/2+(i%2?1:-1)*232,340+(i>>1)*462,420,420,{b:9,r:[-.01,.012,.009,-.011,-.008,.01][i]})})}
+/* silent subscribe strip: slides up, is pressed once, slides away */
+function subscribe(t,a,b){const y=mix(140,0,Math.min(eo(seg(t,a,a+.3)),eo(seg(b-t,0,.25)))),on=t>a+1.25,pr=t>a+1.12&&t<a+1.34?.965:1;if(t<a||t>b)return;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,W,1660);g.clip();g.translate(W/2,1570+y*1.6);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=26;g.shadowOffsetY=10;rr(-460,-66,920,132,14,WH);g.shadowColor='transparent';T('Uncovered Telugu',-420,2,44,{w:800,max:440});g.translate(255,0);g.scale(pr,pr);rr(-170,-42,340,84,42,on?'#E4E5E7':RED);T(on?'Subscribed':'Subscribe',0,2,40,{c:on?INK:WH,w:700,al:'center'});g.restore();
+ const q=ios(seg(t,a+.45,a+1.05)),x=mix(1010,850,q),yy=mix(1760,1592,q);if(t<b-.35){g.save();g.setTransform(1,0,0,1,x,yy);g.scale(1.9,1.9);g.beginPath();[[0,0],[0,25],[6,19.5],[10.2,28.5],[14.4,26.6],[10.3,17.8],[18,17.2]].forEach(([u,v])=>g.lineTo(u,v));g.closePath();g.fillStyle='#111';g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.fill();g.restore()}}
+const SHOTS=[];const S=(t0,f)=>SHOTS.push([t0,f]);
+const REDUCED=()=>src('Safeguards were reduced for this test',1500);
+/* 1: who left */
+S(0,(t,a,b)=>person('coxon',t,a,b,{hl:[[.027,.268,.305,.07,-.12]],c:[0,0,1,.68]}));
+S(at(0,1.24),(t,a,b)=>firm(t,a,b,'hq_google_1','lg_google',{fx:.396}));
+S(at(0,1.86),(t,a,b)=>firm(t,a,b,'hq_openai_1','lg_openai',{fx:.66}));
+S(at(0,2.64),(t,a,b)=>firm(t,a,b,'hq_anthropic_1','lg_anthropic',{fx:.97}));
+const P0=at(0,3.62),PD=.595;
+[['mccoy',{top:300,hl:[[.585,.198,.295,.034,-9],[.029,.233,.247,.034,-9]]}],
+ ['chughtai',{c:[0,0,1,.73],hl:[[.378,.492,.458,.062,-9]]}],
+ ['weinberg',{c:[0,0,1,.73],hl:[[.885,.288,.045,.058,-9],[.029,.354,.565,.062,-9]]}],
+ ['sharma',{c:[0,0,1,.39],hl:[[.03,.126,.71,.04,-9]]}],
+ ['klingner'],
+ ['engels',{c:[0,0,1,.73],hl:[[.026,.216,.61,.062,-9]]}],
+ ['nanda',{c:[0,0,1,.7],hl:[[.028,.237,.466,.06,-9]]}]].forEach(([n,o],i)=>S(P0+i*PD,(t,a,b)=>{if(n=='klingner'){page('ar_tc_klingner',t,a,b,[.5,.44,.96],[.5,.44,.92],[[.476,.262,.47,.029,-9],[.476,.292,.465,.027,-9],[.476,.32,.265,.027,-9]]);third('Jeff Klingner','Left Google, December',t,a-1,1290)}else person(n,t,a,b,{py:n=='mccoy'?0:480,ph:680,...o});g.setTransform(1,0,0,1,0,0);count(t,at(0,5.2))}));
+S(at(0,7.86),(t,a,b)=>page('ar_techcrunch16',t,a,b,[.5,.42,.98],[.52,.42,.92],[[.474,.444,.40,.025,a+.35],[.474,.472,.465,.026,a+.6],[.474,.499,.115,.029,a+.85]]));
+S(at(0,9.3),(t,a,b)=>page('ar_techcrunch16',t,a,b,[.31,.80,.66],[.31,.80,.62],[[.004,.778,.59,.0145,a+.1],[.003,.797,.235,.0145,a+.4],[.338,.816,.222,.0145,at(0,10.1)],[.004,.835,.48,.0145,at(0,10.6)]]));
+/* 2: what they wrote */
+S(at(1),(t,a,b)=>page('ar_time_coxon',t,a,b,[.5,.5,.98],[.5,.51,.95]));
+S(at(1,1.05),(t,a,b)=>{person('coxon',t,a,b,{py:480,ph:680,c:[0,0,1,.68],hl:[[.737,.411,.221,.064,at(1,1.55)],[.029,.486,.062,.058,at(1,1.85)]]});g.setTransform(1,0,0,1,0,0);if(t>at(1,1.55))key('\u201CGAMBLING WITH OUR LIVES\u201D',1400,{sz:64})});
+S(at(1,3.17),(t,a,b)=>{person('chughtai',t,a,b,{py:480,ph:680,c:[0,0,1,.73],hl:[[.378,.492,.458,.062,at(1,3.6)]]});g.setTransform(1,0,0,1,0,0);if(t>at(1,3.67))key('\u201CPOTENTIAL TO KILL US ALL\u201D',1500,{sz:64})});
+/* 3: Neel Nanda */
+S(at(2),(t,a,b)=>firm(t,a,b,'hq_deepmind_1','lg_deepmind',{fx:.62,w:760,y:960}));
+S(at(2,1.55),(t,a,b)=>{cam(t,a,b,1,1.05,W/2,500);back('ph_nanda_1');photo('ph_nanda_1',W/2,800,1000,1300,{b:12});g.setTransform(1,0,0,1,0,0);third('Neel Nanda','Led the team that reads AI\u2019s thinking, 3 years',t,a+.35,1400)});
+S(at(2,4.27),(t,a,b)=>page('ar_deccan',t,a,b,[.335,.40,.72],[.335,.40,.67],[[.016,.14,.35,.032,a+.1],[.016,.182,.6,.031,a+.35],[.018,.225,.21,.031,a+.6]]));
+S(at(2,6.3),(t,a,b)=>person('nanda',t,a,b,{photo:'pp_tw_nanda',c:[0,0,1,.82],hl:[[.028,.237,.466,.06,a+.05],[.607,.383,.30,.064,a+.5]]}));
+/* 4: why */
+S(at(3),(t,a,b)=>{cam(t,a,b,1,1.03);wall(t,a-.5,.16);g.setTransform(1,0,0,1,0,0);if(t>at(3,2.19))key('WHY?',1590,{sz:110,bg:RED})});
+/* 5: the hack */
+S(at(4),(t,a,b)=>{cam(t,a,b,1.03,1.08);cover('server_room_2',{fx:.35});});
+S(at(4,1.06),(t,a,b)=>{cam(t,a,b,1.02,1.07,W/2,700);cover('hq_openai_3',{fx:.42});g.setTransform(1,0,0,1,0,0);key('JULY 2026',1330,{sz:64})});
+S(at(4,2.92),(t,a,b)=>{page('ar_fortune_hack',t,a,b,[.5,.40,.99],[.49,.385,.93],[[.622,.287,.30,.024,a+.25],[.036,.311,.27,.026,a+.45],[.385,.311,.21,.026,at(4,3.9)]]);REDUCED()});
+S(at(4,4.88),(t,a,b)=>firm(t,a,b,'server_room_2','lg_huggingface',{fx:.85,y:900,w:780,h:200}));
+S(at(4,5.94),(t,a,b)=>{page('ar_cnbc_hack',t,a,b,[.44,.43,.86],[.44,.43,.80],[[.612,.415,.105,.028,at(4,6.7)],[.056,.445,.32,.028,at(4,6.9)]]);REDUCED()});
+S(at(4,7.55),(t,a,b)=>{cam(t,a,b,1.02,1.06);cover('exam_hall')});
+S(at(4,9.22),(t,a,b)=>{cam(t,a,b,1.02,1.07);cover('filing');subscribe(t,a+.2,a+2.9)});
+/* 6-7: the phone */
+S(at(5),(t,a,b)=>phone(t,a,at(6,3.66)));
+S(at(6,3.66),(t,a,b)=>{page('ar_portside_months',t,a,b,MO.v0,MO.v1,MO.hl.map(h=>[...h.slice(0,4),a+h[4]]));src('His estimate. Neel Nanda, The Guardian, December 2026',1500)});
+/* 8: the other side */
+S(at(7),(t,a,b)=>{cam(t,a,b,1,1.04);back('ph_lecun_2');photo('ph_lecun_2',W/2,840,1000,1180,{b:12});g.setTransform(1,0,0,1,0,0);key('NOT EVERYONE AGREES',1560,{sz:60})});
+S(at(7,2.18),(t,a,b)=>{cam(t,a,b,1,1.05,W/2,500);back('ph_lecun_1');photo('ph_lecun_1',W/2,800,1000,1260,{b:12});g.setTransform(1,0,0,1,0,0);third('Yann LeCun','AI pioneer, Turing Award winner',t,a+.3,1400)});
+S(at(7,4.66),(t,a,b)=>lecun(t,a,b));
+/* 9: the question */
+S(at(8),(t,a,b)=>{cam(t,a,b,1,1.03);wall(t,-9,0)});
+S(at(8,2.85),(t,a,b)=>{cam(t,a,b,1.02,1.05);cover('empty_chair');g.setTransform(1,0,0,1,0,0);key('WOULD YOU TRUST IT?',1330,{sz:72})});
+const MO={v0:[.49,.45,.9],v1:[.49,.45,.8],hl:[]};
+function lecun(t,a,b){light();T('LECUN POST',80,900,80)}
+function phone(t,a,b){light();T('PHONE',80,900,80)}
+window.CUTS=SHOTS.map(s=>s[0]);
+window.renderFrame=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#E9E9E7';g.fillRect(0,0,W,H);let i=0;while(i+1<SHOTS.length&&t>=SHOTS[i+1][0]-1e-4)i++;g.save();SHOTS[i][1](t,SHOTS[i][0],SHOTS[i+1]?SHOTS[i+1][0]:TL.T);g.restore();finish(t)};

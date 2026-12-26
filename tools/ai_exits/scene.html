@@ -23,6 +23,6 @@ function photo(k,x,y,bw,bh,o={}){const i=I[k];if(!i){T('MISSING '+k,80,y,60,{c:R
 /* lower third: name and what they did */
 function third(n,s,t,a,y=1430){const p=eo(seg(t,a,a+.28));if(p<=0)return;g.save();g.beginPath();g.rect(60,y-80,mix(0,960,p),190);g.clip();g.font='800 62px Inter';g.letterSpacing='-1.2px';const w=Math.min(900,g.measureText(n).width);g.font='600 36px Inter';g.letterSpacing='0px';const w2=g.measureText(s).width;rr(60,y-70,w+56,94,0,WH);rr(60,y+24,w2+56,64,0,INK);rr(60,y-70,10,158,0,RED);T(n,90,y-21,62,{max:900});T(s,90,y+57,36,{c:WH,w:600,ls:0,max:900});g.restore()}
 function key(s,y,o={}){const z=o.sz||74;g.save();g.font=`900 ${z}px Inter`;g.letterSpacing=-z*.02+'px';const w=Math.min(g.measureText(s).width,900);const x=(W-w)/2;rr(x-30,y-z*.72,w+60,z*1.44,0,o.bg||INK);T(s,W/2,y+2,z,{c:o.c||WH,w:900,al:'center',max:900});g.restore()}
-function src(s,y=1530){g.save();g.font='600 28px Inter';const w=g.measureText(s).width;rr(60,y-24,w+32,48,0,'rgba(18,20,23,.82)');T(s,76,y+1,28,{c:WH,w:600,ls:0});g.restore()}
+function src(s,y=1530){g.save();g.font='600 38px Inter';const w=Math.min(920,g.measureText(s).width);rr(60,y-36,w+44,72,0,INK);T(s,82,y+2,38,{c:WH,w:600,ls:0,max:920});g.restore()}
 function finish(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(grain[Math.floor(t*12)%4],0,0,W,H)}
 </script><script src="shots.js"></script></body></html>
