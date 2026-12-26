@@ -1,0 +1,12 @@
+{
+ "manifest": "videos/robots_400/delivery.json",
+ "preview": "out/robots_400/robots_400_preview.mp4",
+ "time": "2026-12-26T20:49:17Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026: 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' and on this script's visual plan: 'Go make a video') s03: 'ఇది అమెరికాలో, ఫిగర్ అనే రోబో కంపెనీ ల్యాబ్.' is a place line (United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S008 pro_window",
+  "[WARN] style_map: s06: 'ఇక్కడ రోబోలు గిన్నెలు కడిగేటప్పుడు, తప్పులు కూడా చ' is a robot line (రోబో); best style S001 pro_cutout_stage, fallbacks S194 sci_hologram_hud, S203 sci_mecha_visor, S003 pro_popout; got S050 pro_node_flow",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026: 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' and on this script's visual plan: 'Go make a video') s11: 'వామ్మో! మనం ఒక్క రోజు పని చేస్తే, ఒక్క రోజు ప్రాక్' is a repeated_word line (x3 'ఒక్క'); best style S039 pro_supercut, fallbacks S064 pro_text_match_cut, S010 pro_montage, S040 pro_post_stack; got S020 pro_versus",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026: 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' and on this script's visual plan: 'Go make a video') s16: 'కానీ వాళ్ల అసలు ప్లాన్ పెద్దది.' is a reveal line (అసలు, కానీ); best style S220 pro_minimal_reel, fallbacks S226 pro_minimal_text, S231 pro_iman_arc_word, S223 pro_text_portal; got S030 pro_newspaper"
+ ]
+}

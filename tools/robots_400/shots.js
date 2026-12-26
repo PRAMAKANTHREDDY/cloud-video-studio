@@ -7,7 +7,9 @@ let V={x:0,y:0,s:1};const P=(x,y)=>[(x-V.x)*V.s,(y-V.y)*V.s];
 function still(k,x0,y0,h=1079){const i=I[k];if(!i)return T('MISSING '+k,80,500,60,{c:RED});const s=H/h;V={x:x0,y:y0,s};g.imageSmoothingQuality='high';g.drawImage(i,-x0*s,-y0*s,i.width*s,i.height*s)}
 function full(k,t,a,b,x0,y0=0,h=1079,z0=1.015,z1=1.06,cy=H*.45){cam(t,a,b,z0,z1,W/2,cy);still(k,x0,y0,h)}
 /* a real page over a pale blurred still; hl = [[x,y,w,h in page px],t], page px = CSS px of a 640 wide page */
-function page(k,bg,t,a,b,o={}){cam(t,a,b,1,1.035,W/2,o.y||800);cover('bg_'+bg);const i=I[k],ph=i.height/1.5;ev(k,W/2,o.y||800,o.w||990,t,{dark:o.dark??true,c:o.c,hl:(o.hl||[]).map(([r,t0,d])=>[r[0]/640,(r[1]-2)/ph,r[2]/640,(r[3]+5)/ph,t0,d||.35])});flat()}
+function page(k,bg,t,a,b,o={}){cam(t,a,b,1,1.035,W/2,o.y||800);cover('bg_'+bg);if(o.co){flat();robot(o.co,t,a,b,o.cw);cam(t,a,b,1,1.035,W/2,o.y||800)}const i=I[k],ph=i.height/1.5;ev(k,W/2,o.y||800,o.w||990,t,{dark:o.dark??true,c:o.c,hl:(o.hl||[]).map(([r,t0,d])=>[r[0]/640,(r[1]-2)/ph,r[2]/640,(r[3]+5)/ph,t0,d||.35])});flat()}
+/* a robot cut out of the lab film, standing in front of the blurred lab: its own slower drift gives the depth */
+function robot(k,t,a,b,w=860){const i=I[k];if(!i)return T('MISSING '+k,80,1300,60,{c:RED});const p=seg(t,a,b),s=w/i.width*mix(1,1.05,p),hh=i.height*s;g.save();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=50;g.shadowOffsetX=14;g.imageSmoothingQuality='high';g.drawImage(i,W/2-w*mix(1,1.05,p)/2+mix(-14,14,p),H-hh+12,i.width*s,hh);g.restore()}
 const mode=(m,f)=>{g.save();g.globalCompositeOperation=m;f();g.restore()};
 function dot(x,y,c,r=15,p=1){if(p<=0)return;g.save();g.globalAlpha=Math.min(1,p*1.5);g.beginPath();g.arc(x,y,r*(2-p),0,7);g.fillStyle=WH;g.fill();g.beginPath();g.arc(x,y,r*(2-p)*.68,0,7);g.fillStyle=c;g.fill();g.restore()}
 /* a signal running from A to B: thin steady line plus a bright packet */
@@ -32,7 +34,7 @@ S(at(2),(t,a,b)=>{const Q=lab(t,a,b);const tu=w(2,10);
  aibox(t,w(2,12),'learns from every mistake');flat();
  if(t<w(2,4))key('WASH, LOAD, REPEAT',1500,{sz:80});else if(t<w(2,7))key('MISTAKES HAPPEN',1500,{sz:84,bg:RED});else key('EVERY 5 MINUTES',1500,{sz:92});tag('Illustration on Figure\u2019s lab photo')});
 /* 4a: the lesson goes back. The silent subscribe strip sits over this part, the middle of the video. */
-S(at(3),(t,a,b)=>{page('pg_loop','rows',t,a,b,{y:760,hl:[[[29,186,81,29],a+.15,.2],[[304,147,225,29],a-.1,.3],[[361,226,245,29],a+1.0],[[29,265,273,29],a+1.35]]})});
+S(at(3),(t,a,b)=>{page('pg_loop','rows',t,a,b,{y:600,co:'co_bowl',cw:840,hl:[[[29,186,81,29],a+.15,.2],[[304,147,225,29],a-.1,.3],[[361,226,245,29],a+1.0],[[29,265,273,29],a+1.35]]})});
 S(w(3,6),(t,a,b)=>{const Q=lab(t,a,b),td=w(3,10);Q.forEach((q,n)=>wire(q,lineEnd(),t,td+n*.045,BLUE,true));
  Q.forEach((q,n)=>{const on=seg(t,td+.4+n*.045,td+.6+n*.045),bad=BAD.includes(n);if(on>0)dot(q[0],q[1],BLUE,24,on);else if(bad)dot(q[0],q[1],RED,24)});
  aibox(t,a-1,t<td?'finds what went wrong':'sends the fix to all 400',t<td?INK:BLUE);flat();if(t>td)key('UPDATE TO ALL 400',1330,{sz:84,bg:BLUE});else key('AI FINDS THE MISTAKE',1330,{sz:78})});
@@ -45,17 +47,19 @@ S(w(3,21),(t,a,b)=>{full('fg_rows',t,a,b,337,0,1079,1.0,1.05);const Q=RW.map(r=>
 /* 5: the comparison */
 S(at(4),(t,a,b)=>{const m=960,two=t>=w(4,11);g.save();g.beginPath();g.rect(0,0,W,two?m:H);g.clip();cam(t,a,b,1.0,1.05,W/2,two?480:900);if(two)photoFit('ph_wash2',0,0,W,m,{fx:.62,fy:.4});else photoFit('ph_wash1',0,0,W,H,{fx:.5,fy:.5});flat();g.restore();
  if(two){g.save();g.beginPath();g.rect(0,m,W,m);g.clip();cam(t,a,b,1.0,1.05,W/2,1440);const i=I.fg_rows,s=W/860;g.imageSmoothingQuality='high';g.drawImage(i,-200*s,m-312*s,i.width*s,i.height*s);flat();g.restore();g.fillStyle=WH;g.fillRect(0,m-6,W,12)}
- key('1 PERSON = 1 DAY',two?800:1500,{sz:88});if(two){if(t<w(4,18))key('400 ROBOTS, 1 DAY',1640,{sz:84});else{const p=eo(seg(t,w(4,18),w(4,18)+.16));g.save();g.translate(W/2,1600);g.scale(mix(1.25,1,p),mix(1.25,1,p));g.translate(-W/2,-1600);key('400 DAYS',1600,{sz:170,bg:BLUE});g.restore()}}});
+ if(two)key('1 PERSON = 1 DAY',800,{sz:88});else{key('1 DAY OF WORK',1400,{sz:88});if(t>w(4,6))key('= 1 DAY OF PRACTICE',1550,{sz:88,bg:BLUE})}if(two){if(t<w(4,18))key('400 ROBOTS, 1 DAY',1640,{sz:84});else{const p=eo(seg(t,w(4,18),w(4,18)+.16));g.save();g.translate(W/2,1600);g.scale(mix(1.25,1,p),mix(1.25,1,p));g.translate(-W/2,-1600);key('400 DAYS',1600,{sz:170,bg:BLUE});g.restore()}}});
 function photoFit(k,x,y,ww,hh,o={}){const i=I[k];if(!i)return T('MISSING '+k,80,y+300,60,{c:RED});const s=Math.max((ww+50)/i.width,(hh+50)/i.height)*(o.z||1),a=i.width*s,b=i.height*s;g.imageSmoothingQuality='high';g.drawImage(i,x+(ww-a)*(o.fx??.5),y+(hh-b)*(o.fy??.5),a,b)}
 /* 6: the catch */
 S(at(5),(t,a,b)=>{cam(t,a,b,1.0,1.045);photoFit('fg_home',0,0,W,H,{fx:.12,fy:.4});flat();if(t<w(5,6))key('IN OUR HOMES TOMORROW?',1500,{sz:72});else key('NO',1480,{sz:190,bg:RED});tag(FIG,1680)});
-S(w(5,7),(t,a,b)=>{page('pg_56','home',t,a,b,{y:760,hl:[[[222,186,216,29],w(5,12)]]});key('NEW HOMES TEST',1230,{sz:80});tag('Other chores: tidying, towels, beds. Not dishes',1380)});
+S(w(5,7),(t,a,b)=>{page('pg_56','home',t,a,b,{y:650,co:'co_home',cw:880,hl:[[[222,186,216,29],w(5,12)]]});key('NEW HOMES TEST',255,{sz:84});tag('Other chores: tidying, towels, beds. Not dishes',1640)});
 S(w(5,14),(t,a,b)=>{cam(t,a,b,1,1.03);cover('bg_home');rr(90,330,900,1010,18,WH);const n=Math.round(56*eo(seg(t,a,w(5,17))));for(let k=0;k<100;k++){const x=150+(k%10)*79,y=390+Math.floor(k/10)*79;rr(x,y,66,66,8,k<n?BLUE:'#D9DCE0')}T(n+' of 100',W/2,1258,120,{w:900,al:'center'});flat();key('FINISHED THE JOB',1440,{sz:84});tag('Other chores: tidying, towels, beds. Not dishes',1580)});
 /* 7 */
-S(at(6),(t,a,b)=>{page('pg_tt','bowl',t,a,b,{dark:false,y:720,hl:[[[181,212,390,38],w(6,2),.4],[[14,259,82,38],w(6,2)+.4,.2]]});key('DISHWASHING SCORE: ?',1130,{sz:80});if(t>w(6,6))key('NOT PUBLISHED YET',1290,{sz:88,bg:RED})});
+S(at(6),(t,a,b)=>{page('pg_tt','bowl',t,a,b,{dark:false,y:610,co:'co_bowl',cw:800,hl:[[[181,212,390,38],w(6,2),.4],[[14,259,82,38],w(6,2)+.4,.2]]});key('DISHWASHING SCORE: ?',255,{sz:80});if(t>w(6,6))key('NOT PUBLISHED YET',960,{sz:88,bg:RED})});
+/* smaller copies of the hall, so the far tiles stay calm instead of shimmering */
+const MIP=[];function mip(n){if(!MIP.length){let c=I.fg_rows;MIP.push(c);for(let k=0;k<3;k++){const o=new OffscreenCanvas(c.width>>1,c.height>>1),x=o.getContext('2d');x.imageSmoothingQuality='high';x.filter='blur(.5px)';x.drawImage(c,0,0,o.width,o.height);MIP.push(o);c=o}}return MIP[Math.max(0,Math.min(3,Math.round(Math.log2(n/1.6))))]}
 /* 8: the plan, and back to the start */
 S(at(7),(t,a,b)=>{page('pg_mill','rows',t,a,b,{y:760,hl:[[[116,226,261,29],w(7,3)]]});key('THE REAL PLAN',1330,{sz:88})});
-S(w(7,5),(t,a,b)=>{const i=I.fg_rows,p=ios(seg(t,a,b-.2)),n=Math.exp(mix(0,Math.log(9),p)),cw=W/n,ch=H/n,sx=337,sw=607;g.fillStyle='#DDE0E3';g.fillRect(0,0,W,H);g.imageSmoothingQuality=n>2.5?'medium':'high';const R=Math.ceil(n/2)+1;for(let r=-R;r<=R;r++)for(let c=-R;c<=R;c++){const x=W/2+(c-.5)*cw,y=H*.5+(r-.5)*ch;if(x>W||y>H||x+cw<0||y+ch<0)continue;const gp=n>1.02?Math.min(5,cw*.012):0;g.drawImage(i,sx,0,sw,1079,x+gp,y+gp,cw-2*gp,ch-2*gp)}key(t<w(7,7)?'MILLIONS OF ROBOTS':'EACH TEACHES THE REST',1500,{sz:78,bg:BLUE});tag('Illustration, made from Figure\u2019s lab photo')});
+S(w(7,5),(t,a,b)=>{const p=ios(seg(t,a,b-.1)),n=Math.exp(mix(0,Math.log(5.6),p)),i=mip(n),cw=W/n,ch=H/n,sx=337*i.width/I.fg_rows.width,sw=607*i.width/I.fg_rows.width,sh=1079*i.width/I.fg_rows.width;g.fillStyle='#DDE0E3';g.fillRect(0,0,W,H);g.imageSmoothingQuality=n>2.5?'medium':'high';const R=Math.ceil(n/2)+1;for(let r=-R;r<=R;r++)for(let c=-R;c<=R;c++){const x=W/2+(c-.5)*cw,y=H*.5+(r-.5)*ch;if(x>W||y>H||x+cw<0||y+ch<0)continue;const gp=n>1.02?Math.min(5,cw*.012):0;g.drawImage(i,sx,0,sw,sh,x+gp,y+gp,cw-2*gp,ch-2*gp)}key(t<w(7,7)?'MILLIONS OF ROBOTS':'EACH TEACHES THE REST',1500,{sz:78,bg:BLUE});tag('Illustration, made from Figure\u2019s lab photo')});
 S(w(7,13),(t,a,b)=>{full('fg_bowl',t,a,b,480);flat();key('TODAY: DISHES',1500,{sz:92});tag(FIG)});
 S(w(7,16),(t,a,b)=>{hook(t,a,b,0);key('TOMORROW: ?',1500,{sz:104,bg:BLUE})});
 /* Subscribe strip: silent, no sound cue exists for it */

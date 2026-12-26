@@ -17,7 +17,7 @@ open(f'{V}/credits.txt', 'w').write(f'fg_plate, fg_wall, fg_bowl, fg_bend, fg_ro
 p = f'{V}/title_and_description.txt'; t = open(p).read().replace('CREDITS_HERE', 'Kitchen photos: Shixart1985 (CC BY 2.0) via Wikimedia Commons, shown in black and white.'); open(p, 'w').write(t)
 A = '../../assets/voice_parts/robots_400'
 d = {'name': 'robots_400', 'format': 'short', 'video': '../../out/robots_400/robots_400_final.mp4',
-     'voice': {'final': '../../assets/voice/robots_400_charon.wav', 'raw': '../../out/robots_400/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/robots_400_asr.json', 'asr_allow': {}},
+     'voice': {'final': '../../assets/voice/robots_400_charon.wav', 'raw': '../../out/robots_400/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/robots_400_asr.json', 'asr_allow': {'ప్లేట్>ప్లేటు': 'the same word, two spellings', 'అన్నమాట>అనమాట': 'the same word as it is spoken', 'రోబోలని>రోబోల్ని': 'the same word as it is spoken'}},
      'music': {'stem': '../../out/robots_400/music_ducked.wav'}, 'sfx': {'cues': [{'name': 'plate_clink', 't': round(c['CUES']['clink'], 2)}, {'name': 'deep_hit', 't': round(c['CUES']['hit'], 2)}]},
      'script': {'file': 'script.txt', 'facts': 'facts.txt', 'payoff_keywords': ['రోబో', 'గిన్నెలు'], 'allow': []},
      'publish': {'file': 'title_and_description.txt', 'keywords': ['400 Robots', 'Figure AI', 'humanoid robots']}, 'shots': 'shots.json', 'images': [],

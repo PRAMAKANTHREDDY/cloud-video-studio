@@ -1,0 +1,56 @@
+{
+ "name": "robots_400",
+ "format": "short",
+ "video": "../../out/robots_400/robots_400_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/robots_400_charon.wav",
+  "raw": "../../out/robots_400/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/robots_400",
+  "qa": "../../assets/voice_parts/robots_400/qa_voice.json",
+  "asr": "../../qa_audio/robots_400_asr.json",
+  "asr_allow": {
+   "ప్లేట్>ప్లేటు": "the same word, two spellings",
+   "అన్నమాట>అనమాట": "the same word as it is spoken",
+   "రోబోలని>రోబోల్ని": "the same word as it is spoken"
+  }
+ },
+ "music": {
+  "stem": "../../out/robots_400/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "plate_clink",
+    "t": 20.89
+   },
+   {
+    "name": "deep_hit",
+    "t": 30.79
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "రోబో",
+   "గిన్నెలు"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "400 Robots",
+   "Figure AI",
+   "humanoid robots"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [],
+ "overrides": {
+  "style_map": "Ramakanth, 26 Dec 2026: 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' and on this script's visual plan: 'Go make a video'"
+ }
+}

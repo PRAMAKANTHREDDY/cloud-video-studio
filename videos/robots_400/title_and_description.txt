@@ -20,7 +20,7 @@ Sources:
 - https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning
 
 Credits:
-Robot lab pictures: Figure, shown for news reporting and comment. CREDITS_HERE
+Robot lab pictures: Figure, shown for news reporting and comment. Kitchen photos: Shixart1985 (CC BY 2.0) via Wikimedia Commons, shown in black and white.
 Music: original score made for this video.
 
 Send this to a friend in tech
