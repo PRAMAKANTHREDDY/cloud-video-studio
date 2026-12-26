@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.8,
+ "style": "Speak in clear, natural international English, about 145 words per minute. You are a dry, deadpan comedy news storyteller telling a friend something ridiculous that really happened. Amused, playful, close to the mic, never shouting, never like an advertisement. Use your own voice for the quotes, no impressions. Say 'Sir.' flat, with a full stop after it, like someone who can't believe it. Build excitement on 'the big surprise'. Leave a clear beat after 'And the kid says', then say 'No.' small, short and completely flat. Mock tragedy on 'That's terrible'. Warm and smiling on the last sentence.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "An eight-year-old just shut down the President of the United States with one word.\nIt's Christmas Eve. Kids are calling to find out where Santa is.\nOne caller asks what he's most excited about. The President says: \"Nobody plays games with us.\"\nSir. It's Christmas. Games are the whole point.\nThen, on another call, he brings out the big surprise. \"Did you ever hear of Melania, First Lady?\"\nAnd the kid says... \"No.\"\nThe President: \"Oh no. That's terrible.\"\nReporters have tried for years to stump this man. It took a kid who just wanted to know about Santa.",
+  "An eight-year-old just shut down the President of the United States with one word.\nIt's Christmas Eve. Kids are calling to find out where Santa is.\nOne caller asks what he's most excited about. The President says: \"Nobody plays games with us.\"\nSir. It's Christmas. Games are the whole point.\nThen, on another call, he brings out the big surprise. \"Did you ever hear of Melania, First Lady?\"\nAnd the kid says... \"No.\"\nThe President: \"Oh no. That's terrible.\"\nReporters have tried for years to stump this man. It took a kid who just wanted to know about Santa."
+ ]
+}
