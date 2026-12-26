@@ -1,0 +1,209 @@
+{
+ "name": "zero_days_off",
+ "format": "short",
+ "video": "../../out/zero_days_off/zero_days_off_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/zero_days_off_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/zero_days_off",
+  "qa": "../../assets/voice_parts/zero_days_off/qa_voice.json",
+  "asr": "../../qa_audio/zero_days_off_asr.json"
+ },
+ "music": {
+  "stem": "../../out/zero_days_off/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 3.93,
+    "name": "zero_hit"
+   },
+   {
+    "t": 12.39,
+    "name": "message_click"
+   },
+   {
+    "t": 15.85,
+    "name": "low_hit"
+   },
+   {
+    "t": 21.19,
+    "name": "stamp"
+   },
+   {
+    "t": 24.61,
+    "name": "chime"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "zero",
+   "paid days off"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "Paid days off",
+   "paid vacation",
+   "PTO"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/zdo_tired.png",
+   "full": "../../assets/cutouts/zdo_tired_full.png",
+   "kind": "person",
+   "shots": [
+    "s01",
+    "s15"
+   ],
+   "loop_end": true
+  },
+  {
+   "file": "../../assets/cutouts/grok_gavel.png",
+   "full": "../../assets/cutouts/grok_gavel_full.png",
+   "kind": "object",
+   "shots": [
+    "s02"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_hands.png",
+   "full": "../../assets/cutouts/zdo_hands_full.png",
+   "kind": "person",
+   "shots": [
+    "s03"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_bigben.png",
+   "full": "../../assets/cutouts/zdo_bigben_full.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_opera.png",
+   "full": "../../assets/cutouts/zdo_opera_full.png",
+   "kind": "object",
+   "shots": [
+    "s05"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_angel.png",
+   "full": "../../assets/cutouts/zdo_angel_full.png",
+   "kind": "object",
+   "shots": [
+    "s06"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_hand.png",
+   "full": "../../assets/cutouts/zdo_hand_full.png",
+   "kind": "person",
+   "shots": [
+    "s07"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_mechanic.png",
+   "full": "../../assets/cutouts/zdo_mechanic_full.png",
+   "kind": "person",
+   "shots": [
+    "s08"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_boss.png",
+   "full": "../../assets/cutouts/zdo_boss_full.png",
+   "kind": "person",
+   "shots": [
+    "s09"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_p1.png",
+   "full": "../../assets/cutouts/zdo_p1_full.png",
+   "kind": "person",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_p2.png",
+   "full": "../../assets/cutouts/zdo_p2_full.png",
+   "kind": "person",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_p4.png",
+   "full": "../../assets/cutouts/zdo_p4_full.png",
+   "kind": "person",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_p5.png",
+   "full": "../../assets/cutouts/zdo_p5_full.png",
+   "kind": "person",
+   "shots": [
+    "s10"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_viewer.png",
+   "full": "../../assets/cutouts/zdo_viewer_full.png",
+   "kind": "person",
+   "shots": [
+    "s11"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_stamp.png",
+   "full": "../../assets/cutouts/zdo_stamp_full.png",
+   "kind": "object",
+   "shots": [
+    "s12"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_server.png",
+   "full": "../../assets/cutouts/zdo_server_full.png",
+   "kind": "person",
+   "shots": [
+    "s13"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_bus.png",
+   "full": "../../assets/cutouts/zdo_bus_full.png",
+   "kind": "object",
+   "shots": [
+    "s13"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/zdo_deck.png",
+   "full": "../../assets/cutouts/zdo_deck_full.png",
+   "kind": "object",
+   "shots": [
+    "s14"
+   ]
+  }
+ ],
+ "overrides": {}
+}

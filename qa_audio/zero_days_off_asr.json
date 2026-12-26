@@ -1,0 +1,13 @@
+{
+ "expect": "If you work in America, the law gives you this many paid days off: zero.\nIn Britain, it's twenty-eight. In Australia, about twenty. Even Mexico gives you twelve.\nSo if you feel guilty asking for one week off, that's not you being lazy.\nThat's a system where your rest is somebody else's decision.\nNow, most workers do get some days. But outside a few states, that's a perk. It's not a right.\nTake the same job in London, and more than five weeks off is the law.\nSo before you feel bad about taking a break, ask how many days the law gives you.",
+ "model": "gemini-3.6-flash",
+ "takes": [
+  {
+   "file": "qa_audio/zero_days_off_take1.mp3",
+   "sha256": "4017054a868f212c0463f78888ad5d4c39d1b6e1e5851d4c8e5fdae3bb609e64",
+   "source_sha256": "86dcf590b5a9d911a056cbc790230ca38fc80da5aa071b2b31d466ded1e98826",
+   "transcript": "If you work in America, the law gives you this many paid days off: zero. In Britain, it's 28. In Australia, about 20. Even Mexico gives you 12. So if you feel guilty asking for one week off, that's not you being lazy. That's a system where your rest is somebody else's decision. Now, most workers do get some days. But outside a few states, that's a perk. It's not a right. Take the same job in London, and more than five weeks off is the law. So before you feel bad about taking a break, ask how many days the law gives you.",
+   "mismatches": []
+  }
+ ]
+}

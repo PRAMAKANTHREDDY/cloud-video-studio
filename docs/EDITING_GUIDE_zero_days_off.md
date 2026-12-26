@@ -1,7 +1,7 @@
 # Zero Days Off (English channel, "It's not your fault" #1): editing guide
 
 Status (26 Dec 2026): script v1 approved by Ramakanth ("Make a video of 'It's Not Your Fault' plan"). **Never upload to YouTube.**
-English only, for US / UK viewers. 1080x1920, 30 fps, about 40 s. Voice: Gemini `Charon`, one take, 1.15x.
+English only, for US / UK viewers. 1080x1920, 30 fps, about 31 s (the approved words run 31 s at 1.15x). Voice: Gemini `Charon`, one take, 1.15x.
 
 **Question it answers:** why do Americans feel guilty about taking time off?
 **Look:** warm paper, bold Anton type, red = the law gives nothing, green = the law protects you. Real cut-out photos with a sticker edge.
@@ -33,3 +33,7 @@ Sound: soft original piano and pulse, 10-22 dB under the voice. Key sounds only 
 Accuracy: 28 days = 5.6 weeks for a 5-day week and can include bank holidays (gov.uk). Australia: 4 weeks (Fair Work). Mexico: 12 working days
 after the first year. US: the Fair Labor Standards Act does not require payment for vacations (dol.gov); some states have their own laws.
 People in the photos are illustrations of workers, not named people.
+
+Rebuild (Anton, Inter, ISerif = Instrument Serif, Marker .ttf in `build/fonts/`, `playwright-core` in this folder): `prep_maps.py ne_50m_admin_0_countries.geojson` >
+`prep_images.py cut_dir` > `timeline.py vp_dir align.json work` > `mix.py work` > `film.sh work out.mp4`. Photo lists: branch `tmp/zero-days-media`.
+As built: shot 2 sets the Labor Department's sentence in type with a gavel in front; shots 3, 8, 9, 11 and 13 each use a different person, because one picture may appear in one shot only.

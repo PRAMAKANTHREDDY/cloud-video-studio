@@ -100,7 +100,7 @@ def split_tags(lines: list[str]) -> list[str] | None:
     return [t.strip() for t in body.split(",") if t.strip()]
 
 
-def check_tags(tags: list[str] | None, keywords: list[str], errors: list[str]) -> None:
+def check_tags(tags: list[str] | None, keywords: list[str], errors: list[str], language: str = "te") -> None:
     """Rule P5 (13 Dec 2026): the Jeep Short was delivered without tags and Ramakanth had to ask ("tags?")."""
     if tags is None:
         errors.append("[P5 tags] no TAGS section. Add one comma-separated line for YouTube's Tags box (English tech keywords first).")
@@ -116,13 +116,13 @@ def check_tags(tags: list[str] | None, keywords: list[str], errors: list[str]) -
     for kw in keywords:
         if kw.lower() not in low:
             errors.append(f"[P5 tags] keyword '{kw}' is not a tag.")
-    if not any("telugu" in t for t in low):
+    if language == "te" and not any("telugu" in t for t in low):
         errors.append("[P5 tags] add a 'Telugu tech' style tag so the video reaches Telugu viewers.")
     if len({t for t in low}) != len(tags):
         errors.append("[P5 tags] duplicate tag.")
 
 
-def check_title(title_lines: list[str], keywords: list[str], errors: list[str], warnings: list[str]) -> None:
+def check_title(title_lines: list[str], keywords: list[str], errors: list[str], warnings: list[str], language: str = "te") -> None:
     if len(title_lines) != 1:
         errors.append(f"[P1 one option] the TITLE section has {len(title_lines)} lines. Write exactly ONE refined title, no alternatives.")
         if not title_lines:
@@ -134,7 +134,7 @@ def check_title(title_lines: list[str], keywords: list[str], errors: list[str], 
         errors.append(f"[P2 title] title must START with the English tech keyword (e.g. 'AI Singularity', 'Neuralink'); it starts with '{t[:12]}'.")
     if keywords and not t.lower().startswith(keywords[0].lower()):
         errors.append(f"[P2 title] title must start with the primary keyword '{keywords[0]}' (meta.publish.keywords[0]).")
-    if not re.search(r"\|\s*" + re.escape(TITLE_SUFFIX) + r"\s*$", t):
+    if language == "te" and not re.search(r"\|\s*" + re.escape(TITLE_SUFFIX) + r"\s*$", t):
         errors.append(f"[P2 title] title must end with '| {TITLE_SUFFIX}'.")
     hook = re.sub(r"\|\s*" + re.escape(TITLE_SUFFIX) + r"\s*$", "", t)
     if keywords:
@@ -150,7 +150,8 @@ def check_title(title_lines: list[str], keywords: list[str], errors: list[str], 
         warnings.append(f"[P2 title] title is {n} characters; keep it under ~{TITLE_SOFT_MAX} so it is not cut on phones.")
 
 
-def check_description(desc: list[str], keywords: list[str], errors: list[str], warnings: list[str]) -> None:
+def check_description(desc: list[str], keywords: list[str], errors: list[str], warnings: list[str], language: str = "te") -> None:
+    required = REQUIRED_TAGS if language == "te" else tuple(t for t in REQUIRED_TAGS if "Telugu" not in t)
     body = [l for l in desc if l.strip()]
     if len(body) < 5:
         errors.append(f"[P3 description] description has {len(body)} lines; it needs keywords, summary, share prompt, question and hashtags.")
@@ -184,9 +185,9 @@ def check_description(desc: list[str], keywords: list[str], errors: list[str], w
     else:
         if not 5 <= len(tags) <= 7:
             errors.append(f"[P4 hashtags] {len(tags)} hashtags on the last line; use 5-7.")
-        missing = [x for x in REQUIRED_TAGS if x not in tags]
+        missing = [x for x in required if x not in tags]
         if missing:
-            errors.append(f"[P4 hashtags] missing {' '.join(missing)} (always {' '.join(REQUIRED_TAGS)}).")
+            errors.append(f"[P4 hashtags] missing {' '.join(missing)} (always {' '.join(required)}).")
         if len({x.lower() for x in tags}) != len(tags):
             errors.append("[P4 hashtags] duplicate hashtag.")
         if len([x for x in tags if x not in REQUIRED_TAGS]) < 2:
@@ -212,7 +213,7 @@ def check_description(desc: list[str], keywords: list[str], errors: list[str], w
         errors.append("[P3 sources] the description quotes people but has no source link. Add the real sources (URLs).")
 
 
-def check(path: Path, keywords: list[str]) -> tuple[list[str], list[str]]:
+def check(path: Path, keywords: list[str], language: str = "te") -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     if not path.exists():
@@ -225,9 +226,11 @@ def check(path: Path, keywords: list[str]) -> tuple[list[str], list[str]]:
     title, desc = split_sections(lines, errors)
     if title or desc:
         tags = split_tags(lines)
-        check_title(title, keywords, errors, warnings)
-        check_description(desc, keywords, errors, warnings)
-        check_tags(tags, keywords, errors)
+        check_title(title, keywords, errors, warnings, language)
+        check_description(desc, keywords, errors, warnings, language)
+        check_tags(tags, keywords, errors, language)
+        if language == "en" and any(TELUGU_RE.search(l) for l in lines):
+            errors.append("[P6 English] Telugu script in the English channel's title, description or tags.")
         m_err, m_warn = monetization.check_publish_lines(title, desc, tags)
         errors.extend(m_err)
         warnings.extend(m_warn)
@@ -239,8 +242,9 @@ def main() -> int:
     ap.add_argument("file", help="title_and_description.txt")
     ap.add_argument("--storyboard", help="storyboard.json with meta.publish.keywords")
     ap.add_argument("--keywords", help="comma-separated English keywords, primary first")
+    ap.add_argument("--language", choices=["te", "en"], default="te", help="en = the separate English channel")
     args = ap.parse_args()
-    errors, warnings = check(Path(args.file), load_keywords(args))
+    errors, warnings = check(Path(args.file), load_keywords(args), args.language)
     for w in warnings:
         print(f"WARN  {w}")
     for e in errors:

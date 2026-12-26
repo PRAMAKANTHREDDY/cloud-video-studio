@@ -1,0 +1,1 @@
+window.IMGS=["angel.png", "bigben.png", "boss.png", "bus.png", "deck.png", "gavel.png", "hand.png", "hands.png", "mechanic.png", "opera.png", "p1.png", "p2.png", "p4.png", "p5.png", "server.png", "stamp.png", "tired.png", "viewer.png"]

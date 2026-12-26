@@ -556,6 +556,9 @@ def yt_studio_checklist(
     )
     midroll = "\n- [ ] **Mid-Roll Ads (Long-form >= 8 min):** Turn **ON** automatic mid-rolls + review natural act breaks." if long_form else ""
 
+    english = ((manifest or {}).get("publish") or {}).get("language") == "en"
+    lang, feeds = ("English", "English") if english else ("Telugu", "Telugu")
+
     return (
         "## YouTube Studio Settings Checklist (Do Every Item on Upload)\n"
         f"- [ ] **Visibility (First 10 min):** Upload as **Unlisted** or **Scheduled** first -> wait until YouTube **Checks** show **Copyright: No issues** & **Ad suitability: Green `$`** before switching to **Public**.\n"
@@ -564,8 +567,8 @@ def yt_studio_checklist(
         f"- [ ] **Monetization & Self-Certification:** Turn **Monetization = ON** -> Ad Suitability: {self_cert}.{midroll}\n"
         f"- [ ] **Paid Promotion (`Show more -> Paid promotion`):** Leave **UNCHECKED** *(tick only if this video has a paid sponsor / free product deal)*.\n"
         f"- [ ] **Category (`Show more -> Category`):** **Science & Technology** *(locks recommendations onto tech viewers)*.\n"
-        f"- [ ] **Language (`Show more -> Language and captions certification`):** Video language = **Telugu**; Title & description language = **Telugu** *(sends the 1K-1.5K seed batch to Telugu feeds)*.\n"
+        f"- [ ] **Language (`Show more -> Language and captions certification`):** Video language = **{lang}**; Title & description language = **{lang}** *(sends the 1K-1.5K seed batch to {feeds} feeds)*.\n"
         f"- [ ] **Tags (`Show more -> Tags`):** Paste the single comma-separated `TAGS` line from `title_and_description.txt` (English tech keywords first, `<= 500` chars).\n"
         f"- [ ] **Shorts Remixing & License:** Standard YouTube License; Remixing = **Allow video and audio remixing** (and link **Related Video** if paired with a long-form video).\n"
-        f"- [ ] **Comments & Pinned Comment:** Comments = **On** (`Hold potentially inappropriate` moderation) -> immediately post & **PIN** the closing Telugu question from `title_and_description.txt`.\n"
+        f"- [ ] **Comments & Pinned Comment:** Comments = **On** (`Hold potentially inappropriate` moderation) -> immediately post & **PIN** the closing {lang} question from `title_and_description.txt`.\n"
     )
