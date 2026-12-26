@@ -68,264 +68,332 @@
  "images": [
   {
    "file": "../../assets/cutouts/liar_ameca.png",
-   "full": "../../assets/cutouts/liar_ameca_full.png",
-   "kind": "person",
+   "kind": "none",
    "shots": [
     "s01",
     "s26"
    ],
    "loop_end": true,
-   "note": "Ameca Generation 1.jpg, Willy Jackson, CC BY-SA 4.0; last shot loops into the first"
+   "note": "Ameca Generation 1.jpg, Willy Jackson, CC BY-SA 4.0; bust with open joints, last shot loops into the first",
+   "full": "../../assets/cutouts/liar_ameca_full.png"
   },
   {
    "file": "../../assets/cutouts/liar_nao.png",
-   "full": "../../assets/cutouts/liar_nao_full.png",
-   "kind": "object",
+   "kind": "none",
    "shots": [
     "s01"
    ],
    "loop_end": false,
-   "note": "NAO Robot .jpg, Softbank Robotics Europe, CC BY-SA 4.0"
+   "note": "NAO Robot .jpg, Softbank Robotics Europe, CC BY-SA 4.0; gaps between arms and body",
+   "full": "../../assets/cutouts/liar_nao_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_g1.png",
-   "full": "../../assets/cutouts/c27_g1_full.png",
    "kind": "object",
    "shots": [
     "s02"
    ],
    "loop_end": false,
-   "note": "Unitree G1.jpg, Sayanesy, CC0; cut at the waist, runs off the bottom of the frame"
+   "note": "Unitree G1.jpg, Sayanesy, CC0; cut at the waist, runs off the bottom of the frame",
+   "full": "../../assets/cutouts/c27_g1_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_lvm3.png",
-   "full": "../../assets/cutouts/c27_lvm3_full.png",
    "kind": "object",
    "shots": [
     "s03"
    ],
    "loop_end": false,
-   "note": "LVM3 Chandrayaan-3 Lunar Mission-3.jpg, Truckjunction, CC BY-SA 4.0"
+   "note": "LVM3 Chandrayaan-3 Lunar Mission-3.jpg, Truckjunction, CC BY-SA 4.0",
+   "full": "../../assets/cutouts/c27_lvm3_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_gagan.png",
-   "full": "../../assets/cutouts/c27_gagan_full.png",
    "kind": "object",
    "shots": [
     "s05"
    ],
    "loop_end": false,
-   "note": "Actual crew module used during the Pad Abort Test (PAT) of Crew Escape System (CES).jpg, Dean Sumith, CC BY-SA 4.0"
+   "note": "Actual crew module used during the Pad Abort Test (PAT) of Crew Escape System (CES).jpg, Dean Sumith, CC BY-SA 4.0",
+   "full": "../../assets/cutouts/c27_gagan_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_sls.png",
-   "full": "../../assets/cutouts/c27_sls_full.png",
    "kind": "object",
    "shots": [
     "s06"
    ],
    "loop_end": false,
-   "note": "Artemis 1 SLS Rollout (cropped).jpg, Joel Kowsky, Public domain"
+   "note": "Artemis 1 SLS Rollout (cropped).jpg, Joel Kowsky, Public domain",
+   "full": "../../assets/cutouts/c27_sls_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_musk.png",
-   "full": "../../assets/cutouts/c27_musk_full.png",
-   "kind": "person",
+   "kind": "none",
    "shots": [
     "s07"
    ],
    "loop_end": false,
-   "note": "Elon Musk (54816836217) (cropped 2).jpg, Gage Skidmore, CC BY-SA 4.0"
+   "note": "Elon Musk (54816836217) (cropped 2).jpg, Gage Skidmore, CC BY-SA 4.0; left arm runs off the left edge of the video frame",
+   "full": "../../assets/cutouts/c27_musk_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_bezos.png",
-   "full": "../../assets/cutouts/c27_bezos_full.png",
    "kind": "person",
    "shots": [
     "s07"
    ],
    "loop_end": false,
-   "note": "260202-D-PM193-2205 SECWAR Arsenal of Freedom Tour - Florida (3x4 cropped on Bezos and rotated).jpg, SECWAR, Public domain"
+   "note": "Jeff Bezos' iconic laugh.jpg, Steve Jurvetson, CC BY 2.0",
+   "full": "../../assets/cutouts/c27_bezos_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_starship.png",
-   "full": "../../assets/cutouts/c27_starship_full.png",
    "kind": "object",
    "shots": [
     "s07"
    ],
    "loop_end": false,
-   "note": "HLS Starship rendering.jpg, Patricia Moore, Public domain"
+   "note": "HLS Starship rendering.jpg, Patricia Moore, Public domain",
+   "full": "../../assets/cutouts/c27_starship_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_artcrew.png",
-   "full": "../../assets/cutouts/c27_artcrew_full.png",
-   "kind": "person",
+   "kind": "object",
    "shots": [
     "s08"
    ],
    "loop_end": false,
-   "note": "The Artemis III crew poses for a portrait (from left- Luca Parmitano, Andre Douglas, Randy Bresnik, Frank Rubio) (jsc2026e391511 alt).jpg, NASA Johnson Space Center / Helen Arase Vargas, Public domain"
+   "note": "The Artemis III crew poses for a portrait (from left- Luca Parmitano, Andre Douglas, Randy Bresnik, Frank Rubio) (jsc2026e391511 alt).jpg, NASA Johnson Space Center / Helen Arase Vargas, Public domain",
+   "full": "../../assets/cutouts/c27_artcrew_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_hls.png",
-   "full": "../../assets/cutouts/c27_hls_full.png",
    "kind": "object",
    "shots": [
     "s09"
    ],
    "loop_end": false,
-   "note": "Artist’s Concepts Depict SpaceX’s Starship HLS Test Article for NASA’s Artemis III.jpg, NASA / SpaceX, Public domain"
+   "note": "Artist’s Concepts Depict SpaceX’s Starship HLS Test Article for NASA’s Artemis III.jpg, NASA / SpaceX, Public domain",
+   "full": "../../assets/cutouts/c27_hls_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_earth.png",
-   "full": "../../assets/cutouts/c27_earth_full.png",
    "kind": "object",
    "shots": [
     "s09"
    ],
    "loop_end": false,
-   "note": "The Earth seen from Apollo 17 with transparent background.png, NASA, Public domain"
+   "note": "The Earth seen from Apollo 17 with transparent background.png, NASA, Public domain",
+   "full": "../../assets/cutouts/c27_earth_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_glasses.png",
-   "full": "../../assets/cutouts/c27_glasses_full.png",
    "kind": "person",
    "shots": [
     "s12"
    ],
    "loop_end": false,
-   "note": "2024 Total Solar Eclipse (NHQ202404080206).jpg, NASA Headquarters / NASA/Bill Ingalls, Public domain"
+   "note": "2024 Total Solar Eclipse (NHQ202404080206).jpg, NASA Headquarters / NASA/Bill Ingalls, Public domain",
+   "full": "../../assets/cutouts/c27_glasses_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_glasses2.png",
-   "full": "../../assets/cutouts/c27_glasses2_full.png",
    "kind": "person",
    "shots": [
     "s13"
    ],
    "loop_end": false,
-   "note": "2024 Total Solar Eclipse (NHQ202404080032).jpg, NASA Headquarters / NASA/Aubrey Gemignani, Public domain"
+   "note": "2024 Total Solar Eclipse (NHQ202404080032).jpg, NASA Headquarters / NASA/Aubrey Gemignani, Public domain",
+   "full": "../../assets/cutouts/c27_glasses2_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_charminar.png",
-   "full": "../../assets/cutouts/c27_charminar_full.png",
    "kind": "object",
    "shots": [
     "s14"
    ],
    "loop_end": false,
-   "note": "Charminar-Hyderabad.jpg, Mdyasser, CC BY-SA 4.0"
+   "note": "Charminar-Hyderabad.jpg, Mdyasser, CC BY-SA 4.0",
+   "full": "../../assets/cutouts/c27_charminar_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_rupees.png",
-   "full": "../../assets/cutouts/c27_rupees_full.png",
    "kind": "object",
    "shots": [
     "s15"
    ],
    "loop_end": false,
-   "note": "Indian currency….jpg, Prasanth 05, CC BY-SA 4.0"
+   "note": "Indian currency….jpg, Prasanth 05, CC BY-SA 4.0",
+   "full": "../../assets/cutouts/c27_rupees_full.png"
   },
   {
    "file": "../../assets/cutouts/peq_servers.png",
-   "full": "../../assets/cutouts/peq_servers_full.png",
    "kind": "object",
    "shots": [
     "s16"
    ],
    "loop_end": false,
-   "note": "Server Rack (54126210834).jpg, Tony Webster, CC BY 2.0"
+   "note": "Server Rack (54126210834).jpg, Tony Webster, CC BY 2.0",
+   "full": "../../assets/cutouts/peq_servers_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_ram.png",
-   "full": "../../assets/cutouts/c27_ram_full.png",
    "kind": "object",
    "shots": [
     "s16"
    ],
    "loop_end": false,
-   "note": "Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - front view.jpg, ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0"
+   "note": "Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - front view.jpg, ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0",
+   "full": "../../assets/cutouts/c27_ram_full.png"
   },
   {
    "file": "../../assets/cutouts/peq_phonerot.png",
-   "full": "../../assets/cutouts/peq_phonerot_full.png",
    "kind": "object",
    "shots": [
     "s18"
    ],
    "loop_end": false,
-   "note": "Google Pixel XL.jpg, Pc1878, CC BY-SA 4.0"
+   "note": "Pixel phone, Pc1878, CC BY-SA 4.0",
+   "full": "../../assets/cutouts/peq_phonerot_full.png"
   },
   {
-   "file": "../../assets/cutouts/liar_robot.png",
-   "full": "../../assets/cutouts/liar_robot_full.png",
-   "kind": "person",
+   "file": "../../assets/cutouts/c27_robot.png",
+   "kind": "none",
    "shots": [
     "s19"
    ],
    "loop_end": false,
-   "note": "Sophia at the AI for Good Global Summit 2018 (27254369347) (cropped).jpg, ITU Pictures, CC BY 2.0"
-  },
-  {
-   "file": "../../assets/cutouts/grok_files.png",
-   "full": "../../assets/cutouts/grok_files_full.png",
-   "kind": "object",
-   "shots": [
-    "s20"
-   ],
-   "loop_end": false,
-   "note": "X, X, X"
+   "note": "Sophia at the AI for Good Global Summit 2018 (27254369347) (cropped).jpg, ITU Pictures from Geneva, Switzerland, CC BY 2.0; bust, runs off the left and bottom of the video frame",
+   "full": "../../assets/cutouts/c27_robot_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_optfront.png",
-   "full": "../../assets/cutouts/c27_optfront_full.png",
-   "kind": "object",
+   "kind": "none",
    "shots": [
     "s21"
    ],
    "loop_end": false,
-   "note": "StockholmOptimusRight01.jpg, Ulkl, Public domain"
+   "note": "StockholmOptimusRight01.jpg, Ulkl, Public domain; gaps between arms, legs and stand",
+   "full": "../../assets/cutouts/c27_optfront_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_g1sit.png",
-   "full": "../../assets/cutouts/c27_g1sit_full.png",
    "kind": "object",
    "shots": [
     "s22"
    ],
    "loop_end": false,
-   "note": "Unitree G1 Humanoid Robot - Goodwood Festival of Speed (55631834179).jpg, Mark, CC BY 4.0; cut at the waist, runs off the bottom of the frame"
+   "note": "Unitree G1 Humanoid Robot - Goodwood Festival of Speed (55631834179).jpg, Mark, CC BY 4.0; cut at the waist, runs off the bottom of the frame",
+   "full": "../../assets/cutouts/c27_g1sit_full.png"
   },
   {
    "file": "../../assets/cutouts/c27_opt6.png",
-   "full": "../../assets/cutouts/c27_opt6_full.png",
    "kind": "object",
    "shots": [
     "s23"
    ],
    "loop_end": false,
-   "note": "Tesla Bot 2023.jpg, Premeditated, CC BY-SA 4.0; cut at the waist, runs off the bottom of the frame"
+   "note": "Tesla Bot 2023.jpg, Premeditated, CC BY-SA 4.0; cut at the waist, runs off the bottom of the frame",
+   "full": "../../assets/cutouts/c27_opt6_full.png"
   },
   {
    "file": "../../assets/cutouts/liar_asimo.png",
-   "full": "../../assets/cutouts/liar_asimo_full.png",
    "kind": "object",
    "shots": [
     "s24"
    ],
    "loop_end": false,
-   "note": "ASIMO 4.28.11.jpg, Vanillase, CC BY-SA 3.0"
+   "note": "ASIMO 4.28.11.jpg, Vanillase, CC BY-SA 3.0",
+   "full": "../../assets/cutouts/liar_asimo_full.png"
   },
   {
    "file": "../../assets/cutouts/liar_pepper.png",
-   "full": "../../assets/cutouts/liar_pepper_full.png",
-   "kind": "object",
+   "kind": "none",
    "shots": [
     "s24"
    ],
    "loop_end": false,
-   "note": "Pepper at Edion.jpg, Mr.ちゅらさん, CC BY-SA 4.0"
+   "note": "Pepper at Edion.jpg, Mr.ちゅらさん, CC BY-SA 4.0; shop sign beside it removed",
+   "full": "../../assets/cutouts/liar_pepper_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/c27_luxor.png",
+   "kind": "object",
+   "shots": [
+    "s10"
+   ],
+   "loop_end": false,
+   "note": "Pylons and obelisk Luxor temple.JPG, Ad Meskens, CC BY-SA 3.0",
+   "full": "../../assets/cutouts/c27_luxor_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/c27_corona.png",
+   "kind": "scene",
+   "shots": [
+    "s11"
+   ],
+   "loop_end": false,
+   "note": "2024 Total Solar Eclipse (NHQ202404080102).jpg, NASA Headquarters / NASA/Keegan Barber, Public domain"
+  },
+  {
+   "file": "../../assets/cutouts/c27_scientist.png",
+   "kind": "none",
+   "shots": [
+    "s23"
+   ],
+   "loop_end": false,
+   "note": "Scientists are working in the lab.9.jpg, Yakuzakorat, CC BY 4.0; runs off the left and bottom of the video frame",
+   "full": "../../assets/cutouts/c27_scientist_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/c27_bluemoon.png",
+   "kind": "object",
+   "shots": [
+    "s07"
+   ],
+   "loop_end": false,
+   "note": "NASA 2 HLS (cropped) Blue Moon MK2.webp, NASA, Public domain",
+   "full": "../../assets/cutouts/c27_bluemoon_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/c27_atlas.png",
+   "kind": "none",
+   "shots": [
+    "s24"
+   ],
+   "loop_end": false,
+   "note": "Boston Dynamics Atlas (4).jpg, Damian B Oh, CC BY-SA 4.0; runs off the right and bottom of the video frame",
+   "full": "../../assets/cutouts/c27_atlas_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/c27_robothand.png",
+   "kind": "none",
+   "shots": [
+    "s25"
+   ],
+   "loop_end": false,
+   "note": "Shadow Hand Bulb large.jpg, Richard Greenhill and Hugo Elias (myself) of the Shadow Robot Company, CC BY-SA 3.0; forearm runs off the bottom of the video frame",
+   "full": "../../assets/cutouts/c27_robothand_full.png"
+  },
+  {
+   "file": "../../assets/cutouts/peq_hero.png",
+   "kind": "scene",
+   "shots": [
+    "s17"
+   ],
+   "loop_end": false,
+   "note": "Hand with phone, Santeri Viinamäki, CC BY-SA 4.0; forearm runs off the left of the frame"
+  },
+  {
+   "file": "../../assets/cutouts/c27_vyom.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ],
+   "loop_end": false,
+   "note": "Vyommitra (Space friend), ISRO.jpg, Indian Space Research Organisation, video by Rajya Sabha TV (RSTV), GODL-India; at a desk that runs off the bottom of the frame; ID card and logos blurred",
+   "full": "../../assets/cutouts/c27_vyom_full.png"
   }
  ]
 }

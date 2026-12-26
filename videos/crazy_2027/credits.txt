@@ -7,7 +7,7 @@ LVM3 rocket: "LVM3 Chandrayaan-3 Lunar Mission-3.jpg" by Truckjunction, CC BY-SA
 Gaganyaan capsule: "Actual crew module used during the Pad Abort Test (PAT) of Crew Escape System (CES).jpg" by Dean Sumith, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Actual_crew_module_used_during_the_Pad_Abort_Test_(PAT)_of_Crew_Escape_System_(CES).jpg
 SLS rocket: "Artemis 1 SLS Rollout (cropped).jpg" by Joel Kowsky, Public domain, https://commons.wikimedia.org/wiki/File:Artemis_1_SLS_Rollout_(cropped).jpg
 Elon Musk: "Elon Musk (54816836217) (cropped 2).jpg" by Gage Skidmore, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Elon_Musk_(54816836217)_(cropped_2).jpg
-Jeff Bezos: "260202-D-PM193-2205 SECWAR Arsenal of Freedom Tour - Florida (3x4 cropped on Bezos and rotated).jpg" by SECWAR, Public domain, https://commons.wikimedia.org/wiki/File:260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg
+Jeff Bezos: "Jeff Bezos' iconic laugh.jpg" by Steve Jurvetson, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Jeff_Bezos'_iconic_laugh.jpg
 Starship render: "HLS Starship rendering.jpg" by Patricia Moore, Public domain, https://commons.wikimedia.org/wiki/File:HLS_Starship_rendering.jpg
 Artemis III crew: "The Artemis III crew poses for a portrait (from left- Luca Parmitano, Andre Douglas, Randy Bresnik, Frank Rubio) (jsc2026e391511 alt).jpg" by NASA Johnson Space Center / Helen Arase Vargas, Public domain, https://commons.wikimedia.org/wiki/File:The_Artemis_III_crew_poses_for_a_portrait_(from_left-_Luca_Parmitano,_Andre_Douglas,_Randy_Bresnik,_Frank_Rubio)_(jsc2026e391511_alt).jpg
 Docking picture: "Artist’s Concepts Depict SpaceX’s Starship HLS Test Article for NASA’s Artemis III.jpg" by NASA / SpaceX, Public domain, https://commons.wikimedia.org/wiki/File:Artist’s_Concepts_Depict_SpaceX’s_Starship_HLS_Test_Article_for_NASA’s_Artemis_III.jpg
@@ -18,11 +18,18 @@ Charminar: "Charminar-Hyderabad.jpg" by Mdyasser, CC BY-SA 4.0, https://commons.
 Rupee notes: "Indian currency….jpg" by Prasanth 05, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Indian_currency….jpg
 Server rack: "Server Rack (54126210834).jpg" by Tony Webster, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Server_Rack_(54126210834).jpg
 Memory module: "Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - front view.jpg" by ITEagle Europe - Sebastiaan Broekhoven, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg
-Pixel phone: "Google Pixel XL.jpg" by Pc1878, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Google_Pixel_XL.jpg
-Sophia robot: "Sophia at the AI for Good Global Summit 2018 (27254369347) (cropped).jpg" by ITU Pictures, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sophia_at_the_AI_for_Good_Global_Summit_2018_(27254369347)_(cropped).jpg
-Report pages: "X" by X, X, https://commons.wikimedia.org/wiki/File:X
+Pixel phone: Pc1878, CC BY-SA 4.0
+Sophia robot: "Sophia at the AI for Good Global Summit 2018 (27254369347) (cropped).jpg" by ITU Pictures from Geneva, Switzerland, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sophia_at_the_AI_for_Good_Global_Summit_2018_(27254369347)_(cropped).jpg
 Tesla Optimus: "StockholmOptimusRight01.jpg" by Ulkl, Public domain, https://commons.wikimedia.org/wiki/File:StockholmOptimusRight01.jpg
 Unitree G1 waving: "Unitree G1 Humanoid Robot - Goodwood Festival of Speed (55631834179).jpg" by Mark, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Unitree_G1_Humanoid_Robot_-_Goodwood_Festival_of_Speed_(55631834179).jpg
 Tesla Optimus on show: "Tesla Bot 2023.jpg" by Premeditated, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tesla_Bot_2023.jpg
 ASIMO: "ASIMO 4.28.11.jpg" by Vanillase, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:ASIMO_4.28.11.jpg
 Pepper: "Pepper at Edion.jpg" by Mr.ちゅらさん, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pepper_at_Edion.jpg
+Luxor Temple: "Pylons and obelisk Luxor temple.JPG" by Ad Meskens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Pylons_and_obelisk_Luxor_temple.JPG
+Eclipse: "2024 Total Solar Eclipse (NHQ202404080102).jpg" by NASA Headquarters / NASA/Keegan Barber, Public domain, https://commons.wikimedia.org/wiki/File:2024_Total_Solar_Eclipse_(NHQ202404080102).jpg
+Scientist: "Scientists are working in the lab.9.jpg" by Yakuzakorat, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Scientists_are_working_in_the_lab.9.jpg
+Blue Moon lander render: "NASA 2 HLS (cropped) Blue Moon MK2.webp" by NASA, Public domain, https://commons.wikimedia.org/wiki/File:NASA_2_HLS_(cropped)_Blue_Moon_MK2.webp
+Boston Dynamics Atlas: "Boston Dynamics Atlas (4).jpg" by Damian B Oh, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Boston_Dynamics_Atlas_(4).jpg
+Shadow robot hand: "Shadow Hand Bulb large.jpg" by Richard Greenhill and Hugo Elias (myself) of the Shadow Robot Company, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Shadow_Hand_Bulb_large.jpg
+Hand with phone: Santeri Viinamäki, CC BY-SA 4.0
+Vyommitra: Indian Space Research Organisation / Rajya Sabha TV, 2020, Vyommitra (Space friend), ISRO, Wikimedia Commons, 22/01, https://commons.wikimedia.org/wiki/File:Vyommitra_(Space_friend),_ISRO.jpg. Published under Government Open Data License - India: https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf.
