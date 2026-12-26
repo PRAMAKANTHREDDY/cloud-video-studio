@@ -2,13 +2,14 @@
  "lines": [
   {
    "i": 0,
-   "dur": 5.41,
+   "dur": 5.17,
    "lead": 0.01,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
    "pitch": 119.4,
-   "sha256": "80dd2da7baca57d9b019475e4e9d147110834124b3191d2c7d759fc77ba69f0b"
+   "sha256": "a23dd22dfb11646c8514fbf410e77fd54062f2e349a4cd7bf66b7d7d1b79b2b4",
+   "edit": "pause after 'బ్యాంకులే' cut from 0.49 s to 0.245 s (Ramakanth, 27 Dec 2026); same take"
   },
   {
    "i": 1,

@@ -31,8 +31,8 @@ function CAN(t,a,b){full(I.ph_macklem?'ph_macklem':'hq_boc',t,a,b,{fy:.3});third
 /* 1 */
 S(0,(t,a,b)=>{phone(t,a,b,0);key('IS YOUR MONEY SAFE?',1500,{sz:84,bg:RED})});
 S(at(0,1.74),(t,a,b)=>card('ar_fortune_a','hq_boc',t,a,b,{y:790,w:940,c:[0,.195,1,.76],hl:[['urging people to have enough cash handy',at(0,2.35)]]}));
-S(at(0,3.71),(t,a,b)=>card('ar_korea_a','hq_ecb',t,a,b,{y:800,hl:[['Keep cash at home',a+.15]]}));
-S(at(0,4.75),(t,a,b)=>full('ph_rupee',t,a,b,PH.rupee));
+S(at(0,3.465),(t,a,b)=>card('ar_korea_a','hq_ecb',t,a,b,{y:800,hl:[['Keep cash at home',a+.15]]}));
+S(at(0,4.505),(t,a,b)=>full('ph_rupee',t,a,b,PH.rupee));
 /* 2: Canada */
 S(at(1),(t,a,b)=>{CAN(t,a,b)});
 S(at(1,1.38),(t,a,b)=>{card('ar_fortune_b','hq_boc',t,a,b,{y:800,hl:[['Bank of Canada Governor Tiff Macklem',a-9],['keep some cash on hand',at(1,1.7)]]})});
