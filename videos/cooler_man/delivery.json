@@ -1,0 +1,85 @@
+{
+ "name": "cooler_man",
+ "format": "short",
+ "video": "../../out/cooler_man/cooler_man_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/cooler_man_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "allowed_pauses": [
+   [
+    22.0,
+    23.45
+   ]
+  ],
+  "lines_dir": "../../assets/voice_parts/cooler_man",
+  "qa": "../../assets/voice_parts/cooler_man/qa_voice.json",
+  "asr": "../../qa_audio/cooler_man_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/cooler_man/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.04,
+    "name": "pen_circle"
+   },
+   {
+    "t": 21.43,
+    "name": "radio_cut"
+   },
+   {
+    "t": 24.84,
+    "name": "thunder"
+   },
+   {
+    "t": 31.69,
+    "name": "beacon_beep"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "cooler",
+   "hurricane"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "Hurricane Milton",
+   "Coast Guard rescue",
+   "man on a cooler"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'",
+  "publish": "Ramakanth, 26 Dec 2026, decision card for this Short: 'Go, build this script' (the card said the #Tech tag or \"friend in tech\" line stay off this video too)"
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/cm_boat.png",
+   "full": "../../assets/cutouts/cm_boat_full.png",
+   "kind": "object",
+   "shots": [
+    "s04"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/cm_house.png",
+   "full": "../../assets/cutouts/cm_house_full.png",
+   "kind": "object",
+   "shots": [
+    "s15"
+   ]
+  }
+ ]
+}

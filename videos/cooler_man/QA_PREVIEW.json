@@ -1,0 +1,11 @@
+{
+ "manifest": "videos/cooler_man/delivery.json",
+ "preview": "out/cooler_man/cooler_man_preview.mp4",
+ "time": "2026-12-26T16:05:06Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] voice_speed: (overridden: Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.') voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card for this Short: 'Go, build this script' (the card said the #Tech tag or \"friend in tech\" line stay off this video too)) [P3 description] needs the share prompt 'Send this to a friend in tech' exactly once (found 0).",
+  "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card for this Short: 'Go, build this script' (the card said the #Tech tag or \"friend in tech\" line stay off this video too)) [P4 hashtags] missing #Tech (always #Tech #Shorts)."
+ ]
+}
