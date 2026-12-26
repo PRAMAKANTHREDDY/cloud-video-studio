@@ -1,20 +1,19 @@
 {
  "manifest": "videos/zero_days_off/delivery.json",
  "preview": "out/zero_days_off/zero_days_off_preview.mp4",
- "time": "2026-12-26T13:21:05Z",
- "errors": [
-  "[ERROR] publish: [P3 description] needs the share prompt 'Send this to a friend in tech' exactly once (found 0).",
-  "[ERROR] publish: [P4 hashtags] missing #Tech (always #Tech #Shorts).",
-  "[ERROR] style_map: s03: 'If you work in America, the law gives you this man' is a law line (law); best style S205 doc_constitution_dark_article, fallbacks S187 pol_policy_gazette, S208 doc_gazette_popout_clauses, S030 pro_newspaper; got S001 pro_cutout_stage",
-  "[ERROR] style_map: s10: 'Now, most workers do get some days. But outside a ' is a myth line (it's not); best style S062 pro_vox_strike, fallbacks S064 pro_text_match_cut, S001 pro_cutout_stage, S108 vx_kinetic_statement; got S057 pro_vox_isotype",
-  "[ERROR] style_map: s11: 'Now, most workers do get some days. But outside a ' is a myth line (it's not); best style S062 pro_vox_strike, fallbacks S064 pro_text_match_cut, S001 pro_cutout_stage, S108 vx_kinetic_statement; got S027 pro_map",
-  "[ERROR] style_map: s14: 'So before you feel bad about taking a break, ask h' is a law line (law); best style S205 doc_constitution_dark_article, fallbacks S187 pol_policy_gazette, S208 doc_gazette_popout_clauses, S030 pro_newspaper; got S001 pro_cutout_stage",
-  "[ERROR] style_map: s15: 'So before you feel bad about taking a break, ask h' is a law line (law); best style S205 doc_constitution_dark_article, fallbacks S187 pol_policy_gazette, S208 doc_gazette_popout_clauses, S030 pro_newspaper; got S001 pro_cutout_stage",
-  "[ERROR] cutout: zdo_hand.png: the subject runs off the LEFT edge of the original photo (26% of the edge): head / hair or a shoulder / arm is missing. Pick a photo where the whole person is inside the frame",
-  "[ERROR] cutout: zdo_hand.png: the cut-out ends at the neck / head; show the full upper body (both shoulders and chest)",
-  "[ERROR] cutout: zdo_deck.png: holes inside the subject (23.3%), background shows through"
- ],
+ "time": "2026-12-26T13:23:35Z",
+ "errors": [],
  "warnings": [
-  "[WARN] style_map: s08: 'So if you feel guilty asking for one week off, tha' is a story line; best style S002 pro_footage_story, fallbacks S237 pro_ab_split_pill, S236 pro_ab_carousel, S001 pro_cutout_stage; got S062 pro_vox_strike"
+  "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (no #Tech tag or \"friend in tech\" line)) [P3 description] needs the share prompt 'Send this to a friend in tech' exactly once (found 0).",
+  "[WARN] publish: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (no #Tech tag or \"friend in tech\" line)) [P4 hashtags] missing #Tech (always #Tech #Shorts).",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the map, 8-in-10 chart and big-number shots stay)) s03: 'If you work in America, the law gives you this man' is a law line (law); best style S205 doc_constitution_dark_article, fallbacks S187 pol_policy_gazette, S208 doc_gazette_popout_clauses, S030 pro_newspaper; got S001 pro_cutout_stage",
+  "[WARN] style_map: s08: 'So if you feel guilty asking for one week off, tha' is a story line; best style S002 pro_footage_story, fallbacks S237 pro_ab_split_pill, S236 pro_ab_carousel, S001 pro_cutout_stage; got S062 pro_vox_strike",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the map, 8-in-10 chart and big-number shots stay)) s10: 'Now, most workers do get some days. But outside a ' is a myth line (it's not); best style S062 pro_vox_strike, fallbacks S064 pro_text_match_cut, S001 pro_cutout_stage, S108 vx_kinetic_statement; got S057 pro_vox_isotype",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the map, 8-in-10 chart and big-number shots stay)) s11: 'Now, most workers do get some days. But outside a ' is a myth line (it's not); best style S062 pro_vox_strike, fallbacks S064 pro_text_match_cut, S001 pro_cutout_stage, S108 vx_kinetic_statement; got S027 pro_map",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the map, 8-in-10 chart and big-number shots stay)) s14: 'So before you feel bad about taking a break, ask h' is a law line (law); best style S205 doc_constitution_dark_article, fallbacks S187 pol_policy_gazette, S208 doc_gazette_popout_clauses, S030 pro_newspaper; got S001 pro_cutout_stage",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the map, 8-in-10 chart and big-number shots stay)) s15: 'So before you feel bad about taking a break, ask h' is a law line (law); best style S205 doc_constitution_dark_article, fallbacks S187 pol_policy_gazette, S208 doc_gazette_popout_clauses, S030 pro_newspaper; got S001 pro_cutout_stage",
+  "[WARN] cutout: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the hand-with-phone and deck chair cut-outs stay)) zdo_hand.png: the subject runs off the LEFT edge of the original photo (26% of the edge): head / hair or a shoulder / arm is missing. Pick a photo where the whole person is inside the frame",
+  "[WARN] cutout: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the hand-with-phone and deck chair cut-outs stay)) zdo_hand.png: the cut-out ends at the neck / head; show the full upper body (both shoulders and chest)",
+  "[WARN] cutout: (overridden: Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the hand-with-phone and deck chair cut-outs stay)) zdo_deck.png: holes inside the subject (23.3%), background shows through"
  ]
 }

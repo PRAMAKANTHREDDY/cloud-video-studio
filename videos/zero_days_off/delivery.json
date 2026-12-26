@@ -205,5 +205,9 @@
    ]
   }
  ],
- "overrides": {}
+ "overrides": {
+  "publish": "Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (no #Tech tag or \"friend in tech\" line)",
+  "style_map": "Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the map, 8-in-10 chart and big-number shots stay)",
+  "cutout": "Ramakanth, 26 Dec 2026, decision card, for this Short only: 'Allow the three exceptions' (the hand-with-phone and deck chair cut-outs stay)"
+ }
 }
