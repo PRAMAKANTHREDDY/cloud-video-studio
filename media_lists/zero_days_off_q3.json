@@ -1,0 +1,17 @@
+{
+ "groups": [
+  {
+   "name": "q3",
+   "items": [
+    {
+     "id": "BM",
+     "label": "Young man, studio portrait",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Young_man,_studio_portrait.jpg?width=1920",
+     "source": "https://commons.wikimedia.org/wiki/File:Young_man,_studio_portrait.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Dmitry Makeev"
+    }
+   ]
+  }
+ ]
+}
