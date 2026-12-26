@@ -1,7 +1,7 @@
 # One Word From an 8-Year-Old (English channel, funny news #1): editing guide
 
 Status (26 Dec 2026): script and "real footage + animation" mix approved by Ramakanth ("Okay, then go"). **Never upload to YouTube.**
-English only, US / UK / CA / AU viewers. 1080x1920, 30 fps, about 30 s. Voice: Gemini `Charon`, one take, 1.15x. Rules: `docs/ENGLISH_CHANNEL_RULES.md`.
+English only, US / UK / CA / AU viewers. 1080x1920, 30 fps, 26.5 s. Voice: Gemini `Charon`, one take, 1.15x. Rules: `docs/ENGLISH_CHANNEL_RULES.md`.
 
 **Question it answers:** how did an eight-year-old stop the President with one word?
 **Look:** bright pop collage: red, yellow, sky blue, pine green, halftone dots, Anton type, real cut-out photos with a sticker edge.
@@ -22,13 +22,13 @@ voice), `tech-shorts-playbook`, `shorts-qa-checklist`. Engine: one canvas, `tool
 | 6 | The President says: "Nobody plays games with us." | President at a microphone, quote on screen with its first half | Words land with the voice |
 | 7 | Sir. It's Christmas. | Santa stares at us, "SIR." | Dead stop, music thins |
 | 8 | Games are the whole point. | Chess set, dice, toys with sad faces drawn on | Faces turn sad one by one |
-| 9 | Then, on another call, he brings out the big surprise. | Red curtain, spotlight, gift | Curtain opens |
+| 9 | Then, on another call, he brings out the big surprise. | Red curtain, spotlight, drawn gift | Curtain opens |
 | 10 | "Did you ever hear of Melania, First Lady?" | First Lady in front of her giant name | Name slams behind her |
 | 11 | And the kid says... | Crayon kid with a phone, three dots | Dots tick, music stops |
 | 12 | "No." | Whole cinema screen, one tiny "no." | Silence, no effect |
-| 13 | The President: "Oh no. That's terrible." | President, second picture, quote | Words land with the voice |
-| 14 | Reporters have tried for years to stump this man. | Wall of press cameras and microphones | Flashes |
-| 15 | It took a kid who just wanted to know about Santa. | Crayon kid behind the microphones, then shot 1 | Cuts into frame 1 |
+| 13 | The President: "Oh no. That's terrible." | His official portrait in a gold frame, quote | Portrait swings off its nail on "terrible" |
+| 14 | Reporters have tried for years to stump this man. | Press cameras of 1939, scoreboard REPORTERS 0, KID 0 | Flashes |
+| 15 | It took a kid who just wanted to know about Santa. | Crayon kid behind the microphones, KID 1 | Loops into shot 1 |
 
 Sound: original plucky comedy score, 14 dB or more under the voice; it stops for "No." Key sounds: ring, drum roll into Melania, sad trombone-like
 slide on "whole point". No alarm, no whoosh.

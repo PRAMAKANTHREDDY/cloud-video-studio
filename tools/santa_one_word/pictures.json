@@ -1,0 +1,12 @@
+{"tphone":{"h":1500,"kind":"person","poly":[[0,0],[0.9,0],[0.9,0.858],[0,0.858]],"solid":0},
+ "ttalk":{"h":1100,"src":"h_ttalk","kind":"person","poly":[[0.27,0],[1,0],[1,0.79],[0.27,0.79]]},
+ "house":{"h":620,"kind":"object","poly":[[0.055,0],[0.965,0],[0.965,0.585],[0.055,0.585]]},
+ "redphone":{"h":900,"kind":"object","poly":[[0.275,0],[1,0],[1,0.72],[0.275,0.72]]},
+ "teddy":{"h":1000,"kind":"object"},
+ "dice":{"h":800,"kind":"object","cut":235},
+ "board":{"h":700,"kind":"object"},
+ "mel":{"h":1300,"kind":"person"},
+ "santa":{"h":1250,"src":"h_santa","kind":"person"},
+ "mic":{"h":900,"src":"@skydive_mic","kind":"object"},
+ "rsanta":{"h":760,"src":"h_radar","kind":"person","poly":[[0,0],[0.6,0],[0.6,0.26],[0.695,0.325],[0.733,0.37],[0.71,0.42],[0.7,0.48],[0.7,0.59],[0,0.59]]},
+ "tsmall":{"h":900,"src":"h_tsmall","kind":"person","poly":[[0,0],[1,0],[1,0.72],[0,0.72]]}}
