@@ -1,0 +1,4 @@
+build/img/
+build/*.js
+build/fonts/
+node_modules
