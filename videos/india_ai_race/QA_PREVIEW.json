@@ -1,7 +1,7 @@
 {
  "manifest": "videos/india_ai_race/delivery.json",
  "preview": "out/india_ai_race/preview.mp4",
- "time": "2026-12-27T08:38:48Z",
+ "time": "2026-12-27T09:03:49Z",
  "errors": [],
  "warnings": [
   "[WARN] style_map: (overridden: Ramakanth, 27 Dec 2026, about the bank Short built the same night: 'Do not use that comic style yellow backgrounds and blue backgrounds ... Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' Then for this one: 'Make the video.' So country lines use article cards, a marks chart and real photos in place of map or chat templates.) s02: 'అమెరికాలో కాదు, మన ఇండియాలో!' is a place line (India, United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S030 pro_newspaper",

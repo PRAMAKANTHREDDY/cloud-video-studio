@@ -7,6 +7,9 @@ function full(k,t,a,b,o={}){cam(t,a,b,o.z0||1.012,o.z1||1.055,W/2,o.cy||H*.45);c
 function shade(y0,y1,a=.55){const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,'rgba(18,20,23,0)');q.addColorStop(1,`rgba(18,20,23,${a})`);g.fillStyle=q;g.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))}
 function big(s,y,sz,c,t,t0,o={}){const p=t0==null?1:pop(t,t0,.18);if(p<=0)return;g.save();g.translate(W/2,y);g.scale(mix(1.18,1,p),mix(1.18,1,p));g.globalAlpha=p;T(s,0,0,sz,{c,w:900,al:'center',max:o.max||910,sh:o.sh});g.restore()}
 /* a clipping: the true headline, typeset. words marked by index. Always tagged as retyped. */
+/* the real article page (site header and headline; the empty ad slot is closed up), with the spoken words marked. mk: [x,y,w,h as shares of the page width, start] */
+function page(t,a,b,o){const i=I[o.k],w0=930,h=i.height*w0/i.width,y0=o.y||760;cam(t,a,b,1,1.035,W/2,y0);cover('bg_'+o.bg);g.save();g.translate(W/2,y0);g.rotate(-.012);g.shadowColor='rgba(0,0,0,.42)';g.shadowBlur=46;g.shadowOffsetY=22;rr(-w0/2,-h/2,w0,h,4,WH);g.shadowColor='transparent';g.imageSmoothingQuality='high';g.drawImage(i,-w0/2,-h/2,w0,h);
+ g.globalCompositeOperation='multiply';g.fillStyle='rgba(226,87,11,.45)';for(const [x,y,w,hh,t0] of o.mk){const e=eo(seg(t,t0,t0+.25));if(e>0)g.fillRect(-w0/2+x*w0-6,-h/2+y*w0-2,(w*w0+12)*e,hh*w0+4)}g.restore();flat();tag(o.tag,y0+h/2+90)}
 function clip(t,a,b,o){cam(t,a,b,1,1.035,W/2,o.y||760);cover('bg_'+o.bg);flat();g.save();cam(t,a,b,1,1.03,W/2,o.y||760);g.translate(W/2,o.y||760);g.rotate(o.r??-.012);
  const w0=920,sz=o.sz||84,lh=sz*1.16;g.font=`800 ${sz}px PF`;const ws=o.h.split(' '),L=[[]];let x=0;const sp=g.measureText(' ').width;ws.forEach((q,i)=>{const m=g.measureText(q).width;if(x+m>w0-120){L.push([]);x=0}L[L.length-1].push([q,x,m,i]);x+=m+sp});
  const h=250+L.length*lh+(o.sub?96:0);g.shadowColor='rgba(0,0,0,.42)';g.shadowBlur=46;g.shadowOffsetY=22;rr(-w0/2,-h/2,w0,h,4,'#FBFAF6');g.shadowColor='transparent';
@@ -25,7 +28,7 @@ function screen(x,y,ww,hh,t,a){g.save();g.beginPath();g.roundRect(x,y,ww,hh,6);g
  else{[['openai','ChatGPT'],['claude','Claude'],['gemini','Gemini'],['deepseek','DeepSeek'],['qwen','Qwen'],['kimi','Kimi']].forEach(([k,n],j)=>{const X=x+ww*(.29+.42*(j%2)),Y=y+hh*(.17+.28*(j>>1));logo(k,X,Y,ww*.2);T(n,X,Y+ww*.19,ww*.075,{w:700,al:'center',ls:0})})}
  g.restore()}
 S(0,(t,a,b)=>{SCR='gpt';phone(t,a,b,()=>{T('#1',W/2,400,600,{c:SAF,w:900,al:'center',max:1000})});key('INDIA, NOT AMERICA',1430,{sz:80,bg:INK});tag('ChatGPT weekly users, September 2026',1560)});
-S(w(0,5),(t,a,b)=>clip(t,a,b,{bg:'street',y:740,out:'Free Press Journal',date:'22 Dec 2026',h:"India Emerges As ChatGPT's Largest Market By Weekly Active Users",mk:[[0,0,w(0,7)],[3,5,w(0,7)+.25]]}));
+S(w(0,5),(t,a,b)=>page(t,a,b,{k:'pg_fpj',bg:'street',y:800,tag:'freepressjournal.in, 22 December 2026',mk:[[0.0298,0.3055,0.1339,0.0702,w(0,7)],[0.4919,0.3055,0.4766,0.0702,w(0,7)+.25],[0.0298,0.3821,0.1872,0.0702,w(0,7)+.5]]}));
 S(w(0,9),(t,a,b)=>{SCR='empty';phone(t,a,b,()=>{T('INDIA',W/2,420,330,{c:SAF,w:900,al:'center',max:980})});key('OUR OWN AI: WHERE?',1430,{sz:84,bg:SAF})});
 /* 2 */
 function cut(k,x,y,ww,o={}){const i=I[k];if(!i)return T('MISSING '+k,80,y,60,{c:RED});const h=i.height*ww/i.width;g.save();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=44;g.shadowOffsetY=16;g.imageSmoothingQuality='high';g.drawImage(i,x-ww/2,y-h,ww,h);g.restore()}
@@ -67,7 +70,7 @@ S(w(4,9),(t,a,b)=>{const [S0,K0]=tiles();cam(t,a,b,1,1.005);cover('bg_dc');const
  if(t<z0){key('SARVAM GOT',250,{sz:80});big('4,096',1470,200,SAF,t,w(4,11)-.05);tag('Nvidia H100 chips, for six months',1640)}
  else{key('ONE OpenAI DATA CENTRE',250,{sz:76});if(t>w(4,22)-.05)big('250,000',1510,210,INK,t,w(4,22)-.05);T('Sarvam',X,Y-34,44,{c:SAF,w:900,a:seg(p,.7,1)});if(t>w(4,24)-.05)big('60x',Y+500,430,WH,t,w(4,24)-.05);tag('Computing power, in H100 chips. Epoch AI estimate',1660)}});
 /* 6 */
-S(at(5),(t,a,b)=>clip(t,a,b,{bg:'blr',y:740,out:'Lapaas Voice',date:'29 Nov 2026',h:"Sarvam’s Trillion-Parameter AI Model to Cost $150–200 Million",mk:[[1,1,w(5,1)]]}));
+S(at(5),(t,a,b)=>page(t,a,b,{k:'pg_lap',bg:'blr',y:760,tag:'lapaasvoice.com, 29 November 2026',mk:[[0.333,0.2802,0.2539,0.083,w(5,1)],[0.0426,0.3517,0.3249,0.083,w(5,1)+.25]]}));
 S(w(5,4),(t,a,b)=>{cam(t,a,b,1,1.012);cover('bg_blr');const p=w(5,7);for(let k=0;k<10;k++){const c=k%5,r=k>>1&&Math.floor(k/5),q=k==0?1:pop(t,p-.05+k*.05,.2),x=108+c*176,y=700+(r?196:0);if(k){g.save();g.setLineDash([12,10]);g.lineWidth=4;g.strokeStyle=SAF;g.strokeRect(x+4,y+4,152,152);g.restore()}if(q<=0)continue;g.save();g.translate(x+80,y+80);g.scale(q,q);g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=18;g.shadowOffsetY=8;rr(-80,-80,160,160,12,k?SAF:INK);g.shadowColor='transparent';if(!k)T('NOW',0,0,48,{c:WH,w:900,al:'center'});g.restore()}flat();
  key('SARVAM’S NEXT AI',330,{sz:80});if(t>p-.05)big('ABOUT 10x BIGGER',560,110,INK,t,p-.05);if(t>w(5,11)-.05)key('TARGET: FEBRUARY 2027',1230,{sz:78,bg:SAF});tag('Planned size against today’s Sarvam 105B',1400)});
 /* 7 */
