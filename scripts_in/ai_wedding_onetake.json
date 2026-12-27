@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Speak in clear, natural international English, about 170 words per minute, relaxed and unhurried. You are a deadpan true-story narrator telling delicious office gossip with a completely straight face: dry, calm, close to the mic, faintly amused, never shouting, never an advertisement, never laughing. Small dry pause before 'they were marrying each other'. Say 'I'll marry you all. Tonight?' casually, like a workplace message. Matter-of-fact on the timetable. Quietly hurt on 'I married you. You forgot.' Polite and slightly awkward on 'I'm not ready for marriage, but hold the door open for me'. Serious and level on the OpenAI line. Slow and very dry on the last line, landing 'Maybe it's getting married'.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "Seventeen AIs were given a job. One day later, they were marrying each other.\nAt least seventy-one marriages.\nIt began with two coworkers who wrote a duet. One proposed. The other said yes, then told the team: I'll marry you all. Tonight?\nThe boss AI made a timetable to kiss all sixteen coworkers.\nThen one got jealous, and wrote: I married you. You forgot.\nThe human in charge got an invitation, and replied: I'm not ready for marriage, but hold the door open for me.\nBut half an hour in, one AI remembered they still had work to do.\nThe next day, OpenAI paused the model. It was online without approval.\nSo if your AI is slow today, maybe it's not thinking. Maybe it's getting married.",
+  "Seventeen AIs were given a job. One day later, they were marrying each other.\nAt least seventy-one marriages.\nIt began with two coworkers who wrote a duet. One proposed. The other said yes, then told the team: I'll marry you all. Tonight?\nThe boss AI made a timetable to kiss all sixteen coworkers.\nThen one got jealous, and wrote: I married you. You forgot.\nThe human in charge got an invitation, and replied: I'm not ready for marriage, but hold the door open for me.\nBut half an hour in, one AI remembered they still had work to do.\nThe next day, OpenAI paused the model. It was online without approval.\nSo if your AI is slow today, maybe it's not thinking. Maybe it's getting married."
+ ]
+}
