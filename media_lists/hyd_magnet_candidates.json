@@ -1,0 +1,73 @@
+{
+ "groups": [
+  {
+   "name": "MAG",
+   "items": [
+    {
+     "id": "CH",
+     "label": "Bajaj_Chetak_electric_scooters_(2026)_06",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bajaj_Chetak_electric_scooters_(2026)_06.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Chetak_electric_scooters_(2026)_06.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Gpkp"
+    },
+    {
+     "id": "MS",
+     "label": "Neodymium_magnet_lifting_spheres.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neodymium_magnet_lifting_spheres.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Neodymium_magnet_lifting_spheres.jpg",
+     "license": "public domain",
+     "credit": "Roo72"
+    },
+    {
+     "id": "MB",
+     "label": "Big_neodymium_magnet.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Big_neodymium_magnet.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Big_neodymium_magnet.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Saimon"
+    },
+    {
+     "id": "NC",
+     "label": "NeoCube.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NeoCube.jpg?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:NeoCube.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "XRDoDRX"
+    },
+    {
+     "id": "NM",
+     "label": "Neodymium_magnet_-_19-11-2010.JPG",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neodymium_magnet_-_19-11-2010.JPG?width=2400",
+     "source": "https://commons.wikimedia.org/wiki/File:Neodymium_magnet_-_19-11-2010.JPG",
+     "license": "public domain",
+     "credit": "Tremaster"
+    },
+    {
+     "id": "CQ",
+     "label": "Chetak",
+     "query": "Bajaj Chetak electric scooters 2026",
+     "count": 6
+    },
+    {
+     "id": "TQ",
+     "label": "taptic",
+     "query": "Taptic Engine iPhone vibration motor",
+     "count": 5
+    },
+    {
+     "id": "LQ",
+     "label": "phone speaker",
+     "query": "mobile phone loudspeaker disassembled",
+     "count": 5
+    },
+    {
+     "id": "NQ",
+     "label": "neodymium",
+     "query": "neodymium magnets nickel plated",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
