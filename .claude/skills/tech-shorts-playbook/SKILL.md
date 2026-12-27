@@ -5,6 +5,8 @@ description: Channel rules for every new Short (tech and interesting tech facts)
 
 # Tech Shorts playbook
 
+> **Telugu Shorts: `docs/GROWTH_RULES.md` (27 Dec 2026) wins** on topic, opening, length, text size, captions, visuals and the ending.
+
 **Read `docs/STORY_RULES.md` first:** it is binding for every new script and wins on story, length, pacing and the ending.
 
 Full rules: `docs/TECH_SHORTS_PLAYBOOK.md`. Read it before writing a script or a storyboard. Why they exist: the SpaceX space data centre Short lost 55% of viewers in 3 s (problem-first line, dark first frame, a black frame at 2.9 s).
@@ -38,7 +40,7 @@ Reference build: the Jeep AI Short ("this format or style is stunning"). Templat
 ## Title and description (since 12 Dec 2026, playbook section 8)
 - Exactly ONE title and ONE description in `title_and_description.txt` (`TITLE`, `DESCRIPTION` and `TAGS` sections, no options; TAGS = 10+ comma-separated tags incl. every keyword and one Telugu tag, <= 500 chars).
 - Storyboard sets `meta.publish.keywords` (English, primary first; validator R20).
-- Title: `<English keyword> <Telugu / Tenglish hook> | Telugu Tech`, under ~70 characters, no emoji.
+- Title: `<English keyword> <Telugu / Tenglish hook> `, under ~70 characters, no emoji.
 - Description: line 1 English keywords + names; 2-3 line Telugu / Tenglish summary; real sources and dated quotes; credits; `Send this to a friend in tech`; closing question; last line 5-7 hashtags incl. `#TeluguTech #Tech #Shorts` + topic tags.
 
 ## Checks

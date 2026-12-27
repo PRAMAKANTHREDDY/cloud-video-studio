@@ -341,8 +341,8 @@ def keyword_pages(words: list[dict], keywords: list, total: float, hold: float =
                 continue
             start = (out[-1]["end"] if out else 0.0)
         n_words = len(text.split())
-        if n_words > 3:
-            print(f"[captions] WARN keyword '{text}' has {n_words} words; keep 2-3 so it stays big", file=sys.stderr)
+        if n_words > 5:
+            print(f"[captions] WARN keyword '{text}' has {n_words} words; keep 2-3 (at most 5 for running captions)", file=sys.stderr)
         out.append({"text": text, "key": str(kw.get("key", "")).strip(), "start": max(0.0, start), "end": 0.0,
                     "hold": float(kw.get("holdSec", hold))})
     out.sort(key=lambda x: x["start"])

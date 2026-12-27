@@ -262,7 +262,7 @@ fact and to find the real sources. Write EXACTLY ONE title and EXACTLY ONE descr
 no alternatives, no extra sections beyond TITLE, DESCRIPTION and TAGS. Return only this text, nothing before or after it:
 
 TITLE
-<keywords[0] first, then a short Telugu / Tenglish hook, then " | Telugu Tech". Under 70 characters. No emoji.>
+<keywords[0] first, then a short Telugu / Tenglish hook. Under 70 characters. No emoji.>
 
 DESCRIPTION
 <line 1: English only, every keyword below and the main names, e.g. "AI Singularity explained in Telugu: Elon Musk, Sam Altman, AGI">

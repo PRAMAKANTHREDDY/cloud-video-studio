@@ -65,3 +65,7 @@ the moment he reports it.
 ## Caught by Ramakanth on the banned China car Short (27 Dec)
 42. A big BANNED stamp covered the car in the opening. Stamps and labels never sit on the subject; keep them small and below or above it.
 43. A still cut-out opened the video. When real footage of the subject exists, the first seconds are its most striking moving shots, full screen, with one small label.
+
+## From the channel analysis (27 Dec): see `docs/GROWTH_RULES.md`
+44. Opening on a topic name ("AI SINGULARITY?", "QUANTUM CHIP") held for up to 5.8 s, when the strange fact sat near the end of the script. Line 1 is the contradiction.
+45. A new look, new subject and no channel name in every Short. One look, one lane and "Uncovered Telugu" in the corner for 10 Shorts.

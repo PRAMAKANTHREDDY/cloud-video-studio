@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate import monetization  # noqa: E402
 
 SHARE_PROMPT = "Send this to a friend in tech"
-TITLE_SUFFIX = "Telugu Tech"
+TITLE_SUFFIX = "Telugu Tech"  # optional since 27 Dec 2026 (docs/GROWTH_RULES.md); never counted as the hook
 REQUIRED_TAGS = ("#TeluguTech", "#Tech", "#Shorts")
 TITLE_SOFT_MAX = 70   # warning above this (Shorts titles get cut on phones)
 TITLE_HARD_MAX = 100  # YouTube's limit
@@ -134,13 +134,11 @@ def check_title(title_lines: list[str], keywords: list[str], errors: list[str], 
         errors.append(f"[P2 title] title must START with the English tech keyword (e.g. 'AI Singularity', 'Neuralink'); it starts with '{t[:12]}'.")
     if keywords and not t.lower().startswith(keywords[0].lower()):
         errors.append(f"[P2 title] title must start with the primary keyword '{keywords[0]}' (meta.publish.keywords[0]).")
-    if not re.search(r"\|\s*" + re.escape(TITLE_SUFFIX) + r"\s*$", t):
-        errors.append(f"[P2 title] title must end with '| {TITLE_SUFFIX}'.")
     hook = re.sub(r"\|\s*" + re.escape(TITLE_SUFFIX) + r"\s*$", "", t)
     if keywords:
         hook = re.sub(re.escape(keywords[0]), "", hook, count=1, flags=re.I)
     if len(re.sub(r"[\W_]+", "", hook)) < 3:
-        errors.append("[P2 title] no hook between the keyword and 'Telugu Tech'. Add a short Telugu / Tenglish hook.")
+        errors.append("[P2 title] no hook after the keyword. Add a short Telugu / Tenglish hook.")
     if EMOJI_RE.search(t):
         errors.append("[P2 title] no emoji in the title.")
     n = len(t)

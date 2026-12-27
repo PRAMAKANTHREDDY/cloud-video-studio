@@ -577,16 +577,19 @@ function lintTechRules(sb, errors, warnings) {
     const mode = String(cap.mode || "script").toLowerCase();
     if (mode === "keywords") {
       const kws = Array.isArray(cap.keywords) ? cap.keywords : [];
+      const running = String(cap.style || "").toLowerCase() === "running"; // small full-voice captions (docs/GROWTH_RULES.md)
+      const maxWords = running ? 5 : 3;
       if (!kws.length) errors.push('[R17 captions] mode "keywords" needs meta.captions.keywords: [{ "text": "10 LAKH satellites", "key": "10 LAKH", "anchor": "<spoken word>" }].');
       kws.forEach((k, j) => {
         const t = String(typeof k === "string" ? k : (k && k.text) || "");
         if (TELUGU_RE.test(t)) errors.push(`[R17 captions] keywords[${j}] '${t}' is Telugu script; write it in English or Tenglish.`);
         const n = t.split(/\s+/).filter(Boolean).length;
-        if (n > 3) warnings.push(`[R17 captions] keywords[${j}] '${t}' has ${n} words; keep 2-3 so it stays big.`);
+        if (n > maxWords) warnings.push(`[R17 captions] keywords[${j}] '${t}' has ${n} words; keep at most ${maxWords}.`);
         if (k && typeof k === "object" && k.anchor == null && k.atSec == null) warnings.push(`[R17 captions] keywords[${j}] '${t}' has no anchor (spoken word) or atSec; it will follow the previous keyword.`);
       });
       const px = Number(cap.fontPx || 92);
-      if (vertical && (px < 80 || px > 100)) warnings.push(`[R17 captions] keyword fontPx ${px}; the channel size is 80-100 px.`);
+      const [minPx, maxPx] = running ? [48, 64] : [80, 100];
+      if (vertical && (px < minPx || px > maxPx)) warnings.push(`[R17 captions] keyword fontPx ${px}; the channel size is ${minPx}-${maxPx} px${running ? " for running captions" : ""}.`);
     } else if (TELUGU_RE.test(spoken) && !cap.allowTeluguScript) {
       fail.push('[R17 captions] captions would put the Telugu script on screen. Use "mode": "keywords" with 2-3 word English / Tenglish pages (bold, ~92 px, outlined, key word in yellow).');
     }

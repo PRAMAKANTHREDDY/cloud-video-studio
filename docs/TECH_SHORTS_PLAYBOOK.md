@@ -1,5 +1,7 @@
 # Tech Shorts playbook (channel rules from Dec 2026)
 
+> **Telugu Shorts: `docs/GROWTH_RULES.md` (27 Dec 2026) wins** on topic, opening, length, text size, captions, visuals and the ending.
+
 The channel now makes **tech and interesting tech facts** for viewers who like tech: AI, chips, space tech, gadgets, the internet, big engineering. The voice stays spoken Telangana Telugu (Charon, `TELUGU_VOICE_GUIDE.md`). **What is on screen is English or Tenglish.**
 
 These rules come from the SpaceX space data centre Short: 1.2K views, because **55% of viewers swiped away in the first 3 s**. Average viewed was 70%, so the body was fine. The opening lost them:
@@ -127,7 +129,7 @@ The AI singularity Short was delivered with three title options led by a Telugu 
 | What went wrong | Rule now | Enforced by |
 |---|---|---|
 | 3 title options, user had to pick | **Exactly ONE refined title and ONE refined description** in `title_and_description.txt`: a `TITLE` section (one line) and a `DESCRIPTION` section, nothing else | `scripts/check_publish_text.py` (P1, exit 1) |
-| Title started with a Telugu teaser | **Title = English tech keyword first** (`meta.publish.keywords[0]`), then a short Telugu / Tenglish hook, then `\| Telugu Tech`. Under ~70 characters, no emoji | P2; validator **R20** needs `meta.publish.keywords` |
+| Title started with a Telugu teaser | **Title = English tech keyword first** (`meta.publish.keywords[0]`), then a short Telugu / Tenglish hook. Under ~70 characters, no emoji | P2; validator **R20** needs `meta.publish.keywords` |
 | Description had no searchable English words | **Line 1 is English keywords and names** (every `meta.publish.keywords` entry), then a 2-3 line Telugu / Tenglish summary, real sources and dated quotes, credits, `Send this to a friend in tech` (once), the closing question | P3 |
 | Few, mixed hashtags | **Last line: 5-7 hashtags**, always `#TeluguTech #Tech #Shorts` plus topic tags (`#AI #ElonMusk`), at least one for a keyword, none elsewhere | P4 |
 | Emoji and a teaser at the top | No emoji in the title or the first 3 description lines | P2 / P3 |
@@ -136,7 +138,7 @@ Shape of the file (full example: `examples/title_and_description_ai_singularity.
 
 ```
 TITLE
-AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు | Telugu Tech
+AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు
 
 DESCRIPTION
 AI Singularity explained in Telugu: Elon Musk, Sam Altman, Super AI, AGI, Artificial Intelligence

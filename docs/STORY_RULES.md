@@ -1,5 +1,7 @@
 # Story rules: Johnny Harris style (every new video)
 
+> **Telugu Shorts: `docs/GROWTH_RULES.md` (27 Dec 2026) wins** on topic, opening, length, text size, captions, visuals and the ending.
+
 Ramakanth, 26 Dec 2026: "Okay, use this for all my next videos. Add these as the rules."
 Full playbook with the evidence: https://claude.ai/artifact/5ZRsRwV13UdqSXK1k4mRnX
 
