@@ -8,7 +8,7 @@ voice without a clean report for the exact take it was cut from.
 
     python3 tools/asr_check.py take1.mp3,take2.mp3 --expect-file lines.json [--out qa_audio/report.json]
 A take sent as mp3 carries `take1.mp3.sha256` (sha256 of the .wav it came from) so the gate can match it.
-Env: GEMINI_API_KEY. Report: {"takes": [{"file", "sha256", "transcript", "mismatches": [...]}]}.
+Env: GEMINI_API_KEY[_2.._9] (tried in order). Report: {"takes": [{"file", "sha256", "transcript", "mismatches": [...]}]}.
 Exit 1 when no take is clean. Also writes the report to $GITHUB_STEP_SUMMARY.
 """
 import argparse
@@ -73,7 +73,7 @@ def main() -> int:
         expect = json.loads(p.read_text(encoding="utf-8"))["segments"][0] if p.suffix == ".json" else p.read_text(encoding="utf-8")
     from google.genai import types
     from media_guard import gemini_client, gemini_generate
-    client = gemini_client()
+    keys = [k for k in (os.environ.get(n, "").strip() for n in ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(2, 10)]) if k]
     rep, md = {"expect": expect, "takes": []}, []
     for f in [x.strip() for x in a.files.split(",") if x.strip()]:
         data = Path(f).read_bytes()
@@ -83,7 +83,15 @@ def main() -> int:
         if expect:
             prompt += ("\nFor reference this is the text the speaker was given (it may have been misread; transcribe what you "
                        f"HEAR, not this text):\n{expect}")
-        r = gemini_generate(client, "pro", contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt])
+        for n, key in enumerate(keys or [""], 1):  # a key whose daily free limit is used up hands over to the next one
+            os.environ["GEMINI_API_KEY"] = key
+            try:
+                r = gemini_generate(gemini_client(), "pro", contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt])
+                break
+            except RuntimeError as exc:
+                if n >= len(keys):
+                    raise
+                print(f"key#{n} failed, trying key#{n + 1}: {str(exc)[:120]}", flush=True)
         got = (r.text or "").strip()
         mm = diff(expect, got) if expect else []
         side = Path(f + ".sha256")  # sha256 of the original .wav take this mp3 was encoded from (voice_prep hashes the wav)
