@@ -1,0 +1,222 @@
+{
+ "groups": [
+  {
+   "name": "a",
+   "items": [
+    {
+     "id": "z_aqu",
+     "label": "scis Australis & Ballon Aerostatique.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius%2C_Piscis_Australis_%26_Ballon_Aerostatique.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius%2C_Piscis_Australis_%26_Ballon_Aerostatique.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Aquarius,_Piscis_Australis_&_Ballon_Aerostatique.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall / Adam Cuerden"
+    },
+    {
+     "id": "z_ari",
+     "label": "'s Mirror - Aries and Musca Borealis.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Aries_and_Musca_Borealis.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall / Adam Cuerden"
+    },
+    {
+     "id": "z_can",
+     "label": "dney Hall - Urania's Mirror - Cancer.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Cancer.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall / Adam Cuerden"
+    },
+    {
+     "id": "z_cap",
+     "label": "Hall - Urania's Mirror - Capricornus.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Capricornus.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall / Adam Cuerden"
+    },
+    {
+     "id": "z_gem",
+     "label": "dney Hall - Urania's Mirror - Gemini.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Gemini.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall / Adam Cuerden"
+    },
+    {
+     "id": "z_leo",
+     "label": "a's Mirror - Leo Major and Leo Minor.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Leo_Major_and_Leo_Minor.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Leo_Major_and_Leo_Minor.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    },
+    {
+     "id": "z_vir",
+     "label": "idney Hall - Urania's Mirror - Virgo.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Virgo.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    },
+    {
+     "id": "z_lib",
+     "label": "idney Hall - Urania's Mirror - Libra.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Libra.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Libra.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    },
+    {
+     "id": "z_sco",
+     "label": "ney Hall - Urania's Mirror - Scorpio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Scorpio.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Scorpio.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    },
+    {
+     "id": "z_tau",
+     "label": "dney Hall - Urania's Mirror - Taurus.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Taurus.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Taurus.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    },
+    {
+     "id": "z_pis",
+     "label": "dney Hall - Urania's Mirror - Pisces.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Pisces.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Pisces.jpg",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    },
+    {
+     "id": "z_sag",
+     "label": "ralis, Microscopium, and Telescopium.png",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis%2C_Microscopium%2C_and_Telescopium.png/1920px-Sidney_Hall_-_Urania%27s_Mirror_-_Sagittarius_and_Corona_Australis%2C_Microscopium%2C_and_Telescopium.png",
+     "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Sagittarius_and_Corona_Australis,_Microscopium,_and_Telescopium.png",
+     "license": "Public domain",
+     "credit": "Sidney Hall"
+    }
+   ]
+  },
+  {
+   "name": "b",
+   "items": [
+    {
+     "id": "bld",
+     "label": "1515 Third Street.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/1920px-1515_Third_Street.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+     "license": "CC BY 4.0",
+     "credit": "Coolcaesar"
+    },
+    {
+     "id": "cball",
+     "label": "n the Museum of Witchcraft and Magic.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Crystal_Ball_with_Zodiac_Stand_in_the_Museum_of_Witchcraft_and_Magic.jpg/1920px-Crystal_Ball_with_Zodiac_Stand_in_the_Museum_of_Witchcraft_and_Magic.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Crystal_Ball_with_Zodiac_Stand_in_the_Museum_of_Witchcraft_and_Magic.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Ethan Doyle White"
+    },
+    {
+     "id": "logo",
+     "label": " with magnifying glass (52916339167).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/OpenAI_logo_with_magnifying_glass_%2852916339167%29.jpg/1920px-OpenAI_logo_with_magnifying_glass_%2852916339167%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+     "license": "CC BY 2.0",
+     "credit": "Jernej Furman from Slovenia"
+    },
+    {
+     "id": "alt",
+     "label": "Crunch SF 2019 Day 2 Oct 3 (cropped).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_%28cropped%29.jpg/1920px-Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_%28cropped%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_(cropped).jpg",
+     "license": "CC BY 2.0",
+     "credit": "TechCrunch"
+    },
+    {
+     "id": "alt2",
+     "label": "Sam Altman November 2022.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Sam_Altman_November_2022.jpg/1920px-Sam_Altman_November_2022.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Sam_Altman_November_2022.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Village Global"
+    },
+    {
+     "id": "star",
+     "label": "RWS Tarot 17 Star.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_17_Star.jpg",
+     "license": "Public domain",
+     "credit": "Pamela Colman Smith"
+    },
+    {
+     "id": "meet",
+     "label": "Benjamin Child 2015 (Unsplash).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Benjamin_Child_2015_%28Unsplash%29.jpg/1920px-Benjamin_Child_2015_%28Unsplash%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Child_2015_(Unsplash).jpg",
+     "license": "CC0",
+     "credit": "Benjamin Child bchild311"
+    },
+    {
+     "id": "clock",
+     "label": "Antique wall clock.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Antique_wall_clock.jpg/1920px-Antique_wall_clock.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Antique_wall_clock.jpg",
+     "license": "CC0",
+     "credit": "Amitbalani"
+    },
+    {
+     "id": "clock2",
+     "label": "Abstract of a Simple Wall Watch",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Abstract_of_a_Simple_Wall_Watch_%2848210802656%29.jpg/1920px-Abstract_of_a_Simple_Wall_Watch_%2848210802656%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Abstract_of_a_Simple_Wall_Watch_(48210802656).jpg",
+     "license": "CC BY 2.0",
+     "credit": "Dejan Krsmanovic"
+    },
+    {
+     "id": "clock3",
+     "label": "Aeg-peter-behrens-uhr",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Aeg-peter-behrens-uhr-wallclock.jpg/1920px-Aeg-peter-behrens-uhr-wallclock.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Aeg-peter-behrens-uhr-wallclock.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Christos Vittoratos"
+    },
+    {
+     "id": "cel0",
+     "label": "smica - Haemisphaerium Stellatum Boreale",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_Antiquum.jpg",
+     "license": "Public domain",
+     "credit": "Andreas Cellarius"
+    },
+    {
+     "id": "cel1",
+     "label": "crocosmica - Scenographia Systematis Cop",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg",
+     "license": "Public domain",
+     "credit": "Andreas Cellarius"
+    },
+    {
+     "id": "cel2",
+     "label": " Harmonia Macrocosmica - Typus Aspectuum",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Cellarius_Harmonia_Macrocosmica_-_Typus_Aspectuum%2C_Oppositionum_et_Conjunctionum.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Typus_Aspectuum%2C_Oppositionum_et_Conjunctionum.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Typus_Aspectuum,_Oppositionum_et_Conjunctionum.jpg",
+     "license": "Public domain",
+     "credit": "Andreas Cellarius"
+    },
+    {
+     "id": "cel3",
+     "label": "s Harmonia Macrocosmica - Haemisphaerium",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Scenographicum_Australe_Coeli_Stellati_et_Terrae.jpg/1920px-Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Scenographicum_Australe_Coeli_Stellati_et_Terrae.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Scenographicum_Australe_Coeli_Stellati_et_Terrae.jpg",
+     "license": "Public domain",
+     "credit": "Andreas Cellarius (circa 1596, Neuhausen – 1665, Hoorn)"
+    }
+   ]
+  }
+ ]
+}
