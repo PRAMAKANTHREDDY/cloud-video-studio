@@ -2,6 +2,9 @@
 L = start of each line, W = start of each word, T = length. Words are placed by length between the real pauses: the pauses
 in a line are matched to its commas and full stops, so a word is never far from where it is spoken."""
 import itertools, json, re, sys, numpy as np, soundfile as sf
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+from gate.audio import HOP, frame_db, load, silences, speech_mask
 S, W = sys.argv[1:3]; GAP, TAIL = .16, .28
 SEG = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else json.load(open(f'{S}/segments.json')); SEG = SEG.get('segments', SEG) if isinstance(SEG, dict) else SEG
 size = lambda w: len(re.sub(r'[^\u0C00-\u0C7F]', '', re.sub(r'[\u0C3E-\u0C4D\u0C55\u0C56]', '', w))) + .35
@@ -27,8 +30,17 @@ def words(text, x, sr):
         for i in range(a, b + 1): st[i] = round(t, 3); t += z[i] / q * (p[0] - t0)
         a, t0 = b + 1, p[1]
     return st, len(best), len(brk)
+def tighten(v, sr, L, WW, f, most=.32):
+    """Pauses as the final gate hears them: any over `most` loses its quietest part (30 ms blend), and the times after it move up."""
+    sf.write(f, v, sr); m = speech_mask(frame_db(load(Path(f)))); n = int(.03 * sr); a0 = int(np.argmax(m)) * HOP; z0 = (len(m) - int(np.argmax(m[::-1]))) * HOP
+    for a, b in reversed(silences(m, most)):
+        if a <= a0 or b >= z0: continue
+        c = int((b - a - most + .02) * sr); q = np.arange(int(a * sr), int(b * sr) - c - n, 48); e = np.cumsum(np.r_[0, v ** 2]); k = int(q[np.argmin(e[q + c] - e[q])]); r = np.linspace(0, 1, n)
+        v = np.concatenate([v[:k], v[k:k+n] * (1 - r) + v[k+c:k+c+n] * r, v[k+c+n:]]); mv = lambda t: round(t - min(c, max(0, t * sr - k)) / sr, 3)
+        L[:] = map(mv, L); WW[:] = [list(map(mv, w)) for w in WW]; print('pause at', round(a, 2), 'shortened by', round(c / sr, 2))
+    return v
 L, WW, out, t = [], [], [], 0
 for i, s in enumerate(SEG):
     s = s if isinstance(s, str) else s['text']; x, sr = sf.read(f'{S}/seg_{i:02d}.wav'); st, m, n = words(s, x, sr); L.append(round(t, 3)); WW.append([round(t + v, 3) for v in st]); print(i, round(t, 2), 'pauses matched', m, 'of', n)
     g = np.zeros(int(GAP * sr)); out += [x, g]; t += (len(x) + len(g)) / sr
-out[-1] = np.zeros(int(TAIL * sr)); v = np.concatenate(out); T = int(len(v) / sr * 30) / 30; sf.write(f'{W}/voice.wav', v, sr); json.dump({'L': L, 'W': WW, 'T': T}, open(f'{W}/lines.json', 'w')); print('T', T)
+out[-1] = np.zeros(int(TAIL * sr)); v = tighten(np.concatenate(out), sr, L, WW, f'{W}/voice.wav'); T = int(len(v) / sr * 30) / 30; sf.write(f'{W}/voice.wav', v, sr); json.dump({'L': L, 'W': WW, 'T': T}, open(f'{W}/lines.json', 'w')); print('T', T)

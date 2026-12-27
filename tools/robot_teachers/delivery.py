@@ -22,7 +22,7 @@ d = {'name': 'robot_teachers', 'format': 'short', 'video': '../../out/robot_teac
      'voice': {'final': '../../assets/voice/robot_teachers_charon.wav', 'raw': '../../out/robot_teachers/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/robot_teachers_asr.json', 'asr_allow': allow},
      'music': {'stem': '../../out/robot_teachers/music_ducked.wav'}, 'sfx': {'cues': [{'name': 'knife_tap', 't': round(c['CUES']['knife'], 2)}, {'name': 'deep_hit', 't': round(c['CUES']['hit'], 2)}]},
      'script': {'file': 'script.txt', 'facts': 'facts.txt', 'payoff_keywords': ['మామిడి', 'రూపాయలు'], 'allow': []},
-     'publish': {'file': 'title_and_description.txt', 'keywords': ['AI Robots', 'robot training', 'India']}, 'shots': 'shots.json', 'images': [], 
+     'publish': {'file': 'title_and_description.txt', 'keywords': ['AI Robots', 'robot training', 'robots India']}, 'shots': 'shots.json', 'images': [], 
      # number, place and expert lines here sit on the real report that says them, instead of a map or a quote card
      'overrides': {'style_map': "Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.'"}}
 json.dump(d, open(f'{V}/delivery.json', 'w'), ensure_ascii=False, indent=1); print(len(shots), 'shots', c['T'], c['CUES'])
