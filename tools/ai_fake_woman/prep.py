@@ -6,7 +6,9 @@ from PIL import Image, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); S, L = sys.argv[1:3]; ST = sys.argv[3:] or ['pages', 'stills', 'clips', 'old', 'js']; O = f'{H}/build/img'; os.makedirs(O, exist_ok=True)
 _s = {}
 def matte(im, model='bire'):
-    if model not in _s: _s[model] = ort.InferenceSession(f'{S}/seg/{model}.onnx', providers=['CPUExecutionProvider'])
+    if model not in _s:                                   # no memory arena: BiRefNet kept 12 GB between pictures and was killed
+        o = ort.SessionOptions(); o.enable_cpu_mem_arena = o.enable_mem_pattern = False
+        _s[model] = ort.InferenceSession(f'{S}/seg/{model}.onnx', o, providers=['CPUExecutionProvider'])
     s = _s[model]; a = np.asarray(im.convert('RGB').resize((1024, 1024), Image.LANCZOS)).astype(np.float32) / 255
     a = (a - [.485, .456, .406]) / [.229, .224, .225] if model == 'bire' else a - .5
     m = s.run(None, {s.get_inputs()[0].name: a.transpose(2, 0, 1)[None].astype(np.float32)})[0][0, 0]
