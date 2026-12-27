@@ -1,158 +1,46 @@
 {
  "groups": [
   {
-   "name": "direct",
+   "name": "a",
    "items": [
     {
-     "id": "k1",
-     "label": "A pet cat curiously looking at the camera man.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/A_pet_cat_curiously_looking_at_the_camera_man.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:A_pet_cat_curiously_looking_at_the_camera_man.jpg",
+     "id": "L1",
+     "label": "Elinchrom flash equipment DSCF2813.JPG",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Elinchrom_flash_equipment_DSCF2813.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Elinchrom_flash_equipment_DSCF2813.JPG",
      "license": "",
      "credit": ""
     },
     {
-     "id": "k2",
-     "label": "A cat (5746811544).jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/A_cat_%285746811544%29.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:A_cat_%285746811544%29.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k3",
-     "label": "Bibliothekskater Linus, Herzog August Bibliothek.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Bibliothekskater_Linus%2C_Herzog_August_Bibliothek.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Bibliothekskater_Linus%2C_Herzog_August_Bibliothek.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k5",
-     "label": "Boo (8506018221).jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Boo_%288506018221%29.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Boo_%288506018221%29.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k6",
-     "label": "Boris (364938614).jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Boris_%28364938614%29.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Boris_%28364938614%29.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k7",
-     "label": "Cat (53110023554).jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Cat_%2853110023554%29.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Cat_%2853110023554%29.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k8",
-     "label": "Cat (53232303023).jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Cat_%2853232303023%29.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Cat_%2853232303023%29.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k9",
-     "label": "7 Years Old - Flickr - Seclusive Nature.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/7_Years_Old_-_Flickr_-_Seclusive_Nature.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:7_Years_Old_-_Flickr_-_Seclusive_Nature.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k10",
-     "label": "Beans - Flickr - Radarsmum67 (2013; cropped 2026).jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Beans_-_Flickr_-_Radarsmum67_%282013%3B_cropped_2026%29.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Beans_-_Flickr_-_Radarsmum67_%282013%3B_cropped_2026%29.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "k11",
-     "label": "Cacao en rose 1280x960.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Cacao_en_rose_1280x960.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Cacao_en_rose_1280x960.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "d1",
-     "label": "Hale Telescope dome.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Hale_Telescope_dome.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Hale_Telescope_dome.jpg",
-     "license": "CC BY-SA 4.0",
-     "credit": "RightCowLeftCoast"
-    },
-    {
-     "id": "d2",
-     "label": "Hale Telescope, Palomar Observatory 001.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hale_Telescope%2C_Palomar_Observatory_001.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Hale_Telescope,_Palomar_Observatory_001.jpg",
-     "license": "CC BY 4.0",
-     "credit": "Sebastian Wallroth"
-    },
-    {
-     "id": "d3",
-     "label": "Hale Telescope, Palomar Observatory 020.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Hale_Telescope%2C_Palomar_Observatory_020.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Hale_Telescope,_Palomar_Observatory_020.jpg",
-     "license": "CC BY 4.0",
-     "credit": "Sebastian Wallroth"
-    },
-    {
-     "id": "d4",
-     "label": "Hale Telescope, Palomar Observatory 036.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Hale_Telescope%2C_Palomar_Observatory_036.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Hale_Telescope,_Palomar_Observatory_036.jpg",
-     "license": "CC BY 4.0",
-     "credit": "Sebastian Wallroth"
-    },
-    {
-     "id": "e1",
-     "label": "The Earth seen from Apollo 17.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
-     "license": "",
-     "credit": ""
-    },
-    {
-     "id": "r1",
-     "label": "Linksys-Wireless-G-Router.jpg",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Linksys-Wireless-G-Router.jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Linksys-Wireless-G-Router.jpg",
+     "id": "L2",
+     "label": "Studioarrangement for product photography and video 2298.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Studioarrangement_for_product_photography_and_video_2298.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Studioarrangement_for_product_photography_and_video_2298.jpg",
      "license": "",
      "credit": ""
     }
    ]
   },
   {
-   "name": "gear",
+   "name": "b",
    "items": [
     {
-     "id": "g0",
-     "label": "softbox photo studio",
-     "query": "softbox photo studio",
-     "count": 4
+     "id": "S2",
+     "label": "dome",
+     "query": "Palomar Observatory Hale telescope dome",
+     "count": 3
     },
     {
-     "id": "g1",
-     "label": "video camera tripod",
-     "query": "video camera tripod",
-     "count": 4
+     "id": "T",
+     "label": "cam",
+     "query": "DSLR camera on tripod",
+     "count": 5
     },
     {
-     "id": "g2",
-     "label": "wireless router",
-     "query": "wireless router",
-     "count": 4
+     "id": "L",
+     "label": "softbox",
+     "query": "softbox",
+     "count": 5
     }
    ]
   }
