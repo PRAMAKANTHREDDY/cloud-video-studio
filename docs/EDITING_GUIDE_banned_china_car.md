@@ -11,7 +11,7 @@ Skills: `vox-explainer`, `cut-styles`, `motion-effects`, `shorts-qa-checklist`. 
 
 | Shot | Line | Picture | Edit |
 |---|---|---|---|
-| 1 | Banned in America | S800 cut-out filling the frame, "BANNED" behind it, US flag | Bright and complete at frame 1, stamp lands |
+| 1 | Banned in America | Full-screen real film: the S800 in the gold light ring, then the glowing front; next line, the car driving at the camera. One small red label below the car (changed after preview 1) | Bright at frame 1, a new shot about every second |
 | 2 | Companies can't compete, many say | Bill headline, "15-year ban" marked | Marker follows the voice, tag "MANY PEOPLE SAY" |
 | 3 | Wave from far away, it comes out | **Real clip:** hand wave, then the car driving itself out | Hold until the car has moved. "JUST WAVE" |
 | 4 | Name, Huawei and a car company | S800 cut-out, HUAWEI + JAC | Name snaps on |

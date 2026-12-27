@@ -61,3 +61,7 @@ the moment he reports it.
 
 ## Caught by Ramakanth on the phone earthquake Short (25 Dec)
 41. "Why the voice changed from the regular one?" The regular model (gemini-3.8-flash-tts) hung, and the tool quietly used gemini-2.5-flash-preview-tts, whose Charon sounds different (median pitch 163 Hz against 107-113 Hz on the two Shorts before it). The tool now uses only the regular model and fails instead of switching. Before any preview, read "TTS ok with <model>" in the workflow log and compare the take's pitch with the last Shorts.
+
+## Caught by Ramakanth on the banned China car Short (27 Dec)
+42. A big BANNED stamp covered the car in the opening. Stamps and labels never sit on the subject; keep them small and below or above it.
+43. A still cut-out opened the video. When real footage of the subject exists, the first seconds are its most striking moving shots, full screen, with one small label.
