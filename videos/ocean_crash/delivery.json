@@ -1,0 +1,85 @@
+{
+ "name": "ocean_crash",
+ "format": "short",
+ "video": "../../out/ocean_crash/ocean_crash_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/ocean_crash_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 0.94,
+  "takes": 1,
+  "allowed_pauses": [],
+  "lines_dir": "../../assets/voice_parts/ocean_crash",
+  "qa": "../../assets/voice_parts/ocean_crash/qa_voice.json",
+  "asr": "../../qa_audio/ocean_crash_asr.json",
+  "asr_allow": {
+   "It>They": "the take says They went looking; the script and subtitles now say They, checked by the word alignment (0.99)"
+  }
+ },
+ "music": {
+  "stem": "../../out/ocean_crash/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 4.73,
+    "name": "engine_thud"
+   },
+   {
+    "t": 8.1,
+    "name": "water_landing"
+   },
+   {
+    "t": 15.82,
+    "name": "beacon_ping"
+   },
+   {
+    "t": 21.6,
+    "name": "raft_found"
+   },
+   {
+    "t": 30.54,
+    "name": "five_minutes"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "survived",
+   "plane crash"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "plane crash",
+   "ocean rescue",
+   "life raft"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'"
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/oc_plane.png",
+   "full": "../../assets/cutouts/oc_plane_full.png",
+   "kind": "object",
+   "shots": [
+    "s03"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/oc_sat.png",
+   "full": "../../assets/cutouts/oc_sat_full.png",
+   "kind": "object",
+   "shots": [
+    "s07"
+   ]
+  }
+ ]
+}

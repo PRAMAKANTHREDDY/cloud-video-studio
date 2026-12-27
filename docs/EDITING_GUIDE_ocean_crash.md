@@ -21,7 +21,7 @@ Skills: `cinematic-film`, `map-backgrounds`, `motion-effects`, `shorts-qa-checkl
 | 7 | and a storm moving closer. | Real grey sky from the hoist clip | STORM CLOSING IN |
 | 8 | But the plane's emergency beacon was calling for help. | Map, pulses from the raft up to a satellite cut-out | EMERGENCY BEACON |
 | 9 | An Air Force helicopter was already in the air, on a training flight. | Helicopter low over the sea (36.3 s) | Circle, TRAINING FLIGHT |
-| 10 | It went looking. | Plane's screen, raft slides into view (23.4 s) | FOUND THEM |
+| 10 | They went looking. | Plane's screen, raft slides into view (23.4 s) | FOUND THEM |
 | 11 | A rescue plane dropped them more rafts, food, and water. | Crew pushes the kit out (8 s) | Words land one by one |
 | 12 | Then a rescue swimmer went in, | Swimmer holds the rescue basket (70.5 s) | RESCUE SWIMMER |
 | 13 | and the helicopter lifted them up. | Basket leaves the water (75 s) | LIFTED OUT |
@@ -34,9 +34,16 @@ Skills: `cinematic-film`, `map-backgrounds`, `motion-effects`, `shorts-qa-checkl
 **Changes from the script on the card, for accuracy:** "their engine failed" is now "engine failure" (the pilot says both engines stopped, officials say engine failure);
 "minutes before it had to refuel" is now "five minutes from having to leave" (Capt. Whipple: "We had five minutes left"); the commander is not called he or she.
 
-**Monetization:** the narration carries the whole story and every clip is explained, which is what YouTube asks for when footage is reused. The survivors' faces are not shown clearly and nobody is named.
+**Monetization:** the narration carries the whole story and every clip is explained, which is what YouTube asks for when footage is reused. The footage is used as the Air Force released it, and no survivor is named.
 
 Sources: https://www.dvidshub.net/video/1006722/920th-rescue-wing-assists-rescue-11-survivors-off-florida-coast ,
 https://www.dvidshub.net/news/printable/565880 , https://www.cbsnews.com/news/florida-plane-crash-rescue-bahamas-military-vero-beach/ ,
 https://www.nbcmiami.com/news/survivors-of-plane-crash-off-florida-were-on-life-raft-for-hours-with-no-idea-if-help-was-coming/3809221/ ,
 https://maritime-executive.com/article/us-coast-guard-and-air-force-team-up-to-rescue-plane-crash-survivors
+
+## As built (preview, 27 Dec 2026)
+38.3 s, 15 shots, one take slowed to 0.94x for a relaxed pace, pauses at most 0.3 s. Engine: `tools/ocean_crash/` (canvas).
+- Opens on the raft from above in colour, because it is much clearer than the plane's screen. The screen view follows for "11 people, all alive". Engine failure and the landing are one map scene.
+- Plane cut-out: a C-12W (same King Air family) from DVIDS 425690, markings painted out, labelled "Illustration, not the real plane". Satellite: U.S. Air Force picture, public domain.
+- Only 5 sounds: engine thud, water landing, beacon ping, raft found, five minutes. The Air Force video itself has no sound.
+- Build: `prep_media.py FOOTAGE`, `track.py`, `prep_images.py CUTS`, `timeline.py`, `mix.py WORK`, `film.sh WORK OUT.mp4`.

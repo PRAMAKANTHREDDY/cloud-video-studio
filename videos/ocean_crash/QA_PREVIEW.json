@@ -1,0 +1,13 @@
+{
+ "manifest": "videos/ocean_crash/delivery.json",
+ "preview": "out/ocean_crash/ocean_crash_preview.mp4",
+ "time": "2026-12-27T10:39:23Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] voice_speed: (overridden: Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.') voice speed 0.94x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] style_map: s02: pinned style pro_footage_story (real rescue footage: this line is about a real plane crash, not a market crash); best for this market_crash line: fin_crash_terminal",
+  "[WARN] style_map: s08: pinned style pro_footage_story (real rescue footage: training flight of a helicopter, not AI training); best for this ai_pipeline line: pro_ab_protocol",
+  "[WARN] style_map: s09: pinned style pro_footage_story (real rescue footage: training flight of a helicopter, not AI training); best for this ai_pipeline line: pro_ab_protocol",
+  "[WARN] style_map: s10: pinned style pro_footage_story (real rescue footage: a kit dropped from a plane, not a falling number); best for this growth line: pro_zh_dual_chart"
+ ]
+}

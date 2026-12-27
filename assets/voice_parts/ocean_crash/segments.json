@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "text": "Look at this raft. Everyone on it just survived a plane crash in the ocean.",
+  "file": "seg_00.wav",
+  "dur": 3.96
+ },
+ {
+  "i": 1,
+  "text": "Engine failure, over the Atlantic. So the pilot put the plane down on the water.",
+  "file": "seg_01.wav",
+  "dur": 4.31
+ },
+ {
+  "i": 2,
+  "text": "All eleven people got out. Then they waited five hours, with no idea if anyone was coming, and a storm moving closer.",
+  "file": "seg_02.wav",
+  "dur": 6.54
+ },
+ {
+  "i": 3,
+  "text": "But the plane's emergency beacon was calling for help.",
+  "file": "seg_03.wav",
+  "dur": 2.52
+ },
+ {
+  "i": 4,
+  "text": "An Air Force helicopter was already in the air, on a training flight. They went looking.",
+  "file": "seg_04.wav",
+  "dur": 3.79
+ },
+ {
+  "i": 5,
+  "text": "A rescue plane dropped them more rafts, food, and water.",
+  "file": "seg_05.wav",
+  "dur": 3.21
+ },
+ {
+  "i": 6,
+  "text": "Then a rescue swimmer went in, and the helicopter lifted them up.",
+  "file": "seg_06.wav",
+  "dur": 2.93
+ },
+ {
+  "i": 7,
+  "text": "When the last one came up, the helicopter was five minutes from having to leave.",
+  "file": "seg_07.wav",
+  "dur": 3.95
+ },
+ {
+  "i": 8,
+  "text": "The rescue plane's commander had never known anyone to survive a landing like that. That day, eleven people did.",
+  "file": "seg_08.wav",
+  "dur": 5.09
+ }
+]
