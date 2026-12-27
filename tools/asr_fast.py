@@ -7,7 +7,10 @@ c=genai.Client(api_key=os.environ['GEMINI_API_KEY'],http_options=types.HttpOptio
 f='qa_audio/gamer_sea_lion_take1.mp3';E=json.load(open('scripts_in/gamer_sea_lion_onetake.json'))['segments'][0];d=Path(f).read_bytes()
 q="Transcribe this English speech exactly as spoken. Do not correct mistakes; if a name is mispronounced, spell it the way it was said. Output only the transcript.\nFor reference this is the text the speaker was given (it may have been misread; transcribe what you HEAR, not this text):\n"+E
 import time
-M=[m for m in gemini_models(c,'flash') if 'latest' not in m][:5];print(M,flush=True)
+M=[m for m in gemini_models(c,'flash') if 'latest' not in m][:5]
+try: M=[x.name.split('/')[-1] for x in c.models.list() if 'flash-lite' in x.name and 'latest' not in x.name and 'image' not in x.name and 'live' not in x.name and 'tts' not in x.name][::-1][:3]+M
+except Exception as e: print(e)
+print(M,flush=True)
 for n,m in enumerate(M*4):
     if n>=len(M): time.sleep(6)
     try:
