@@ -3,67 +3,67 @@
  "aspect": "9:16",
  "images": [
   {
-   "out": "assets/images/afw/woman_a.jpg",
+   "out": "ai_out/woman_a.jpg",
    "prompt": "Front-camera selfie video frame of an Indian woman about 30 years old in a mustard yellow cotton kurta with a dupatta, sitting in a very bright sunlit living room with white walls and green plants, looking straight into the camera, mouth slightly open as if talking, warm friendly smile. Head, both shoulders and chest fully visible, face centred, empty white wall above her head filling the top third of the frame.",
    "seed": 21,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/woman_b.jpg",
+   "out": "ai_out/woman_b.jpg",
    "prompt": "Front-camera selfie video frame of an Indian woman about 30 years old in a light blue cotton kurta with a dupatta, sitting in a very bright sunlit living room with white walls and green plants, looking straight into the camera, mouth slightly open as if talking, warm friendly smile. Head, both shoulders and chest fully visible, face centred, empty white wall above her head filling the top third of the frame.",
    "seed": 52,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/woman_c.jpg",
+   "out": "ai_out/woman_c.jpg",
    "prompt": "Front-camera selfie video frame of an Indian woman about 30 years old in a coral pink cotton kurta with a dupatta, sitting in a very bright sunlit living room with white walls and green plants, looking straight into the camera, mouth slightly open as if talking, warm friendly smile. Head, both shoulders and chest fully visible, face centred, empty white wall above her head filling the top third of the frame.",
    "seed": 93,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/p_man.jpg",
+   "out": "ai_out/p_man.jpg",
    "prompt": "Selfie video frame of a 40 year old Indian man in a checked shirt talking to the camera on a bright street with shops behind him. Head and shoulders centred.",
    "seed": 31,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/p_old.jpg",
+   "out": "ai_out/p_old.jpg",
    "prompt": "Video frame of a 65 year old Indian woman in a cotton saree laughing in a sunny garden, looking at the camera. Head and shoulders centred.",
    "seed": 32,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/p_chef.jpg",
+   "out": "ai_out/p_chef.jpg",
    "prompt": "Video frame of a 45 year old Indian cook in a white shirt and apron talking to the camera in a bright kitchen. Head and shoulders centred.",
    "seed": 33,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/date.jpg",
+   "out": "ai_out/date.jpg",
    "prompt": "Photo of an Indian woman about 32 years old in a green kurta standing in a bright cafe, calm smile, looking at the camera. Head and both shoulders fully visible, centred.",
    "seed": 44,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/scammer.jpg",
+   "out": "ai_out/scammer.jpg",
    "prompt": "A man seen strictly from behind, face not visible, in a dark hoodie, sitting at a desk and holding a phone, a laptop in front of him, evening blue light from a window. Head, shoulders and back fully visible, centred.",
    "seed": 45,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/hand.jpg",
+   "out": "ai_out/hand.jpg",
    "prompt": "Close view of a hand holding a blank white-screen smartphone upright, thumb hovering above the lower part of the screen, plain light grey wall behind, bright daylight. Whole phone and hand visible.",
    "seed": 46,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/crowd.jpg",
+   "out": "ai_out/crowd.jpg",
    "prompt": "High-angle photo of about one hundred ordinary Indian adults standing apart in neat rows on a plain light grey floor, all looking up at the camera, bright even daylight, everyone fully visible.",
    "seed": 47,
    "aspect": "9:16"
   },
   {
-   "out": "assets/images/afw/techie.jpg",
+   "out": "ai_out/techie.jpg",
    "prompt": "Indian man about 33 years old in glasses and a plain blue shirt, sitting at a bright office desk, looking down at his phone with a happy smile. Head, both shoulders and arms fully visible, centred.",
    "seed": 48,
    "aspect": "9:16"
