@@ -1,7 +1,7 @@
 {
  "voice": "Charon",
- "temperature": 0.7,
- "style": "Read this like a sharp, curious Telugu tech YouTuber telling a friend something real and hard to believe. Brisk, warm, human and close to the mic, never shouting, never like an advertisement or a news anchor. Flowing natural sentences, no hesitation, no thinking pauses inside a sentence. Real disbelief at 'vaammo'. A firm, short 'ledu!'. Honest and level on the limits. The last question is quiet and wondering. Pause only briefly at the end of a sentence. Keep a low, grounded, chest-deep register from the first word to the last; never raise the pitch for excitement. Take a clear breath at the end of every paragraph.",
+ "temperature": 0.5,
+ "style": "A calm man in his late thirties with a deep, low voice. Read this like a sharp, steady Telugu tech YouTuber telling a friend something real and hard to believe. Brisk, warm, human and close to the mic, never shouting, never like an advertisement or a news anchor. Flowing natural sentences, no hesitation, no thinking pauses inside a sentence. Quiet, low dismay at 'ayyo'. Honest and level on the limits. The last question is quiet and wondering. Pause only briefly at the end of a sentence. Deep and low the whole way through, also on questions and exclamations.",
  "timeoutSec": 200,
  "rounds": 16,
  "segments": [
