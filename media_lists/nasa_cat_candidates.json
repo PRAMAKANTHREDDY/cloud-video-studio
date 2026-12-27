@@ -1,0 +1,109 @@
+{
+ "groups": [
+  {
+   "name": "cat",
+   "items": [
+    {
+     "id": "C0",
+     "label": "orange tabby cat lying looking at camera",
+     "query": "orange tabby cat lying looking at camera",
+     "count": 5
+    },
+    {
+     "id": "C1",
+     "label": "ginger cat staring",
+     "query": "ginger cat staring",
+     "count": 5
+    },
+    {
+     "id": "C2",
+     "label": "red cat lying front",
+     "query": "red cat lying front",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "space",
+   "items": [
+    {
+     "id": "S0",
+     "label": "Psyche spacecraft artist concept",
+     "query": "Psyche spacecraft artist concept",
+     "count": 5
+    },
+    {
+     "id": "S1",
+     "label": "Psyche spacecraft NASA solar arrays",
+     "query": "Psyche spacecraft NASA solar arrays",
+     "count": 5
+    },
+    {
+     "id": "S2",
+     "label": "Palomar Observatory Hale telescope dome",
+     "query": "Palomar Observatory Hale telescope dome",
+     "count": 5
+    },
+    {
+     "id": "S3",
+     "label": "Mars globe Viking",
+     "query": "Mars globe Viking",
+     "count": 5
+    },
+    {
+     "id": "S4",
+     "label": "Earth Blue Marble Apollo 17",
+     "query": "Earth Blue Marble Apollo 17",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "gear",
+   "items": [
+    {
+     "id": "G0",
+     "label": "studio softbox light stand",
+     "query": "studio softbox light stand",
+     "count": 5
+    },
+    {
+     "id": "G1",
+     "label": "photographic studio light",
+     "query": "photographic studio light",
+     "count": 5
+    },
+    {
+     "id": "G2",
+     "label": "camera on tripod",
+     "query": "camera on tripod",
+     "count": 5
+    },
+    {
+     "id": "G3",
+     "label": "hand holding smartphone",
+     "query": "hand holding smartphone",
+     "count": 5
+    },
+    {
+     "id": "G4",
+     "label": "wireless router",
+     "query": "wireless router",
+     "count": 5
+    },
+    {
+     "id": "G5",
+     "label": "ethernet cable",
+     "query": "ethernet cable",
+     "count": 5
+    },
+    {
+     "id": "G6",
+     "label": "table lamp off",
+     "query": "table lamp off",
+     "count": 5
+    }
+   ]
+  }
+ ]
+}
