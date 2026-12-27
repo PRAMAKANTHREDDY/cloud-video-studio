@@ -42,3 +42,5 @@ assets/_test/
 assets/images/jeep_ai/
 assets/voice/jeep_ai_*
 tools/kalpasar/build/
+tools/hyd_magnet/build/
+tools/hyd_magnet/node_modules

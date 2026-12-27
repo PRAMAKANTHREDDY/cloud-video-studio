@@ -1,0 +1,61 @@
+{
+ "name": "hyd_magnet",
+ "format": "short",
+ "video": "../../out/hyd_magnet/hyd_magnet_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/hyd_magnet_charon.wav",
+  "raw": "../../out/hyd_magnet/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/hyd_magnet",
+  "qa": "../../assets/voice_parts/hyd_magnet/qa_voice.json",
+  "asr": "../../qa_audio/hyd_magnet_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/hyd_magnet/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "magnet_snap",
+    "t": 0.18
+   },
+   {
+    "name": "phone_buzz",
+    "t": 7.61
+   },
+   {
+    "name": "low_hit",
+    "t": 20.88
+   },
+   {
+    "name": "soft_tick",
+    "t": 23.85
+   },
+   {
+    "name": "warm_chime",
+    "t": 32.84
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "మ్యాగ్నెట్",
+   "స్కూటర్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Hyderabad Rare Earth Magnet",
+   "China magnets",
+   "Bollaram plant"
+  ]
+ },
+ "shots": "shots.json",
+ "images": []
+}
