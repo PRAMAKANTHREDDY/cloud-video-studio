@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Speak in clear, natural international English, lively and quick, about 185 words per minute, with short pauses. You are a warm, funny storyteller sharing a true story with a friend, amused and dry, never shouting, never like an advertisement. Totally serious on the first sentence, then deadpan on 'It was carrying a cat video'. Flat, dry disbelief on 'For forty-five minutes'. Bright and delighted on 'And Taters went crazy'. Impressed on 'a hundred and one seconds'. Amused on 'slower than the connection from space'. A gentle smile on the last line. Taters is said TAY-terz.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "NASA fired a laser at Earth from nineteen million miles away. It was carrying a cat video.\nThis is Taters. His owner works at a NASA lab, and Taters had one job: chase a laser pointer.\nSo his owner set up lights and a camera. Taters lay down and stared at him. For forty-five minutes.\nThe owner gave up. But then, on the living room couch, he tried once more with his phone. And Taters went crazy.\nThat phone video went to space, to test faster internet for future Mars trips.\nIt came back to a telescope in California in a hundred and one seconds.\nThen it went to the lab over normal internet. And that was slower than the connection from space.\nSo if your cat ignores you, don't give up. He might just be waiting for NASA.",
+  "NASA fired a laser at Earth from nineteen million miles away. It was carrying a cat video.\nThis is Taters. His owner works at a NASA lab, and Taters had one job: chase a laser pointer.\nSo his owner set up lights and a camera. Taters lay down and stared at him. For forty-five minutes.\nThe owner gave up. But then, on the living room couch, he tried once more with his phone. And Taters went crazy.\nThat phone video went to space, to test faster internet for future Mars trips.\nIt came back to a telescope in California in a hundred and one seconds.\nThen it went to the lab over normal internet. And that was slower than the connection from space.\nSo if your cat ignores you, don't give up. He might just be waiting for NASA."
+ ]
+}
