@@ -1,0 +1,116 @@
+[
+ {
+  "id": "s01",
+  "line": "NASA fired a laser at Earth from nineteen",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.13
+ },
+ {
+  "id": "s02",
+  "line": "million miles away.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.15
+ },
+ {
+  "id": "s03",
+  "line": "It was carrying a cat video.",
+  "style": "pro_newspaper",
+  "durationSec": 1.64
+ },
+ {
+  "id": "s04",
+  "line": "This is Taters. His owner works at a NASA lab,",
+  "style": "pro_freeze_intro",
+  "durationSec": 2.4
+ },
+ {
+  "id": "s05",
+  "line": "and Taters had one job: chase a laser pointer.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.26
+ },
+ {
+  "id": "s06",
+  "line": "So his owner set up lights and a camera.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.08
+ },
+ {
+  "id": "s07",
+  "line": "Taters lay down and stared at",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.34
+ },
+ {
+  "id": "s08",
+  "line": "him. For forty-five minutes.",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.65
+ },
+ {
+  "id": "s09",
+  "line": "The owner gave up. But then,",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.17
+ },
+ {
+  "id": "s10",
+  "line": "on the living room couch,",
+  "style": "pro_window",
+  "durationSec": 1.2
+ },
+ {
+  "id": "s11",
+  "line": "he tried once more with his phone.",
+  "style": "pro_window",
+  "durationSec": 1.64
+ },
+ {
+  "id": "s12",
+  "line": "And Taters",
+  "style": "pro_montage",
+  "durationSec": 0.48
+ },
+ {
+  "id": "s13",
+  "line": "went crazy.",
+  "style": "pro_montage",
+  "durationSec": 0.48
+ },
+ {
+  "id": "s14",
+  "line": "",
+  "style": "pro_montage",
+  "durationSec": 0.51
+ },
+ {
+  "id": "s15",
+  "line": "That phone video went to space, to test faster internet for future Mars trips.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.91
+ },
+ {
+  "id": "s16",
+  "line": "It came back to a telescope in California in a hundred and one seconds.",
+  "style": "pro_map",
+  "durationSec": 3.43
+ },
+ {
+  "id": "s17",
+  "line": "Then it went to the lab over normal internet. And that was slower than the connection from space.",
+  "style": "pro_versus",
+  "durationSec": 5.1
+ },
+ {
+  "id": "s18",
+  "line": "So if your cat ignores you, don't give up.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.03
+ },
+ {
+  "id": "s19",
+  "line": "He might just be waiting for NASA.",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.5
+ }
+]

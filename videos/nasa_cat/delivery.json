@@ -1,0 +1,57 @@
+{
+ "name": "nasa_cat",
+ "format": "short",
+ "video": "../../out/nasa_cat/nasa_cat_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/nasa_cat_charon.wav",
+  "raw": "../../out/nasa_cat/voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/nasa_cat",
+  "qa": "../../assets/voice_parts/nasa_cat/qa_voice.json",
+  "asr": "../../qa_audio/nasa_cat_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/nasa_cat/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "laser_zap",
+    "t": 0.82
+   },
+   {
+    "name": "light_switch",
+    "t": 15.98
+   },
+   {
+    "name": "bell",
+    "t": 27.4
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "NASA",
+   "cat"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "NASA cat video",
+   "Taters the cat",
+   "space laser"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [],
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, on the English channel's voice speed: 'So keep it at a normal pace. Don't have to make it fast forward.'"
+ }
+}
