@@ -1,0 +1,62 @@
+{
+ "groups": [
+  {
+   "name": "mango",
+   "items": [
+    {
+     "id": "mcut",
+     "label": "cutting mango with knife",
+     "query": "cutting mango with knife",
+     "count": 8
+    },
+    {
+     "id": "mslice",
+     "label": "mango slices",
+     "query": "mango slices",
+     "count": 8
+    },
+    {
+     "id": "mango",
+     "label": "ripe yellow mango",
+     "query": "ripe yellow mango",
+     "count": 8
+    },
+    {
+     "id": "veg",
+     "label": "Indian woman cutting vegetables",
+     "query": "Indian woman cutting vegetables",
+     "count": 8
+    },
+    {
+     "id": "kit",
+     "label": "Indian home kitchen",
+     "query": "Indian home kitchen",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "money",
+   "items": [
+    {
+     "id": "n500",
+     "label": "Indian 500 rupee note",
+     "query": "Indian 500 rupee note",
+     "count": 8
+    },
+    {
+     "id": "n200",
+     "label": "200 rupee note India",
+     "query": "200 rupee note India",
+     "count": 8
+    },
+    {
+     "id": "phone",
+     "label": "hand holding smartphone blank screen",
+     "query": "hand holding smartphone blank screen",
+     "count": 8
+    }
+   ]
+  }
+ ]
+}

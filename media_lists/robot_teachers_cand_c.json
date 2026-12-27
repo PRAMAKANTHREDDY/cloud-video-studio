@@ -1,0 +1,62 @@
+{
+ "groups": [
+  {
+   "name": "hands",
+   "items": [
+    {
+     "id": "fold",
+     "label": "hands folding clothes",
+     "query": "hands folding clothes",
+     "count": 8
+    },
+    {
+     "id": "towel",
+     "label": "folding towels",
+     "query": "folding towels",
+     "count": 8
+    },
+    {
+     "id": "iron",
+     "label": "ironing clothes India",
+     "query": "ironing clothes India",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "work",
+   "items": [
+    {
+     "id": "garm",
+     "label": "garment factory India women workers",
+     "query": "garment factory India women workers",
+     "count": 8
+    },
+    {
+     "id": "sew",
+     "label": "textile factory Tamil Nadu",
+     "query": "textile factory Tamil Nadu",
+     "count": 8
+    },
+    {
+     "id": "bus",
+     "label": "APSRTC bus",
+     "query": "APSRTC bus",
+     "count": 8
+    },
+    {
+     "id": "busb",
+     "label": "Andhra Pradesh bus side view",
+     "query": "Andhra Pradesh bus side view",
+     "count": 8
+    },
+    {
+     "id": "gopro",
+     "label": "GoPro head strap",
+     "query": "GoPro head strap",
+     "count": 8
+    }
+   ]
+  }
+ ]
+}

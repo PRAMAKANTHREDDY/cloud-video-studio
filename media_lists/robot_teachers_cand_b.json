@@ -1,0 +1,56 @@
+{
+ "groups": [
+  {
+   "name": "robots",
+   "items": [
+    {
+     "id": "hum",
+     "label": "humanoid robot 2025",
+     "query": "humanoid robot 2025",
+     "count": 8
+    },
+    {
+     "id": "g1",
+     "label": "Unitree humanoid robot",
+     "query": "Unitree humanoid robot",
+     "count": 8
+    },
+    {
+     "id": "opt",
+     "label": "Tesla Optimus robot",
+     "query": "Tesla Optimus robot",
+     "count": 8
+    },
+    {
+     "id": "rhand",
+     "label": "robotic hand fingers",
+     "query": "robotic hand fingers",
+     "count": 8
+    },
+    {
+     "id": "digit",
+     "label": "humanoid robot trade fair standing",
+     "query": "humanoid robot trade fair standing",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "read",
+   "items": [
+    {
+     "id": "book",
+     "label": "pile of books",
+     "query": "pile of books",
+     "count": 8
+    },
+    {
+     "id": "news",
+     "label": "stack of newspapers",
+     "query": "stack of newspapers",
+     "count": 8
+    }
+   ]
+  }
+ ]
+}
