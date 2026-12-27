@@ -2,8 +2,8 @@
 import json, os, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); V = f'{H}/../../videos/truck_computer'
 c = json.loads(subprocess.run(['node', f'{H}/cuts.mjs'], capture_output=True, text=True, check=True).stdout); cuts = c['cuts'] + [c['T']]
-wd = [(t, x) for l, ts in zip(json.load(open(f'{H}/../../scripts_in/truck_computer_segments.json'))['segments'], c['W']) for t, x in zip(ts, l.split())]
-style = ['pro_cutout_stage', 'pro_cutout_stage', 'pro_cutout_stage', 'pro_versus', 'pro_cutout_stage', 'pro_newspaper', 'pro_cutout_stage', 'pro_node_flow', 'pro_node_flow', 'pro_fullbleed',
+wd = [(t, x) for l, ts in zip(json.load(open(f'{H}/../../scripts_in/truck_computer_v4_segments.json'))['segments'], c['W']) for t, x in zip(ts, l.split())]
+style = ['pro_cutout_stage', 'pro_cutout_stage', 'pro_cutout_stage', 'pro_versus', 'pro_cutout_stage', 'pro_map', 'pro_newspaper', 'pro_cutout_stage', 'pro_cutout_stage', 'pro_cutout_stage', 'pro_fullbleed',
          'pro_cutout_stage', 'pro_cutout_stage', 'pro_cutout_stage', 'pro_stat_slam', 'pro_cutout_stage', 'pro_cutout_stage', 'pro_versus', 'pro_fullbleed', 'pro_cutout_stage']
 assert len(style) == len(cuts) - 1, (len(style), len(cuts) - 1)
 shots = [{'id': f's{i+1:02d}', 'line': ' '.join(x for t, x in wd if a - .001 <= t - .04 < b - .001), 'style': style[i], 'durationSec': round(b - a, 2)} for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]

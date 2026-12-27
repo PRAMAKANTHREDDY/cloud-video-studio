@@ -14,7 +14,7 @@ Channel name on the subscribe animation: **Uncovered Telugu**.
 - **Depth:** big words sit behind the truck or the box; cut-outs drift on their own layer.
 - **Camera:** hard cuts, slow push of 5 % at most. **Type:** Inter only. English keywords, no Telugu script on screen.
 - **Clips:** 2 to 4 s each, about 15 s in all, always muted, tagged "Video: Gearshift Garage / YouTube".
-  They are used only once Ramakanth has said yes to the download. Without a clip, the same shot is built from photos and tagged "Illustration".
+  Ramakanth said yes to the download (27 Dec), but YouTube blocked it with a bot check, so every shot is built from photos tagged "Illustration". If the video file arrives, clips go into 1, 4a, 6a and 7b.
 
 Skills: `kaz-documentary-2` (photo documentary), `motion-effects` (15 flowing paths, for the data line), `tech-shorts-playbook`,
 `shorts-qa-checklist`. Engine: canvas scene in `tools/truck_computer/`, taken from `tools/robots_400`.
@@ -27,7 +27,8 @@ Skills: `kaz-documentary-2` (photo documentary), `motion-effects` (15 flowing pa
 | 2a | Like our cars, this truck has a small computer | Metal box lifts out of the truck, "ENGINE COMPUTER" | Steady, gains a label |
 | 2b | It runs the engine | Same box over an ordinary Indian hatchback | Hard cut |
 | 3 | Fit another truck's computer and the security lock may stop it starting | A different box slides in, a lock closes, "NOT MY COMPUTER" | Steady, gains the lock |
-| 4a | In America, Trevan tested this | Clip: desk, laptop, computer. Lower third "TREVAN / Gearshift Garage" | Hard cut |
+| 4 | In America | Map of the US behind-text "AMERICA" | Hard cut |
+| 4a | Trevan tested this | Trevan's video card. Lower third "TREVAN / Gearshift Garage" | Hard cut |
 | 4b | Old computer from eBay, asked the AI to make it like the truck's | Two boxes, "ORIGINAL" and "eBay, ABOUT $100", laptop between | Steady scene starts |
 | 5a | Claude stopped halfway | Same scene: the Claude line stops at the middle | Part added |
 | 5b | Codex copied the data across | Codex line reaches the second box, which fills amber. Tag "921,966,132 TOKENS" | Part added |
