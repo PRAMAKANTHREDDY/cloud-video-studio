@@ -1,0 +1,32 @@
+TITLE
+AI Robots కి ఇంటి పని నేర్పిస్తే గంటకి ₹250 | Telugu Tech
+
+DESCRIPTION
+AI robots learn housework from India: robot training, paid home videos and future jobs explained in Telugu
+ఇంటి పనులు video తీస్తే డబ్బులు ఎందుకు ఇస్తున్నారు? ఆ videos తో robots ఏం నేర్చుకుంటాయి? మన jobs కి ఇప్పుడే ప్రమాదమా? Real news reports తో ఈ video లో చూడండి.
+
+Facts:
+- AFP reported on 11 June 2026 that a homemaker in Chennai is paid 250 rupees for each hour of video. She films chores, such as cutting mangoes, with a phone on her head.
+- The videos go to Objectways, an AI data company. The aim is to help robots copy human work.
+- An Andhra Pradesh company that works with it counts about 2,000 contributors. That is the company's own number, and the report does not say they all live in Andhra.
+- 40 buses is our arithmetic: 2,000 people, 50 seats a bus.
+- One factory worker in Karur, Tamil Nadu told NPR (14 October 2026) that nobody told them why the camera was there. This is one worker's account.
+- Experts told NPR that robots are unlikely at scale in India soon, because they cost more to run than people.
+- Saying that AI learned by reading is a simple version. ChatGPT also learned from pictures and human feedback.
+- The robot in the video is a photo of Tesla Optimus. It is not linked to this story. The blue marks and the AI company box are our illustrations.
+
+Sources:
+- https://www.etvbharat.com/en/technology/the-indian-workers-training-ai-robots-to-take-their-jobs-enn26061202890
+- https://www.dawn.com/news/2006842/folding-clothes-making-coffee-and-sandwich-indian-workers-training-ai-robots-to-take-their-jobs
+- https://www.iowapublicradio.org/news-from-npr/2026-10-14/these-workers-help-train-robots-who-could-one-day-steal-their-jobs
+
+Credits:
+News photos and text: AFP (via ETV Bharat) and NPR, shown for news reporting and comment. Via Wikimedia Commons: ironing photo Lucas Werner (CC BY-SA 3.0), robot hand NearEMPTiness (CC BY-SA 4.0), mangoes Ivar Leidus (CC BY-SA 4.0), bus Gurugubelli Sai Ratna Chaitanya (CC BY-SA 4.0), books Ch. Maderthoner (CC0), robot Ulkl (public domain). Backgrounds removed.
+Music: original score made for this video.
+
+Send this to a friend in tech
+మీ ఇంటి పనులు video తీసి ఇస్తారా? ఎంత ఇస్తే ఓకే?
+#Robots #AI #RobotTraining #India #TeluguTech #Tech #Shorts
+
+TAGS
+AI robots, robot training, robots India, AI jobs India, humanoid robots, robot training data, Objectways, Chennai, Andhra Pradesh, future jobs, egocentric video, home robots, robots Telugu, AI Telugu, tech news Telugu, Telugu Tech, రోబోలు

@@ -1,0 +1,1 @@
+const IMGS=["bg_dishphoto.jpg", "bg_karurphoto.jpg", "bg_mangophoto.jpg", "co_books.png", "co_bus.png", "co_her.png", "co_mango.png", "co_rhand.png", "co_robot.png", "co_slices.png", "fg_dishphoto.jpg", "fg_karurphoto.jpg", "fg_mangophoto.jpg", "pg_ap.jpg", "pg_dish.jpg", "pg_head.jpg", "pg_karur.jpg", "pg_mango.jpg", "pg_npr1.jpg", "pg_npr2.jpg", "pg_nprh.jpg", "ph_iron.jpg"];

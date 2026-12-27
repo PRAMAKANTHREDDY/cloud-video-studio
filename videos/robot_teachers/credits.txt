@@ -1,0 +1,9 @@
+pg_head, pg_mango, pg_dish, pg_karur, pg_ap, co_her, fg_*: AFP report and photos on ETV Bharat, shown for news reporting and comment, https://www.etvbharat.com/en/technology/the-indian-workers-training-ai-robots-to-take-their-jobs-enn26061202890
+pg_nprh, pg_npr1, pg_npr2: NPR report on Iowa Public Radio, text shown word for word in a plain reader view, for news reporting and comment, https://www.iowapublicradio.org/news-from-npr/2026-10-14/these-workers-help-train-robots-who-could-one-day-steal-their-jobs
+ph_iron: Lucas Werner, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:ManIroning.JPG
+co_robot (Tesla Optimus, not linked to this story): Ulkl, public domain, https://commons.wikimedia.org/wiki/File:StockholmOptimusRight01.jpg
+co_rhand: NearEMPTiness, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Robotic_Hand_at_Hannover_Messe_2016.JPG
+co_mango: Ivar Leidus, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mango_fruit_Nam_Dok_Mai.jpg
+co_slices: Ivar Leidus, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg
+co_bus: Gurugubelli Sai Ratna Chaitanya, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TSRTC_refurbished_city_ordinary_3.jpg
+co_books: Ch. Maderthoner, CC0, https://commons.wikimedia.org/wiki/File:Old_Books_01.JPG
