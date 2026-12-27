@@ -1,0 +1,30 @@
+TITLE
+AI Fooled a Truck: Codex Copied Its Computer | Telugu Tech
+
+DESCRIPTION
+AI fooled a truck: OpenAI Codex copied a GMC truck engine computer (ECU), Claude AI stopped halfway, explained in Telugu
+ఒక truck computer ని AI copy చేస్తే, ఆ truck start అవుతుందా? Trevan చేసిన test లో ఏం జరిగిందో ఈ video లో చూడండి. దొంగలు కూడా ఇలా చేయొచ్చా అనే doubt కి కూడా answer ఉంది.
+
+Facts:
+- Trevan, who runs the YouTube channel Gearshift Garage, tested this on their own truck and showed it on 10 November 2026.
+- They bought a used engine computer on eBay for about $100. Claude stopped partway. Codex copied the original computer's data onto it.
+- The first try failed because the battery was not connected. After that the truck started.
+- This rests on Trevan's own video. Nobody independent has confirmed it yet.
+- Trevan had the truck key and the original computer, so this does not prove that a thief can do the same.
+- The word fooled is a figure of speech: the truck accepted the copied computer. The boxes, lines and lock are our illustrations.
+
+Sources:
+- https://www.youtube.com/watch?v=hYMICks5nDg
+- https://www.youtube.com/watch?v=7lPHPLIxBsM
+- https://ackodrive.com/car-guide/engine-immobiliser/
+
+Credits:
+CREDITS_HERE
+Music: original score made for this video.
+
+Send this to a friend in tech
+AI రేపు ఇంకా దేన్ని మోసం చేస్తుంది అనుకుంటున్నారు?
+#AI #Codex #ChatGPT #Cars #TeluguTech #Tech #Shorts
+
+TAGS
+AI fooled a truck, OpenAI Codex, ChatGPT Codex, Codex, Claude AI, truck ECU, engine computer, ECU clone, GMC truck, car immobilizer, car security, AI hacking, car technology, AI Telugu, tech news Telugu, Telugu Tech, ఏఐ
