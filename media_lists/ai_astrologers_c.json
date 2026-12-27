@@ -1,0 +1,81 @@
+{
+ "groups": [
+  {
+   "name": "c",
+   "items": [
+    {
+     "id": "c0",
+     "label": "Burning-candle.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Burning-candle.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:Burning-candle.jpg",
+     "license": "CC0",
+     "credit": "USER-62114"
+    },
+    {
+     "id": "c1",
+     "label": "Candle in village.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Candle%20in%20village.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:Candle_in_village.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "Md.Shabbir Ahmed1"
+    },
+    {
+     "id": "c2",
+     "label": "Candle fire 2025.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Candle%20fire%202025.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:Candle_fire_2025.jpg",
+     "license": "CC BY 4.0",
+     "credit": "WikiGrower1"
+    },
+    {
+     "id": "c3",
+     "label": "White sage smudge sticks.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/White%20sage%20smudge%20sticks.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:White_sage_smudge_sticks.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Paloma Cervantes"
+    },
+    {
+     "id": "c4",
+     "label": "Burning sage bundle.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Burning%20sage%20bundle.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:Burning_sage_bundle.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Stephanie Young Merzel"
+    },
+    {
+     "id": "c5",
+     "label": "Sage bundles for smudging a new apar",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sage%20bundles%20for%20smudging%20a%20new%20apartment%20-%2033951252131.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:Sage_bundles_for_smudging_a_new_apartment_-_33951252131.jpg",
+     "license": "CC BY 2.0",
+     "credit": "David Goehring"
+    },
+    {
+     "id": "c6",
+     "label": "...within wheels (7107150623).jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/...within%20wheels%20%287107150623%29.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:...within_wheels_%287107150623%29.jpg",
+     "license": "CC BY 2.0",
+     "credit": "Tim Green from Bradfor"
+    },
+    {
+     "id": "c7",
+     "label": "20180114 Zahnrad Kohlenwäsche, Zeche",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/20180114%20Zahnrad%20Kohlenw%C3%A4sche%2C%20Zeche%20Zollverein%2C%20Essen%20%28DSC01966%29.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:20180114_Zahnrad_Kohlenw%C3%A4sche%2C_Zeche_Zollverein%2C_Essen_%28DSC01966%29.jpg",
+     "license": "CC BY-SA 3.0",
+     "credit": "Günter Seggebäing, Coe"
+    },
+    {
+     "id": "c8",
+     "label": "0B4A7745.jpg",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/0B4A7745.jpg?width=1800",
+     "source": "https://commons.wikimedia.org/wiki/File:0B4A7745.jpg",
+     "license": "CC BY-SA 4.0",
+     "credit": "SalesProfin"
+    }
+   ]
+  }
+ ]
+}
