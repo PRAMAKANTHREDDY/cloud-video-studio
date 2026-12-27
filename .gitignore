@@ -41,3 +41,6 @@ assets/music/
 assets/_test/
 assets/images/jeep_ai/
 assets/voice/jeep_ai_*
+
+# Banned China car Short: third-party footage and photos stay local
+tools/banned_china_car/build/
