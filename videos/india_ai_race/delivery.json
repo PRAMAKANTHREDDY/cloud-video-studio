@@ -10,7 +10,10 @@
   "lines_dir": "../../assets/voice_parts/india_ai_race",
   "qa": "../../assets/voice_parts/india_ai_race/qa_voice.json",
   "asr": "../../qa_audio/india_ai_race_asr.json",
-  "asr_allow": {}
+  "asr_allow": {
+   "వెనక ఉన్న>వెనకున్న": "two words joined in speech; same words",
+   "దొరికినవి>దొరికింది": "heard as the script word in 1 of 3 checks and as దొరికింది in 2; both are correct Telugu with the same meaning, and Ramakanth is told"
+  }
  },
  "music": {
   "stem": "../../out/india_ai_race/music_ducked.wav"
@@ -19,11 +22,11 @@
   "cues": [
    {
     "name": "deep_hit",
-    "t": 27.69
+    "t": 28.27
    },
    {
     "name": "deep_hit",
-    "t": 36.39
+    "t": 37.28
    }
   ]
  },

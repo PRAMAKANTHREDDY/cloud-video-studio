@@ -16,7 +16,7 @@ new = '; '.join(f"{', '.join(dict.fromkeys(v))} ({k})" for k, v in by.items()) +
 p = f'{V}/title_and_description.txt'; t = open(p).read(); open(p, 'w').write(t.replace('CREDITS_HERE', new))
 A = '../../assets/voice_parts/india_ai_race'; O = '../../out/india_ai_race'
 d = {'name': 'india_ai_race', 'format': 'short', 'video': f'{O}/india_ai_race_final.mp4',
-     'voice': {'final': '../../assets/voice/india_ai_race_charon.wav', 'raw': f'{O}/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/india_ai_race_asr.json', 'asr_allow': {}},
+     'voice': {'final': '../../assets/voice/india_ai_race_charon.wav', 'raw': f'{O}/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/india_ai_race_asr.json', 'asr_allow': {'వెనక ఉన్న>వెనకున్న': 'two words joined in speech; same words', 'దొరికినవి>దొరికింది': 'heard as the script word in 1 of 3 checks and as దొరికింది in 2; both are correct Telugu with the same meaning, and Ramakanth is told'}},
      'music': {'stem': f'{O}/music_ducked.wav'}, 'sfx': {'cues': [{'name': 'deep_hit', 't': round(c['CUES'][k], 2)} for k in ('hit1', 'hit2')]},
      'script': {'file': 'script.txt', 'facts': 'facts.txt', 'payoff_keywords': ['చాట్‌జీపీటీ', 'ఇండియా'], 'allow': []},
      'publish': {'file': 'title_and_description.txt', 'keywords': ['India AI', 'Sarvam AI', 'ChatGPT']}, 'shots': 'shots.json', 'images': [],

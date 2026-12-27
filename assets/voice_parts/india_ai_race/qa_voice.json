@@ -2,79 +2,79 @@
  "lines": [
   {
    "i": 0,
-   "dur": 6.21,
-   "lead": 0.0,
+   "dur": 5.9,
+   "lead": 0.01,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 174.5,
-   "sha256": "d9498e25e79e464de4db385498f989ae45487f76e918f4d97b73f19402d4ce70"
+   "pitch": 139.9,
+   "sha256": "de9af821dc471a1f360b97901b270683c22f027b14796d4ab66155e6bd390078"
   },
   {
    "i": 1,
-   "dur": 8.37,
+   "dur": 8.2,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 156.9,
-   "sha256": "7d0e7aadfe493f41686b0247de746f0f90305dce59b624ef4ea81ad22c497273"
+   "pitch": 119.4,
+   "sha256": "8c22ba279e5d06d72ce5c311d5c6454702e63d54f361019b6b7c6e6c523969df"
   },
   {
    "i": 2,
-   "dur": 6.75,
+   "dur": 7.45,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 111.1,
-   "sha256": "68c9c19d576e6306200c8675c6f4f4c13f5b0cec6e4a86df62469c397d27b2ef"
+   "pitch": 114.3,
+   "sha256": "4c4aa5f50af2538ee2bf5be5c913ae90a050c33d35c85f5c2e27466020cba0a9"
   },
   {
    "i": 3,
-   "dur": 6.94,
+   "dur": 7.26,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 137.1,
-   "sha256": "a44770d87f47e6896bb0aab6949aa0797dfaa6ced0f60fded3d4b4f8471c4bfd"
+   "pitch": 129.0,
+   "sha256": "5dfeec621c04b9d30eea228a8fdf0f91abb983ec82f12a1b8b2551aaed570aad"
   },
   {
    "i": 4,
-   "dur": 9.96,
+   "dur": 10.68,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 132.6,
-   "sha256": "bee124280d021d8c3cc646cbef76c49b337191941d1e8e2a28478192f906f2fb"
+   "pitch": 131.9,
+   "sha256": "b9370f820b0abb958b11a18e899faff890db8d1213d23cffb93a9e0e5fb9af12"
   },
   {
    "i": 5,
-   "dur": 5.52,
+   "dur": 5.69,
    "lead": 0.03,
    "tail": 0.04,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 133.3,
-   "sha256": "97d990e6bb572b2a2e5a44c7fd6dc4950f93fc41d2ef66ffb122fe47970caaa3"
+   "pitch": 127.7,
+   "sha256": "111dabf8e66e780c4c0dbd1f3be8553f8dd10e0831252412b6b863e54f47d9d6"
   },
   {
    "i": 6,
-   "dur": 5.702,
+   "dur": 6.253,
    "lead": 0.03,
    "tail": 0.01,
    "max_pause": 0.18,
    "loud": -16.0,
-   "pitch": 138.7,
-   "sha256": "206861ddab5c8611d1753f09a50b5a983321dd9cd9b57ef1ce8038b05d0eca1d"
+   "pitch": 146.3,
+   "sha256": "111962825478c61085a8394738fa7be9ea844526d99b9f2acf2ab5fb05656a00"
   }
  ],
  "takes": [
   {
-   "file": "voice_take.wav",
-   "sha256": "4a6ac2c0cc2c5f0a127ea0f2af2c417c1b4d31cc9d1a14b6a3c84fe365325841",
+   "file": "cand3.wav",
+   "sha256": "bd1394a9b1fac837c79cf51af7dfdf9d4a1b17c5fc1e25a6aaced59ca76bf72b",
    "first": 0,
    "n": 7
   }
@@ -85,7 +85,7 @@
     0,
     1
    ],
-   "t": 6.695,
+   "t": 6.875,
    "kind": "pause"
   },
   {
@@ -93,7 +93,7 @@
     1,
     2
    ],
-   "t": 15.805,
+   "t": 16.555,
    "kind": "pause"
   },
   {
@@ -101,7 +101,7 @@
     2,
     3
    ],
-   "t": 23.24,
+   "t": 25.52,
    "kind": "pause"
   },
   {
@@ -109,7 +109,7 @@
     3,
     4
    ],
-   "t": 30.73,
+   "t": 33.8,
    "kind": "pause"
   },
   {
@@ -117,7 +117,7 @@
     4,
     5
    ],
-   "t": 42.345,
+   "t": 46.275,
    "kind": "pause"
   },
   {
@@ -125,7 +125,7 @@
     5,
     6
    ],
-   "t": 48.945,
+   "t": 52.835,
    "kind": "pause"
   }
  ],

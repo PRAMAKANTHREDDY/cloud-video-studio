@@ -1,10 +1,8 @@
 {
  "manifest": "videos/india_ai_race/delivery.json",
  "preview": "out/india_ai_race/preview.mp4",
- "time": "2026-12-26T21:31:55Z",
- "errors": [
-  "[ERROR] voice_words: the take has 23 word mismatch(es): 'చాట్జీపీటీని' heard as 'ఛార్జి పీటిని / చార్జీ పీటీని / చార్జిపిటి ఎక్కువమంది'; 'ఏఐ' heard as 'ఏ ఏకటుంది / ఎక్కడుంది'; 'ఎక్కడ' heard as 'ఏ ఏకటుంది / ఎక్కడుంది'; 'ఉంది' heard as 'ఏ ఏకటుంది / ఎక్కడుంది'; 'చాట్జీపీటీని' heard as 'ారిబిటిం యారేసి ఓకని / చార్జీ పెట్టిన / చార్జిపీటింగ్ తయారుచేసింది'; 'ఏఐ' heard as 'ారిబిటిం యారేసి ఓకని / '. Use another take, or list a harmless one in voice.asr_allow {'expected>heard': 'why'}"
- ],
+ "time": "2026-12-27T08:38:48Z",
+ "errors": [],
  "warnings": [
   "[WARN] style_map: (overridden: Ramakanth, 27 Dec 2026, about the bank Short built the same night: 'Do not use that comic style yellow backgrounds and blue backgrounds ... Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' Then for this one: 'Make the video.' So country lines use article cards, a marks chart and real photos in place of map or chat templates.) s02: 'అమెరికాలో కాదు, మన ఇండియాలో!' is a place line (India, United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S030 pro_newspaper",
   "[WARN] style_map: (overridden: Ramakanth, 27 Dec 2026, about the bank Short built the same night: 'Do not use that comic style yellow backgrounds and blue backgrounds ... Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' Then for this one: 'Make the video.' So country lines use article cards, a marks chart and real photos in place of map or chat templates.) s03: 'కానీ మనం సొంతంగా తయారు చేసిన ఏఐ ఎక్కడ ఉంది?' is a hierarchy line (సొంతం); best style S153 vox_org_tree, fallbacks S147 vox_concentric_hierarchy, S050 pro_node_flow, S009 pro_cards; got S033 pro_phone",
