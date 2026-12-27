@@ -1,0 +1,56 @@
+{
+ "aspect": "9:16",
+ "style": "Photorealistic documentary photograph, natural soft daylight, true colours, sharp focus, high detail, no text, no logos, no watermark, vertical.",
+ "images": [
+  {
+   "out": "ai_out/rt_hero.jpg",
+   "seed": 11,
+   "prompt": "a 28-year-old ordinary Indian woman with tied black hair in a simple green cotton kurta, a fictional person who resembles no celebrity, with a black elastic head strap that holds a smartphone horizontally flat against her forehead, camera side facing outward, sitting behind the table in a small bright modern Indian home kitchen in daylight, plain pale off-white wall filling the whole upper third, white tiles, a window on the left, steel utensils on a shelf, a wooden table across the bottom with a chopping board and ripe yellow mangoes. She looks down and slices a ripe mango with a kitchen knife, both hands visible. Waist-up, the top of her head at about 38 percent from the top of the frame, whole head, phone, both shoulders and both elbows fully inside the frame with margin on both sides."
+  },
+  {
+   "out": "ai_out/rt_robot_kitchen.jpg",
+   "seed": 12,
+   "prompt": "a generic white and grey humanoid robot with a smooth glossy black oval face plate, no logos, realistic engineering, visible five-finger mechanical hands, sitting behind the table in a small bright modern Indian home kitchen in daylight, plain pale off-white wall filling the whole upper third, white tiles, a window on the left, steel utensils on a shelf, a wooden table across the bottom with a chopping board and ripe yellow mangoes. It looks down and slices a ripe mango with a kitchen knife, both mechanical hands visible. Waist-up, the top of its head at about 38 percent from the top of the frame, head, both shoulders and both elbows fully inside the frame with margin on both sides."
+  },
+  {
+   "out": "ai_out/rt_pov.jpg",
+   "seed": 13,
+   "prompt": "First-person view looking straight down from a head-mounted camera: an Indian woman's two hands slicing a ripe yellow mango on a wooden chopping board on a kitchen table, green cotton sleeves, bright daylight, both hands complete with five fingers each."
+  },
+  {
+   "out": "ai_out/rt_towel_hands.jpg",
+   "seed": 14,
+   "prompt": "Top-down view: two human hands of an Indian woman folding a plain white towel on a clean wooden table, fingers spread and clearly visible, green cotton sleeves entering from the bottom of the frame, bright even daylight."
+  },
+  {
+   "out": "ai_out/rt_towel_robot.jpg",
+   "seed": 15,
+   "prompt": "Top-down view: two white and grey five-finger humanoid robot hands folding a plain white towel on a clean wooden table, fingers spread and clearly visible, robot forearms entering from the bottom of the frame, bright even daylight, no logos."
+  },
+  {
+   "out": "ai_out/rt_robot_bust.jpg",
+   "seed": 16,
+   "prompt": "a generic white and grey humanoid robot with a smooth glossy black oval face plate, no logos, realistic engineering, visible five-finger mechanical hands, chest-up portrait, facing the camera, both shoulders fully in frame, isolated on a plain light grey seamless studio background."
+  },
+  {
+   "out": "ai_out/rt_robot_full.jpg",
+   "seed": 17,
+   "prompt": "a generic white and grey humanoid robot with a smooth glossy black oval face plate, no logos, realistic engineering, visible five-finger mechanical hands, standing upright, full body from head to feet in frame, front view, isolated on a plain light grey seamless studio background."
+  },
+  {
+   "out": "ai_out/rt_worker_full.jpg",
+   "seed": 18,
+   "prompt": "A 40-year-old ordinary Indian woman textile factory worker, a fictional person, in a simple maroon cotton saree with a blue work apron, a small black action camera on a head strap on her forehead, standing upright facing the camera with a calm serious face, full body from head to feet in frame, isolated on a plain light grey seamless studio background."
+  },
+  {
+   "out": "ai_out/rt_factory.jpg",
+   "seed": 19,
+   "prompt": "A 40-year-old ordinary Indian woman textile factory worker, a fictional person, in a simple maroon cotton saree with a blue work apron, a small black action camera on a head strap on her forehead, folding aprons at a work table in a bright textile workshop in South India, looking at the camera with a questioning face, waist-up, plain pale wall filling the upper third, both shoulders and hands in frame."
+  },
+  {
+   "out": "ai_out/rt_bus.jpg",
+   "seed": 20,
+   "prompt": "A plain red and white Indian city bus, exact side view, whole bus in frame with margin, no text, no logos, isolated on a plain light grey seamless background."
+  }
+ ]
+}
