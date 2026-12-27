@@ -72,8 +72,10 @@ def main() -> int:
         p = Path(a.expect_file)
         expect = json.loads(p.read_text(encoding="utf-8"))["segments"][0] if p.suffix == ".json" else p.read_text(encoding="utf-8")
     from google.genai import types
-    from media_guard import gemini_client, gemini_generate
-    client = gemini_client()
+    from google import genai
+    from media_guard import gemini_generate
+    # 60 s limit per request: a hung model then fails and gemini_generate moves to the next one
+    client = genai.Client(http_options={"api_version": "v1beta", "timeout": 60_000})
     rep, md = {"expect": expect, "takes": []}, []
     for f in [x.strip() for x in a.files.split(",") if x.strip()]:
         data = Path(f).read_bytes()
