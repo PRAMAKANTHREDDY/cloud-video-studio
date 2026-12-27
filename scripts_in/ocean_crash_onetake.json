@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Speak in clear, natural international English, about 170 words per minute, relaxed and unhurried. You are a documentary narrator telling a true survival story over real rescue footage: warm, serious, close to the mic, quietly gripping, never shouting, never an advertisement. Direct and arresting on 'Look at this raft'. Slower and heavier on 'they waited five hours, with no idea if anyone was coming'. A lift of hope on the beacon line. Tense on 'five minutes from having to leave'. Slow, moved and simple on the last sentence, landing 'eleven people did'.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "Look at this raft. Everyone on it just survived a plane crash in the ocean.\nEngine failure, over the Atlantic. So the pilot put the plane down on the water.\nAll eleven people got out. Then they waited five hours, with no idea if anyone was coming, and a storm moving closer.\nBut the plane's emergency beacon was calling for help.\nAn Air Force helicopter was already in the air, on a training flight. It went looking.\nA rescue plane dropped them more rafts, food, and water.\nThen a rescue swimmer went in, and the helicopter lifted them up.\nWhen the last one came up, the helicopter was five minutes from having to leave.\nThe rescue plane's commander had never known anyone to survive a landing like that. That day, eleven people did.",
+  "Look at this raft. Everyone on it just survived a plane crash in the ocean.\nEngine failure, over the Atlantic. So the pilot put the plane down on the water.\nAll eleven people got out. Then they waited five hours, with no idea if anyone was coming, and a storm moving closer.\nBut the plane's emergency beacon was calling for help.\nAn Air Force helicopter was already in the air, on a training flight. It went looking.\nA rescue plane dropped them more rafts, food, and water.\nThen a rescue swimmer went in, and the helicopter lifted them up.\nWhen the last one came up, the helicopter was five minutes from having to leave.\nThe rescue plane's commander had never known anyone to survive a landing like that. That day, eleven people did."
+ ]
+}
