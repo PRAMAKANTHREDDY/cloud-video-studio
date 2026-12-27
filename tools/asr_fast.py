@@ -4,7 +4,7 @@ from google import genai;from google.genai import types
 from media_guard import gemini_client,gemini_models
 from asr_check import diff
 c=genai.Client(api_key=os.environ['GEMINI_API_KEY'],http_options=types.HttpOptions(timeout=70000))
-f='qa_audio/ocean_crash_take1.mp3';E=json.load(open('scripts_in/ocean_crash_onetake.json'))['segments'][0];d=Path(f).read_bytes()
+f='qa_audio/gamer_sea_lion_take1.mp3';E=json.load(open('scripts_in/gamer_sea_lion_onetake.json'))['segments'][0];d=Path(f).read_bytes()
 q="Transcribe this English speech exactly as spoken. Do not correct mistakes; if a name is mispronounced, spell it the way it was said. Output only the transcript.\nFor reference this is the text the speaker was given (it may have been misread; transcribe what you HEAR, not this text):\n"+E
 for m in (gemini_models(c,'flash')[:4]*4)[:6]:
     try:

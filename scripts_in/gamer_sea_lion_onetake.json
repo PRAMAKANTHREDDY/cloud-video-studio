@@ -1,0 +1,10 @@
+{
+ "voice": "Charon",
+ "temperature": 0.8,
+ "style": "Speak in clear, natural international English, about 170 words per minute, relaxed and unhurried. You are a dry, witty nature documentary narrator who takes a very silly subject completely seriously: warm, amused, close to the mic, deadpan, a smile hidden in the voice, never shouting, never an advertisement. Total seriousness on 'pays this sea lion in fish'. Tiny pause before 'with his face'. Gently teasing on 'You've been stuck on yours since March'. Slow and admiring on 'Sea lions don't rage quit'. Curious lift on 'And the Navy's dolphins?'. Bone-dry punchline on 'still getting paid in fish'.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "The US Navy pays this sea lion in fish to play video games.\nHe has no thumbs. So he plays with his face.\nTrained sea lions clear a level in about six seconds. You've been stuck on yours since March.\nThe star player is called Spike. That's not his real name. It's basically his gamertag.\nWhen Spike wins, he does a victory dance, and a human brings him a fish.\nBut here's why he's better than every gamer you know.\nSea lions don't rage quit. The scientist says you don't really see one throw the controller. When they get tired, they just go take a nap.\nAnd the Navy's dolphins? They play at night, with a joystick in their mouth.\nSo the dolphins are up late gaming, the sea lion is asleep, and somehow, he's still getting paid in fish."
+ ]
+}
