@@ -1,0 +1,94 @@
+{
+ "groups": [
+  {
+   "name": "truck",
+   "items": [
+    {
+     "id": "SIE",
+     "query": "GMC Sierra Denali silver",
+     "count": 6
+    },
+    {
+     "id": "SIB",
+     "query": "GMC Sierra 2016",
+     "count": 5
+    },
+    {
+     "id": "SIC",
+     "query": "GMC Sierra 1500 front",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "computer",
+   "items": [
+    {
+     "id": "ECU",
+     "query": "engine control unit",
+     "count": 6
+    },
+    {
+     "id": "ECM",
+     "query": "ECU automotive electronic control unit aluminium",
+     "count": 5
+    },
+    {
+     "id": "ECB",
+     "query": "car ECU Bosch",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "parts",
+   "items": [
+    {
+     "id": "KEY",
+     "query": "car key ignition",
+     "count": 5
+    },
+    {
+     "id": "BAT",
+     "query": "car battery terminal engine bay",
+     "count": 5
+    },
+    {
+     "id": "TAC",
+     "query": "tachometer dashboard car",
+     "count": 4
+    },
+    {
+     "id": "LAP",
+     "query": "laptop computer open front",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "places",
+   "items": [
+    {
+     "id": "GAR",
+     "query": "car repair garage interior bright",
+     "count": 5
+    },
+    {
+     "id": "SWI",
+     "query": "Maruti Suzuki Swift white",
+     "count": 5
+    },
+    {
+     "id": "ALT",
+     "query": "Maruti Suzuki Alto front",
+     "count": 3
+    },
+    {
+     "id": "BON",
+     "query": "pickup truck engine bay hood open",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}
