@@ -1,0 +1,13 @@
+{
+ "manifest": "videos/ai_astrologers/delivery.json",
+ "time": "2026-12-27T18:22:50Z",
+ "skip_video": false,
+ "errors": [],
+ "warnings": [
+  "[WARN] script_style: (overridden: Ramakanth wrote this Telugu script himself on 27 Dec 2026 and answered 'go' to the version with the accuracy fixes) choppy baby-talk sentences: median 6 words, 7 of 21 sentences under 5 words. Write full, flowing sentences a tech-savvy friend would say (Jeep v1 was rejected for this)",
+  "[WARN] style_map: s05: 'ఇరవై ఆరు మంది ఉద్యోగుల రాశులు చూసి,' is a story line; best style S002 pro_footage_story, fallbacks S237 pro_ab_split_pill, S236 pro_ab_carousel, S001 pro_cutout_stage; got S057 pro_vox_isotype",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' So the place line (Silicon Valley) sits on the real report that names Palo Alto) s10: 'సిలికాన్ వ్యాలీకి వెళ్లే ఒక విచ్ అయితే,' is a place line (Silicon Valley); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S030 pro_newspaper",
+  "[WARN] style_map: s17: 'మరి అంత పెద్ద కంపెనీలో ఇలా ఎందుకు జరుగుతోంది?' is a question line ('?'); best style S025 pro_mystery, fallbacks S013 pro_marker_spotlight, S001 pro_cutout_stage, S002 pro_footage_story; got S050 pro_node_flow"
+ ],
+ "video_sha256": "4c9d9fb8da5fd1e5854b330dbbe07753f216e9ce03089f9697ee844a81c2a25e"
+}
