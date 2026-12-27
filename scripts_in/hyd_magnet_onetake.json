@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Talk like a sharp, curious Telugu tech YouTuber telling a friend something surprising about a tiny thing inside their phone. Brisk, warm, human and close to the mic, never shouting, never like an advertisement or a news anchor. Flowing natural sentences, no thinking pauses inside a sentence. Real surprise in the first line. Level and honest on the catch. Calm confidence on the answer, and a friendly, quick last line. Pause only briefly at the end of a sentence.",
+ "timeoutSec": 200,
+ "rounds": 16,
+ "attemptSec": 70,
+ "segments": [
+  "మీ ఫోన్‌లో ఉండే ఇలాంటి చిన్న మ్యాగ్నెట్ దొరక్క, మన దేశంలో ఒక ఎలక్ట్రిక్ స్కూటర్ ప్రొడక్షన్ దాదాపు సగానికి పడిపోయింది.\nదీన్ని రేర్ ఎర్త్ మ్యాగ్నెట్ అంటారు, మీ ఫోన్ స్పీకర్‌లో, వైబ్రేట్ అయ్యే మోటార్‌లో కూడా ఇలాంటిదే ఉంటుంది.\nఇన్నాళ్లూ వందలో దాదాపు తొంభై మ్యాగ్నెట్స్ మనం చైనా నుంచే కొన్నాం, అందుకే పోయినేడాది చైనా రూల్స్ కఠినం చేయగానే, మన ఫ్యాక్టరీలకి దెబ్బ తగిలింది.\nఇప్పుడు వాటిని మన దగ్గరే తయారు చేయడానికి, డిసెంబర్ పద్నాలుగున హైదరాబాద్‌లోని బొల్లారంలో ఒక ప్లాంట్ ఓపెన్ చేశారు.\nకానీ అసలు చిక్కు ఇక్కడే ఉంది, మనకి ఏడాదికి దాదాపు నాలుగు వేల టన్నులు కావాలి, ఈ ప్లాంట్ మాత్రం ఐదు వందల టన్నులే చేయగలదు.\nపైగా వీటి ధర, చైనా వాటికంటే పాతిక నుంచి ముప్పై శాతం ఎక్కువ అని కంపెనీనే చెప్తోంది.\nఅంటే చైనా మీద ఆధారపడటం ఇప్పుడే ఆగిపోదు, కానీ రేపు చైనా ఆపేస్తే, మన దగ్గర కూడా తయారయ్యే చోటు ఒకటి ఉంటుంది.\nమన దగ్గర ఇంకా ఏం కడుతున్నారో, అన్‌కవర్డ్ తెలుగులో చూద్దాం."
+ ]
+}

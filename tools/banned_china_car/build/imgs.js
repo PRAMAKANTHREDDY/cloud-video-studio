@@ -1,0 +1,1 @@
+const IMGS=["bg_blue.jpg", "bg_cap.jpg", "bg_tan.jpg", "co_s800.png", "co_v800.png", "fg_blue.jpg", "fg_cap.jpg", "fg_tan.jpg", "pg_cnc.jpg", "pg_tnw.jpg", "ph_coffee.jpg", "ph_pedal.jpg", "ph_shoe.jpg"];
