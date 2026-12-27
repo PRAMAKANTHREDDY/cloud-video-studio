@@ -1,0 +1,37 @@
+{
+ "groups": [
+  {
+   "name": "farmer in Gujarat field",
+   "items": [
+    {
+     "id": "FA",
+     "query": "farmer in Gujarat field",
+     "count": 6,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "cracked dry earth India",
+   "items": [
+    {
+     "id": "DR",
+     "query": "cracked dry earth India",
+     "count": 5,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "fishing boat Gujarat",
+   "items": [
+    {
+     "id": "FB",
+     "query": "fishing boat Gujarat",
+     "count": 5,
+     "min_width": 900
+    }
+   ]
+  }
+ ]
+}

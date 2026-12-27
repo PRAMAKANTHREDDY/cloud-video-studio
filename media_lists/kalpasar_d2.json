@@ -1,0 +1,37 @@
+{
+ "groups": [
+  {
+   "name": "Modi Afsluitdijk",
+   "items": [
+    {
+     "id": "MD",
+     "query": "Modi Afsluitdijk",
+     "count": 6,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "Modi Netherlands Prime Minister 2026",
+   "items": [
+    {
+     "id": "MH",
+     "query": "Modi Netherlands Prime Minister 2026",
+     "count": 6,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "fishermen Gujarat",
+   "items": [
+    {
+     "id": "FI",
+     "query": "fishermen Gujarat",
+     "count": 5,
+     "min_width": 900
+    }
+   ]
+  }
+ ]
+}

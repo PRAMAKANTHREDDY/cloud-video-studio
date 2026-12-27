@@ -28,7 +28,7 @@ def get(url):
     raise err
 
 
-LIC_OK = ("cc0", "public domain", "pd", "cc by", "cc-by")
+LIC_OK = ("cc0", "public domain", "pd", "cc by", "cc-by", "godl")  # godl = Government Open Data License India (PMO and PIB photos)
 LIC_BAD = ("nc", "nd")
 
 def expand_queries(spec):
@@ -58,7 +58,7 @@ def expand_queries(spec):
                 ll = lic.lower()
                 if not any(x in ll for x in LIC_OK) or any(re.search(r"\b" + b + r"\b", ll) for b in LIC_BAD):
                     continue
-                if int(info.get("width") or 0) < 900:
+                if int(info.get("width") or 0) < it.get("min_width", 900):
                     continue
                 k += 1
                 artist = re.sub("<[^>]+>", "", str((em.get("Artist") or {}).get("value", ""))).strip()

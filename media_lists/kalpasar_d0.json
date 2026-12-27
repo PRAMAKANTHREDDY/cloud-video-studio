@@ -1,0 +1,26 @@
+{
+ "groups": [
+  {
+   "name": "Prime Minister Narendra Modi official portrait",
+   "items": [
+    {
+     "id": "MN",
+     "query": "Prime Minister Narendra Modi official portrait",
+     "count": 8,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "Keshubhai Patel",
+   "items": [
+    {
+     "id": "KP",
+     "query": "Keshubhai Patel",
+     "count": 6,
+     "min_width": 350
+    }
+   ]
+  }
+ ]
+}

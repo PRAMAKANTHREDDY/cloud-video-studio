@@ -1,0 +1,48 @@
+{
+ "groups": [
+  {
+   "name": "mudflats Gulf of Khambhat",
+   "items": [
+    {
+     "id": "MU",
+     "query": "mudflats Gulf of Khambhat",
+     "count": 3,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "silt river mud India",
+   "items": [
+    {
+     "id": "SI",
+     "query": "silt river mud India",
+     "count": 4,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "office files paper stack India",
+   "items": [
+    {
+     "id": "FO",
+     "query": "office files paper stack India",
+     "count": 4,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "signing document pen",
+   "items": [
+    {
+     "id": "PN",
+     "query": "signing document pen",
+     "count": 4,
+     "min_width": 900
+    }
+   ]
+  }
+ ]
+}

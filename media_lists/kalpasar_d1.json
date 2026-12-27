@@ -1,0 +1,26 @@
+{
+ "groups": [
+  {
+   "name": "Narendra Modi Chief Minister of Gujarat",
+   "items": [
+    {
+     "id": "MC",
+     "query": "Narendra Modi Chief Minister of Gujarat",
+     "count": 10,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "500 rupee banknotes India",
+   "items": [
+    {
+     "id": "RU",
+     "query": "500 rupee banknotes India",
+     "count": 5,
+     "min_width": 900
+    }
+   ]
+  }
+ ]
+}

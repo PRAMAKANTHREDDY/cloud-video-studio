@@ -1,0 +1,37 @@
+{
+ "groups": [
+  {
+   "name": "Narendra Modi waving",
+   "items": [
+    {
+     "id": "MW",
+     "query": "Narendra Modi waving",
+     "count": 8,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "Narendra Modi Independence Day 2025",
+   "items": [
+    {
+     "id": "MF",
+     "query": "Narendra Modi Independence Day 2025",
+     "count": 5,
+     "min_width": 900
+    }
+   ]
+  },
+  {
+   "name": "Maruti Suzuki Swift white",
+   "items": [
+    {
+     "id": "CA",
+     "query": "Maruti Suzuki Swift white",
+     "count": 4,
+     "min_width": 900
+    }
+   ]
+  }
+ ]
+}
