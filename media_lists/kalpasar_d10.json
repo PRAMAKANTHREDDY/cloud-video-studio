@@ -1,0 +1,30 @@
+{
+ "groups": [
+  {
+   "name": "direct",
+   "items": [
+    {
+     "id": "K1",
+     "label": "Modi visits Keshubhai Patel and seeks his blessing",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modi_visits_Keshubhai_Patel_and_seeks_his_blessings.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Modi_visits_Keshubhai_Patel_and_seeks_his_blessings.jpg",
+     "license": "see page"
+    },
+    {
+     "id": "K2",
+     "label": "The Prime Minister, Shri Narendra Modi met Shri Ke",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Prime_Minister%2C_Shri_Narendra_Modi_met_Shri_Keshubhai_Patel_at_his_residence_and_offered_his_condolences_on_the_unfortunate_demise_of_his_son%2C_Pravin_Patel%2C_in_Gandhinagar%2C_Gujarat_on_September_14%2C_2017.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister,_Shri_Narendra_Modi_met_Shri_Keshubhai_Patel_at_his_residence_and_offered_his_condolences_on_the_unfortunate_demise_of_his_son,_Pravin_Patel,_in_Gandhinagar,_Gujarat_on_September_14,_2017.jpg",
+     "license": "see page"
+    },
+    {
+     "id": "M8",
+     "label": "The Chief Minister of Gujarat, Shri Narendra Modi ",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Chief_Minister_of_Gujarat%2C_Shri_Narendra_Modi_calling_on_the_Prime_Minister%2C_Dr._Manmohan_Singh%2C_in_New_Delhi_on_August_29%2C_2008_%281%29.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Chief_Minister_of_Gujarat,_Shri_Narendra_Modi_calling_on_the_Prime_Minister,_Dr._Manmohan_Singh,_in_New_Delhi_on_August_29,_2008_(1).jpg",
+     "license": "see page"
+    }
+   ]
+  }
+ ]
+}
