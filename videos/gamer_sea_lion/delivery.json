@@ -1,0 +1,71 @@
+{
+ "name": "gamer_sea_lion",
+ "format": "short",
+ "video": "../../out/gamer_sea_lion/gamer_sea_lion_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/gamer_sea_lion_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 0.95,
+  "takes": 1,
+  "allowed_pauses": [],
+  "lines_dir": "../../assets/voice_parts/gamer_sea_lion",
+  "qa": "../../assets/voice_parts/gamer_sea_lion/qa_voice.json",
+  "asr": "../../qa_audio/gamer_sea_lion_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/gamer_sea_lion/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 5.78,
+    "name": "button_click"
+   },
+   {
+    "t": 8.97,
+    "name": "level_clear"
+   },
+   {
+    "t": 10.61,
+    "name": "since_march"
+   },
+   {
+    "t": 19.73,
+    "name": "fish_reward"
+   },
+   {
+    "t": 24.72,
+    "name": "zero_rage_quits"
+   },
+   {
+    "t": 39.84,
+    "name": "paid_in_fish"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "pays",
+   "fish",
+   "video games"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "sea lion",
+   "video games",
+   "funny animals"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'"
+ },
+ "shots": "shots.json",
+ "images": []
+}

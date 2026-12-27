@@ -34,3 +34,11 @@ Skills: `cinematic-film`, `motion-effects`, `shorts-qa-checklist`. Engine: `tool
 **Monetization:** our own narration, jokes and graphics carry the video. DVIDS credit and the no-endorsement line go in the description.
 
 Sources: https://www.dvidshub.net/video/882523 , https://www.dvidshub.net/news/444252/navys-sea-lions-love-video-games
+
+## As built (preview, 27 Dec 2026)
+41.3 s, 16 shots, one take at 0.95x with pauses of at most 0.3 s. Engine: `tools/gamer_sea_lion/` (canvas).
+- The sentence "He steers the blue dot to the target" was cut to keep the voice relaxed and under 42 s. The picture shows it with a ring on the blue dot.
+- Added two public domain Navy clips from Fleet Week San Diego (10 Nov 2026): DVIDS 1029469 (sea lion waves a flipper) and 1029467 (feeding, dolphins). They are labelled as different animals.
+- Sharpness rule: 4K close-ups are shown at 1:1 pixels. Landscape 1080p clips are shown as a 1:1 square panel, never enlarged to fill the screen.
+- Night color on the dolphin clips was added and is labelled. Never use canvas `filter` on footage: it dropped out on single frames.
+- Build: `prep_media.py FOOTAGE`, `timeline.py`, `mix.py WORK`, `film.sh WORK OUT.mp4`.

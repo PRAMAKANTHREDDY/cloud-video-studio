@@ -1,0 +1,11 @@
+{
+ "manifest": "videos/gamer_sea_lion/delivery.json",
+ "preview": "out/gamer_sea_lion/gamer_sea_lion_preview.mp4",
+ "time": "2026-12-27T11:06:23Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] voice_speed: (overridden: Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.') voice speed 0.95x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] style_map: s11: pinned style pro_footage_story (zero rage quits, shown over real footage; the quote card is the next shot); best for this quote line: pro_quote",
+  "[WARN] style_map: s13: pinned style pro_footage_story (the nap line, shown over real footage of him leaving the game; the quote card is the shot before); best for this quote line: pro_quote"
+ ]
+}

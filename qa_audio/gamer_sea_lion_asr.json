@@ -1,0 +1,13 @@
+{
+ "expect": "The US Navy pays this sea lion in fish to play video games.\nHe has no thumbs. So he plays with his face.\nTrained sea lions clear a level in about six seconds. You've been stuck on yours since March.\nThe star player is called Spike. That's not his real name. It's basically his gamertag.\nWhen Spike wins, he does a victory dance, and a human brings him a fish.\nBut here's why he's better than every gamer you know.\nSea lions don't rage quit. The scientist says you don't really see one throw the controller. When they get tired, they just go take a nap.\nAnd the Navy's dolphins? They play at night, with a joystick in their mouth.\nSo the dolphins are up late gaming, the sea lion is asleep, and somehow, he's still getting paid in fish.",
+ "model": "gemini-3.5-flash-lite",
+ "takes": [
+  {
+   "file": "qa_audio/gamer_sea_lion_take1.mp3",
+   "sha256": "8a9e5fff5edd9764d00a91989cecb61ae06faa3d42c7c166aeba53c4e7c297f3",
+   "source_sha256": "1612c72bf5fa95001ab53af3c6c36e7cc88e518905f971f0625f1c180d04dc3f",
+   "transcript": "The US Navy pays this sea lion in fish to play video games. He has no thumbs. So, he plays with his face. Trained sea lions clear a level in about six seconds. You've been stuck on yours since March. The star player is called Spike. That's not his real name. It's basically his gamertag. When Spike wins, he does a victory dance, and a human brings him a fish. But here's why he's better than every gamer you know. Sea lions don't rage quit. The scientist says you don't really see one throw the controller. When they get tired, they just go take a nap. And the Navy's dolphins? They play at night, with a joystick in their mouth. So the dolphins are up late gaming, the sea lion is asleep, and somehow, he's still getting paid in fish.",
+   "mismatches": []
+  }
+ ]
+}
