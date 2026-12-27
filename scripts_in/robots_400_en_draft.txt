@@ -1,0 +1,8 @@
+Four hundred robots are washing dishes, day and night. But the dishes aren't the point.
+This is the lab of Figure, a robot company in America. It showed the place to the world on December twenty-second.
+These robots make mistakes. And every five minutes, what they got right and what they got wrong goes to one AI.
+The AI learns from it, and sends an update to all four hundred. So if one robot drops a plate, the other three hundred and ninety-nine can learn from it.
+Think about that. You work for one day, you get one day of practice. Together, these robots get four hundred days of practice, in a single day.
+So, is one coming to your kitchen tomorrow? No. When Figure tested its robots on other chores, in homes they had never seen, they finished the job fifty-six times out of a hundred.
+And the dishes? The company hasn't said how well they're doing.
+But the real plan is much bigger. Millions of robots, each one learning from the others' mistakes. Today, it's dishes. What will they learn next?
