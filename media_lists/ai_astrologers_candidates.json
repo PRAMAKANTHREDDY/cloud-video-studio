@@ -1,0 +1,8 @@
+{"groups":[
+{"name":"zodiac chart","items":[{"id":"Z","query":"Cellarius Harmonia Macrocosmica zodiac","count":6},{"id":"ZW","query":"zodiac engraving antique chart twelve signs","count":4}]},
+{"name":"urania mirror","items":[{"id":"U","query":"Urania's Mirror","count":16}]},
+{"name":"openai altman","items":[{"id":"OB","query":"Pioneer Building San Francisco","count":5},{"id":"OA","query":"OpenAI office","count":3},{"id":"SA","query":"Sam Altman 2024","count":6},{"id":"SB","query":"Sam Altman TechCrunch Disrupt","count":4}]},
+{"name":"objects","items":[{"id":"CA","query":"burning candle","count":6},{"id":"CK","query":"wall clock white background","count":5},{"id":"SG","query":"white sage smudge stick","count":5},{"id":"CB","query":"crystal ball","count":6}]},
+{"name":"objects2","items":[{"id":"TA","query":"Rider Waite tarot The Star card","count":4},{"id":"GR","query":"metal gear wheel","count":6},{"id":"DO","query":"hundred dollar bills stack","count":5},{"id":"LP","query":"laptop open front isolated","count":5}]},
+{"name":"places","items":[{"id":"PA","query":"Palo Alto University Avenue downtown","count":4},{"id":"MR","query":"conference room table chairs office","count":5},{"id":"HP","query":"hand holding smartphone","count":6},{"id":"IN","query":"Indian people using smartphone","count":4}]}
+]}
