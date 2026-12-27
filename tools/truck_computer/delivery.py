@@ -21,7 +21,7 @@ names = ', '.join(f'{a} ({l})' for _, a, l, _ in CR)
 p = f'{V}/title_and_description.txt'; t = open(p).read().replace('CREDITS_HERE', f'Video picture: Gearshift Garage on YouTube, shown for news reporting and comment. Photos via Wikimedia Commons, cut out and edited: {names}.'); open(p, 'w').write(t)
 A = '../../assets/voice_parts/truck_computer'
 d = {'name': 'truck_computer', 'format': 'short', 'video': '../../out/truck_computer/truck_computer_final.mp4',
-     'voice': {'final': '../../assets/voice/truck_computer_charon.wav', 'raw': '../../out/truck_computer/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/truck_computer_asr.json', 'asr_allow': {}},
+     'voice': {'final': '../../assets/voice/truck_computer_charon.wav', 'raw': '../../out/truck_computer/voice_take.wav', 'speed': 1.15, 'takes': 1, 'lines_dir': A, 'qa': f'{A}/qa_voice.json', 'asr': '../../qa_audio/truck_computer_asr.json', 'asr_allow': {'చేయడమే>చేయడం': 'the emphasis ending is dropped, the meaning is the same (v3 had this wording); told to Ramakanth with the preview'}},
      'music': {'stem': '../../out/truck_computer/music_ducked.wav'}, 'sfx': {'cues': [{'name': n, 't': round(c['CUES'][k], 2)} for n, k in (('key_turn', 'key'), ('dead_click', 'fail'), ('key_turn_2', 'key2'), ('engine_start', 'start'))]},
      'script': {'file': 'script.txt', 'facts': 'facts.txt', 'payoff_keywords': ['ట్రక్కు', 'ఏఐ', 'మోసం'], 'allow': []},
      'publish': {'file': 'title_and_description.txt', 'keywords': ['AI Fooled a Truck', 'Codex']}, 'shots': 'shots.json', 'images': [], 'overrides': {}}

@@ -10,7 +10,9 @@
   "lines_dir": "../../assets/voice_parts/truck_computer",
   "qa": "../../assets/voice_parts/truck_computer/qa_voice.json",
   "asr": "../../qa_audio/truck_computer_asr.json",
-  "asr_allow": {}
+  "asr_allow": {
+   "చేయడమే>చేయడం": "the emphasis ending is dropped, the meaning is the same (v3 had this wording); told to Ramakanth with the preview"
+  }
  },
  "music": {
   "stem": "../../out/truck_computer/music_ducked.wav"
