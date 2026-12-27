@@ -41,7 +41,7 @@ function chain(t,a,b){bg('mangophoto',t,a,b);const A=[W/2,690],C=[W/2,905],R=[W/
 const RB='Tesla Optimus';
 S(at(2),chain);
 /* 4: read against watch */
-S(at(3),(t,a,b)=>{bg('dishphoto',t,a,b);big('READ',600,400);cam(t,a,b,1,1.04,W/2,1000);cut('co_books',W/2,1375,740,t);flat();key('HOW CHATGPT-LIKE AI LEARNS',1455,{sz:64});tag('A simple version',1580)});
+S(at(3),(t,a,b)=>{bg('dishphoto',t,a,b);big('READ',600,400);cam(t,a,b,1,1.04,W/2,1000);cut('co_books',W/2,1375,740,t);flat();key('HOW CHATGPT-LIKE AI LEARNS',1455,{sz:64});['BOOKS','WEBSITES','ARTICLES'].forEach((x,i)=>{const p=eo(seg(t,a+.7+i*.5,a+.95+i*.5));if(p<=0)return;g.save();g.globalAlpha=p;g.translate([215,540,865][i],1580+mix(18,0,p));rr(-150,-42,300,84,12,WH);T(x,0,2,46,{al:'center',w:800,max:270});g.restore()});tag('A simple version',1685)});
 /* arms of the man ironing, as points of the photo: shoulder, elbow, wrist, hand */
 const ARM=[[[520,570],[470,880],[575,1050],[590,1140]],[[1085,600],[1185,935],[975,1090],[905,1165]]].map(r=>r.map(([x,y])=>[x/1568,y/2000]));
 S(w(3,7),(t,a,b)=>{const t2=w(3,11);cam(t,a,b,1.01,1.05,700,1000);g.save();const P=fill('ph_iron',a,a,b,.5,.5,1);g.restore();
@@ -63,6 +63,6 @@ S(w(5,7),(t,a,b)=>{bg('karurphoto',t,a,b);big('WHY?',430,340,{c:RED});page('pg_n
 S(at(6),(t,a,b)=>{bg('karurphoto',t,a,b);big('TOMORROW?',480,220);cut('co_robot',W/2,2080,640,t,{sway:4});tag('Robot photo: '+RB);if(t>w(6,6))key('NOT SOON',1430,{sz:110})});
 S(w(6,8),(t,a,b)=>{bg('dishphoto',t,a,b);big('ROBOT > HUMAN',330,150);T('IN COST, FOR NOW',W/2,400,54,{al:'center',w:700});page('pg_npr2',t,a,b,{y:860,w:990,hl:[[[130,60,206,22],a+.15,.3],[[24,88,212,22],a+.45,.35],[[31,257,300,22],w(6,11),.6]]});key('HUMANS COST LESS',1340,{sz:88,bg:BLUE});tag(NPR)});
 /* 8: back to the mango */
-S(at(7),(t,a,b)=>{bg('mangophoto',t,a,b);big('₹250',560,430);cam(t,a,b,1,1.03,W/2,900);cut('co_robot',W/2,1730,490,t);flat();g.save();g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=40;g.shadowOffsetY=-10;rr(-20,1330,W+40,700,0,'#F4F1EA');g.restore();cut('co_mango',300,1455,390,t,{r:-.06});cut('co_slices',765,1455,470,t);if(t>w(7,8))key('WHO GETS IT?',1555,{sz:104,bg:BLUE});tag('Illustration. Robot photo: '+RB,1680)});
+S(at(7),(t,a,b)=>{bg('mangophoto',t,a,b);big('₹250',560,430,t>w(7,8)?{c:BLUE}:{});cam(t,a,b,1,1.03,W/2,900);cut('co_robot',W/2,1730,490,t);flat();g.save();g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=40;g.shadowOffsetY=-10;rr(-20,1330,W+40,700,0,'#F4F1EA');g.restore();if(t<w(7,7))cut('co_mango',W/2,1465,500,t,{r:-.06});else cut('co_slices',W/2,1465,600,t,{t0:w(7,7)});if(t>w(7,8))key('WHO GETS IT?',1555,{sz:104,bg:BLUE});tag('Illustration. Robot photo: '+RB,1680)});
 window.CUTS=SHOTS.map(s=>s[0]);window.CUES={knife:.12,hit:w(4,9)};
 window.renderFrame=t=>{flat();g.globalAlpha=1;g.fillStyle='#E9E9E7';g.fillRect(0,0,W,H);let i=0;while(i+1<SHOTS.length&&t>=SHOTS[i+1][0]-1e-4)i++;g.save();SHOTS[i][1](t,SHOTS[i][0],SHOTS[i+1]?SHOTS[i+1][0]:TL.T);g.restore();finish(t)};
