@@ -1,0 +1,64 @@
+{
+ "groups": [
+  {
+   "name": "01 Narendra Modi waving crowd rally",
+   "items": [
+    {
+     "id": "MW",
+     "query": "Narendra Modi waving crowd rally",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "06 Narendra Modi standing full length",
+   "items": [
+    {
+     "id": "MP",
+     "query": "Narendra Modi standing full length",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "11 Afsluitdijk aerial",
+   "items": [
+    {
+     "id": "AF",
+     "query": "Afsluitdijk aerial",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "16 Indian farmer portrait field",
+   "items": [
+    {
+     "id": "FA",
+     "query": "Indian farmer portrait field",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "21 Indian 500 rupee notes",
+   "items": [
+    {
+     "id": "RU",
+     "query": "Indian 500 rupee notes",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "26 Maruti Suzuki car side view",
+   "items": [
+    {
+     "id": "CA",
+     "query": "Maruti Suzuki car side view",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

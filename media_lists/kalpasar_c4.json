@@ -1,0 +1,64 @@
+{
+ "groups": [
+  {
+   "name": "04 Modi Netherlands Afsluitdijk 2026",
+   "items": [
+    {
+     "id": "MD",
+     "query": "Modi Netherlands Afsluitdijk 2026",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "09 BJP flag supporters rally India",
+   "items": [
+    {
+     "id": "BF",
+     "query": "BJP flag supporters rally India",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "14 drought cracked soil India",
+   "items": [
+    {
+     "id": "DR",
+     "query": "drought cracked soil India",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "19 Hilsa fish",
+   "items": [
+    {
+     "id": "HI",
+     "query": "Hilsa fish",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "24 Charminar",
+   "items": [
+    {
+     "id": "CH",
+     "query": "Charminar",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "29 Narmada river Bharuch bridge",
+   "items": [
+    {
+     "id": "NR",
+     "query": "Narmada river Bharuch bridge",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

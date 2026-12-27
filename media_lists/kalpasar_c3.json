@@ -1,0 +1,64 @@
+{
+ "groups": [
+  {
+   "name": "03 Narendra Modi Vibrant Gujarat",
+   "items": [
+    {
+     "id": "MG",
+     "query": "Narendra Modi Vibrant Gujarat",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "08 Bhupendrabhai Patel Chief Minister",
+   "items": [
+    {
+     "id": "BP",
+     "query": "Bhupendrabhai Patel Chief Minister",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "13 Gulf of Khambhat",
+   "items": [
+    {
+     "id": "GK",
+     "query": "Gulf of Khambhat",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "18 fisherman India portrait",
+   "items": [
+    {
+     "id": "FM",
+     "query": "fisherman India portrait",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "23 Vande Bharat Express train",
+   "items": [
+    {
+     "id": "TR",
+     "query": "Vande Bharat Express train",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "28 stack of files paper office India",
+   "items": [
+    {
+     "id": "FL",
+     "query": "stack of files paper office India",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

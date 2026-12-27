@@ -1,0 +1,64 @@
+{
+ "groups": [
+  {
+   "name": "02 Narendra Modi Chief Minister Gujarat 2004",
+   "items": [
+    {
+     "id": "MC",
+     "query": "Narendra Modi Chief Minister Gujarat 2004",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "07 Keshubhai Patel",
+   "items": [
+    {
+     "id": "KP",
+     "query": "Keshubhai Patel",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "12 Afsluitdijk sluices",
+   "items": [
+    {
+     "id": "AS",
+     "query": "Afsluitdijk sluices",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "17 Indian fishermen boat Gujarat",
+   "items": [
+    {
+     "id": "FI",
+     "query": "Indian fishermen boat Gujarat",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "22 three storey building India",
+   "items": [
+    {
+     "id": "BU",
+     "query": "three storey building India",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "27 hopper barge survey vessel India",
+   "items": [
+    {
+     "id": "HB",
+     "query": "hopper barge survey vessel India",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

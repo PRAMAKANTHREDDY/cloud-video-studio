@@ -1,0 +1,74 @@
+{
+ "groups": [
+  {
+   "name": "00 Narendra Modi official portrait 2026",
+   "items": [
+    {
+     "id": "MN",
+     "query": "Narendra Modi official portrait 2026",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "05 Narendra Modi Rob Jetten",
+   "items": [
+    {
+     "id": "MR",
+     "query": "Narendra Modi Rob Jetten",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "10 Bharatiya Janata Party flags",
+   "items": [
+    {
+     "id": "BL",
+     "query": "Bharatiya Janata Party flags",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "15 irrigated field Gujarat",
+   "items": [
+    {
+     "id": "FG",
+     "query": "irrigated field Gujarat",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "20 tidal mudflat Gujarat coast",
+   "items": [
+    {
+     "id": "MU",
+     "query": "tidal mudflat Gujarat coast",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "25 Sangareddy",
+   "items": [
+    {
+     "id": "SG",
+     "query": "Sangareddy",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "30 Indian truck Tata",
+   "items": [
+    {
+     "id": "TK",
+     "query": "Indian truck Tata",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}
