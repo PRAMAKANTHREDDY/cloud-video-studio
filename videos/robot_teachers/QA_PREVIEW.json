@@ -1,10 +1,8 @@
 {
  "manifest": "videos/robot_teachers/delivery.json",
- "preview": "/home/user/cloud-video-studio/out/robot_teachers/robot_teachers_preview.mp4",
- "time": "2026-12-27T07:06:25Z",
- "errors": [
-  "[ERROR] voice_words: voice.asr (tools/asr_check.py report for the take) is missing: every take is word-checked so a misread word cannot reach a preview"
- ],
+ "preview": "out/robot_teachers/robot_teachers_preview.mp4",
+ "time": "2026-12-27T08:05:25Z",
+ "errors": [],
  "warnings": [
   "[WARN] voice_pitch: voice pitch around 27s is 184 Hz vs 126 Hz elsewhere (46%); listen there for a voice change",
   "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.') s02: 'గంటకి రెండు వందల యాభై రూపాయలు ఇస్తున్నారు!' is a money line (రూపాయ); best style S218 pro_scroll_number, fallbacks S239 pro_zh_desk_collage, S001 pro_cutout_stage, S060 pro_vox_receipt; got S030 pro_newspaper",
