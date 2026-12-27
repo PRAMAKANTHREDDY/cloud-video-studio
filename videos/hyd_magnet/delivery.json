@@ -10,7 +10,10 @@
   "lines_dir": "../../assets/voice_parts/hyd_magnet",
   "qa": "../../assets/voice_parts/hyd_magnet/qa_voice.json",
   "asr": "../../qa_audio/hyd_magnet_asr.json",
-  "asr_allow": {}
+  "asr_allow": {
+   "ఆధారపడటం>ఆధారపడడం": "same word, two accepted spellings (padatam / padadam)",
+   "చోటు ఒకటి>చోటొకటి": "chotu okati said joined, normal spoken form"
+  }
  },
  "music": {
   "stem": "../../out/hyd_magnet/music_ducked.wav"
@@ -23,19 +26,19 @@
    },
    {
     "name": "phone_buzz",
-    "t": 7.61
+    "t": 8.29
    },
    {
     "name": "low_hit",
-    "t": 20.88
+    "t": 22.17
    },
    {
     "name": "soft_tick",
-    "t": 23.85
+    "t": 24.95
    },
    {
     "name": "warm_chime",
-    "t": 32.84
+    "t": 34.45
    }
   ]
  },

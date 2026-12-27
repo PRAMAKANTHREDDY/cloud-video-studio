@@ -3,8 +3,8 @@ import json, os, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); V = f'{H}/../../videos/hyd_magnet'; os.makedirs(V, exist_ok=True)
 c = json.loads(subprocess.run(['node', f'{H}/cuts.mjs'], capture_output=True, text=True, check=True).stdout); cuts = c['cuts'] + [c['T']]
 wd = [(t, x) for l, ts in zip(json.load(open(f'{H}/../../scripts_in/hyd_magnet_segments.json'))['segments'], c['W']) for t, x in zip(ts, l.split())]
-C1, N, P, MP = 'pro_window', 'pro_newspaper', 'pro_cutout_stage', 'pro_map'
-style = [C1, C1, N, C1, P, C1, MP, MP, C1, MP, C1, C1, 'pro_vox_isotype', P, MP, C1, C1]
+F, B, C1, N, P, MP = 'pro_footage_story', 'pro_fullbleed', 'pro_window', 'pro_newspaper', 'pro_cutout_stage', 'pro_map'   # F = real clip full screen, B = real photo full screen, C1 = framed photo
+style = [F, B, N, B, F, B, MP, MP, 'pol_policy_gazette', B, MP, C1, B, 'pro_vox_isotype', P, MP, B, MP, C1, F]
 assert len(style) == len(cuts) - 1, (len(style), len(cuts) - 1)
 shots = [{'id': f's{i+1:02d}', 'line': ' '.join(x for t, x in wd if a - .001 <= t - .04 < b - .001 or (i == 0 and t < .04)), 'style': style[i], 'durationSec': round(b - a, 2)} for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]
 json.dump(shots, open(f'{V}/shots.json', 'w'), ensure_ascii=False, indent=1)

@@ -15,6 +15,7 @@ Facts:
 Sources:
 - https://www.autocarpro.in/analysis-report/bajaj-chetak-production-plunges-by-47-in-july-due-to-shortage-of-rare-earth-magnets-128069
 - https://www.aljazeera.com/news/2026/12/15/india-opens-rare-earth-magnet-facility-why-that-matters
+- https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html
 - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349783
 - https://fairphone.com/en/2020/12/15/rare-earths
 
