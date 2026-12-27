@@ -22,8 +22,8 @@ Skills: `kaz-documentary-2` (photo documentary), `cut-styles` (page plus marker)
 
 | Line | Voice | Picture | Edit |
 |---|---|---|---|
-| 1a | 400 robots wash dishes day and night | Lab still, robots with a plate, huge "400" on the wall behind them | First frame, bright |
-| 1b | But that is not the real story | Close still: robot turning a white bowl. "NOT THE REAL STORY" | Hard cut |
+| 1a | 400 robots wash dishes day and night | Moving lab clip (film 158.65 s, muted), robots washing, huge "400" on the wall behind them | First frame, bright |
+| 1b | But that is not the real story | Moving lab clip (film 105.8 s, muted): robot turning a white bowl. "NOT THE REAL STORY" | Hard cut |
 | 2a | America, a robot company called Figure | Wide lab still with the FIGURE wall, lower third | Hold, slow push |
 | 2b | Shown to everyone on 22 December | Figure's page with its date, then "400 robots run continuously" marked | 2 cuts |
 | 3 | They make mistakes. Every 5 minutes the mistakes go to one AI | **Steady scene** on the wide lab: red dots appear on a few robots, "EVERY 5 MIN", blue lines rise into one AI box on the wall | Gains a part on each phrase |
@@ -47,3 +47,5 @@ Skills: `kaz-documentary-2` (photo documentary), `cut-styles` (page plus marker)
 
 Low steady pulse with soft keys, 10 to 22 dB under the voice, thinner on lines 6 and 7. Two sounds only: plate clink, deep hit. No whooshes, no alarm, nothing on the subscribe strip.
 Then `docs/MISTAKES_LOG.md` line by line, first and last frame of every shot, `final_gate.py --preview`, before Ramakanth sees it.
+
+Opening clips: `python3 -I tools/robots_400/clip.py <The Loop film.mp4 from figure.ai> out/robots_400/lines.json` writes the frames (kept out of git); run it after prep.py and before film.sh.

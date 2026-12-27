@@ -1,7 +1,7 @@
 {
  "manifest": "videos/robots_400/delivery.json",
  "preview": "out/robots_400/robots_400_preview.mp4",
- "time": "2026-12-26T20:49:17Z",
+ "time": "2026-12-27T04:51:04Z",
  "errors": [],
  "warnings": [
   "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026: 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' and on this script's visual plan: 'Go make a video') s03: 'ఇది అమెరికాలో, ఫిగర్ అనే రోబో కంపెనీ ల్యాబ్.' is a place line (United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S008 pro_window",

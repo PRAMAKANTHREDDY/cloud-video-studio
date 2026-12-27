@@ -9,7 +9,7 @@ assert len(style) == len(cuts) - 1, (len(style), len(cuts) - 1)
 shots = [{'id': f's{i+1:02d}', 'line': ' '.join(x for t, x in wd if a - .001 <= t - .04 < b - .001), 'style': style[i], 'durationSec': round(b - a, 2)} for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]
 json.dump(shots, open(f'{V}/shots.json', 'w'), ensure_ascii=False, indent=1)
 FIG = 'https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale'
-open(f'{V}/credits.txt', 'w').write(f'fg_plate, fg_wall, fg_bowl, fg_bend, fg_rows, pg_hero, pg_loop, pg_mill: Figure, shown for news reporting and comment, {FIG}\n'
+open(f'{V}/credits.txt', 'w').write(f'fg_plate, hk, hf, bw (short muted pieces of the lab film), fg_wall, fg_bowl, fg_bend, fg_rows, pg_hero, pg_loop, pg_mill: Figure, shown for news reporting and comment, {FIG}\n'
     'fg_home, pg_56: Figure, shown for news reporting and comment, https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization\n'
     'pg_tt: Tech Times headline, https://www.techtimes.com/articles/332915/20261223/figure-ai-puts-400-humanoid-robots-dishwashing-loop-publishes-no-success-rate.htm\n'
     'ph_wash1: Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Woman_washing_dishes_in_kitchen_sink_while_holding_glass_in_hand.jpg\n'

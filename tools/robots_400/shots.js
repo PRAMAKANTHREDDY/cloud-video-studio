@@ -16,9 +16,12 @@ function dot(x,y,c,r=15,p=1){if(p<=0)return;g.save();g.globalAlpha=Math.min(1,p*
 function wire(A,B,t,t0,c,back,d=.55){const p=eo(seg(t,t0,t0+d));if(p<=0)return;const [s,e]=back?[B,A]:[A,B],mx=(s[0]+e[0])/2,my=Math.min(s[1],e[1])+Math.abs(s[1]-e[1])*.35,q=u=>{const v=1-u;return[v*v*s[0]+2*v*u*mx+u*u*e[0],v*v*s[1]+2*v*u*my+u*u*e[1]]};g.save();g.lineCap='round';for(const [lw,col] of [[9,'rgba(255,255,255,.85)'],[4.5,c]]){g.lineWidth=lw;g.strokeStyle=col;g.beginPath();for(let u=0;u<=p+.001;u+=.05)g.lineTo(...q(Math.min(u,p)));g.stroke()}
  const f=((t-t0)*.9)%1;if(p>=1){const [x,y]=q(f);dot(x,y,c,13)}g.restore()}
 /* 1: the hook */
-function hook(t,a,b,cap){cam(t,a,b,1.012,1.05,W/2,H*.4);still('fg_plate',648,0);const n='400';g.save();g.font='900 430px Inter';g.letterSpacing='-20px';g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=BLUE;g.fillText(n,W/2-48,505);g.restore();still('fg_plate_front',648,0);flat();if(cap)key('WASHING DISHES, NON-STOP',1500,{sz:70});tag(FIG)}
+const num=n=>String(n).padStart(4,'0'),PRE=typeof CLIP=='undefined'?0:CLIP.pre;
+/* the lab film itself: frame n of the piece, last frame held if the shot runs over */
+function film(k,n){for(n=Math.max(0,n);n>0&&!I[k+'_'+num(n)];n--);const i=I[k+'_'+num(n)];if(!i)return false;const s=H/1080;g.imageSmoothingQuality='high';g.drawImage(i,(W-i.width*s)/2,0,i.width*s,i.height*s);return true}
+function hook(t,a,b,cap){cam(t,a,b,1.012,cap?1.03:1.012,W/2,H*.4);const fn=Math.round((t-a)*30)+(cap?PRE:0),mv=film('hk',fn);if(!mv)still('fg_plate',648,0);const n='400';g.save();g.font='900 430px Inter';g.letterSpacing='-20px';g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=BLUE;g.fillText(n,W/2-48,505);g.restore();if(mv)film('hf',fn);else still('fg_plate_front',648,0);flat();if(cap)key('WASHING DISHES, NON-STOP',1500,{sz:70});tag(FIG)}
 S(0,(t,a,b)=>hook(t,a,b,1));
-S(w(0,9),(t,a,b)=>{full('fg_bowl',t,a,b,480);flat();key('NOT THE REAL STORY',1500,{sz:84,bg:BLUE});tag(FIG)});
+S(w(0,9),(t,a,b)=>{cam(t,a,b,1.012,1.03);if(!film('bw',Math.round((t-a)*30)))still('fg_bowl',480,0);flat();key('NOT THE REAL STORY',1500,{sz:84,bg:BLUE});tag(FIG)});
 /* 2: who and when */
 S(at(1),(t,a,b)=>{full('fg_wall',t,a,b,322);flat();third('Figure','Robot company, America',t,a-.12,1400);tag(FIG)});
 S(w(1,7),(t,a,b)=>{page('pg_hero','wall',t,a,b,{y:800,hl:[[[19,503,135,19],w(1,8)]]});key('22 DECEMBER 2026',1440,{sz:84})});

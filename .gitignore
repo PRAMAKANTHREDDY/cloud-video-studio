@@ -41,3 +41,6 @@ assets/music/
 assets/_test/
 assets/images/jeep_ai/
 assets/voice/jeep_ai_*
+tools/robots_400/build/img/hk_*
+tools/robots_400/build/img/hf_*
+tools/robots_400/build/img/bw_*

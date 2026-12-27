@@ -1,4 +1,4 @@
-fg_plate, fg_wall, fg_bowl, fg_bend, fg_rows, pg_hero, pg_loop, pg_mill: Figure, shown for news reporting and comment, https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
+fg_plate, hk, hf, bw (short muted pieces of the lab film), fg_wall, fg_bowl, fg_bend, fg_rows, pg_hero, pg_loop, pg_mill: Figure, shown for news reporting and comment, https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale
 fg_home, pg_56: Figure, shown for news reporting and comment, https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
 pg_tt: Tech Times headline, https://www.techtimes.com/articles/332915/20261223/figure-ai-puts-400-humanoid-robots-dishwashing-loop-publishes-no-success-rate.htm
 ph_wash1: Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Woman_washing_dishes_in_kitchen_sink_while_holding_glass_in_hand.jpg

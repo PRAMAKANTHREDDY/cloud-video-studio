@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- 400 robots Short: a white lab file. One canvas, window.renderFrame(t). prep.py makes build/img, build/imgs.js, build/lines.js. -->
 <html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;font-weight:100 900;src:url(build/fonts/Inter.ttf)}body{margin:0;background:#ddd}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
-<script src="build/lines.js"></script><script src="build/imgs.js"></script><script>
+<script src="build/lines.js"></script><script src="build/clip.js"></script><script src="build/imgs.js"></script><script>
 const W=1080,H=1920,cv=document.getElementById('c'),g=cv.getContext('2d');
 const INK='#121417',RED='#D7141A',BLUE='#1463FF',WH='#FFFFFF';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,p)=>a+(b-a)*p,seg=(t,a,b)=>clamp((t-a)/(b-a)),eo=p=>1-Math.pow(1-p,3),ios=p=>p*p*(3-2*p);
