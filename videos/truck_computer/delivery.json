@@ -19,19 +19,19 @@
   "cues": [
    {
     "name": "key_turn",
-    "t": 23.38
-   },
-   {
-    "name": "dead_click",
-    "t": 23.56
-   },
-   {
-    "name": "key_turn_2",
     "t": 26.32
    },
    {
+    "name": "dead_click",
+    "t": 26.64
+   },
+   {
+    "name": "key_turn_2",
+    "t": 30.26
+   },
+   {
     "name": "engine_start",
-    "t": 26.75
+    "t": 31.07
    }
   ]
  },

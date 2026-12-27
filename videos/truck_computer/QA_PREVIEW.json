@@ -1,17 +1,9 @@
 {
  "manifest": "videos/truck_computer/delivery.json",
  "preview": "/tmp/wk/prev.mp4",
- "time": "2026-12-27T06:06:42Z",
+ "time": "2026-12-27T07:25:41Z",
  "errors": [
-  "[ERROR] voice_provenance: 1 line file(s) were not cut by voice_prep from the listed take: _tempo.wav. A separately generated retake changes the voice; regenerate the whole take and pick a clean one with tools/asr_check.py",
-  "[ERROR] voice_words: voice.asr (tools/asr_check.py report for the take) is missing: every take is word-checked so a misread word cannot reach a preview",
-  "[ERROR] script_style: choppy baby-talk sentences: median 6 words, 7 of 18 sentences under 5 words. Write full, flowing sentences a tech-savvy friend would say (Jeep v1 was rejected for this)",
-  "[ERROR] style_map: s06: 'అమెరికాలో ట్రెవన్ అనే వ్యక్తి, ఇదే టెస్ట్ చేశాడు.' is a place line (United States of America); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S030 pro_newspaper",
-  "[ERROR] style_map: s08: 'దాన్ని తన ట్రక్ కంప్యూటర్ లా మార్చమని, ఏఐకి చెప్పా' is a quote line (చెప్పాడు); best style S015 pro_quote, fallbacks S016 pro_vox_stage, S001 pro_cutout_stage, S014 pro_freeze_intro; got S050 pro_node_flow",
-  "[ERROR] style_map: s09: 'క్లాడ్ మధ్యలోనే ఆపేసింది. కానీ కోడెక్స్, అసలు కంప్' is a ai_chat line (క్లాడ్); best style S046 pro_ai_chat, fallbacks S026 pro_typed, S001 pro_cutout_stage, S093 me_02_search_results; got S050 pro_node_flow",
-  "[ERROR] style_map: s09: two illustrated / text styles in a row; every other shot needs real photos or cut-outs (channel rule)"
+  "[ERROR] voice_words: voice.asr (tools/asr_check.py report for the take) is missing: every take is word-checked so a misread word cannot reach a preview"
  ],
- "warnings": [
-  "[WARN] voice_pitch: voice pitch around 27s is 211 Hz vs 140 Hz elsewhere (51%); listen there for a voice change"
- ]
+ "warnings": []
 }

@@ -27,8 +27,11 @@ def words(text, x, sr):
         for i in range(a, b + 1): st[i] = round(t, 3); t += z[i] / q * (p[0] - t0)
         a, t0 = b + 1, p[1]
     return st, len(best), len(brk)
+def quiet(x, sr):                                              # breath or silence at the start and the end of a line, in seconds
+    h = int(sr * .01); n = len(x) // h; d = 20 * np.log10(np.sqrt((x[:n*h].reshape(n, h) ** 2).mean(1)) + 1e-9); v = np.where(d > d.max() - 30)[0]; return v[0] * .01, (n - 1 - v[-1]) * .01
 L, WW, out, t = [], [], [], 0
 for i, s in enumerate(SEG):
     s = s if isinstance(s, str) else s['text']; x, sr = sf.read(f'{S}/seg_{i:02d}.wav'); st, m, n = words(s, x, sr); L.append(round(t, 3)); WW.append([round(t + v, 3) for v in st]); print(i, round(t, 2), 'pauses matched', m, 'of', n)
-    g = np.zeros(int(GAP * sr)); out += [x, g]; t += (len(x) + len(g)) / sr
+    nx = quiet(sf.read(f'{S}/seg_{i+1:02d}.wav')[0], sr)[0] if i + 1 < len(SEG) else 0; gap = max(.02, min(GAP, .28 - nx - quiet(x, sr)[1]))   # never more than .28 s without speech
+    g = np.zeros(int(gap * sr)); out += [x, g]; t += (len(x) + len(g)) / sr
 out[-1] = np.zeros(int(TAIL * sr)); v = np.concatenate(out); T = int(len(v) / sr * 30) / 30; sf.write(f'{W}/voice.wav', v, sr); json.dump({'L': L, 'W': WW, 'T': T}, open(f'{W}/lines.json', 'w')); print('T', T)
