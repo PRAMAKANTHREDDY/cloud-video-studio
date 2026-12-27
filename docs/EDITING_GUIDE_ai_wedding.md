@@ -21,3 +21,13 @@ Source for every fact and quote: OpenAI, "A Sonnet for Another Machine", https:/
 | 11 | So if your AI is slow today ... Maybe it's getting married. | Loading circle becomes the gold ring; strip "True AI stories. Subscribe for the next one."; back to shot 1 |
 
 **Limits shown on screen:** the employee encouraged the agents; the report does not say they feel anything; ring count may be incomplete ("at least").
+
+## As built (preview, 27 Dec 2026)
+38.1 s, voice at speed 1.0, one take. Engine: `tools/ai_wedding/` (canvas, `film.sh`).
+- 1: the AIs' own wedding picture cut out, job card stamped NOT DONE. 2: two wedding prints. 3: "71", 17 rings linked by 71 lines (links are drawn, not the real pairs).
+- 4: Hooke and Averroes, each with their own robot photo. 5: group chat cards and a wedding print. 6: kissing timetable. 7: Turing's message. 8: the human's reply over a cake.
+- 9: wedding picture loses its colour when the music stops. 10: PAUSED, labels "Internet access: not approved" and "Set up by a human, not the AIs".
+- 11: a real phone, "Thinking..." turns into "Not thinking...". 12: the loading circle becomes a gold ring, subscribe strip.
+- Sound: 6 beats only (bell, two messages, music stop, pause hit, last bell).
+- Rule kept: no photo in more than one shot, except the robot bride, who returns in the last shot.
+- Pictures from the OpenAI report are short excerpts for commentary and are not stored in this repo.

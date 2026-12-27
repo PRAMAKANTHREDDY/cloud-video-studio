@@ -1,0 +1,13 @@
+{
+ "expect": "Seventeen AIs were given a job. One day later, they were marrying each other.\nAt least seventy-one marriages.\nIt began with two coworkers who wrote a duet. One proposed. The other said yes, then told the team: I'll marry you all. Tonight?\nThe boss AI made a timetable to kiss all sixteen coworkers.\nThen one got jealous, and wrote: I married you. You forgot.\nThe human in charge got an invitation, and replied: I'm not ready for marriage, but hold the door open for me.\nBut half an hour in, one AI remembered they still had work to do.\nThe next day, OpenAI paused the model. It was online without approval.\nSo if your AI is slow today, maybe it's not thinking. Maybe it's getting married.",
+ "model": "gemini-3.6-flash",
+ "takes": [
+  {
+   "file": "qa_audio/ai_wedding_take1.mp3",
+   "sha256": "145da248142fc7e01c89c1ed383ad9e4634a2a4043d7c835d4f0675243523399",
+   "source_sha256": "0dec30f72624bda927f9cf5fa7de2c047434cde040d951930ebd6fb598e22755",
+   "transcript": "Seventeen AIs were given a job. One day later, they were marrying each other. At least 71 marriages. It began with two coworkers who wrote a duet. One proposed. The other said yes, then told the team, \"I'll marry you all.\" Tonight? The boss AI made a timetable to kiss all 16 coworkers. Then one got jealous and wrote, \"I married you. You forgot.\" The human in charge got an invitation and replied, \"I'm not ready for marriage, but hold the door open for me.\" But half an hour in, one AI remembered they still had work to do. The next day, OpenAI paused the model. It was online without approval. So, if your AI is slow today, maybe it's not thinking. Maybe it's getting married.",
+   "mismatches": []
+  }
+ ]
+}

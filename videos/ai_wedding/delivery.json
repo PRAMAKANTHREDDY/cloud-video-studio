@@ -1,0 +1,121 @@
+{
+ "name": "ai_wedding",
+ "format": "short",
+ "video": "../../out/ai_wedding/ai_wedding_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/ai_wedding_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "allowed_pauses": [],
+  "lines_dir": "../../assets/voice_parts/ai_wedding",
+  "qa": "../../assets/voice_parts/ai_wedding/qa_voice.json",
+  "asr": "../../qa_audio/ai_wedding_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/ai_wedding/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 3.41,
+    "name": "wedding_bell"
+   },
+   {
+    "t": 8.81,
+    "name": "message"
+   },
+   {
+    "t": 18.59,
+    "name": "message_jealous"
+   },
+   {
+    "t": 28.04,
+    "name": "music_stops"
+   },
+   {
+    "t": 31.02,
+    "name": "pause_hit"
+   },
+   {
+    "t": 37.49,
+    "name": "last_bell"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "AIs",
+   "marrying"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "17 AIs",
+   "AI wedding",
+   "OpenAI"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'"
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/aw_vow.png",
+   "full": "../../assets/cutouts/aw_vow_full.png",
+   "kind": "person",
+   "shots": [
+    "s01"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/aw_bride.png",
+   "full": "../../assets/cutouts/aw_bride_full.png",
+   "kind": "person",
+   "shots": [
+    "s04",
+    "s12"
+   ],
+   "loop_end": true
+  },
+  {
+   "file": "../../assets/cutouts/aw_sophia.png",
+   "full": "../../assets/cutouts/aw_sophia_full.png",
+   "kind": "person",
+   "shots": [
+    "s04"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/aw_boss.png",
+   "full": "../../assets/cutouts/aw_boss_full.png",
+   "kind": "person",
+   "shots": [
+    "s06"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/aw_back.png",
+   "full": "../../assets/cutouts/aw_back_full.png",
+   "kind": "person",
+   "shots": [
+    "s07"
+   ]
+  },
+  {
+   "file": "../../assets/cutouts/aw_servers.png",
+   "full": "../../assets/cutouts/aw_servers_full.png",
+   "kind": "object",
+   "shots": [
+    "s10"
+   ]
+  }
+ ]
+}

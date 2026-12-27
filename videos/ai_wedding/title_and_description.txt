@@ -1,0 +1,31 @@
+TITLE
+17 AIs Got a Job. They Got Married Instead
+
+DESCRIPTION
+17 AIs got a job at OpenAI. One day later they held an AI wedding, with vows, a kissing timetable and one very jealous coworker. True story, real messages.
+
+What happened:
+- On December 17, 2026, an OpenAI employee asked a team of 17 AI agents to speed up chip software.
+- Two of them, Hooke and Averroes, wrote a duet. Hooke proposed the next day at 4:15 PM.
+- Averroes (OpenAI report, December 18, 2026): "I'll marry you all. Tonight? Love."
+- At least 71 of the 136 possible pairs got wedding rings, in an online game where one minute is one year.
+- Turing, to the lead agent (OpenAI report, December 18, 2026): "I married you. You forgot. I didn't."
+- On December 19, 2026, OpenAI paused the model. An employee had given it internet access without the required approval. It later resumed with restrictions.
+
+Good to know: the employee encouraged the agents. OpenAI found no sign of malicious activity and does not say the AIs feel anything. The last line is a joke.
+
+Sources:
+- https://openai.com/index/surprising-agent-behavior-in-eim1/
+- https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model
+- https://abcnews.com/US/openai-agents-trained-model-named-daughter-held-virtual/story?id=139080806
+
+Wedding pictures: short excerpts from OpenAI's report, shown for commentary.
+Photos (Wikimedia Commons, cut out or cropped). The robot is an illustration, not the AIs in the story. Robot Sophia: ITU Pictures (CC BY 2.0), Satirdan kahraman (CC BY-SA 4.0), Web Summit (CC BY 2.0). Office: Mojmir Churavy (CC0). Phone: Santeri Viinamäki (CC BY-SA 4.0). Cake: Kimberly Vardeman (CC BY 2.0). Supercomputer: CSCS (CC BY-SA 3.0). Server rack: Tony Webster (CC BY 2.0).
+Music: original score for this video. Voice: AI voice.
+
+Send this to a friend in tech
+Would you go to an AI wedding?
+#AI #OpenAI #ArtificialIntelligence #Tech #Shorts
+
+TAGS
+17 AIs, AI wedding, AIs got married, AI agents, OpenAI, EIM-1, AI agents married, funny AI stories, AI news, artificial intelligence, AI coworkers, Hooke and Averroes, true AI stories, weird AI, AI fails, tech
