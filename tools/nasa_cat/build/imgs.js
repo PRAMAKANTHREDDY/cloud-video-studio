@@ -1,0 +1,1 @@
+const IMGS=["co_back.png", "co_cat.png", "co_dome.png", "co_earth.png", "co_mars.png", "co_psyche.png", "co_taters.png"];

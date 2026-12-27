@@ -1,0 +1,12 @@
+{
+ "expect": "NASA fired a laser at Earth from nineteen million miles away. It was carrying a cat video.\nThis is Taters. His owner works at a NASA lab, and Taters had one job: chase a laser pointer.\nSo his owner set up lights and a camera. Taters lay down and stared at him. For forty-five minutes.\nThe owner gave up. But then, on the living room couch, he tried once more with his phone. And Taters went crazy.\nThat phone video went to space, to test faster internet for future Mars trips.\nIt came back to a telescope in California in a hundred and one seconds.\nThen it went to the lab over normal internet. And that was slower than the connection from space.\nSo if your cat ignores you, don't give up. He might just be waiting for NASA.",
+ "takes": [
+  {
+   "file": "qa_audio/nasa_cat_take.mp3",
+   "sha256": "ca4bfb0521b93037731a62d6a1f0cc41b70a9ccec79c30b4f55004872def6a9c",
+   "source_sha256": "901c579913adde0119878dd1d604e70588e218de400fa3a8b6b766184e54cf5f",
+   "transcript": "NASA fired a laser at Earth from nineteen million miles away. It was carrying a cat video.\n\nThis is Taters. His owner works at a NASA lab, and Taters had one job: chase a laser pointer.\n\nSo his owner set up lights and a camera. Taters lay down and stared at him. For forty-five minutes.\n\nThe owner gave up. But then, on the living room couch, he tried once more with his phone. And Taters went crazy.\n\nThat phone video went to space, to test faster internet for future Mars trips. It came back to a telescope in California in a hundred and one seconds. Then it went to the lab over normal internet. And that was slower than the connection from space.\n\nSo if your cat ignores you, don't give up. He might just be waiting for NASA.",
+   "mismatches": []
+  }
+ ]
+}
