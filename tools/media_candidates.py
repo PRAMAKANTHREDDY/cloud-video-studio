@@ -56,6 +56,7 @@ def expand_queries(spec):
                 info = (pg.get("imageinfo") or [{}])[0]; em = info.get("extmetadata") or {}
                 lic = re.sub("<[^>]+>", "", str((em.get("LicenseShortName") or {}).get("value", "")))
                 ll = lic.lower()
+                print('  hit', it['id'], pg.get('title', '')[5:80], info.get('width'), lic, flush=True)
                 if not any(x in ll for x in LIC_OK) or any(re.search(r"\b" + b + r"\b", ll) for b in LIC_BAD):
                     continue
                 if int(info.get("width") or 0) < it.get("min_width", 900):
