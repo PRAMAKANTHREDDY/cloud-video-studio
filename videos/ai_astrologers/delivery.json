@@ -1,0 +1,63 @@
+{
+ "name": "ai_astrologers",
+ "format": "short",
+ "video": "../../out/ai_astrologers/ai_astrologers_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/ai_astrologers_charon.wav",
+  "raw": "../../out/ai_astrologers/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/ai_astrologers",
+  "qa": "../../assets/voice_parts/ai_astrologers/qa_voice.json",
+  "asr": "../../qa_audio/ai_astrologers_asr.json",
+  "asr_allow": {
+   "రిపోర్ట్>రిపోర్టు": "the same word as it is spoken"
+  }
+ },
+ "music": {
+  "stem": "../../out/ai_astrologers/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "match_strike",
+    "t": 13.31
+   },
+   {
+    "name": "deep_hit",
+    "t": 30.19
+   },
+   {
+    "name": "belt_snap",
+    "t": 46.49
+   },
+   {
+    "name": "soft_chime",
+    "t": 53.61
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "ఏఐ",
+   "జ్యోతిష్యం"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "OpenAI",
+   "Astrologer",
+   "Sam Altman"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [],
+ "overrides": {
+  "script_style": "Ramakanth wrote this Telugu script himself on 27 Dec 2026 and answered 'go' to the version with the accuracy fixes",
+  "style_map": "Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.' So the place line (Silicon Valley) sits on the real report that names Palo Alto"
+ }
+}

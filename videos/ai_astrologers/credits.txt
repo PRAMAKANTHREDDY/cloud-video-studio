@@ -1,0 +1,16 @@
+altman: Sam Altman, Village Global, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sam_Altman_November_2022.jpg
+bld: OpenAI building, Coolcaesar, CC BY 4.0, https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg
+lens: OpenAI logo, Jernej Furman, CC BY 2.0, https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg
+ball: crystal ball, Ethan Doyle White, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Crystal_Ball_with_Zodiac_Stand_in_the_Museum_of_Witchcraft_and_Magic.jpg
+clock: clock, Christos Vittoratos, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Aeg-peter-behrens-uhr-wallclock.jpg
+candle, flame: candle, WikiGrower1, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Candle_fire_2025.jpg
+sage: sage, Stephanie Young Merzel, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Burning_sage_bundle.jpg
+gear1, gear2: gears, Tim Green, CC BY 2.0, https://commons.wikimedia.org/wiki/File:...within_wheels_%287107150623%29.jpg
+rupee: rupee notes, Prasanth 05, CC BY-SA 4.0, credit as in the earlier Shorts that use this cut-out
+meet: meeting room, Benjamin Child, CC0, https://commons.wikimedia.org/wiki/File:Benjamin_Child_2015_(Unsplash).jpg
+z_*, sco, crab, leo: zodiac star cards, 1824, Sidney Hall, public domain, https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania's_Mirror_-_Aquarius,_Piscis_Australis_&_Ballon_Aerostatique.jpg (and the matching file for each sign)
+pale*, night*, full1: star charts, Andreas Cellarius, public domain, https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg (and three more plates)
+dollar: US one dollar bill, US government design, public domain
+pg_ibt_*: IBTimes UK report, real page text shown for news reporting and comment, https://www.ibtimes.co.uk/sam-altman-questions-openai-astrologer-report-1840707
+pg_fut_cause: Futurism report, real page text shown for news reporting and comment, https://futurism.com/future-society/ai-lab-tech-companies-witches-astrology-spells
+Photos cut out, some tinted.
