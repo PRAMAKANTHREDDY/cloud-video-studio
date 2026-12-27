@@ -1,0 +1,45 @@
+{
+ "groups": [
+  {
+   "name": "more",
+   "items": [
+    {
+     "id": "apb",
+     "label": "APSRTC",
+     "query": "APSRTC",
+     "count": 6
+    },
+    {
+     "id": "bus",
+     "label": "India city bus side",
+     "query": "India city bus side",
+     "count": 6
+    },
+    {
+     "id": "book",
+     "label": "old books stack",
+     "query": "old books stack",
+     "count": 6
+    },
+    {
+     "id": "lib",
+     "label": "library bookshelf books",
+     "query": "library bookshelf books",
+     "count": 6
+    },
+    {
+     "id": "mgo",
+     "label": "mango fruit",
+     "query": "mango fruit",
+     "count": 6
+    },
+    {
+     "id": "slc",
+     "label": "Mangifera indica cut fruit",
+     "query": "Mangifera indica cut fruit",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}
