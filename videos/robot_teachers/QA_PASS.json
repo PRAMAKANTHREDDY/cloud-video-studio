@@ -1,0 +1,17 @@
+{
+ "manifest": "videos/robot_teachers/delivery.json",
+ "time": "2026-12-27T08:34:03Z",
+ "skip_video": false,
+ "errors": [],
+ "warnings": [
+  "[WARN] voice_pitch: voice pitch around 27s is 184 Hz vs 126 Hz elsewhere (46%); listen there for a voice change",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.') s02: 'గంటకి రెండు వందల యాభై రూపాయలు ఇస్తున్నారు!' is a money line (రూపాయ); best style S218 pro_scroll_number, fallbacks S239 pro_zh_desk_collage, S001 pro_cutout_stage, S060 pro_vox_receipt; got S030 pro_newspaper",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.') s03: 'చెన్నైలో గృహిణి అయిన ఈమె,' is a place line (Chennai); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S001 pro_cutout_stage",
+  "[WARN] style_map: s06: 'ఆ వీడియోలు ఒక ఏఐ కంపెనీకి వెళ్తాయి, వాటితో రోబోలకి' is a robot line (రోబో); best style S001 pro_cutout_stage, fallbacks S194 sci_hologram_hud, S203 sci_mecha_visor, S003 pro_popout; got S050 pro_node_flow",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.') s10: 'అక్కడ ఒక కంపెనీకి, రెండు వేల' is a number line ('వేల'); best style S218 pro_scroll_number, fallbacks S001 pro_cutout_stage, S017 pro_stat_slam, S018 pro_stat_card; got S030 pro_newspaper",
+  "[WARN] style_map: s11: 'మంది ఇలాంటి డేటా ఇస్తున్నారు.' is a story line; best style S002 pro_footage_story, fallbacks S237 pro_ab_split_pill, S236 pro_ab_carousel, S001 pro_cutout_stage; got S057 pro_vox_isotype",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.') s12: 'కానీ తమిళనాడు ఫ్యాక్టరీలో ఒక వర్కర్‌కి కెమెరా పెట్' is a place line (Tamil Nadu); best style S027 pro_map, fallbacks S245 pro_zha_split_flag_map, S246 pro_zha_night_outline, S248 pro_zha_dot_atlas; got S030 pro_newspaper",
+  "[WARN] style_map: (overridden: Ramakanth, 26 Dec 2026, on the look of these news Shorts (said on the 400 robots video): 'Make it serious. Use articles, news articles, all this stuff to get the serious vibe.') s15: 'ఇండియాలో, రోబో కంటే మనిషికే ఖర్చు తక్కువ అంటున్నార' is a quote line (అంటున్నారు); best style S015 pro_quote, fallbacks S016 pro_vox_stage, S001 pro_cutout_stage, S014 pro_freeze_intro; got S030 pro_newspaper"
+ ],
+ "video_sha256": "b3972b210a492597aa92f073fdb818b4c773e72de3ccefcb84f1f7f71bbdb3e8"
+}
