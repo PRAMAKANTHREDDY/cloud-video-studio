@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__)); V = f'{H}/../../videos/banned_ch
 c = json.loads(subprocess.run(['node', f'{H}/cuts.mjs'], capture_output=True, text=True, check=True).stdout); cuts = c['cuts'] + [c['T']]
 wd = [(t, x) for l, ts in zip(json.load(open(f'{H}/../../scripts_in/banned_china_car_segments.json'))['segments'], c['W']) for t, x in zip(ts, l.split())]
 P, C1, N = 'pro_cutout_stage', 'pro_window', 'pro_newspaper'
-style = [P, C1, N, C1, C1, C1, P, C1, P, C1, C1, C1, C1, C1, C1, C1, C1, C1, C1, C1, P, C1, N, P, P, C1, P, C1, P]
+style = [C1, C1, N, C1, C1, C1, C1, C1, P, C1, C1, C1, C1, C1, C1, C1, C1, C1, C1, C1, P, C1, N, P, P, C1, P, C1, P]
 assert len(style) == len(cuts) - 1, (len(style), len(cuts) - 1)
 shots = [{'id': f's{i+1:02d}', 'line': ' '.join(x for t, x in wd if a - .001 <= t - .04 < b - .001), 'style': style[i], 'durationSec': round(b - a, 2)} for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]
 json.dump(shots, open(f'{V}/shots.json', 'w'), ensure_ascii=False, indent=1)
