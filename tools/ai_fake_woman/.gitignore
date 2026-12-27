@@ -1,0 +1,4 @@
+build/img/
+build/clips/
+node_modules
+__pycache__
