@@ -1,0 +1,58 @@
+{
+ "name": "truck_computer",
+ "format": "short",
+ "video": "../../out/truck_computer/truck_computer_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/truck_computer_charon.wav",
+  "raw": "../../out/truck_computer/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/truck_computer",
+  "qa": "../../assets/voice_parts/truck_computer/qa_voice.json",
+  "asr": "../../qa_audio/truck_computer_asr.json",
+  "asr_allow": {}
+ },
+ "music": {
+  "stem": "../../out/truck_computer/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "key_turn",
+    "t": 23.38
+   },
+   {
+    "name": "dead_click",
+    "t": 23.56
+   },
+   {
+    "name": "key_turn_2",
+    "t": 26.32
+   },
+   {
+    "name": "engine_start",
+    "t": 26.75
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "ట్రక్కు",
+   "ఏఐ",
+   "మోసం"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "AI Fooled a Truck",
+   "Codex"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [],
+ "overrides": {}
+}

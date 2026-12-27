@@ -1,0 +1,116 @@
+[
+ {
+  "id": "s01",
+  "line": "ట్రక్కుని, ఒక ఏఐ మోసం చేసింది! ఎలాగో చూడండి.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.41
+ },
+ {
+  "id": "s02",
+  "line": "మన కార్ల లాగే, ఈ",
+  "style": "pro_cutout_stage",
+  "durationSec": 0.67
+ },
+ {
+  "id": "s03",
+  "line": "ట్రక్కులో కూడా, ఇంజిన్‌ని నడిపే ఒక చిన్న కంప్యూటర్ ఉంటుంది.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.0
+ },
+ {
+  "id": "s04",
+  "line": "ఆ కంప్యూటర్ తీసేసి, వేరే ట్రక్ కంప్యూటర్ పెడితే,",
+  "style": "pro_versus",
+  "durationSec": 2.02
+ },
+ {
+  "id": "s05",
+  "line": "సెక్యూరిటీ లాక్ వల్ల ట్రక్ స్టార్ట్ కాకపోవచ్చు.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.06
+ },
+ {
+  "id": "s06",
+  "line": "అమెరికాలో ట్రెవన్ అనే వ్యక్తి, ఇదే టెస్ట్ చేశాడు.",
+  "style": "pro_newspaper",
+  "durationSec": 2.23
+ },
+ {
+  "id": "s07",
+  "line": "ఈబేలో ఒక పాత కంప్యూటర్ కొని,",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.26
+ },
+ {
+  "id": "s08",
+  "line": "దాన్ని తన ట్రక్ కంప్యూటర్ లా మార్చమని, ఏఐకి చెప్పాడు.",
+  "style": "pro_node_flow",
+  "durationSec": 2.79
+ },
+ {
+  "id": "s09",
+  "line": "క్లాడ్ మధ్యలోనే ఆపేసింది. కానీ కోడెక్స్, అసలు కంప్యూటర్‌లో ఉన్న డేటాని, ఆ పాత కంప్యూటర్‌లోకి కాపీ చేసేసింది!",
+  "style": "pro_node_flow",
+  "durationSec": 5.17
+ },
+ {
+  "id": "s10",
+  "line": "ఇప్పుడు ఆ పాత కంప్యూటర్‌ని ట్రక్కులో",
+  "style": "pro_fullbleed",
+  "durationSec": 1.43
+ },
+ {
+  "id": "s11",
+  "line": "పెట్టి, కీ తిప్పాడు.",
+  "style": "pro_cutout_stage",
+  "durationSec": 0.63
+ },
+ {
+  "id": "s12",
+  "line": "అయ్యో! బ్యాటరీ కనెక్ట్ చేయడం మర్చిపోయాడు!",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.75
+ },
+ {
+  "id": "s13",
+  "line": "బ్యాటరీ పెట్టి, మళ్ళీ తిప్పాడు.",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.14
+ },
+ {
+  "id": "s14",
+  "line": "ట్రక్ స్టార్ట్ అయింది!",
+  "style": "pro_stat_slam",
+  "durationSec": 0.87
+ },
+ {
+  "id": "s15",
+  "line": "అది తన సొంత కంప్యూటరే అనుకుంది!",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.59
+ },
+ {
+  "id": "s16",
+  "line": "మరి దొంగలు కూడా ఇలా చేయొచ్చా? ఈ వీడియో అది నిరూపించలేదు.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.7
+ },
+ {
+  "id": "s17",
+  "line": "ఎందుకంటే, ట్రెవన్ దగ్గర ట్రక్ కీ, అసలు కంప్యూటర్, రెండూ ఉన్నాయి.",
+  "style": "pro_versus",
+  "durationSec": 3.64
+ },
+ {
+  "id": "s18",
+  "line": "కానీ ఒక ట్రక్కునే మోసం చేసిన ఏఐ,",
+  "style": "pro_fullbleed",
+  "durationSec": 2.27
+ },
+ {
+  "id": "s19",
+  "line": "రేపు ఇంకా దేన్ని మోసం చేస్తుందో?",
+  "style": "pro_cutout_stage",
+  "durationSec": 1.9
+ }
+]

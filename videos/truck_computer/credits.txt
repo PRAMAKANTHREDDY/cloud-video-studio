@@ -1,0 +1,14 @@
+pg_yt: thumbnail of the video by Gearshift Garage, shown for news reporting and comment, https://www.youtube.com/watch?v=hYMICks5nDg
+co_truck, ph_ranch: Mr.choppers, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:2018_GMC_Sierra_Denali_HD_Duramax_Crew_Cab_in_Dark_Slate_Metallic,_front_left.jpg
+co_street, ph_street (number plate blurred): Kevauto, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2019_GMC_Sierra_AT4_5.3L_V8,_front_12.31.19.jpg
+co_boxA: Ildar Sagdejev, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:2008-04-17_ECU.jpg
+co_boxB: ColinMB, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Rover_MEMS_1.6_ECU.jpg
+co_key (maker name removed): Schumi4ever, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Car_key.JPG
+co_swift, bg_road (number plate blurred): Yathish annaram, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Swift.jpg
+co_batt: 4028mdk09, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Starterbatterie_12_V_50_AH.JPG
+ph_dial, co_needle (needle animated): WWriter, CC0, https://commons.wikimedia.org/wiki/File:Tachometer_2011_honda_civic.jpg
+co_laptop (screen replaced): KK IN HK, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Laptop_PC.jpeg
+ph_bay, bg_bay, bg_bay2: Colin Venable, CC0, https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Limited_2.5_liter_4_cyl_engine_bay.jpg
+bg_shop: Martin Vorel, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg
+bg_garage: Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Car_lift_in_an_auto_repair_shop_with_vehicles_and_tools_present.jpg
+co_lk*: assets/cutouts/grok_padlock.png of this repository
