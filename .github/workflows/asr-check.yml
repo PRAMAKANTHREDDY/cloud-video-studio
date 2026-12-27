@@ -14,18 +14,23 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(inputs.word == 'align' && '[1]' || '[1, 2]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install --quiet google-genai pillow
-      - env:
-          THIRD_KEY_SET: ${{ secrets.GEMINI_API_KEY_3 != '' }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_3 || secrets.GEMINI_API_KEY_2 }}
-        run: python3 tools/asr_check.py "${{ inputs.files }}" --expect-file "${{ inputs.expect_file }}" --word "${{ inputs.word }}" --out asr_report.json
+      - if: inputs.word == 'align'
+        run: pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install --quiet "numpy<2" uroman && python3 tools/align.py
+      - if: inputs.word != 'align'
+        env:
+          GEMINI_API_KEY: ${{ matrix.k == 1 && secrets.GEMINI_API_KEY || secrets.GEMINI_API_KEY_2 }}
+        run: pip install --quiet google-genai pillow && timeout 240 python3 tools/asr_check.py "${{ inputs.files }}" --expect-file "${{ inputs.expect_file }}" --word "${{ inputs.word }}" --out asr_report.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: asr-report
+          name: asr-report-${{ matrix.k }}
           path: asr_*.json
