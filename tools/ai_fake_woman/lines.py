@@ -2,7 +2,7 @@
 L = start of each line, W = start of each word, T = length. Words are placed by length between the real pauses: the pauses
 in a line are matched to its commas and full stops, so a word is never far from where it is spoken."""
 import itertools, json, re, sys, numpy as np, soundfile as sf
-S, W = sys.argv[1:3]; GAP, TAIL = .16, .28
+S, W = sys.argv[1:3]; GAP, TAIL = .08, .28
 SEG = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else json.load(open(f'{S}/segments.json')); SEG = SEG.get('segments', SEG) if isinstance(SEG, dict) else SEG
 size = lambda w: len(re.sub(r'[^\u0C00-\u0C7F]', '', re.sub(r'[\u0C3E-\u0C4D\u0C55\u0C56]', '', w))) + .35
 def pauses(x, sr):

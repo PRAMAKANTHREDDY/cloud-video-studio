@@ -2,73 +2,73 @@
  "lines": [
   {
    "i": 0,
-   "dur": 3.66,
+   "dur": 3.62,
    "lead": 0.0,
    "tail": 0.04,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 120.6,
-   "sha256": "8df77c3e370bd0253864338bfce1f8cc2242e2b1b5d55ff70580e7d249d17369"
+   "pitch": 119.7,
+   "sha256": "dbeadf857b5d7c15ac8b106fdf8125811af236e18cc3e699b3864e0e53f57e57"
   },
   {
    "i": 1,
-   "dur": 4.19,
+   "dur": 4.17,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 134.1,
-   "sha256": "3c476bb2c4e677faf5975a5f5a6cdb7f4f2584f950210d762f8b3ecdf3b06a56"
+   "pitch": 135.6,
+   "sha256": "e2dcb824e45e1e9fa78cbdbf0757a3cb52b059babfd2df8da63dee8855a56657"
   },
   {
    "i": 2,
-   "dur": 9.18,
+   "dur": 9.06,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 126.6,
-   "sha256": "02a34ec9dceeeec7418b5e4c2d072060174e320c636edf6a7a371bd7ddd93bf2"
+   "pitch": 126.0,
+   "sha256": "896fdfa16f2bfe5876d3ab51526594922015252e888d985ec9e81522be81136e"
   },
   {
    "i": 3,
-   "dur": 7.75,
+   "dur": 7.67,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 131.5,
-   "sha256": "132c081e92635adf725ffca91e8108afdafbeb6a112cd25d15330af37a84ac84"
+   "pitch": 129.7,
+   "sha256": "3c2a319d4700eb7f822407f1a4dfa2531eccd4b87ba10f34062e29ed61c5773b"
   },
   {
    "i": 4,
-   "dur": 4.45,
+   "dur": 4.43,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 114.3,
-   "sha256": "58433a9c526e97069cb0131efc0e225460f8c9f7c566587c7c3db7c8266a498d"
+   "pitch": 113.2,
+   "sha256": "4953b8544f0406936bd1054fb40ce7bd269ea72c5232ef7274406f5dd287fcf8"
   },
   {
    "i": 5,
-   "dur": 5.9,
+   "dur": 5.82,
    "lead": 0.03,
    "tail": 0.04,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 110.1,
-   "sha256": "516f6439ac013acebf71a9e3cb02a2d8021ae70f2b5d8a30bbf8a8010c299984"
+   "pitch": 111.1,
+   "sha256": "935dfac3db3f26021e3b0786b54819e628dbf558dee3e7efc5ad7fb1ef8f9cd3"
   },
   {
    "i": 6,
-   "dur": 3.831,
+   "dur": 3.791,
    "lead": 0.03,
    "tail": 0.01,
-   "max_pause": 0.18,
+   "max_pause": 0.16,
    "loud": -16.0,
-   "pitch": 117.1,
-   "sha256": "ea02f96bedd87b7a43abddf7da12121567de5a1bcdc6ff951b98546f13d3f5ed"
+   "pitch": 119.7,
+   "sha256": "f19c49450a032fe41a39137022127bc88897efd13fdb38071bd332b507a954af"
   }
  ],
  "takes": [

@@ -1,0 +1,60 @@
+{
+ "name": "ai_fake_woman",
+ "format": "short",
+ "video": "../../out/ai_fake_woman/ai_fake_woman_final.mp4",
+ "synthetic_disclosure": true,
+ "voice": {
+  "final": "../../assets/voice/ai_fake_woman_charon.wav",
+  "raw": "../../out/ai_fake_woman/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/ai_fake_woman",
+  "qa": "../../assets/voice_parts/ai_fake_woman/qa_voice.json",
+  "asr": "../../qa_audio/ai_fake_woman_asr.json",
+  "asr_allow": {
+   "ఒక>ఓ": "the same word as it is spoken",
+   "మగాడు ఫోటోలని>మగోడు ఫోటోల్ని": "the same words as they are spoken"
+  }
+ },
+ "music": {
+  "stem": "../../out/ai_fake_woman/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "deep_hit",
+    "t": 23.43
+   },
+   {
+    "name": "glitch",
+    "t": 28.3
+   },
+   {
+    "name": "soft_hit",
+    "t": 33.6
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "అమ్మాయి",
+   "కాదు"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "AI Generated Video",
+   "AI fake people",
+   "online dating scam"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [],
+ "overrides": {
+  "style_map": "Ramakanth, 27 Dec 2026: 'go' on script v2, whose shot list keeps the split screen and the phone frames"
+ }
+}

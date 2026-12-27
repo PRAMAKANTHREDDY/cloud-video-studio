@@ -1,0 +1,4 @@
+c_*, st_*, co_* (every person except the 2023 clip): made for this video with Z-Image-Turbo (stills) and LTX-Video (movement). Nobody shown exists.
+o1, o2: short muted pieces of the 2023 clip by chaindrop on Reddit, made with ModelScope, public domain, https://commons.wikimedia.org/wiki/File:Will_Smith_Eating_Spaghetti_Original.webm
+pg_run*: Runway, shown for news reporting and comment, https://runway.com/research/theturingreel
+pg_dt*: DT Next, shown for news reporting and comment, https://www.dtnext.in/news/chennai/romance-fraud-tinder-swindler-couple-cheats-chennai-techie-of-rs-27-lakh-arrested

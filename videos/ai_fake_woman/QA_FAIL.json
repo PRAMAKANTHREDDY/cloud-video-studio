@@ -1,0 +1,13 @@
+{
+ "manifest": "videos/ai_fake_woman/delivery.json",
+ "time": "2026-12-27T07:16:58Z",
+ "skip_video": true,
+ "errors": [
+  "[ERROR] video: video not found: ../../out/ai_fake_woman/ai_fake_woman_final.mp4"
+ ],
+ "warnings": [
+  "[WARN] style_map: (overridden: Ramakanth, 27 Dec 2026: 'go' on script v2, whose shot list keeps the split screen and the phone frames) s05: 'కానీ ఇప్పుడు, కనిపెట్టడం చాలా కష్టం.' is a reveal line (కానీ); best style S220 pro_minimal_reel, fallbacks S226 pro_minimal_text, S231 pro_iman_arc_word, S223 pro_text_portal; got S008 pro_window",
+  "[WARN] style_map: (overridden: Ramakanth, 27 Dec 2026: 'go' on script v2, whose shot list keeps the split screen and the phone frames) s12: 'కానీ పోలీసులు ఏం చెప్పారంటే, ఆ ప్రొఫైల్ నడిపింది ఒ' is a reveal line (కానీ); best style S220 pro_minimal_reel, fallbacks S226 pro_minimal_text, S231 pro_iman_arc_word, S223 pro_text_portal; got S008 pro_window",
+  "[WARN] style_map: (overridden: Ramakanth, 27 Dec 2026: 'go' on script v2, whose shot list keeps the split screen and the phone frames) s16: 'ఎందుకంటే, మీతో మాట్లాడుతున్న ఆ మనిషి కూడా, ఈ అమ్మా' is a compare line (~కంటే); best style S244 pro_zh_two_careers, fallbacks S020 pro_versus, S021 pro_slider, S022 pro_compare; got S008 pro_window"
+ ]
+}

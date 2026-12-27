@@ -21,7 +21,7 @@ if 'pages' in ST:
 if 'stills' in ST:
     for f in sorted(glob.glob(f'{S}/stills/*.png')):
         k = os.path.basename(f)[:-4]; im = Image.open(f).convert('RGB'); im.save(f'{O}/st_{k}.jpg', quality=94); b = im.resize((im.width // 4, im.height // 4)).filter(ImageFilter.GaussianBlur(9)); Image.blend(b, Image.new('RGB', b.size, 'white'), .35).save(f'{O}/bg_{k}.jpg', quality=90)
-        if k in ('techie', 'scammer', 'hand', 'date'): sticker(im, matte(im), f'co_{k}'); print('cut', k)
+        if k in ('techie', 'scammer', 'hand', 'date'): sticker(im, matte(im, os.environ.get('MATTE', 'bire')), f'co_{k}'); print('cut', k)
 if 'clips' in ST:
     for f in sorted(glob.glob(f'{S}/clips/*.mp4')):
         k = os.path.basename(f)[:-4]; w = 1080 if k == 'woman' else 480; d = tempfile.mkdtemp(); subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', f'scale={w}:-2:flags=lanczos,unsharp=5:5:0.5', '-q:v', '2', '-start_number', '0', f'{d}/%04d.jpg'], check=True)

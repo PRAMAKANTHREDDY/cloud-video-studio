@@ -1,0 +1,98 @@
+[
+ {
+  "id": "s01",
+  "line": "ఇప్పుడు చూస్తున్న ఈ అమ్మాయి, నిజమైన మనిషి కాదు.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.55
+ },
+ {
+  "id": "s02",
+  "line": "ఇది ఏఐ చేసిన వీడియో!",
+  "style": "pro_window",
+  "durationSec": 1.11
+ },
+ {
+  "id": "s03",
+  "line": "రెండు వేల ఇరవై మూడులో, ఏఐ చేసిన వీడియోలు ఇలా ఉండేవి.",
+  "style": "pro_stat_slam",
+  "durationSec": 2.72
+ },
+ {
+  "id": "s04",
+  "line": "చూడగానే, ఫేక్ అని తెలిసిపోయేది.",
+  "style": "pro_window",
+  "durationSec": 1.53
+ },
+ {
+  "id": "s05",
+  "line": "కానీ ఇప్పుడు, కనిపెట్టడం చాలా కష్టం.",
+  "style": "pro_window",
+  "durationSec": 1.98
+ },
+ {
+  "id": "s06",
+  "line": "ఒక ఏఐ కంపెనీ, వెయ్యి మందికి కొన్ని వీడియోలు చూపించి,",
+  "style": "pro_newspaper",
+  "durationSec": 3.29
+ },
+ {
+  "id": "s07",
+  "line": "ఏది నిజం, ఏది ఏఐ అని అడిగింది.",
+  "style": "pro_versus",
+  "durationSec": 1.46
+ },
+ {
+  "id": "s08",
+  "line": "వందలో తొంభై మంది, సరిగ్గా చెప్పలేకపోయారు!",
+  "style": "pro_vox_isotype",
+  "durationSec": 2.41
+ },
+ {
+  "id": "s09",
+  "line": "ఇలాంటి ఏఐతోనే, కొంతమంది మోసాలు చేస్తున్నారు.",
+  "style": "pro_newspaper",
+  "durationSec": 2.28
+ },
+ {
+  "id": "s10",
+  "line": "చెన్నైలో ఒక సాఫ్ట్‌వేర్ ఇంజనీర్‌కి, డేటింగ్ యాప్‌లో ఒక అమ్మాయి పరిచయమైంది.",
+  "style": "pro_cutout_stage",
+  "durationSec": 3.09
+ },
+ {
+  "id": "s11",
+  "line": "ఆమెని నమ్మి, అతను ఇరవై ఏడు లక్షలు పంపించాడు.",
+  "style": "pro_stat_slam",
+  "durationSec": 2.38
+ },
+ {
+  "id": "s12",
+  "line": "కానీ పోలీసులు ఏం చెప్పారంటే, ఆ ప్రొఫైల్ నడిపింది ఒక మగాడు.",
+  "style": "pro_window",
+  "durationSec": 3.13
+ },
+ {
+  "id": "s13",
+  "line": "ఫోటోలని ఏఐతో మార్చాడు. వామ్మో!",
+  "style": "pro_newspaper",
+  "durationSec": 1.38
+ },
+ {
+  "id": "s14",
+  "line": "అందుకే, ఆన్‌లైన్‌లో పరిచయమైన వాళ్లు డబ్బు అడిగితే,",
+  "style": "pro_ai_chat",
+  "durationSec": 3.01
+ },
+ {
+  "id": "s15",
+  "line": "వాళ్లని నేరుగా కలిసే వరకు, ఒక్క రూపాయి కూడా పంపకండి.",
+  "style": "pro_cutout_stage",
+  "durationSec": 2.89
+ },
+ {
+  "id": "s16",
+  "line": "ఎందుకంటే, మీతో మాట్లాడుతున్న ఆ మనిషి కూడా, ఈ అమ్మాయి లాగే, నిజం కాకపోవచ్చు!",
+  "style": "pro_window",
+  "durationSec": 4.09
+ }
+]
