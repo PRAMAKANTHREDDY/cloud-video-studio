@@ -1,0 +1,12 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Read this like a sharp, curious Telugu tech YouTuber telling a friend something real and hard to believe. Brisk, warm, amused and close to the mic, never shouting, never like an advertisement or a news anchor. Flowing natural sentences, no hesitation, no thinking pauses inside a sentence. Real disbelief at the astrology in the first line and at the fee. A short, dry pause of a smile on 'fire energy'. Level and honest on whether it is official. Quiet and wondering on the employee's words and on the last line. Pause only briefly at the end of a sentence.",
+ "timeoutSec": 200,
+ "rounds": 12,
+ "attemptSec": 75,
+ "segments": [
+  "ప్రపంచానికి దారి చూపే ఏఐని తయారుచేసేవాళ్లే, ఇప్పుడు జ్యోతిష్యం అడుగుతున్నారు! చాట్ జీపీటీ తయారుచేసే ఓపెన్ ఏఐలో ఒక టీమ్, నిజంగానే రాశులు చూపించుకుంది.\nనమ్మడం లేదా? ఇది బిజినెస్ ఇన్‌సైడర్ రిపోర్ట్. ఇరవై ఆరు మంది ఉద్యోగుల రాశులు చూసి, ఆ ఆస్ట్రాలజర్ ఇచ్చిన సలహా ఏంటో తెలుసా? టీమ్‌లో ఫైర్ ఎనర్జీ పెంచండి!\nమరీ విడ్డూరం ఏంటంటే, వాళ్ల రెండు వేల ఇరవై ఏడు ప్లానింగ్ మీటింగ్‌లో, ఏకంగా ఇరవై నిమిషాలు దీని మీదే చర్చించారు.\nఇది కేవలం ఒక టీమ్ కథ కాదు. సిలికాన్ వ్యాలీకి వెళ్లే ఒక విచ్ అయితే, మీటింగ్ ఎప్పుడు పెట్టాలి, ఎవరికి ఉద్యోగం ఇవ్వాలి అని కూడా చెప్తారట.\nఫీజు కూడా చిన్నదేం కాదు. ఒక కోచ్‌కి, మూడు నెలలకు కనీసం పది వేల డాలర్లు! అంటే దాదాపు తొమ్మిది లక్షల రూపాయలు!\nఆగండి, ఇదంతా ఓపెన్ ఏఐ అధికారిక నిర్ణయమా? అలా ఎక్కడా తేలలేదు! దీని గురించి అడిగితే, సీఈఓ శామ్ ఆల్ట్‌మన్ ఏమన్నారో తెలుసా? ఇది ఫేక్ న్యూస్ ఆ?\nమరి అంత పెద్ద కంపెనీలో ఇలా ఎందుకు జరుగుతోంది? ఒక ఓపెన్ ఏఐ ఉద్యోగి మాట: బిజినెస్‌లో ఏది ఎందుకు జరుగుతుందో, నాకు ఇంత తక్కువగా ఎప్పుడూ అర్థం కాలేదు.\nవిదేశాల్లోనే అనుకుని నవ్వకండి. మన ఇండియాలో ఈ ఏడాది, డేటింగ్ యాప్స్ కంటే, ఆస్ట్రాలజీ యాప్స్ డౌన్‌లోడ్సే ఎక్కువ!\nఫ్యూచర్‌ని తయారుచేసేవాళ్లకే, వాళ్ల ఫ్యూచర్ తెలియట్లేదు!"
+ ],
+ "model": "gemini-3.8-flash-tts"
+}
