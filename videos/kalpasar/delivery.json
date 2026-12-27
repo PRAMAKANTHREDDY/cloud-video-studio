@@ -1,0 +1,189 @@
+{
+ "name": "kalpasar",
+ "format": "short",
+ "video": "../../out/kalpasar/kalpasar_final.mp4",
+ "voice": {
+  "final": "../../assets/voice/kalpasar_charon.wav",
+  "raw": "../../out/kalpasar/voice_take.wav",
+  "speed": 1.15,
+  "takes": 1,
+  "lines_dir": "../../assets/voice_parts/kalpasar",
+  "qa": "../../assets/voice_parts/kalpasar/qa_voice.json",
+  "asr": "../../qa_audio/kalpasar_asr.json",
+  "asr_allow": {
+   "డ్యామ్>డ్యామే": "the same word with the natural spoken stress (\"this very kind of dam\"); the word alignment places it as written"
+  }
+ },
+ "music": {
+  "stem": "../../out/kalpasar/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "name": "stone_rise",
+    "t": 2.85
+   },
+   {
+    "name": "deep_hit",
+    "t": 22.84
+   },
+   {
+    "name": "water_swell",
+    "t": 43.48
+   },
+   {
+    "name": "stamp",
+    "t": 58.39
+   },
+   {
+    "name": "deep_hit",
+    "t": 59.55
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "సముద్రం",
+   "డ్యామ్"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "keywords": [
+   "Kalpasar Project",
+   "Gujarat sea dam",
+   "Gulf of Khambhat",
+   "Narendra Modi"
+  ]
+ },
+ "shots": "shots.json",
+ "images": [
+  {
+   "file": "../../assets/cutouts/kp_modi1.png",
+   "full": "../../assets/cutouts/kp_modi1_full.png",
+   "kind": "person",
+   "shots": [
+    "s01",
+    "s28"
+   ],
+   "loop_end": true,
+   "note": "Modi portrait, 2020: Prime Minister's Office, GODL-India"
+  },
+  {
+   "file": "../../assets/cutouts/kp_farmer.png",
+   "full": "../../assets/cutouts/kp_farmer_full.png",
+   "kind": "scene",
+   "shots": [
+    "s05"
+   ],
+   "loop_end": false,
+   "note": "Farm worker in Gujarat: Bernard Gagnon, CC BY-SA 3.0 (one scene, two halves); checked by eye on a plain background: head to feet, complete"
+  },
+  {
+   "file": "../../assets/cutouts/kp_train.png",
+   "full": "../../assets/cutouts/kp_train_full.png",
+   "kind": "object",
+   "shots": [
+    "s07"
+   ],
+   "loop_end": false,
+   "note": "Locomotive: Sameer2905, CC BY-SA 4.0; the coach side is cropped by a signboard in the photo"
+  },
+  {
+   "file": "../../assets/cutouts/kp_car.png",
+   "full": "../../assets/cutouts/kp_car_full.png",
+   "kind": "object",
+   "shots": [
+    "s08"
+   ],
+   "loop_end": false,
+   "note": "Maruti 800: hugh llewelyn, CC BY-SA 2.0"
+  },
+  {
+   "file": "../../assets/cutouts/kp_char.png",
+   "full": "../../assets/cutouts/kp_char_full.png",
+   "kind": "scene",
+   "shots": [
+    "s09"
+   ],
+   "loop_end": false,
+   "note": "Charminar, CC BY-SA 4.0 (iMahesh / Kdas1977)"
+  },
+  {
+   "file": "../../assets/cutouts/kp_rupee.png",
+   "full": "../../assets/cutouts/kp_rupee_full.png",
+   "kind": "object",
+   "shots": [
+    "s10"
+   ],
+   "loop_end": false,
+   "note": "Rupee notes: Prasanth 05, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/kp_modi2.png",
+   "full": "../../assets/cutouts/kp_modi2_full.png",
+   "kind": "scene",
+   "shots": [
+    "s13"
+   ],
+   "loop_end": false,
+   "note": "Modi, May 2015: Prime Minister's Office, GODL-India; full figure, checked by eye on a plain background: head to shoes, complete; shown from the waist up"
+  },
+  {
+   "file": "../../assets/cutouts/kp_boat.png",
+   "full": "../../assets/cutouts/kp_boat_full.png",
+   "kind": "object",
+   "shots": [
+    "s17"
+   ],
+   "loop_end": false,
+   "note": "Fishing boat: Hoshang Karanjia, CC BY-SA 3.0"
+  },
+  {
+   "file": "../../assets/cutouts/kp_bldg.png",
+   "full": "../../assets/cutouts/kp_bldg_full.png",
+   "kind": "scene",
+   "shots": [
+    "s18"
+   ],
+   "loop_end": false,
+   "note": "Building: ArchitectsHive, CC BY-SA 4.0"
+  },
+  {
+   "file": "../../assets/cutouts/kp_modi3.png",
+   "full": "../../assets/cutouts/kp_modi3_full.png",
+   "kind": "person",
+   "shots": [
+    "s20"
+   ],
+   "loop_end": false,
+   "note": "Modi waving: Prime Minister's Office, GODL-India"
+  },
+  {
+   "file": "../../assets/cutouts/kp_pair.png",
+   "full": "../../assets/cutouts/kp_pair_full.png",
+   "kind": "person",
+   "shots": [
+    "s23"
+   ],
+   "loop_end": false,
+   "note": "Modi and Rob Jetten, May 2026: Prime Minister's Office, GODL-India"
+  },
+  {
+   "file": "../../assets/cutouts/kp_exc.png",
+   "full": "../../assets/cutouts/kp_exc_full.png",
+   "kind": "scene",
+   "shots": [
+    "s26"
+   ],
+   "loop_end": false,
+   "note": "Excavator: Timothy A. Gonsalves, CC BY-SA 4.0; checked by eye: the gaps are the open space under the arm"
+  }
+ ],
+ "overrides": {
+  "style_map": "Ramakanth's project rules: 'Every scene must be built around real cut-out photos (background removed, sticker outline, parallax), Vox-style, with the big text or number layered behind the subject' and 'show at least one real document ... with the key words highlighted', so cut-outs, real maps and report pages replace the mapped styles"
+ }
+}

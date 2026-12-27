@@ -21,9 +21,10 @@ Sources:
 - https://www.pmindia.gov.in/en/news_updates/pm-visits-afsluitdijk-dam/
 - https://www.business-standard.com/article/beyond-business/an-ocean-sized-dream-104030601011_1.html
 - https://en.wikipedia.org/wiki/Kalpasar_Project
+- https://en.wikipedia.org/wiki/Afsluitdijk
 
 Credits:
-@@CREDITS@@
+Photos of Narendra Modi and Rob Jetten: Prime Minister's Office, Government of India (GODL-India). Via Wikimedia Commons: Keshubhai Patel photo, BJP flag Manasbose (CC BY 4.0), farm worker Bernard Gagnon (CC BY-SA 3.0), dry ground Rk4446558 (CC BY-SA 4.0), locomotive Sameer2905 (CC BY-SA 4.0), car hugh llewelyn (CC BY-SA 2.0), Charminar iMahesh and Kdas1977 (CC BY-SA 4.0), rupee notes Prasanth 05 (CC BY-SA 4.0) and Reserve Bank of India (GODL-India), boats Hoshang Karanjia (CC BY-SA 3.0), building ArchitectsHive (CC BY-SA 4.0), fish Zaheed Sarwer Khan (CC BY 4.0), Afsluitdijk MD van Leeuwen (CC BY-SA 3.0), excavator Timothy A. Gonsalves (CC BY-SA 4.0). Gulf images: NASA MODIS. Backgrounds removed.
 Maps: Sentinel-2 cloudless by EOX (modified Copernicus Sentinel data), Terrain Tiles, Natural Earth.
 Music: original score made for this video.
 

@@ -1,0 +1,23 @@
+modi1 (opening and ending): Prime Minister's Office, GODL-India, https://commons.wikimedia.org/wiki/File:Official_Photograph_of_Prime_Minister_of_India_Shri_Narendra_Modi,_November_2020_(ISCS_version).jpg
+modi2 (2004 shot, photo from Ireland): Prime Minister's Office, GODL-India, https://commons.wikimedia.org/wiki/File:Prime_Minister_Narendra_Modi_in_Ireland.jpg
+modi3 (why now): Prime Minister's Office, GODL-India, https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_waving.jpg
+dam1 (Modi and Rob Jetten at the Afsluitdijk): Prime Minister's Office, GODL-India, https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_and_the_Prime_Minister_of_the_Netherlands,_Mr._Rob_Jetten_visit_Afsluitdijk_Dam.jpg
+pair: Prime Minister's Office, GODL-India, https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_with_the_Prime_Minister_of_the_Netherlands,_Mr._Rob_Jetten_at_Catshuis.jpg
+kesh (Keshubhai Patel and Modi): AUTHOR AND LICENCE STILL TO CONFIRM BEFORE THE FINAL, https://commons.wikimedia.org/wiki/File:Modi_visits_Keshubhai_Patel_and_seeks_his_blessings.jpg
+flagb: Manasbose, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bharatiya_Janata_Party_Flag.jpg
+farmer, green: Bernard Gagnon, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Woman_at_work,_Gujarat_01.jpg
+dry: Rk4446558, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dry_mother_earth.jpg
+train: Sameer2905, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Indian_Electric_Locomotive_WAP-7_ED_-_39231.jpg
+car: hugh llewelyn, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Maruti_800,_Malta,_April_1992.jpg
+char: iMahesh / Kdas1977, CC BY-SA 4.0 (see videos/phone_earthquake/credits.txt), 
+rupee: Prasanth 05, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Indian_currency….jpg
+note: Reserve Bank of India, GODL-India, https://commons.wikimedia.org/wiki/File:India_new_500_INR,_MG_series,_2016,_reverse.jpg
+boat: Hoshang Karanjia, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Daman_Port_Western_India_(133638051).jpeg
+boats: Hoshang Karanjia, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Dscn3937_Jpg_(133634045).jpeg
+bldg: ArchitectsHive, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Contemporary_Three-Storey_Residential_Building_with_External_Staircase_%E2%80%93_Urban_Design_in_India.jpg
+silt, gk: NASA MODIS, public domain, https://commons.wikimedia.org/wiki/File:Streaks_of_Sediment_in_the_Gulf_of_Khambhat_(MODIS_2022-01-11).jpg , https://commons.wikimedia.org/wiki/File:Gulf_of_Khambhat_(MODIS).jpg
+fish: Zaheed Sarwer Khan, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hilsa_fishes.jpg
+afs: MD van Leeuwen, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Afsluitdijk_(1).jpg
+exc: Timothy A. Gonsalves, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:JCB_Excavator_Padum_Purney_Road_Tsarap_Oct22_A7C_04402.jpg
+Backgrounds removed, colours lifted.
+Maps: Sentinel-2 cloudless by EOX (modified Copernicus Sentinel data), Terrain Tiles (Terrarium), Natural Earth.
