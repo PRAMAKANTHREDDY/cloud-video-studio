@@ -1,0 +1,15 @@
+{
+ "manifest": "videos/navy_shock/delivery.json",
+ "preview": "out/navy_shock/navy_shock_preview.mp4",
+ "time": "2026-12-28T16:57:23Z",
+ "errors": [],
+ "warnings": [
+  "[WARN] voice_speed: (overridden: Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.') voice speed 1.0x is below the channel speed 1.15x (asked for 3 times). Use atempo, never pitch shifting",
+  "[WARN] style_map: s01: pinned style pro_footage_story (real footage of the blast itself, with the 40,000 pounds label on it); best for this money line: pro_cutout_stage",
+  "[WARN] style_map: s02: pinned style pro_footage_story (real footage of the ship, with the price counting up on it); best for this money line: pro_scroll_number",
+  "[WARN] style_map: s03: pinned style pro_footage_story (real footage of the crew on board, with the 3,000 people label); best for this money line: pro_scroll_number",
+  "[WARN] style_map: s08: pinned style pro_footage_story (real footage of all three blasts, numbered 1 to 3); best for this number line: pro_scroll_number",
+  "[WARN] style_map: s09: pinned style pro_footage_story (drawn top view of the three blasts getting closer, over real sea footage); best for this number line: pro_scroll_number",
+  "[WARN] style_map: s10: pinned style pro_footage_story (real footage of the first blast, with the 3.9 magnitude and a trace on it); best for this number line: pro_scroll_number"
+ ]
+}

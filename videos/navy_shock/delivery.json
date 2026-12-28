@@ -1,0 +1,73 @@
+{
+ "name": "navy_shock",
+ "format": "short",
+ "video": "../../out/navy_shock/navy_shock_preview.mp4",
+ "voice": {
+  "final": "../../assets/voice/navy_shock_charon.wav",
+  "raw": "voice_take.wav",
+  "speed": 1.0,
+  "takes": 1,
+  "allowed_pauses": [],
+  "lines_dir": "../../assets/voice_parts/navy_shock",
+  "qa": "../../assets/voice_parts/navy_shock/qa_voice.json",
+  "asr": "../../qa_audio/navy_shock_asr.json",
+  "asr_allow": {
+   "dollar>": "the transcript writes the spoken words 13 billion dollar as $13 billion; same words"
+  }
+ },
+ "music": {
+  "stem": "../../out/navy_shock/music_ducked.wav"
+ },
+ "sfx": {
+  "cues": [
+   {
+    "t": 0.0,
+    "name": "blast_open"
+   },
+   {
+    "t": 21.06,
+    "name": "first_blast_rumble"
+   },
+   {
+    "t": 26.19,
+    "name": "whale_call"
+   },
+   {
+    "t": 32.94,
+    "name": "check_1"
+   },
+   {
+    "t": 33.7,
+    "name": "check_2"
+   },
+   {
+    "t": 34.53,
+    "name": "check_3"
+   }
+  ]
+ },
+ "script": {
+  "file": "script.txt",
+  "facts": "facts.txt",
+  "payoff_keywords": [
+   "explosives",
+   "own",
+   "aircraft carrier"
+  ],
+  "allow": []
+ },
+ "publish": {
+  "file": "title_and_description.txt",
+  "language": "en",
+  "keywords": [
+   "aircraft carrier",
+   "explosives",
+   "shock trial"
+  ]
+ },
+ "overrides": {
+  "voice_speed": "Ramakanth, 26 Dec 2026, about the yacht Short of the same series, applied to every next one: 'the video looks quick. Like it is fast forward, like 1.2 ... So keep it at a normal pace. Don't have to make it fast forward.'"
+ },
+ "shots": "shots.json",
+ "images": []
+}
