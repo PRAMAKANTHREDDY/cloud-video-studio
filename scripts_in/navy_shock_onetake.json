@@ -1,0 +1,11 @@
+{
+ "voice": "Charon",
+ "temperature": 0.7,
+ "style": "Speak in clear, natural international English, about 165 words per minute, relaxed and unhurried. You are a calm documentary narrator explaining an unbelievable but true event: confident, close to the mic, quietly amazed, never shouting, never an advertisement. Weight on 'its own' in the first sentence. Slow and heavy on 'With about 3,000 people on board'. Dry and certain on 'It's an exam'. Curious on 'does the ship still work?'. A beat before 'A whale'. Calm, one by one, on 'no fire. No flooding. No serious injuries'. A slight smile on 'Set by its own side'.",
+ "timeoutSec": 150,
+ "rounds": 6,
+ "segments": [
+  "The US Navy set off 40,000 pounds of explosives near its own 13 billion dollar aircraft carrier. With about 3,000 people on board.\nThis isn't an accident. It's an exam.\nThe Navy wants to know one thing. If a bomb goes off this close in a real war, does the ship still work?\nSo they did it three times. And each time, the bomb was closer.\nThe first blast registered as a magnitude 3.9 earthquake.\nBut one thing could stop the whole test. A whale. If one came within about four miles, they could call it off.\nAfter the third blast, some things on board were broken. But no fire. No flooding. No serious injuries.\nSo the most expensive warship ever built survived its toughest exam. Set by its own side.",
+  "The US Navy set off 40,000 pounds of explosives near its own 13 billion dollar aircraft carrier. With about 3,000 people on board.\nThis isn't an accident. It's an exam.\nThe Navy wants to know one thing. If a bomb goes off this close in a real war, does the ship still work?\nSo they did it three times. And each time, the bomb was closer.\nThe first blast registered as a magnitude 3.9 earthquake.\nBut one thing could stop the whole test. A whale. If one came within about four miles, they could call it off.\nAfter the third blast, some things on board were broken. But no fire. No flooding. No serious injuries.\nSo the most expensive warship ever built survived its toughest exam. Set by its own side."
+ ]
+}
