@@ -3,8 +3,10 @@
 Ramakanth, 27 Dec 2026: chose "Yes, use all the new rules" for the next 10 Shorts.
 Evidence and limits: https://claude.ai/artifact/NdXjW1FhVBftGYQdPXNwYs
 
+**`docs/ORIGINALITY_RULES.md` (29 Dec 2026) wins over this file:** own voice, varied titles and structures, his own view.
+
 **For Telugu Shorts this file wins over every older doc, skill or template where they differ.** Long videos keep
-`STORY_RULES.md`. The quality gates, Charon voice, script approval, bright first frame, limited sound, sourced facts,
+`STORY_RULES.md`. The quality gates, script approval, bright first frame, limited sound, sourced facts,
 no Telugu script on screen and no uploading all stay. Ramakanth's request for one video beats this file.
 
 ## Before scripting
@@ -47,8 +49,8 @@ no Telugu script on screen and no uploading all stay. Ramakanth's request for on
 
 ## Upload and after
 
-- Titles don't need "| Telugu Tech" any more: the channel is called Uncovered Telugu.
+- No "| Telugu Tech" in titles, and no repeated title formula (`docs/ORIGINALITY_RULES.md`).
 - 48 hours after upload, ask for "Stayed to watch" and the retention graph, and use them in the next script.
   First target: 60% stayed.
-- Make the English version only after the Telugu Short passes 5,000 views.
+- Make the English version only after the Telugu Short passes 5,000 views, with its own angle, opening and structure.
 - Review these rules after 10 Shorts and keep only what the numbers support.

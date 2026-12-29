@@ -1,5 +1,7 @@
 # Story rules: Johnny Harris style (every new video)
 
+> **`docs/ORIGINALITY_RULES.md` (29 Dec 2026) wins** on voice, titles, structure and his own view, for every new video.
+>
 > **Telugu Shorts: `docs/GROWTH_RULES.md` (27 Dec 2026) wins** on topic, opening, length, text size, captions, visuals and the ending.
 
 Ramakanth, 26 Dec 2026: "Okay, use this for all my next videos. Add these as the rules."
@@ -14,7 +16,7 @@ A script approved before 26 Dec 2026 stays as approved. Ramakanth's request for 
 1. **One question per video.** Write it in one sentence above the script. Cut facts that don't help answer it.
 2. **Line 1 is a surprising claim we can prove.** Not a greeting, a setup or a chain of questions.
 3. **Explain why or how,** not only what happened. The viewer should be able to explain it to a friend.
-4. **Two columns:** what Charon says, and what is on screen. A line with no visual of its own is rewritten or cut.
+4. **Two columns:** what the voice says, and what is on screen. A line with no visual of its own is rewritten or cut.
 5. **One "but"** that changes the story.
 6. **Compare a hard number with something familiar** (a hair, a phone, a month's salary).
 7. **Talk like a curious friend:** everyday words, "look at this", at most one spoken reaction per Short.
@@ -51,7 +53,7 @@ mid-video. The comment question goes in the description and the pinned comment.
   satisfy a cut count. His nuclear bomb Short has about 4 cuts in 114 s and 8.5M views.
 - The validator's `R3 pacing` message on a steady explanation scene is a warning, not an error. Leave it if the
   scene gains a part every 2 to 3 seconds.
-- **Real evidence on screen:** highlight or circle the exact words as Charon says them.
+- **Real evidence on screen:** highlight or circle the exact words as they are spoken.
 - **Choose the look per video** before building: palette, texture and one recurring object.
 
 ## Check before showing a script

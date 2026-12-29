@@ -679,7 +679,7 @@ function lintPublish(sb, errors, warnings) {
   const fail = meta.legacy ? warnings : errors;
   const kws = meta.publish && Array.isArray(meta.publish.keywords) ? meta.publish.keywords.map((k) => String(k).trim()).filter(Boolean) : [];
   if (!kws.length) {
-    fail.push('[R20 publish] Set meta.publish.keywords: the English tech keywords people search, primary first (e.g. ["AI Singularity", "Elon Musk", "Sam Altman"]). The one title starts with keywords[0]; check with scripts/check_publish_text.py.');
+    fail.push('[R20 publish] Set meta.publish.keywords: the English tech keywords people search, primary first (e.g. ["AI Singularity", "Elon Musk", "Sam Altman"]). The one title contains keywords[0]; check with scripts/check_publish_text.py.');
     return;
   }
   kws.forEach((k, j) => {

@@ -3,6 +3,9 @@
 Agreed with Ramakanth, 26 Dec 2026: "Yeah, sure, but I need a viral content... do not make my channel ban or demonetize or put it under risk."
 Format: real news told as comedy, for viewers in the US, UK, Canada and Australia. These rules apply to every video. A video that breaks one is fixed or dropped.
 
+`docs/ORIGINALITY_RULES.md` (29 Dec 2026) applies here too: no re-uploads of other people's clips, and no near-copy of the
+Telugu video. An English version has its own angle, opening and structure. The voice stays Charon.
+
 ## Rights and monetization
 1. **Our story leads.** Our own script and voice run from start to finish. If the video still works without our voice, it is not posted.
 2. **Short clips.** No clip runs longer than about 3 seconds, and each one serves a joke or a point.

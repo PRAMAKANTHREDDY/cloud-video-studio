@@ -2,7 +2,7 @@
 
 > **Telugu Shorts: `docs/GROWTH_RULES.md` (27 Dec 2026) wins** on topic, opening, length, text size, captions, visuals and the ending.
 
-The channel now makes **tech and interesting tech facts** for viewers who like tech: AI, chips, space tech, gadgets, the internet, big engineering. The voice stays spoken Telangana Telugu (Charon, `TELUGU_VOICE_GUIDE.md`). **What is on screen is English or Tenglish.**
+The channel now makes **tech and interesting tech facts** for viewers who like tech: AI, chips, space tech, gadgets, the internet, big engineering. The voice stays spoken Telangana Telugu (Ramakanth's own recording, `docs/ORIGINALITY_RULES.md`; Charon only when he allows it, `TELUGU_VOICE_GUIDE.md`). **What is on screen is English or Tenglish.**
 
 These rules come from the SpaceX space data centre Short: 1.2K views, because **55% of viewers swiped away in the first 3 s**. Average viewed was 70%, so the body was fine. The opening lost them:
 

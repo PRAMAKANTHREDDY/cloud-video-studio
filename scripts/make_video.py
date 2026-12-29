@@ -262,7 +262,9 @@ fact and to find the real sources. Write EXACTLY ONE title and EXACTLY ONE descr
 no alternatives, no extra sections beyond TITLE, DESCRIPTION and TAGS. Return only this text, nothing before or after it:
 
 TITLE
-<keywords[0] first, then a short Telugu / Tenglish hook. Under 70 characters. No emoji.>
+<a natural Telugu / Tenglish title that contains keywords[0] anywhere. Under 70 characters. No emoji. Never end with
+"| Telugu Tech" or any channel name. Don't copy the wording or the punctuation pattern of these recent titles:
+{recent}>
 
 DESCRIPTION
 <line 1: English only, every keyword below and the main names, e.g. "AI Singularity explained in Telugu: Elon Musk, Sam Altman, AGI">
@@ -298,7 +300,9 @@ def write_title_and_description(vdir: Path, script: str, credits: str, sb_path: 
     meta = json.loads(sb_path.read_text(encoding="utf-8")).get("meta", {})
     kws = (meta.get("publish") or {}).get("keywords") or []
     out = vdir / "title_and_description.txt"
-    prompt = TITLE_DESC_PROMPT.format(keywords=", ".join(kws), credits=credits or "(none)", script=script)
+    from gate import originality
+    recent = "\n".join(t["title"] for t in originality.load_log()["titles"][-10:])
+    prompt = TITLE_DESC_PROMPT.format(keywords=", ".join(kws), credits=credits or "(none)", script=script, recent=recent)
     for attempt in range(2):
         try:
             text = gemini_text(prompt, search=True).strip().strip("`").strip()

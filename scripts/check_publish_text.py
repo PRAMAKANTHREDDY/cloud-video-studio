@@ -8,7 +8,7 @@ no English tech keywords. YouTube search then sent it to non-tech viewers ("sher
 The file has exactly three sections, nothing else (TAGS added 13 Dec 2026):
 
     TITLE
-    AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు | Telugu Tech
+    AI Singularity వచ్చేసిందా? Musk, Altman ఏమన్నారు
 
     DESCRIPTION
     AI Singularity explained: Elon Musk, Sam Altman, super AI, AGI           <- line 1: English keywords + names
@@ -37,10 +37,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gate import monetization  # noqa: E402
+from gate import monetization, originality  # noqa: E402
 
 SHARE_PROMPT = "Send this to a friend in tech"
-TITLE_SUFFIX = "Telugu Tech"  # optional since 27 Dec 2026 (docs/GROWTH_RULES.md); never counted as the hook
+TITLE_SUFFIX = "Telugu Tech"  # banned in new titles since 29 Dec 2026 (docs/ORIGINALITY_RULES.md)
 REQUIRED_TAGS = ("#TeluguTech", "#Tech", "#Shorts")
 TITLE_SOFT_MAX = 70   # warning above this (Shorts titles get cut on phones)
 TITLE_HARD_MAX = 100  # YouTube's limit
@@ -130,10 +130,8 @@ def check_title(title_lines: list[str], keywords: list[str], errors: list[str], 
     t = title_lines[0]
     if OPTION_RE.search(t):
         errors.append(f"[P1 one option] title '{t}' looks like a numbered / listed option. Write one title, no numbering.")
-    if not re.match(r"^[A-Za-z0-9]", t):
-        errors.append(f"[P2 title] title must START with the English tech keyword (e.g. 'AI Singularity', 'Neuralink'); it starts with '{t[:12]}'.")
-    if keywords and not t.lower().startswith(keywords[0].lower()):
-        errors.append(f"[P2 title] title must start with the primary keyword '{keywords[0]}' (meta.publish.keywords[0]).")
+    if keywords and keywords[0].lower() not in t.lower():  # anywhere: always starting with it made every title look alike
+        errors.append(f"[P2 title] title must contain the primary keyword '{keywords[0]}' (meta.publish.keywords[0]).")
     hook = re.sub(r"\|\s*" + re.escape(TITLE_SUFFIX) + r"\s*$", "", t)
     if keywords:
         hook = re.sub(re.escape(keywords[0]), "", hook, count=1, flags=re.I)
@@ -210,7 +208,8 @@ def check_description(desc: list[str], keywords: list[str], errors: list[str], w
         errors.append("[P3 sources] the description quotes people but has no source link. Add the real sources (URLs).")
 
 
-def check(path: Path, keywords: list[str]) -> tuple[list[str], list[str]]:
+def check(path: Path, keywords: list[str], language: str = "te", old: bool = False) -> tuple[list[str], list[str]]:
+    """old = made before the originality rules of 29 Dec 2026: its title is not compared with the channel's others."""
     errors: list[str] = []
     warnings: list[str] = []
     if not path.exists():
@@ -224,6 +223,8 @@ def check(path: Path, keywords: list[str]) -> tuple[list[str], list[str]]:
     if title or desc:
         tags = split_tags(lines)
         check_title(title, keywords, errors, warnings)
+        if title and not old:
+            errors += [f"[P2 title] {e}." for e in originality.title_errors(title[0], language)]
         check_description(desc, keywords, errors, warnings)
         check_tags(tags, keywords, errors)
         m_err, m_warn = monetization.check_publish_lines(title, desc, tags)
@@ -237,6 +238,7 @@ def main() -> int:
     ap.add_argument("file", help="title_and_description.txt")
     ap.add_argument("--storyboard", help="storyboard.json with meta.publish.keywords")
     ap.add_argument("--keywords", help="comma-separated English keywords, primary first")
+    ap.add_argument("--language", default="te", choices=["te", "en"], help="which channel's titles to compare with")
     args = ap.parse_args()
     errors, warnings = check(Path(args.file), load_keywords(args))
     for w in warnings:

@@ -94,7 +94,8 @@ Run this on the preview stills (preview-sheet) AND on the final video (1 frame e
 ## Learned from the AI singularity Short's search traffic (title / description, 12 Dec 2026)
 - [ ] `title_and_description.txt` has exactly ONE title and ONE description (no options, no numbered list). Show both in the delivery message.
 - [ ] `meta.publish.keywords` is set (English, primary first). No R20 error.
-- [ ] Title starts with the English keyword, has a short Telugu / Tenglish hook, ends with `| Telugu Tech`, under ~70 characters.
+- [ ] Title contains the English keyword and a Telugu / Tenglish hook, no `| Telugu Tech` ending, not the same formula as the last 10 titles, under ~70 characters.
+- [ ] `docs/ORIGINALITY_RULES.md`: his own voice (Telugu), a structure unlike the last three videos, a line with his own view in his words, proof files kept.
 - [ ] Description line 1 = English keywords and names; last line = 5-7 hashtags with `#TeluguTech #Tech #Shorts`; `Send this to a friend in tech` once; closing question above the hashtags; quotes dated and sourced.
 - [ ] `python scripts/check_publish_text.py <file> --storyboard <storyboard.json>` passes (including `[P6 monetization]`).
 - [ ] `python scripts/monetization_check.py <storyboard_or_delivery.json> --checklist` passes with 0 errors (`docs/MONETIZATION_GATE.md`).

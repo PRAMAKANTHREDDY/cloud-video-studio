@@ -2,6 +2,9 @@
 
 This guide documents the exact 5-step workflow baked into **Cloud Video Studio** for generating natural, human **Telangana / Hyderabadi Telugu** creator narration with **Gemini 3.8 Flash TTS**.
 
+> **Since 29 Dec 2026 a Telugu video uses Ramakanth's own recording** (`docs/ORIGINALITY_RULES.md`). The Charon steps below are for
+> videos where he allows it. `tools/voice_prep.py` and `tools/asr_check.py` are used on his recording too, at his natural pace.
+
 ---
 
 ## Voice for Shorts: one take, no gaps (mandatory, learned on the SpaceX Short, Dec 2026)

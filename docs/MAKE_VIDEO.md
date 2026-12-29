@@ -19,7 +19,7 @@ python scripts/make_video.py scripts_in/ai_scam.txt
 | Style map | `scripts/style_map.py` checks each scene's line and sets the best style for it (numbers -> stat, places -> map with real outlines, A vs B -> versus, ranking -> rank, twist -> pop-out, ending -> share). A plain story line keeps the plan's style. See `docs/STYLE_MAP.md`; the report is `videos/<name>/style_map.json`. |
 | Media | Real pictures and footage: Wikimedia / Openverse photos, Pexels / Pixabay / Wikimedia / Archive footage, and short news clips from YouTube for real events (max 4 s, muted, credited, under your narration). Every item has backups. |
 | Safety | Every download is checked: no subtitles / tickers / title text baked in, right country and subject (Gemini looks at each picture), nothing cropped. Bad media is skipped, never cropped to hide it. |
-| Voice | Gemini TTS, voice Charon, Telangana urban style. Captions are timed from your script. |
+| Voice | Telugu: Ramakanth's own recording (`voiceSource: "file"`, `docs/ORIGINALITY_RULES.md`). English, or when he allows it: Gemini TTS, voice Charon, Telangana urban style. Captions are timed from your script. |
 | Render | Remotion scenes, music and sound effects, QA report, `credits.txt`. |
 
 ## Made to get views (without lying)
@@ -29,7 +29,7 @@ python scripts/make_video.py scripts_in/ai_scam.txt
 - **Tease and reveal:** early stickers raise the question, the reveal scene gets the "reveal" music and effects.
 - **Loop ending:** the last scene shows the hook's picture again, so a replay flows straight on.
 - **No subtitles:** many viewers can't read Telugu, so the picture gets the whole screen.
-- **`videos/<name>/title_and_description.txt`:** ONE title and ONE description (keyword first, `| Telugu Tech`, hashtags with
+- **`videos/<name>/title_and_description.txt`:** ONE title and ONE description (contains the keyword, no `| Telugu Tech`, hashtags with
   `#TeluguTech #Tech #Shorts`), checked by `scripts/check_publish_text.py`; the run fails if it does not pass.
 - **`videos/<name>/publish.md`:** a fact check of every claim with sources (Google Search), cover text,
   a pinned-comment question, and a hook score with a stronger first line

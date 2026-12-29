@@ -1,0 +1,250 @@
+{
+ "about": "Last titles on the channel (oldest first) and the videos made. Read by scripts/gate/originality.py. The magnet title is dated by its planned upload.",
+ "titles": [
+  {
+   "date": "2026-12-25",
+   "language": "te",
+   "title": "Why Are Telugu People Obsessed With USA? 60 ఏళ్ల కథ | Telugu Tech"
+  },
+  {
+   "date": "2026-12-25",
+   "language": "te",
+   "title": "Visa Balaji: 56% of India's US Student Visas Are Ours | Telugu Tech"
+  },
+  {
+   "date": "2026-12-25",
+   "language": "te",
+   "title": "AI అబద్ధాలు నేర్చుకుంది! Anthropic METR Report | Telugu Tech"
+  },
+  {
+   "date": "2026-12-26",
+   "language": "te",
+   "title": "AP Quantum Chip: ఆంధ్ర startup తయారు చేసిన 10-qubit chip | Telugu Tech"
+  },
+  {
+   "date": "2026-12-26",
+   "language": "te",
+   "title": "Vikarabad Navy Station: సముద్రం లేని తెలంగాణలో ఎందుకు? | Telugu Tech"
+  },
+  {
+   "date": "2026-12-26",
+   "language": "te",
+   "title": "Saudi Desert Circles: ఎడారిలో ఈ circles ఏంటి? | Telugu Tech"
+  },
+  {
+   "date": "2026-12-27",
+   "language": "te",
+   "title": "400 Robots గిన్నెలు ఎందుకు కడుగుతున్నాయి? | Telugu Tech"
+  },
+  {
+   "date": "2026-12-27",
+   "language": "te",
+   "title": "AI Fooled a Truck: Codex Copied Its Computer | Telugu Tech"
+  },
+  {
+   "date": "2026-12-27",
+   "language": "te",
+   "title": "AI Generated Video: ఈ అమ్మాయి నిజం కాదు! | Telugu Tech #tech"
+  },
+  {
+   "date": "2026-12-28",
+   "language": "te",
+   "title": "AI Robots కి ఇంటి పని నేర్పిస్తే గంటకి ₹250 | Telugu Tech"
+  },
+  {
+   "date": "2026-12-28",
+   "language": "te",
+   "title": "AI Scientists Resigning: వీళ్లు ఎందుకు వెళ్లిపోతున్నారు? | Telugu Tech"
+  },
+  {
+   "date": "2026-12-31",
+   "language": "te",
+   "title": "Hyderabad Rare Earth Magnet Plant: China అవసరం తీరినట్టేనా?"
+  }
+ ],
+ "videos": [
+  {
+   "name": "ai_agents_lied",
+   "before_rules": true
+  },
+  {
+   "name": "ai_exits",
+   "before_rules": true
+  },
+  {
+   "name": "ai_exits_en",
+   "before_rules": true
+  },
+  {
+   "name": "ai_fake_woman",
+   "before_rules": true
+  },
+  {
+   "name": "ai_secret_language",
+   "before_rules": true
+  },
+  {
+   "name": "ai_singularity",
+   "before_rules": true
+  },
+  {
+   "name": "ai_ubi",
+   "before_rules": true
+  },
+  {
+   "name": "ap_quantum_chip",
+   "before_rules": true
+  },
+  {
+   "name": "byd_ev_factory",
+   "before_rules": true
+  },
+  {
+   "name": "cooler_man",
+   "before_rules": true
+  },
+  {
+   "name": "crazy_2027",
+   "before_rules": true
+  },
+  {
+   "name": "designer_babies",
+   "before_rules": true
+  },
+  {
+   "name": "florida_suspects",
+   "before_rules": true
+  },
+  {
+   "name": "grok_lawsuit",
+   "before_rules": true
+  },
+  {
+   "name": "idea_they_killed",
+   "before_rules": true
+  },
+  {
+   "name": "india_ai_race",
+   "before_rules": true
+  },
+  {
+   "name": "jeep_ai",
+   "before_rules": true
+  },
+  {
+   "name": "kalpasar",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch1",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch2",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch3",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch4",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch5",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch6",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch7",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_ch8",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_intro",
+   "before_rules": true
+  },
+  {
+   "name": "musk_uhi_promo_short",
+   "before_rules": true
+  },
+  {
+   "name": "nasa_cat",
+   "before_rules": true
+  },
+  {
+   "name": "neuralink",
+   "before_rules": true
+  },
+  {
+   "name": "openai_skydive",
+   "before_rules": true
+  },
+  {
+   "name": "phone_earthquake",
+   "before_rules": true
+  },
+  {
+   "name": "robot_teachers",
+   "before_rules": true
+  },
+  {
+   "name": "robots_400",
+   "before_rules": true
+  },
+  {
+   "name": "santa_one_word",
+   "before_rules": true
+  },
+  {
+   "name": "saudi_circles",
+   "before_rules": true
+  },
+  {
+   "name": "smart_tv",
+   "before_rules": true
+  },
+  {
+   "name": "spacex_space_dc",
+   "before_rules": true
+  },
+  {
+   "name": "vikarabad_vlf",
+   "before_rules": true
+  },
+  {
+   "name": "yacht_wave",
+   "before_rules": true
+  },
+  {
+   "name": "zero_days_off",
+   "before_rules": true
+  },
+  {
+   "name": "ai_astrologers",
+   "before_rules": true,
+   "structure": "mystery"
+  },
+  {
+   "name": "banned_china_car",
+   "before_rules": true,
+   "structure": "myth_check"
+  },
+  {
+   "name": "hyd_magnet",
+   "before_rules": true,
+   "structure": "map_journey"
+  }
+ ]
+}

@@ -19,6 +19,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from gate import originality  # noqa: E402
 
 # login walls / anti-bot (social video) and music sites (copyright + no direct download): never fetchable here
 BLOCKED_HOSTS = {
@@ -121,6 +123,11 @@ def check(sb: dict) -> list[tuple[str, str]]:
     tts = meta.get("tts") or {}
     if src == "tts" and str(tts.get("provider", "gemini")) == "gemini" and not env_has("GEMINI_API_KEY"):
         F.append(("WARN", "no GEMINI_API_KEY in the environment or .env: a new Charon take cannot be made (a cached take still works)"))
+    if src == "tts":  # docs/ORIGINALITY_RULES.md: a Telugu video uses Ramakanth's own recording
+        name = str(meta.get("name") or sb.get("name") or "")
+        why = originality.voice_error(meta.get("originality") or {"voice": "charon"}, originality.language(meta))
+        if why and not originality.exempt(name):
+            F.append(("ERROR", f"{why} (meta.voiceSource 'file' + meta.voiceover for his recording, or meta.originality.voice_ok)"))
     if str(tts.get("voice", "Charon")) != "Charon":
         F.append(("ERROR", f"meta.tts.voice is {tts.get('voice')!r}: the channel voice is Charon"))
     if src == "file" and meta.get("voiceover") and not (ROOT / str(meta["voiceover"])).exists():

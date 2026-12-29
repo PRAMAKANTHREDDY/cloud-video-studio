@@ -3,6 +3,8 @@
 Follow **`AGENTS.md`** (short: workflow, credit savers, hard rules, and where to look). Open the longer
 docs it lists only when the current step needs them.
 
+**Every new video also follows `docs/ORIGINALITY_RULES.md`. It is strict and wins over every other doc.**
+
 ## MANDATORY: YouTube Studio settings with every delivery
 
 When you deliver a finished video, or Ramakanth asks for title / description / tags / upload help, always show:

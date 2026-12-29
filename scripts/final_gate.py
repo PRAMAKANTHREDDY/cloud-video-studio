@@ -21,6 +21,7 @@ Checks (each one is a mistake that reached Ramakanth more than once, see docs/FI
   publish       one title, one description, hashtags AND tags (check_publish_text.py)
   style_map     every shot uses its line's best style or a listed fallback (scripts/style_map.py,
                 docs/STYLE_MAP.md); shot 1 is a hook style; illustrated styles <= 20 %, never two in a row
+  originality_* his own voice, a structure unlike the last three, his own view, proof files (docs/ORIGINALITY_RULES.md)
   monetization  Green-$ ad-suitability, reused-content limits, watermark/logo scan, BGM copyright,
                 dangerous-tech policy, and YouTube Altered/Synthetic AI disclosure (gate/monetization.py)
 
@@ -34,6 +35,9 @@ delivery.json (paths relative to the file):
   "sfx": {"cues": [{"t": 0.0, "name": "hit"}, {"t": 24.0, "name": "riser"}]},
   "script": {"file": "script.txt", "facts": "facts.txt", "payoff_keywords": ["AI", "hack"], "allow": []},
   "publish": {"file": "title_and_description.txt", "keywords": ["Claude Code", "Jeep Cherokee"]},
+  "language": "te",                                          # or "en"
+  "originality": {"voice": "own", "recording": "...", "structure": "mystery",   # docs/ORIGINALITY_RULES.md
+                  "own_view": "<line in script.txt>", "own_view_source": "Ramakanth, <date>: '<his words>'"},
   "shots": "shots.json",                                     # [{id, line, style, durationSec}] in order (make_video writes it)
   "maps": [{"file": "map_india.json", "overlays": [[78.4, 17.4]]}],
   "images": [{"file": "cutouts/jeep_side.png", "full": "cutouts/jeep_side_full.png",  # rembg output on the photo canvas
@@ -58,7 +62,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate import Finding, err, info, warn  # noqa: E402
-from gate import audio, images, india_map, monetization, script_lint  # noqa: E402
+from gate import audio, images, india_map, monetization, originality, script_lint  # noqa: E402
 import style_map  # noqa: E402
 import check_publish_text  # noqa: E402
 
@@ -95,9 +99,12 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
     if not v.get("final"):
         F.append(err("voice", "voice.final (the voice stem as it is in the mix) is missing"))
     else:
+        # his own recording: his natural pace, and he may record it in parts
+        own = (m.get("originality") or {}).get("voice") == "own"
         F += audio.voice_findings(P(v["final"]), v.get("speed"), P(v.get("raw")), v.get("allowed_pauses", []),
-                                  takes=v.get("takes"), long_form=long_form)
-        F += audio.provenance_findings(P(v.get("lines_dir")), P(v.get("qa")), P(v.get("asr")), v.get("asr_allow"))
+                                  min_speed=1.0 if own else 1.15, takes=v.get("takes"), long_form=long_form or own)
+        F += audio.provenance_findings(P(v.get("lines_dir")), P(v.get("qa")), P(v.get("asr")), v.get("asr_allow"),
+                                       max_takes=99 if own else 1)
 
     mu = m.get("music") or {}
     F += audio.music_findings(P(v.get("final")) if v.get("final") else None, P(mu.get("stem")), mu.get("none_reason", ""))
@@ -122,7 +129,8 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
     if not pub.get("file"):
         F.append(err("publish", "publish.file (title_and_description.txt) missing"))
     else:
-        errors, warnings = check_publish_text.check(P(pub["file"]), pub.get("keywords", []))
+        errors, warnings = check_publish_text.check(P(pub["file"]), pub.get("keywords", []),
+                                                    language=originality.language(m), old=originality.exempt(m.get("name")))
         F += [err("publish", e) for e in errors] + [warn("publish", w) for w in warnings]
 
     shots = m.get("shots")
@@ -146,6 +154,7 @@ def run(manifest_path: Path, skip_video: bool = False) -> tuple[list[Finding], d
             F += images.cutout_findings(p, im["kind"], P(im.get("full")))
     F += images.repeat_findings(ims, base)
     F += monetization.delivery_findings(m, base, skip_video=skip_video)
+    F += originality.findings(m, base)
 
     # overrides: only with Ramakanth's own words
     for chk, reason in (m.get("overrides") or {}).items():
@@ -216,6 +225,9 @@ def main() -> int:
     sb_dict = json.loads(sb_path.read_text(encoding="utf-8")) if sb_path.exists() else None
     checklist_md = monetization.yt_studio_checklist(sb=sb_dict, manifest=m, findings=F)
     (mp.parent / "yt_studio_checklist.md").write_text(checklist_md, encoding="utf-8")
+    pub = mp.parent / str((m.get("publish") or {}).get("file") or "")
+    if pub.is_file():
+        originality.record(m, " ".join(check_publish_text.split_sections(pub.read_text(encoding="utf-8").splitlines(), [])[0]))
     print(f"\nFINAL GATE PASSED. QA_PASS.json + yt_studio_checklist.md written for {video.name} (sha256 {report['video_sha256'][:12]}).")
     print("\n" + checklist_md)
     return 0

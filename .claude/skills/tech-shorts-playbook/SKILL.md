@@ -5,6 +5,8 @@ description: Channel rules for every new Short (tech and interesting tech facts)
 
 # Tech Shorts playbook
 
+> **`docs/ORIGINALITY_RULES.md` (29 Dec 2026) is strict and wins over everything here.**
+>
 > **Telugu Shorts: `docs/GROWTH_RULES.md` (27 Dec 2026) wins** on topic, opening, length, text size, captions, visuals and the ending.
 
 **Read `docs/STORY_RULES.md` first:** it is binding for every new script and wins on story, length, pacing and the ending.
