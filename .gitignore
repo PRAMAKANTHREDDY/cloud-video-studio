@@ -42,3 +42,6 @@ assets/_test/
 assets/images/jeep_ai/
 assets/voice/jeep_ai_*
 tools/kalpasar/build/
+# generated frames and links of a video build (the code that makes them is committed)
+tools/hyd_magnet/build/
+tools/hyd_magnet/node_modules
