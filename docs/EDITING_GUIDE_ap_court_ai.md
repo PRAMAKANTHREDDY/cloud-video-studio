@@ -50,7 +50,7 @@ Times are from the rejected first voice-over and are only a guide to shot order 
 | 14 | 55.1-58.6 | Good data, good AI | Split desk: a clean page gives clean text, a stained page gives broken text | The right side breaks up at 57 s | RECREATION | `motion-effects` chart-morph timing |
 | 15 | 58.7-64.6 | Records still on paper | Real photo of tied court or office files, slow slide along the shelf | At 61.5 s the mic screen searches and finds nothing | MILLIONS NOT YET DIGITAL | Real photo with parallax |
 | 16 | 64.8-67.4 | Will AI give judgments? Not now | The mic faces an empty judge's chair | The screen cursor blinks, then stops on "not now" | none | `title-sequence-3d` slow dolly |
-| 17 | 67.6-72.6 | Traffic cases possible, founder says | A traffic challan slides onto the desk. Real photo of Utkarsh Saxena if the licence allows, otherwise the quote card alone | "ammo!" lands on a small camera tilt | FOUNDER, TO THE BBC / NOT USED FOR DECISIONS NOW | `vox-explainer` card |
+| 17 | 67.6-72.6 | Traffic cases possible, founder says | A traffic challan slides onto the desk. Real photo of Utkarsh Saxena if the licence allows, otherwise the quote card alone | The quote card settles as the line ends | FOUNDER, TO THE BBC / NOT USED FOR DECISIONS NOW | `vox-explainer` card |
 | 18 | 72.8-77.0 | His view: can't hand over personal details | A hand closes the case file and keeps it away from the mic | The caption line is marked as his view | MY VIEW | Hand cut-out, `motion-effects` |
 | 19 | 77.2-81.7 | AI can speed it up, law and privacy first | The full desk: mic, screen, law book now on its stand, file closed with a lock | The two missing things settle one after the other | LAW + PRIVACY FIRST | Music returns, fuller |
 | 20 | 81.9-86.9 | What happened in Vijayawada, next video | The map dives to Vijayawada, then an order page with four case names fading one by one | One name goes at each beat | NEXT VIDEO / AI TOOL NOT NAMED | `border-maps`, document fade |
@@ -123,7 +123,7 @@ From Wikimedia Commons, copied to the project folder `ap_court_ai/photos/`. Each
 
 పైగా data ఎంత బాగుంటే, AI అంత బాగా పనిచేస్తుంది. మన దగ్గర లక్షల court records ఇంకా digital కూడా కాలేదు, అంటే ఇంకా papers, files రూపంలోనే ఉన్నాయి.
 
-మరి రేపు AI నే తీర్పు ఇస్తుందా? ఇప్పుడైతే లేదు. Traffic challan లాంటి చిన్న cases లో మాత్రం అవకాశం ఉందని, Adalat AI founder నే అన్నారు, అమ్మో!
+మరి రేపు AI నే తీర్పు ఇస్తుందా? ఇప్పుడైతే లేదు. Traffic challan లాంటి చిన్న cases లో మాత్రం అవకాశం ఉందని, Adalat AI founder నే అన్నారు.
 
 నా మాటైతే, మన personal case details ని AI కి గుడ్డిగా అప్పగించలేం.
 
