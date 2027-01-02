@@ -17,7 +17,7 @@ Telugu, 1080x1920, 30 fps, **88.7 s**. The script and the facts are at the end o
 | Originality rule 1 | The rule asks for a real recording. The gate has no entry for a cloned voice. Never log it as `"voice": "own"` without Ramakanth's clear words for this video |
 | Length | 88.7 s is over the 75 s rule. Ramakanth was told earlier drafts ran over and kept every line. Report it again with the preview |
 | Courtroom footage | None found with permission. The plan below works without it. A phone clip from outside a court, where filming is allowed, would replace shot 1's wide view |
-| Photos | Not picked. Wikimedia Commons was refusing searches on 2 Jan. After go, use `media-candidates.yml` with `media_lists/ap_court_ai_candidates.json` and check each licence by eye |
+| Photos | Court buildings and traffic police found (see "Photos picked"). Still missing: a good desk mic, Indian court files on shelves, and Vijayawada by day |
 | BBC lines | Read through a copy. Check lines 6 to 9 against the original page |
 
 ## Look
@@ -76,6 +76,22 @@ Match cut (1 to 21, and 13 into the black screen), map glide (5 to 6), push thro
 ## Photos and footage to find
 
 Desk or gooseneck mic (macro, moving if possible), AP High Court, Kerala High Court, tied court or office files in India, an Indian traffic challan or traffic police, Utkarsh Saxena. Real pages: AP circular, NITI Aayog report, BBC headline, Andhra High Court order. Every one needs its licence and credit noted in `facts.txt` or the credits file.
+
+## Photos picked (2 Jan 2027)
+
+From Wikimedia Commons, copied to the project folder `ap_court_ai/photos/`. Each needs its credit and licence in the description.
+
+| ID | Shot | Photo | Credit and licence |
+|---|---|---|---|
+| CO12 | 4, 6 | [AP High Court, Amaravati, name visible on the wall](https://commons.wikimedia.org/wiki/File:High_Court_of_Andhra_Pradesh,_Amaravati_(May_2019)_2.jpg) | IM3847, CC BY-SA 4.0 |
+| CO11 | 4 | [AP High Court, front](https://commons.wikimedia.org/wiki/File:Highcourt_of_AP.jpg) | iMahesh, CC BY-SA 4.0 |
+| CO21 | 5 | [Kerala High Court](https://commons.wikimedia.org/wiki/File:High_Court_of_Kerala_Building.jpg) | Augustus Binu, CC BY-SA 3.0 |
+| CO42 | 6, 10 | [Guntur District Court, one of the districts in the pilot](https://commons.wikimedia.org/wiki/File:Guntur_District_Court,_India.jpg) | Gpics, CC BY-SA 3.0 |
+| CO34 | 11 | [Supreme Court of India](https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India,_inside_buildings_01.jpg) | Pinakpani, CC BY-SA 4.0 |
+| PE11 | 17 | [Traffic police, Kolkata. Label the city](https://commons.wikimedia.org/wiki/File:India_-_Kolkata_traffic_cop_-_3661.jpg) | Jorge Royan, CC BY-SA 3.0 |
+| VI12 | 20 | [Vijayawada at night. Only after the map dive, never as an opening](https://commons.wikimedia.org/wiki/File:Aerial_view_of_a_bridge_and_Vijayawada_city.jpg) | Saiphani02, CC BY 4.0 |
+
+**Gaps.** Mic: the search gave none that fits. Use a clip Ramakanth films of a desk mic, or model one in 3D with `title-sequence-3d`. Files: nothing usable, so search again or film a stack of tied paper files. No photo of Utkarsh Saxena came up, so shot 17 uses the quote card.
 
 ## Delivery notes
 
