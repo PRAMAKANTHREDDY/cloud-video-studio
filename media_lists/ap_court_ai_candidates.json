@@ -1,0 +1,113 @@
+{
+ "groups": [
+  {
+   "name": "mic",
+   "items": [
+    {
+     "id": "MI1",
+     "label": "gooseneck microphone desk",
+     "query": "gooseneck microphone desk",
+     "count": 4
+    },
+    {
+     "id": "MI2",
+     "label": "conference microphone close up",
+     "query": "conference microphone close up",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "courts",
+   "items": [
+    {
+     "id": "CO1",
+     "label": "Andhra Pradesh High Court Amaravati",
+     "query": "Andhra Pradesh High Court Amaravati",
+     "count": 4
+    },
+    {
+     "id": "CO2",
+     "label": "Kerala High Court building Kochi",
+     "query": "Kerala High Court building Kochi",
+     "count": 4
+    },
+    {
+     "id": "CO3",
+     "label": "Supreme Court of India building",
+     "query": "Supreme Court of India building",
+     "count": 4
+    },
+    {
+     "id": "CO4",
+     "label": "district court building India",
+     "query": "district court building India",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "files",
+   "items": [
+    {
+     "id": "FI1",
+     "label": "old paper files shelves office India",
+     "query": "old paper files shelves office India",
+     "count": 4
+    },
+    {
+     "id": "FI2",
+     "label": "stack of case files documents",
+     "query": "stack of case files documents",
+     "count": 4
+    },
+    {
+     "id": "FI3",
+     "label": "archive records bundles India",
+     "query": "archive records bundles India",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "people_traffic",
+   "items": [
+    {
+     "id": "PE1",
+     "label": "traffic police India",
+     "query": "traffic police India",
+     "count": 4
+    },
+    {
+     "id": "PE2",
+     "label": "Utkarsh Saxena lawyer",
+     "query": "Utkarsh Saxena lawyer",
+     "count": 4
+    },
+    {
+     "id": "PE3",
+     "label": "stenographer typewriter court",
+     "query": "stenographer typewriter court",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "vijayawada",
+   "items": [
+    {
+     "id": "VI1",
+     "label": "Vijayawada city aerial",
+     "query": "Vijayawada city aerial",
+     "count": 4
+    },
+    {
+     "id": "VI2",
+     "label": "Vijayawada Prakasam Barrage",
+     "query": "Vijayawada Prakasam Barrage",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

@@ -13,11 +13,11 @@ Telugu, 1080x1920, 30 fps, **88.7 s**. The script and the facts are at the end o
 
 | Item | State |
 |---|---|
-| Voice | An AI copy of Ramakanth's own voice (chatterbox-telugu). Not approved yet. Times below are provisional: re-read `timings.tsv` after any redo |
+| Voice | **Ramakanth rejected the first voice-over (2 Jan 2027): many mistakes, and pauses too short in places.** It is being redone another way. Every time below, and the 88.7 s, comes from that rejected take. Retime all shots from the approved voice |
 | Originality rule 1 | The rule asks for a real recording. The gate has no entry for a cloned voice. Never log it as `"voice": "own"` without Ramakanth's clear words for this video |
 | Length | 88.7 s is over the 75 s rule. Ramakanth was told earlier drafts ran over and kept every line. Report it again with the preview |
 | Courtroom footage | None found with permission. The plan below works without it. A phone clip from outside a court, where filming is allowed, would replace shot 1's wide view |
-| Photos | Not picked. Wikimedia Commons was refusing searches on 2 Jan. After go, run `media-candidates.yml` with the list at the end and check each licence by eye |
+| Photos | Not picked. Wikimedia Commons was refusing searches on 2 Jan. After go, use `media-candidates.yml` with `media_lists/ap_court_ai_candidates.json` and check each licence by eye |
 | BBC lines | Read through a copy. Check lines 6 to 9 against the original page |
 
 ## Look
@@ -30,7 +30,7 @@ Telugu, 1080x1920, 30 fps, **88.7 s**. The script and the facts are at the end o
 
 ## Shots
 
-Times are from `timings.tsv`. "New" is what appears inside the shot so that nothing sits still for more than 3 s.
+Times are from the rejected first voice-over and are only a guide to shot order and relative length. "New" is what appears inside the shot so that nothing sits still for more than 3 s.
 
 | # | Time | Voice (short) | Picture | New inside the shot | Small label | Skill or tool |
 |---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Desk or gooseneck mic (macro, moving if possible), AP High Court, Kerala High Co
 
 ## Delivery notes
 
-- Description credit, required: "Voice model: chatterbox-telugu by shankarpandala (CC BY 4.0)".
+- Description credit, only if the final voice uses this model: "Voice model: chatterbox-telugu by shankarpandala (CC BY 4.0)".
 - YouTube "Altered content": **Yes**, because the voice is cloned (`docs/YT_STUDIO_RULE.md`).
 - Title ideas, none ending in "| Telugu Tech": "Andhra Courts లో Judge పక్కన AI ఎందుకు?", "మన Court Files AI చేతికి వెళ్తే?", "Court లో ఈ Mic ఏం చేస్తుందో తెలుసా?". Compare with the last 10 titles again at delivery.
 
